@@ -76,14 +76,28 @@
 
 ## 🌉 ACT II: TSER FALLS BRIDGE & THE PULL INTO OLD BONEGRINDER (0:55 – 1:45)
 
-### Scene 2A — Climbing Out of the Basin: Tser Falls Gorge Bridge (Area H)
-*(Geography Note: Tser Pool sits at the BOTTOM of a 1,000-ft cliff bowl. Leaving camp west toward Old Bonegrinder and Vallaki requires hiking up a steep muddy switchback trail for an hour until the road reaches the TOP of the waterfall and crosses the narrow stone arch bridge right above the plunge! No mandatory combat here—pure gothic sightseeing + Van Richten clue payoff!)*
+### Scene 2A — Leaving Tser Pool & Climbing the Cliff Trail to Tser Falls Bridge (Area H)
+*(Music: Fade out Vistani violin and campfire crackle; bring in howling high-altitude mountain wind and a deep, distant waterfall thunder. Physical Table Cue: Slow your voice down here—let the party actually breathe the climb and the vertigo of the view before dropping the Van Richten clue!)*
 
-> *"Leaving the crimson wagons behind, the Old Svalich Road climbs steeply out of the valley floor—twisting up slick pine switchbacks for over an hour as the roaring hiss of falling water grows louder with every bend.*
+#### 🎙️ Part 1 — The Climb Out of the Basin (Leaving Tser Pool Camp)
+> *"As you shoulder your packs and step past the last painted Vistani wagon, the warm scent of birch smoke and spiced stew drops away behind you—replaced instantly by wet pine sap and cold, thinning mountain air.*
 >
-> *At last, the trees break open onto a dizzying stone arch bridge spanning a sheer, thousand-foot chasm. Peering over the moss-slick gargoyle parapet, you can look straight down through tearing sheets of white mist and see the tiny red specks of **Tser Pool Camp** far below—while the black **Ivlis River** surges directly beneath your boots and plunges off the cliff edge in a thunderous white curtain.*
+> *Directly ahead, the **Old Svalich Road** stops being a gentle forest track and turns sharply upward. Carved into the side of a towering, mossy cliff face, a steep, muddy switchback trail winds relentlessly skyward through towering cathedral pines. For nearly an hour you climb—boots slipping on slick shale, cloaks heavy with mist, breath puffing pale white in the damp chill.*
 >
-> *Halfway across the wet flagstones, something stops you cold. A jagged two-foot bite has been **blasted pitch-black straight out of the stone parapet** by some violent alchemical explosion. Wedged crookedly between two cracked cobblestones glints the snapped, bent shaft of a **silver-tipped crossbow bolt**... pointing silently out over the roaring abyss."*
+> *Bit by bit, the faint laughter and fiddle music of Tser Pool vanish beneath the treetops... and a new sound takes their place. First it's just a low tremor humming up through the mud into the soles of your boots. Then it swells into a deep, steady, bone-rattling **roar**—like a storm trapped inside stone."*
+
+#### 🎙️ Part 2 — Breaking Out Onto Tser Falls Gorge Bridge (The View — Let Them Breathe It!)
+> *"Rounding one final hairpin bend, the suffocating wall of black pines suddenly shears away—and the entire world drops out beneath your feet.*
+>
+> *Ahead of you stretches a **narrow, ancient stone arch bridge** spanning a dizzying, thousand-foot abyss. Rain-slicked gargoyles crouch along its crumbling parapets, weeping thin threads of cold water into the void. Directly beneath the bridge's stone belly, the **Ivlis River** surges black and furious out of the mountain gorge and hurls itself straight off the cliff edge—exploding downward in a colossal, roaring white curtain of spray that coats your faces in icy mist.*
+>
+> *If you step up to the mossy stone rail and look straight down through tearing sheets of fog... **a thousand feet below**, tiny as dropped embers beside a pool of black ink, glow the red campfires and crimson wagons of **Tser Pool** where you were just drinking tea an hour ago.*
+>
+> *And when you lift your gaze across the endless sea of gray-green pines stretching to the north—far above the clouds, perched atop a jagged thousand-foot pillar of black rock like a watching vulture—stands the unmistakable, razor-spired silhouette of **Castle Ravenloft**, silently looking down over every single road in this valley.*
+>
+> *(Pause for three seconds. Let the players take in the sheer scale of Barovia—and let Cael or Ireena exhale softly at the wind.)*
+>
+> *Then, halfway across the slick flagstones of the bridge, something breaks the ancient symmetry. A jagged two-foot bite has been **blasted pitch-black straight out of the stone parapet** by some violent alchemical explosion. Wedged crookedly between two cracked cobblestones glints the snapped, bent shaft of a **silver-tipped crossbow bolt**... pointing silently out over the roaring drop."*
 
 - **Bridge Clues (Passive Perception 14+ — Automatic for Yvaine!):** Recognizes the scorched blast powder and silver bolt craftsmanship immediately—physical proof tying straight to Doru's dying words about **Dr. Rudolph van Richten** fighting Strahd's spawn on this exact bridge and hurling himself down Tser Falls to escape alive a year ago!
 - **Hidden Thicket Cache (DC 14 Investigation):** Searching the hemlock roots at the far western bridgehead uncovers a tarnished **Silvered Hunter's Dagger** tangled in shredded coat-lining.
