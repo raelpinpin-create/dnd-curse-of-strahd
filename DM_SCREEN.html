@@ -24432,68 +24432,90 @@ let generatedShopShelf = null;
 const DM_AREA_SHOPS = {
     bildrath: {
         id: 'bildrath',
+        actTier: 1,
+        potionKey: 'healing_potion',
         label: "🏪 Bildrath's Mercantile (Barovia • 3x)",
-        title: "Bildrath's Mercantile — Village of Barovia (Area E1)",
+        title: "Bildrath's Mercantile — Village of Barovia (Area E1 • Act I)",
         keeper: 'Bildrath Cantemir & nephew Parriwimple ("If you want it badly enough, you\'ll pay for it!")',
         defaultMult: 3,
-        maxRarity: ['common', 'uncommon'],
-        guaranteedKeys: ['bandages_field', 'leather_armor_common', 'iron_heater_shield', 'traveler_leather_boots', 'bandit_iron_sallet', 'silvered_bolts', 'silvered_arrows', 'sturdy_hempen_rope', 'bent_iron_crowbar', 'box_beeswax_candles', 'iron_hunters_bear_trap', 'empty_glass_vials_3', 'pitch_oil', 'clean_linen_cloth', 'light_crossbow', 'shortbow']
+        maxRarity: ['common', 'uncommon', 'rare'],
+        guaranteedKeys: ['healing_potion', 'mist_ward_camp_kit', 'silvered_bullets', 'liquid_silver_coating', 'bandages_field', 'leather_armor_common', 'iron_heater_shield', 'traveler_leather_boots', 'bandit_iron_sallet', 'silvered_bolts', 'silvered_arrows', 'sturdy_hempen_rope', 'bent_iron_crowbar', 'box_beeswax_candles', 'iron_hunters_bear_trap', 'empty_glass_vials_3', 'pitch_oil', 'clean_linen_cloth', 'light_crossbow', 'shortbow', 'heirloom_luckstone_charm', 'fallen_hunters_silvered_dagger', 'master_hunter_concealed_pack', 'scroll_misty_step']
     },
     tser_pool: {
         id: 'tser_pool',
+        actTier: 1,
+        potionKey: 'healing_potion',
         label: "🔮 Tser Pool Vistani & Petru (1x)",
-        title: "Tser Pool Vistani Wagons & Petru's Crucible (Area G)",
+        title: "Tser Pool Vistani Wagons & Petru's Crucible (Area G • Act I)",
         keeper: "Madam Eva's Vistani Traders & silversmith Petru (Fair 1x prices to honored guests)",
         defaultMult: 1,
         maxRarity: ['common', 'uncommon', 'rare'],
-        guaranteedKeys: ['silvered_bullets', 'silvered_bolts', 'silvered_arrows', 'liquid_silver_coating', 'bullet_sling', 'studded_leather_common', 'stalker_wolf_hood', 'mistweaver_circlet', 'mistweaver_shawl', 'healing_potion', 'vistani_stag_tonic', 'quicksilver_quickdraw_pommel', 'vistani_snap_sight', 'powdered_silver_dust', 'scroll_identify', 'scroll_mage_armor', 'scroll_protection_evil', 'scroll_detect_magic']
+        guaranteedKeys: ['healing_potion', 'mist_ward_camp_kit', 'silvered_bullets', 'liquid_silver_coating', 'silvered_bolts', 'silvered_arrows', 'bullet_sling', 'studded_leather_common', 'stalker_wolf_hood', 'mistweaver_circlet', 'mistweaver_shawl', 'vistani_stag_tonic', 'quicksilver_quickdraw_pommel', 'vistani_snap_sight', 'powdered_silver_dust', 'scroll_identify', 'scroll_mage_armor', 'scroll_protection_evil', 'scroll_detect_magic', 'vistani_gamblers_bones', 'fallen_hunters_silvered_dagger', 'whisper_muzzle_shroud']
     },
     arasek: {
         id: 'arasek',
+        actTier: 2,
+        potionKey: 'greater_healing',
         label: "📦 Vallaki Arasek & Smithy (1.2x)",
-        title: "Arasek Stockyard & Vallaki Master Smithy (Area N5)",
+        title: "Arasek Stockyard & Vallaki Master Smithy (Area N5 • Act II)",
         keeper: "Gunther & Yelena Arasek + Vallaki Town Weaponsmith",
         defaultMult: 1.2,
         maxRarity: ['common', 'uncommon', 'rare'],
-        guaranteedKeys: ['healing_potion', 'mist_ward_camp_kit', 'studded_leather_common', 'chain_shirt_common', 'breastplate_armor', 'half_plate_armor', 'iron_heater_shield', 'padded_iron_greaves', 'sentinel_shield', 'vanguard_greaves', 'stalker_strider_trousers', 'mistweaver_silk_leggings', 'silvered_bullets', 'silvered_bolts', 'silvered_arrows', 'fire_bolts', 'fire_arrows', 'heavy_crossbow', 'hand_crossbow', 'longbow', 'rapier_martial', 'alchemists_fire', 'ash_smoke_bomb', 'balinok_frost_sight']
+        guaranteedKeys: ['greater_healing', 'healing_potion', 'mist_ward_camp_kit', 'silvered_bullets', 'liquid_silver_coating', 'studded_leather_common', 'chain_shirt_common', 'breastplate_armor', 'half_plate_armor', 'iron_heater_shield', 'padded_iron_greaves', 'sentinel_shield', 'vanguard_greaves', 'stalker_strider_trousers', 'mistweaver_silk_leggings', 'silvered_bolts', 'silvered_arrows', 'fire_bolts', 'fire_arrows', 'heavy_crossbow', 'hand_crossbow', 'longbow', 'rapier_martial', 'alchemists_fire', 'ash_smoke_bomb', 'balinok_frost_sight', 'iron_bastion_crossguard', 'stalker_studded_coat', 'sunburst_bolts', 'sunburst_arrows', 'scroll_dispel_magic']
     },
     blinsky: {
         id: 'blinsky',
+        actTier: 2,
+        potionKey: 'greater_healing',
         label: "🧸 Blinsky's Curios (Vallaki • 1x)",
-        title: "Blinsky Toys & Clockwork Oddities (Vallaki Area N7)",
+        title: "Blinsky Toys & Clockwork Oddities (Vallaki Area N7 • Act II)",
         keeper: 'Gadof Blinsky & Piccolo ("Is No Fun, Is No Blinsky!")',
         defaultMult: 1,
         maxRarity: ['common', 'uncommon', 'rare'],
-        guaranteedKeys: ['carved_blinsky_toy', 'whisper_silk_snare', 'ash_smoke_bomb', 'vistani_snap_sight', 'quicksilver_quickdraw_pommel', 'bag_of_tricks', 'hat_of_disguise', 'sewing_mending_kit', 'brass_chamber_candlestick', 'scroll_feather_fall', 'scroll_invisibility']
+        guaranteedKeys: ['greater_healing', 'mist_ward_camp_kit', 'silvered_bullets', 'liquid_silver_coating', 'carved_blinsky_toy', 'whisper_silk_snare', 'ash_smoke_bomb', 'vistani_snap_sight', 'quicksilver_quickdraw_pommel', 'bag_of_tricks', 'hat_of_disguise', 'sewing_mending_kit', 'brass_chamber_candlestick', 'scroll_feather_fall', 'scroll_invisibility', 'eyeglass_arcane_appraisal', 'heirloom_luckstone_charm', 'vistani_gamblers_bones', 'volatile_wild_prism', 'scroll_misty_step']
     },
     jeny: {
         id: 'jeny',
+        actTier: 2,
+        potionKey: 'greater_healing',
         label: "🌿 Herbalist / Apothecary (1x)",
-        title: "Barovian Herbalist & Apothecary Stall (Jeny Greenteeth / Vistani)",
+        title: "Barovian Herbalist & Apothecary Stall (Jeny Greenteeth / Vistani • Act II)",
         keeper: "Hedge-herbalist remedies, poultices, reagents & restoration scrolls",
         defaultMult: 1,
         maxRarity: ['common', 'uncommon', 'rare'],
-        guaranteedKeys: ['healing_potion', 'greater_healing', 'barovian_antitoxin', 'ghost_cap_night_sight', 'bandages_field', 'medicinal_herbs', 'wolfbane_root', 'ghost_cap_mushrooms', 'alchemical_catalyst', 'scroll_cure_wounds', 'scroll_lesser_restoration', 'scroll_remove_curse', 'recipe_greater_healing', 'recipe_antitoxin']
+        guaranteedKeys: ['greater_healing', 'healing_potion', 'superior_healing', 'mist_ward_camp_kit', 'silvered_bullets', 'liquid_silver_coating', 'barovian_antitoxin', 'ghost_cap_night_sight', 'bandages_field', 'medicinal_herbs', 'wolfbane_root', 'ghost_cap_mushrooms', 'alchemical_catalyst', 'sun_ash_balm', 'witch_iron_vial', 'scroll_cure_wounds', 'scroll_lesser_restoration', 'scroll_remove_curse', 'recipe_greater_healing', 'recipe_antitoxin']
     },
     ezmerelda: {
         id: 'ezmerelda',
+        actTier: 3,
+        potionKey: 'superior_healing',
         label: "⚔️ Ezmerelda / Hunter Wagon (1x)",
-        title: "Monster Hunter's Supply Cache (Ezmerelda / Van Richten)",
+        title: "Monster Hunter's Supply Cache (Ezmerelda / Van Richten • Act III)",
         keeper: "Vampire-slaying ordnance, sanctified coatings, optics & tactical scrolls",
         defaultMult: 1,
         maxRarity: ['common', 'uncommon', 'rare'],
-        guaranteedKeys: ['holy_water', 'phosphor_grenades', 'alchemists_fire', 'liquid_silver_coating', 'sun_ash_balm', 'grave_salt_coating', 'silvered_bullets', 'sunburst_bolts', 'sunburst_arrows', 'storm_coil_barrel', 'scroll_protection_evil', 'scroll_see_invisibility', 'scroll_daylight', 'scroll_revivify']
+        guaranteedKeys: ['superior_healing', 'greater_healing', 'mist_ward_camp_kit', 'silvered_bullets', 'liquid_silver_coating', 'holy_water', 'phosphor_grenades', 'alchemists_fire', 'sun_ash_balm', 'grave_salt_coating', 'sunburst_bolts', 'sunburst_arrows', 'storm_coil_barrel', 'scroll_protection_evil', 'scroll_see_invisibility', 'scroll_daylight', 'scroll_revivify']
     },
     abbey_church: {
         id: 'abbey_church',
+        actTier: 3,
+        potionKey: 'superior_healing',
         label: "⛪ Church / Abbey Sanctum (1x)",
-        title: "Morninglord Parish & Abbey Sanctum Offerings (St. Andral / Krezk)",
+        title: "Morninglord Parish & Abbey Sanctum Offerings (St. Andral / Krezk • Act III)",
         keeper: "Father Lucian Petrovich / Parish Vestry Donations & Sanctified Rites",
         defaultMult: 1,
         maxRarity: ['common', 'uncommon', 'rare', 'very_rare'],
-        guaranteedKeys: ['holy_water', 'bundle_morninglord_incense', 'grave_salt_ward_pouch', 'healing_potion', 'greater_healing', 'sun_ash_balm', 'scroll_cure_wounds', 'scroll_protection_evil', 'scroll_lesser_restoration', 'scroll_prayer_of_healing', 'scroll_remove_curse', 'scroll_revivify', 'scroll_death_ward', 'scroll_greater_restoration']
+        guaranteedKeys: ['superior_healing', 'greater_healing', 'healing_potion', 'mist_ward_camp_kit', 'silvered_bullets', 'liquid_silver_coating', 'holy_water', 'bundle_morninglord_incense', 'grave_salt_ward_pouch', 'sun_ash_balm', 'scroll_cure_wounds', 'scroll_protection_evil', 'scroll_lesser_restoration', 'scroll_prayer_of_healing', 'scroll_remove_curse', 'scroll_revivify', 'scroll_death_ward', 'scroll_greater_restoration']
     }
 };
+
+function getShopNecessityKeys(shopId) {
+    const shop = DM_AREA_SHOPS[shopId] || DM_AREA_SHOPS.bildrath;
+    const tier = Number(shop.actTier || 1);
+    const scaledPotion = shop.potionKey || (tier >= 3 ? 'superior_healing' : (tier === 2 ? 'greater_healing' : 'healing_potion'));
+    const raw = [scaledPotion, 'mist_ward_camp_kit', 'silvered_bullets', 'liquid_silver_coating'];
+    return raw.filter((k, idx) => Boolean(LOOT_DATA[k]) && raw.indexOf(k) === idx);
+}
 
 function dmParseShopPriceSp(costStr, mult = 1) {
     const raw = String(costStr || '');
@@ -24514,9 +24536,15 @@ function dmParseShopPriceSp(costStr, mult = 1) {
 
 function getShopEligiblePool(shopId) {
     const shop = DM_AREA_SHOPS[shopId] || DM_AREA_SHOPS.bildrath;
-    const allowedRar = new Set(shop.maxRarity || ['common', 'uncommon']);
+    const allowedRar = new Set(shop.maxRarity || ['common', 'uncommon', 'rare']);
     const pool = [];
     const seen = new Set();
+    getShopNecessityKeys(shopId).forEach(k => {
+        if (LOOT_DATA[k] && !seen.has(k)) {
+            seen.add(k);
+            pool.push([k, LOOT_DATA[k]]);
+        }
+    });
     (shop.guaranteedKeys || []).forEach(k => {
         if (LOOT_DATA[k] && !seen.has(k)) {
             seen.add(k);
@@ -24540,16 +24568,58 @@ function getShopEligiblePool(shopId) {
     return pool;
 }
 
+function buildShopkeeperShelf(shopId = activeShopId) {
+    const pool = getShopEligiblePool(shopId);
+    const necessityKeys = getShopNecessityKeys(shopId);
+    const picked = [...necessityKeys];
+    const used = new Set(picked);
+    const extras = pool.filter(([k]) => !used.has(k));
+
+    const shuffle = (arr) => {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    };
+
+    const commons = shuffle(extras.filter(([, it]) => detectLootRarityTier(it) === 'common'));
+    const uncommons = shuffle(extras.filter(([, it]) => detectLootRarityTier(it) === 'uncommon'));
+    const rares = shuffle(extras.filter(([, it]) => {
+        const r = detectLootRarityTier(it);
+        return r === 'rare' || r === 'very_rare';
+    }));
+
+    const takeFrom = (bucket, maxCount) => {
+        let taken = 0;
+        for (const [k] of bucket) {
+            if (taken >= maxCount) break;
+            if (!used.has(k)) {
+                used.add(k);
+                picked.push(k);
+                taken++;
+            }
+        }
+    };
+
+    // Always roll at least: 2 Common, 2 Uncommon, and 1 Rare/Very Rare on top of the 4 Core Necessities
+    takeFrom(commons, 2);
+    takeFrom(uncommons, 2);
+    takeFrom(rares, 1);
+
+    // Top up to 10 total shelf slots (4 Core Necessities + 6 Rolled Variety) with remaining shuffled shop stock
+    const TARGET_SHELF_SIZE = 10;
+    if (picked.length < TARGET_SHELF_SIZE) {
+        takeFrom(shuffle(extras), TARGET_SHELF_SIZE - picked.length);
+    }
+    return picked;
+}
+
 function rollShopkeeperStock(shopId = activeShopId) {
     activeShopId = shopId || 'bildrath';
     activeShopShowAll = false;
-    const pool = getShopEligiblePool(activeShopId);
-    const shuffled = [...pool];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    generatedShopShelf = shuffled.slice(0, Math.min(8, shuffled.length)).map(([k]) => k);
+    generatedShopShelf = buildShopkeeperShelf(activeShopId);
     renderLootShopPanel();
 }
 
@@ -24615,10 +24685,12 @@ function renderLootShopPanel() {
     }
     const shop = DM_AREA_SHOPS[activeShopId] || DM_AREA_SHOPS.bildrath;
     const fullPool = getShopEligiblePool(activeShopId);
+    const necessitySet = new Set(getShopNecessityKeys(activeShopId));
     if (!Array.isArray(generatedShopShelf) || generatedShopShelf.length === 0) {
-        generatedShopShelf = fullPool.slice(0, Math.min(8, fullPool.length)).map(([k]) => k);
+        generatedShopShelf = buildShopkeeperShelf(activeShopId);
     }
     const visibleKeys = activeShopShowAll ? fullPool.map(([k]) => k) : generatedShopShelf;
+    const shelfCount = generatedShopShelf.length;
     const multOptions = [
         { v: 0.8, lbl: '0.8x Ally' },
         { v: 1,   lbl: '1x Fair' },
@@ -24630,17 +24702,19 @@ function renderLootShopPanel() {
     const cardsHtml = visibleKeys.map(k => {
         const it = LOOT_DATA[k];
         if (!it) return '';
+        const isNec = necessitySet.has(k);
         const price = dmParseShopPriceSp(it.cost, activeShopMult);
         const spec = dmParseDropItemAndQty(it.name);
         const plainMech = String(it.mechanics || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
         const shortMech = plainMech.length > 115 ? plainMech.slice(0, 112) + '…' : plainMech;
         const escName = escapeEncounterHtml(it.name);
+        const necBadge = isNec ? `<span class="pill" style="background:rgba(16,185,129,0.16); border-color:#10b981; color:#6ee7b7; font-size:0.57rem; padding:1px 5px; margin-left:4px;">🧭 NECESSITY</span>` : '';
         return `
-            <div class="loot-shop-card">
+            <div class="loot-shop-card"${isNec ? ' style="border-color:rgba(16,185,129,0.45);"' : ''}>
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
                     <div>
                         <button type="button" class="link-btn" style="font-size:0.81rem;" onclick="openItemModal('${k}')">${escName}</button>
-                        ${renderRarityBadgeHtml(it)}
+                        ${renderRarityBadgeHtml(it)}${necBadge}
                     </div>
                     <span class="loot-cost-pill" style="background:rgba(250,204,21,0.18); border-color:#facc15; color:#fef08a; font-weight:800;">💰 ${escapeEncounterHtml(price.label)}</span>
                 </div>
@@ -24662,7 +24736,7 @@ function renderLootShopPanel() {
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
             <div>
                 <div style="font-family:'Cinzel',serif; font-size:0.84rem; font-weight:800; color:#fde68a;">🏪 ${escapeEncounterHtml(shop.title)}</div>
-                <div style="font-size:0.72rem; color:#cbd5e1;">${escapeEncounterHtml(shop.keeper)} • Clicking <strong>[💰🎩/👑/🔫]</strong> deducts GP/SP &amp; delivers the item!</div>
+                <div style="font-size:0.72rem; color:#cbd5e1;">${escapeEncounterHtml(shop.keeper)} • Always stocks <strong>4 Core Necessities</strong> (Scaled Potion, Camp Kit, Silvered Bullets, Liquid Silver Vial) + <strong>Common, Uncommon &amp; Rare+</strong> picks!</div>
             </div>
             <button type="button" class="btn-modal-mini" style="border-color:#f87171; color:#fca5a5;" onclick="toggleLootShopBar(false)">✕ Close Shop</button>
         </div>
@@ -24678,8 +24752,8 @@ function renderLootShopPanel() {
                 ${multOptions.map(m => `<button type="button" class="btn-loot-rarity ${activeShopMult === m.v ? 'active' : ''}" aria-pressed="${activeShopMult === m.v ? 'true' : 'false'}" onclick="setShopMultiplier(${m.v})">${m.lbl}</button>`).join('')}
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="btn-modal-mini" style="border-color:#38bdf8; color:#bae6fd;" onclick="rollShopkeeperStock('${activeShopId}')">🎲 Re-Roll Shelf (8)</button>
-                <button type="button" class="btn-modal-mini" style="border-color:#a78bfa; color:#ddd6fe;" onclick="toggleShopShowAll()">${activeShopShowAll ? `📋 Shelf Only (8)` : `📦 Full Merchant Pool (${fullPool.length})`}</button>
+                <button type="button" class="btn-modal-mini" style="border-color:#38bdf8; color:#bae6fd;" onclick="rollShopkeeperStock('${activeShopId}')">🎲 Re-Roll Shelf (${shelfCount})</button>
+                <button type="button" class="btn-modal-mini" style="border-color:#a78bfa; color:#ddd6fe;" onclick="toggleShopShowAll()">${activeShopShowAll ? `📋 Shelf Only (${shelfCount})` : `📦 Full Merchant Pool (${fullPool.length})`}</button>
             </div>
         </div>
         <div class="loot-shop-grid">${cardsHtml}</div>
