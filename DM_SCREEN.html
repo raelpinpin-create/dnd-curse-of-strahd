@@ -4283,6 +4283,7 @@ const monsterHPs = {
     'alpha_wolf': { cur: 37, max: 37 },
     'doru': { cur: 85, max: 85 },
     'volenta': { cur: 95, max: 95 },
+    'hag_daughter': { cur: 68, max: 68 },
     'morgantha': { cur: 112, max: 112 },
     'anastrasya': { cur: 82, max: 82 },
     'ludmilla': { cur: 82, max: 82 },
@@ -7004,6 +7005,66 @@ const MONSTER_DATA = {
             "🗡️ Bone-Spiked Dagger +1 (Returns to hand on throw)",
             "🎭 Cracked Porcelain Skull-Mask Charm (1/day Bonus Action casts 2nd-lvl False Life 1d4+9 Temp HP &amp; Adv. Intimidation)",
             "💰 25 Silver Pieces & Ruby Hairpin (5 GP)"
+        ]
+    },
+
+    hag_daughter: {
+        encounterWhere: "Act I • Old Bonegrinder Windmill (Floor 1 O1 Bella • Floor 2 O2 Offalia)",
+        encounterWhen: "Session 3 Option A Staggered Coven — Inside the mill on Rounds 1–2 before Morgantha arrives up the hill!",
+        biomeKey: "bonegrinder",
+        loreKey: "hag_coven",
+        linkedNpc: "morgantha_npc",
+        id: 'hag_daughter',
+        name: "🧁 Hag Coven Daughter (Bella / Offalia)",
+        lineage: "Night Hag Sister of Old Bonegrinder (Option A Tuned)",
+        type: "Medium Fiend, Neutral Evil (Session 3 Staggered Coven)",
+        cr: "3 (7 w/ Coven)",
+        init: "+2",
+        ac: "16",
+        hp: "68",
+        hpKey: "hag_daughter",
+        maxHp: 68,
+        speed: "30 ft.",
+        stats: "STR 16 (+3) | DEX 15 (+2) | CON 14 (+2) | INT 14 (+2) | WIS 14 (+2) | CHA 15 (+2)",
+        senses: "Darkvision 120 ft., Passive Perception 14 • Deception +6, Insight +4, Stealth +4",
+        immunities: "Resist: Cold, Fire, Non-Silvered/Non-Magic B/P/S • Immune: Charmed • Magic Resistance",
+        desc: "Bella Sunbane (gaunt, chicken-bone hairpins, flour-caked apron on Floor 1) and Offalia Wormwiggle (squat, berry-stained teeth, heavy ladle on Floor 2). Tuned Option A stat block so Level 3 PCs can break the Coven before Morgantha closes within 30 ft!",
+        philosophy: "<strong>Sadistic Rivalry for Mother's Praise.</strong> Love breaking hopeful outlanders like Oakenshire's lost refugees.",
+        problem: "Stalling visitors downstairs and keeping Floor 3 quiet (Myrtle & Bram of Oakenshire) until Morgantha reaches the porch on Round 2/3.",
+        morals: "Dropping JUST ONE daughter permanently shatters 3-Hag Coven Spellcasting for the entire fight! Cold-iron caltrops deal +1d4 bonus damage to them.",
+        tactics: "Use the narrow circular staircase (5 ft wide) as a chokepoint, cast Magic Missile or Ray of Enfeeblement on Jacomir, and tip the Floor 3 Dark Ichor Barrel (3x Dretches) if cornered!",
+        defaultToggles: { covenActive: false },
+        toggleButtons: [
+            { flag: 'covenActive', label: '🧙‍♀️ All 3 Hags Within 30 ft (Coven Spells ON)', cls: 'active-purple', notice: '🧙‍♀️ Coven Spellcasting (shared on Morgantha card, DC 15 / +7) is now <strong>{STATE}</strong>!' }
+        ],
+        traits: [
+            { name: "Magic Resistance", text: "Advantage on saving throws against spells and other magical effects." },
+            { name: "Change Shape", text: "Action: Polymorphs between harmless Barovian baker disguise and true blue-gray fiendish hag form." },
+            { name: "Staggered Coven Anchor (Option A)", text: "NO Coven Spells until Morgantha arrives on Round 2/3 and all 3 hags are alive within 30 ft. Dropping 1 sister or smashing the Floor 4 Toad Chest breaks the Coven!" }
+        ],
+        attacks: [
+            {
+                name: "Iron Claws (Hag Form)",
+                desc: "Melee Weapon Attack: <strong>+6 to hit</strong>, reach 5 ft. Hit: <strong>10 (2d6+3) slashing damage</strong>.",
+                hitBtn: { label: "🎲 Claws (+6)", func: "rollAttack('Hag Sister Claws', 6, '2d6+3', '0', 'slashing')" },
+                dmgBtn: { label: "💥 Dmg (2d6+3)", func: "rollDamage('Hag Sister Claws', '2d6+3', '0', 12, 'slashing')" }
+            },
+            {
+                name: "Boiling Ladle / Flour-Blind Toss (O1–O2)",
+                desc: "Ranged/Melee Improvised: <strong>DC 13 DEX Save</strong> or <strong>2d6 Fire/Bludgeoning</strong> + Blinded until end of next turn (wiped clear with Bonus Action).",
+                dmgBtn: { label: "🍲 Scald/Flour (2d6)", func: "rollSimpleDamage('Boiling Berry Ladle (DC 13 DEX)', '2d6', 'fire')" }
+            }
+        ],
+        innateCastingMeta: { dc: 13, atk: 5, label: "Hag Sister Innate Spells (CHA • DC 13, +5 Hit • Active Even Without Coven!)" },
+        innateDaily: [
+            { name: "Magic Missile", lvl: 1, uses: "atwill", rollType: "auto", dmg: "3d4+3", dmgType: "force", short: "At Will • 3 darts (1d4+1 force each), auto-hit 120 ft.", full: "Three glowing darts of force automatically strike targets within 120 ft for 1d4+1 force each." },
+            { name: "Ray of Enfeeblement", lvl: 2, uses: 1, rollType: "atk", conc: true, dmg: "0", dmgType: "enfeebled", short: "1/Day • +5 Spell Atk (60ft): STR weapon attacks deal HALF damage (DC 13 CON end of turn).", full: "Black necrotic ray weakens a martial hero (great against King Jacomir!). Target deals half damage on STR weapon attacks until passing a DC 13 CON save." },
+            { name: "Sleep", lvl: 1, uses: 1, rollType: "hp", dmg: "5d8", short: "1/Day • 5d8 HP pooled unconsciousness (90 ft, 20ft radius).", full: "Puts low-HP targets asleep without a save (watch out for Piper or wounded PCs!)." }
+        ],
+        lootTable: [
+            "🔑 Iron Cage Key (Opens Floor 3 Cages for Myrtle & Bram of Oakenshire)",
+            "🧪 Hag Vial of Pale Tincture / 10x Poisoned Bullets (Area O3)",
+            "💰 10 GP in tarnished Barovian silver coins"
         ]
     },
 
@@ -12661,20 +12722,20 @@ const BIOME_DATA = {
         body: `
             <div class="modal-read-aloud">"A sagging four-story limestone windmill groans atop a treeless ridge, its warped oak vanes creaking in fits and starts above chipped gargoyle eaves. A blue-feathered raven caws urgent warnings from the lintel while warm waves of butter, nutmeg, and scorched bone-ash roll out from beneath the swollen oak door."</div>
             <div class="nbox nbox-cyan"><strong>📍 Four-Floor Dungeon Blueprint &amp; Exterior Stones (Book Ch. 6 Areas O1–O4):</strong><br>
-            • <strong>Area O1 — Ground Millroom (Floor 1):</strong> Cluttered jars of live frogs, clucking hens, sacks of chalk-white child-bone flour, and iron dough-troughs watched by Morgantha or Bella.<br>
-            • <strong>Area O2 — Grinding Stones &amp; Brick Bake-Oven (Floor 2):</strong> Massive millstones powered by groaning oak gears beside a blazing hearth piled with fresh warm <strong>Dream Pastries</strong>.<br>
-            • <strong>Area O3 — Coven Apothecary &amp; Kidnapper Cages (Floor 3):</strong> Labeled fiendish elixirs alongside iron cages weeping with trapped children <strong>Myrtle (7)</strong> and <strong>Lucian (5)</strong> plus three dark barrels of bubbling demon ichor.<br>
-            • <strong>Area O4 — Bone-Loft &amp; Raven Nest (Floor 4):</strong> Splintered beds, piles of small leather shoes, and a carved <strong>Mother-of-Pearl Toad Chest</strong> beneath straw.<br>
+            • <strong>Area O1 — Ground Millroom (Floor 1):</strong> Cluttered jars of live frogs, clucking hens, sacks of chalk-white child-bone flour (snagged with a <strong>torn emerald-and-gold Oak-Leaf cloth scrap!</strong>), watched by <strong>Bella Sunbane</strong>.<br>
+            • <strong>Area O2 — Grinding Stones &amp; Brick Bake-Oven (Floor 2):</strong> Massive millstones powered by groaning oak gears beside a blazing hearth piled with fresh warm <strong>Dream Pastries</strong>, watched by <strong>Offalia Wormwiggle</strong>.<br>
+            • <strong>Area O3 — Coven Apothecary &amp; Kidnapper Cages (Floor 3):</strong> Labeled fiendish elixirs alongside iron cages weeping with trapped children <strong>Myrtle (7)</strong> and <strong>Bram of Oakenshire (8 — wearing a ragged Oak-Leaf tunic!)</strong> plus dark barrels of bubbling demon ichor.<br>
+            • <strong>Area O4 — Bone-Loft &amp; Raven Nest (Floor 4):</strong> Splintered beds, piles of small leather shoes (holding a <strong>tarnished Oakenshire Guard Cloak-Clasp</strong> &amp; <strong>Hag's Debt Ledger</strong>), and a carved <strong>Mother-of-Pearl Toad Chest</strong> beneath straw.<br>
             • <strong>The Four Megaliths (500 ft Behind Mill):</strong> Four 15-ft granite monoliths engraved with <em>Spring, Summer, Autumn, Winter</em> runes desecrated by greasy raven carrion.</div>
-            <div class="nbox nbox-crimson"><strong>⚠️ Hazards, Coven Combos &amp; Special Mechanics (CR 7 Coven Warning!):</strong><br>
-            • <strong>3-Hag Coven Threat (Morgantha + Bella + Offalia):</strong> Together within 30 ft they share <strong>6th-level Coven Spells</strong> (<em>Lightning Bolt, Polymorph, Eyebite</em>)—killing or isolating just ONE shatters the Coven! Wait-pulling fights down the narrow stairs buys survival.<br>
-            • <strong>Floor 2 Pointy Hat Hazard — Bone-Flour Explosion:</strong> Open flame or Morgantha's oven spark ignites suspended air-flour across Floor 2: <strong>3d10 Fire damage (DC 14 DEX half)</strong> + thick soot!<br>
-            • <strong>Floor 3 Barrel &amp; Floor 4 Toad Box:</strong> Tipping dark ichor casks summons <strong>3x Dretches</strong>; smashing the <strong>Mother-of-Pearl Frog Box (O4)</strong> shatters Coven focus so low-HP hags slip into the <strong>Border Ethereal Plane</strong>!<br>
+            <div class="nbox nbox-crimson"><strong>⚠️ Hazards, Option A Staggered Coven &amp; Special Mechanics:</strong><br>
+            • <strong>Option A Staggered Coven (Bella + Offalia ➔ Morgantha R2/3):</strong> Bella (<code>68 HP</code>) &amp; Offalia (<code>68 HP</code>) start inside with <strong>NO Coven Spells</strong> while Morgantha rolls her pie cart up the hill (arrives end of R2 / start of R3!). Keeping them &gt;30 ft apart, dropping ONE sister, or smashing the <strong>Toad Chest (O4)</strong> shatters 6th-level Coven Spells! Low-HP Morgantha (&lt;35 HP) slips Ethereal!<br>
+            • <strong>Floor 2 Pointy Hat Hazard — Bone-Flour Explosion:</strong> Open flame or Morgantha's oven spark ignites suspended air-flour across Floor 2: <strong>3d10 Fire damage (DC 14 DEX half)</strong> + thick soot (vent shutters to counter)!<br>
+            • <strong>Floor 3 Barrel &amp; Floor 4 Toad Box:</strong> Tipping dark ichor casks summons <strong>3x Dretches</strong>; smashing the <strong>Mother-of-Pearl Frog Box (O4)</strong> disrupts Coven focus!<br>
             • <strong>Cleansing the Four Megaliths (<code>DC 11 Religion / Nature</code>):</strong> Scrubbing filth and leaving clean spring flowers/wine restores Fane favor: <strong>+1d4 to all Saving Throws for 24 hrs</strong>!</div>
-            <div class="nbox nbox-emerald"><strong>🎁 Area-by-Area Treasures, Potion Cabinet &amp; Deeds (Book Ch. 6 O2–O4):</strong><br>
+            <div class="nbox nbox-emerald"><strong>🎁 Area-by-Area Treasures, Oakenshire Clues &amp; Level 4 Milestone (Book Ch. 6 O2–O4):</strong><br>
             • <strong>Morgantha Drop / Body:</strong> 🧿 <em>Morgantha's Cracked Night Hag Heartstone</em> (<code>1/day Cure Disease/Poison/Curse</code> + wearer has <strong>Advantage on Death Saves</strong> &amp; blocks Nightmare Haunting!).<br>
-            • <strong>Floor 2 Tray (<code>O2</code>) &amp; Cabinet (<code>O3</code>):</strong> 🥧 <em>4x Fresh Dream Pastries</em> (<code>1d6 Temp HP</code>, <code>DC 13 CON</code> addiction), 🧪 <em>Elixir of Youth</em> (<code>2d10 Temp HP</code>), 🧪 <em>Potion of Laughter &amp; Pale Tincture</em> (<code>Hag Brews</code>).<br>
-            • <strong>Floor 4 Frog Chest &amp; Loft (<code>O4</code>):</strong> 📜 <em>Original Windmill Deed</em> (<code>Signed between Durst Estate & Vasili/Vallaki</code>), 💰 <em>20 GP in tarnished silver</em>, and 💍 <em>10 GP Bloodstone Gold Hairpin</em> (plus <code>Freeing Myrtle &amp; Lucian</code> grants eternal Vallaki ally goodwill!).</div>
+            • <strong>Floor 2 Tray (<code>O2</code>) &amp; Cabinet (<code>O3</code>):</strong> 🥧 <em>4x Fresh Dream Pastries</em> (<code>1d6 Temp HP</code>, <code>DC 13 CON</code> addiction), 🧪 <em>Elixir of Youth</em> (<code>2d10 Temp HP</code>), 🧪 <em>Potion of Clairvoyance &amp; Pale Tincture / 10x Poisoned Bullets</em>.<br>
+            • <strong>Floor 4 Frog Chest &amp; Loft (<code>O4</code>):</strong> 📜 <em>Original Windmill Deed</em> (<code>Signed by "Lord Vasili von Holtz"!</code>), 📜 <em>Hag's Debt Ledger &amp; Oakenshire Guard Cloak-Clasp</em> (<code>Points to Hannah &amp; Oakenshire refugees in Vallaki + Royal Guards west / captured by Strahd's black riders!</code>), 💰 <em>20 GP in tarnished silver</em>, and 💍 <em>10 GP Bloodstone Gold Hairpin</em> ➔ <strong>🎉 LEVEL 4 MILESTONE!</strong></div>
         `
     },
 
@@ -23597,7 +23658,7 @@ function updateNpcStatus(key, val) {
 const MONSTER_LOCATION_MAP = {
     mobs: ['bandit', 'vistani_bandit', 'skeletal_rider', 'dire_wolf', 'will_o_wisp', 'barovian_swarm', 'barovian_witch', 'ghoul', 'strahd_zombie', 'wereraven', 'vampire_spawn', 'animated_armor'],
     bosses: ['alpha_wolf', 'doru', 'volenta', 'morgantha', 'anastrasya', 'ludmilla', 'izek', 'kiril', 'wintersplinter', 'horngaard', 'abbot', 'baba_lysaga', 'roc_ghakis', 'neferon', 'exethanter', 'rahadin', 'strahd'],
-    barovia_mill: ['dire_wolf', 'alpha_wolf', 'bandit', 'vistani_bandit', 'skeletal_rider', 'will_o_wisp', 'barovian_swarm', 'ghoul', 'strahd_zombie', 'barovian_witch', 'dretch', 'shadow', 'gargoyle', 'doru', 'volenta', 'morgantha'],
+    barovia_mill: ['dire_wolf', 'alpha_wolf', 'bandit', 'vistani_bandit', 'skeletal_rider', 'will_o_wisp', 'barovian_swarm', 'ghoul', 'strahd_zombie', 'barovian_witch', 'dretch', 'shadow', 'gargoyle', 'doru', 'volenta', 'hag_daughter', 'morgantha'],
     vallaki_hill: ['bandit', 'vistani_bandit', 'barovian_guard', 'cultist_fanatic', 'imp_majesto', 'saber_tiger', 'wereraven', 'vampire_spawn', 'barovian_druid', 'twig_blight', 'needle_blight', 'vine_blight', 'berserker', 'werewolf', 'wight', 'anastrasya', 'izek', 'kiril', 'wintersplinter'],
     argyn_krezk_berez: ['revenant', 'phantom_warrior', 'horngaard', 'mongrelfolk', 'barovian_guard', 'abbot', 'scarecrow', 'will_o_wisp', 'barovian_swarm', 'barovian_witch', 'baba_lysaga', 'werewolf', 'dire_wolf', 'kiril', 'clay_golem', 'wereraven', 'ghoul', 'wight'],
     pass_temple: ['sangzor', 'vrock', 'gargoyle', 'berserker', 'roc_ghakis', 'ludmilla', 'flameskull', 'nothic', 'stone_golem', 'animated_armor', 'shadow', 'neferon', 'exethanter'],
@@ -23625,6 +23686,7 @@ const MONSTER_TABLE_ROWS = [
     { key: 'alpha_wolf', rowCls: 'row-region-boss', group: '⛪ ACT I: Svalich Woods, Village Church & Old Bonegrinder', name: `<strong class="clickable-title" onclick="openMonsterModal('alpha_wolf')">🐺 Svalich Alpha Dire Wolf</strong> <span class="pill gold">PACK ALPHA</span>`, cr: 'CR 1', init: '+2', ac: '15', hp: '37 HP', speed: '50 ft', atk: `Bite, Roof Claws, Howl` },
     { key: 'doru', rowCls: 'row-region-boss', group: '⛪ ACT I: Svalich Woods, Village Church & Old Bonegrinder', name: `<strong class="clickable-title" onclick="openMonsterModal('doru')">🩸 Doru (The Starving Son)</strong> <span class="pill purple">UNDERCROFT BOSS</span>`, cr: 'CR 5', init: '+3', ac: '15', hp: '85 HP', speed: '30 / Climb 30', atk: `Claws, Vampire Bite, Spider Climb` },
     { key: 'volenta', rowCls: 'row-region-boss', group: '⛪ ACT I: Svalich Woods, Village Church & Old Bonegrinder', name: `<strong class="clickable-title" onclick="openMonsterModal('volenta')">🎭 Bride Volenta Popofsky</strong> <span class="pill crimson">PORCELAIN BRIDE</span>`, cr: 'CR 5', init: '+4', ac: '16', hp: '95 HP', speed: '35 / Climb 35', atk: `Claws, Twin Daggers, Bite, Shriek` },
+    { key: 'hag_daughter', rowCls: 'row-region-boss', group: '⛪ ACT I: Svalich Woods, Village Church & Old Bonegrinder', name: `<strong class="clickable-title" onclick="openMonsterModal('hag_daughter')">🧁 Hag Coven Daughter (Bella / Offalia)</strong> <span class="pill purple">OPTION A • STAGGERED</span>`, cr: 'CR 3 (7)', init: '+2', ac: '16', hp: '68 HP', speed: '30 ft', atk: `Claws (+6), Magic Missile, Ray of Enfeeblement` },
     { key: 'morgantha', rowCls: 'row-region-boss', group: '⛪ ACT I: Svalich Woods, Village Church & Old Bonegrinder', name: `<strong class="clickable-title" onclick="openMonsterModal('morgantha')">🥧 Morgantha ('Granny') &amp; Coven</strong> <span class="pill purple">NIGHT HAG + COVEN</span>`, cr: 'CR 5 (7)', init: '+2', ac: '17', hp: '112 HP', speed: '30 ft', atk: `Claws, Nightmare & Coven Spells` },
 
     // GROUP 3: ACT II — VALLAKI, WACHTERHAUS, WIZARD OF WINES & YESTER HILL
@@ -25690,12 +25752,12 @@ const ENCOUNTER_SCENE_PRESETS = [
     },
     {
         id: 'bonegrinder_coven',
-        label: '🥧 Old Bonegrinder Coven',
-        desc: 'Morgantha + Bella & Offalia + 3 Mill Dretches',
+        label: '🥧 Old Bonegrinder (Option A Staggered)',
+        desc: 'R1–2: Bella & Offalia (68 HP each) ➔ R2/3: Morgantha (112 HP) + Optional 3 Dretches',
         units: [
-            { key: 'morgantha', count: 1 },
-            { key: 'barovian_witch', count: 1, customLabel: '🥧 Bella Sunbane (Hag Sister)' },
-            { key: 'barovian_witch', count: 1, customLabel: '🥧 Offalia Wormwiggle (Hag Sister)' },
+            { key: 'hag_daughter', count: 1, customLabel: '🧁 Bella Sunbane (Floor 1 • O1)' },
+            { key: 'hag_daughter', count: 1, customLabel: '🧁 Offalia Wormwiggle (Floor 2 • O2)' },
+            { key: 'morgantha', count: 1, customLabel: '🥧 Morgantha (Arrives R2/3 • Cart!)' },
             { key: 'dretch', count: 3 }
         ]
     },

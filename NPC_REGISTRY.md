@@ -166,10 +166,23 @@
 * **Session 1 Connection (Why Secrecy Breaks Only for Kolyan):** The Keepers of the Feather are fiercely secretive and deny their existence to outsiders (`DC 18 Persuasion` cold). While looting Indirovich Manor in Session 1, the party discovered late Burgomaster **Kolyan Indirovich's Wizard Diary**, which explicitly notes his personal friendship with **Davian Martikov** and that if the village needs extra assistance, they can turn to the Keepers of the Feather for aid. Invoking Kolyan's friendship or showing his diary immediately lowers Davian's guard and unlocks Keeper sanctuary and winery quests!
 * **Voice & Cue:** Gruff suspicion until Kolyan's name drops: *"Keepers of what? I'm just an old grape-farmer... wait—you carry Kolyan Indirovich's own writing? Lower your voices and step behind the barrels."*
 
-### 🥧 Morgantha / "Granny" (Night Hag Matron of Old Bonegrinder — Met in Session 1!)
-* **Status:** `🟢 MET IN SESSION 1 (Semi-Hostile/Wary of Piper • Gifted 1x Uneaten Dream Pastry to Jacomir)`
-* **Role:** Night Hag Matron peddling cursed bone-flour **Dream Pastries** from Old Bonegrinder Windmill.
-* **Session 1 Encounter:** Met on the road in Session 1. **Piper** attempted to cast her innate Fierna *Charm Person* on her; Morgantha's fiendish *Magic Resistance* shrugged off the spell, leaving her semi-hostile and wary toward Piper before she departed into the mist—after handing **1x Dream Pastry to King Jacomir** (who kept it **uneaten**).
+### 🔨 Petru, Stanimir & Damia (Tser Pool Vistani Camp — Area G)
+* **Status:** `🟡 READY FOR SESSION 3 BAZAAR (Bypassed in S2 — Active Morning Trade & Oakenshire Rumor!)`
+* **Role:** Vistani Silver Forgemaster (`Petru`), Caravan Elder (`Stanimir`), & Storyteller (`Damia`) at Tser Pool
+* **Session 3 Role:** Petru offers fair silvering (`5 GP`), Cold-Iron Caltrops (`15 GP`, `+1d4 vs. Fey/Hags`), Incendiary Bullets (`10 GP`), Healing Potions (`5 GP`), and Mist-Ward Camp Kit (`25 GP`); Damia can gift Piper the **🩸 Vistani Bloodwell Vial (`+1`)** for warming the camp kids; Stanimir's scouts report spotting **lost green-cloaked Oakenshire travelers** trudging past Old Bonegrinder toward Vallaki!
+
+### 🥧 Morgantha ('Granny'), Bella Sunbane & Offalia Wormwiggle (Old Bonegrinder Night Hag Coven)
+* **Status:** `🟢 Morgantha: MET IN S1 (Wary of Piper • Gifted Uneaten Pastry to Jacomir)` • `⚪ Bella & Offalia: SESSION 3 OPTION A STAGGERED COVEN`
+* **Role:** Night Hag Coven operating out of **Old Bonegrinder (`Areas O1–O4`)**, baking bone-flour Dream Pastries.
+* **Session 3 Option A Staggered Setup:** **Bella Sunbane (`68 HP`, Floor 1)** and **Offalia Wormwiggle (`68 HP`, Floor 2)** hold the mill on Rounds 1–2 (**NO Coven Spells yet!**) while **Morgantha (`112 HP`)** pushes her pie cart up the ridge (arrives end of Round 2 / start of Round 3!). Dropping 1 daughter, keeping them `>30 ft` apart, or smashing the Floor 4 Toad Chest breaks Coven spellcasting; below `35 HP`, Morgantha slips into the Border Ethereal Plane.
+* **Oakenshire Connection:** Preyed on starving **Oakenshire refugees** wandering out of the Mists—taking **8-year-old Bram** from his mother **Hannah** as Dream Pastry payment and stashing a fallen Oakenshire guard's **bronze cloak-clasp** & **Hag's Debt Ledger** on Floor 4 (`O4`)!
+
+### 🍃 Bram of Oakenshire & The Scattered Oakenshire Survivors (King Jacomir's Subjects)
+* **Status:** `⚪ CAGED IN OLD BONEGRINDER (Area O3 — Session 3 Rescue Target!)`
+* **Role:** 8-year-old subject of **King Jacomir Yulle**, wearing a torn **emerald-and-gold Oak-Leaf tunic**.
+* **Campaign-Wide Oakenshire Survivors Map (Revealed in Session 3):**
+  * **Vallaki Refugees (`Session 4 — Act II Opener`):** Bram's mother **Hannah** (seamstress) and ~20 Oakenshire townsfolk limped into **Vallaki's poor quarter/stockyard**, harassed by Baron Vargas for *"spreading foreign gloom."*
+  * **Missing Royal Vanguard (`Act II–IV & Strahd's Leverage`):** **Captain Alaric** and six Oakenshire Royal Guards left Vallaki looking for King Jacomir—heading west toward **Argynvostholt / Krezk**, while **two green-cloaked guards were dragged up the Ravenloft road by Strahd's black riders** (proving Strahd's Session 2 Black Sealed Letter promise holds lethal leverage!).
 
 ### ☀️ Baron Vargas Vallakovich & Lady Fiona Wachter (Vallaki Rivals)
 * **Baron Vargas:** Paranoid, tyrannical mayor of Vallaki who arrests anyone who frowns and forces weekly rainy festivals (*"ALL WILL BE WELL!"*), protected by his demon-armed enforcer **Izek Strazni**.

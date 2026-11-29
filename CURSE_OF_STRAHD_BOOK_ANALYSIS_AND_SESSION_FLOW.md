@@ -107,7 +107,7 @@ Whenever you open `Curse of Strahd.pdf`, use this table to know which chapters m
 
 ---
 
-### 🩸 ACT I: INTO THE MISTS (SESSIONS 1–4 • LEVELS 3 ➔ 4)
+### 🩸 ACT I: INTO THE MISTS (SESSIONS 1–3 • LEVELS 3 ➔ 4)
 
 #### 📌 SESSION 1: Blood on the Axle & The Man Between Seconds *(Completed — Level 3)*
 * **Full Script Reference:** [Session 1 Google Doc](https://docs.google.com/document/d/1RTlpxBYCWJBaKDRwZ7Qq8WzYG_MfMmsIN3Bg4D7zk-U/edit) • [`Session 1 - Blood on the Axle.md`](file:///D:/Dungeons%20and%20Dragons%20Campaigns/CURSE%20OF%20STRAHD/Session%201%20-%20Blood%20on%20the%20Axle%20(The%20Svalich%20Woods%20Carriage%20Chase).md)
@@ -135,19 +135,21 @@ Whenever you open `Curse of Strahd.pdf`, use this table to know which chapters m
 
 ---
 
-#### 📌 SESSION 3: The Old Bonegrinder Windmill (Level 3 ➔ Level 4 Milestone!)
-* **Book & DragnaCarta *Reloaded* Reference:** Chapter 6 (`Old Bonegrinder, Areas O1–O4`) & *Reloaded* `Arc D: Old Bonegrinder`.
-* **Session 1 Continuity Note:** In Session 1, the party already met **Morgantha ("Granny")** on the road! **Piper** tried to cast *Charm Person* on her, which Morgantha resisted via her Night Hag *Magic Resistance*—making her semi-hostile and wary toward Piper before she left **1x Dream Pastry** with **King Jacomir** (who kept it **uneaten**). When the party reaches the windmill in Session 3, Morgantha immediately recognizes Piper's purple horns with a narrowing, suspicious glare!
-* **How It Runs:**
-  1. **Scene 1 — The Black Carriage Crossroads & The Windmill on the Hill (45 mins):** Climbing the winding mountain road toward Vallaki, the party spots a hunched old woman (**Morgantha**) pushing a cart, or arrives directly at the creaking four-story stone windmill: **Old Bonegrinder**. A friendly blue-winged **Raven** perched above the door caws frantically in warning!
-  2. **Scene 2 — The Horrible Discovery (45 mins):** On the ground floor, "Granny Morgantha" offers the party warm, delicious *Dream Pastries*. But if the party investigates the flour sacks, the oven, or hears tiny muffled whimpering from the third floor, the mask drops: **the pastries are baked from the ground bones of kidnapped Barovian children**, and two children (**Myrtle and Lucian**) are locked in wooden cages upstairs!
-  3. **Scene 3 — Boss Fight: Morgantha & The Night Hag Coven (90 mins):** A tense, vertical battle inside the cramped circular windmill against **Morgantha** (and her daughters Bella and Offalia arriving to help).
-     * **How to Balance & Run It:** At Level 3, a full 3-hag coven casting *Lightning Bolt* can TPK a party if played ruthlessly. Instead, have **Morgantha fight on Floor 1/2** using our **Pointy Hat Action (*Bone-Flour Combustion Cloud*)** while her daughters are upstairs tending the cages and join 1 round later—and if the party smashes the **Mother-of-Pearl Toad Chest** or reduces Morgantha below 25 HP, the hags shriek and flee into the **Ethereal Plane** (swearing to haunt the PCs' dreams later!).
-* **End of Session 3 Reward:** Freeing the children (whom the grateful party can escort into Vallaki), looting Morgantha's **Cracked Heartstone** and potions, and reaching **LEVEL 4**!
+#### 📌 SESSION 3: Old Bonegrinder — Ashes of Oakenshire & The Gates of Vallaki *(Act I Finale • Level 3 ➔ Level 4 Milestone!)*
+* **Full Script Reference:** [Session 3 Google Doc](https://docs.google.com/document/d/1ezz_AvtsudD7MA5luV4zpP1N4S-S0qKJEKOIFgKvu1A/edit) • [`Session 3 - Old Bonegrinder (Ashes of Oakenshire & The Gates of Vallaki).md`](file:///D:/Dungeons%20and%20Dragons%20Campaigns/CURSE%20OF%20STRAHD/Session%203%20-%20Old%20Bonegrinder%20(Ashes%20of%20Oakenshire%20&%20The%20Gates%20of%20Vallaki).md)
+* **Book & DragnaCarta *Reloaded* Reference:** Chapter 2 (`Areas G–H`), Chapter 6 (`Old Bonegrinder, Areas O1–O4`), & *Reloaded* `Arc D: Old Bonegrinder`.
+* **Session 1–2 Continuity Loaded:** Morgantha resisted **Piper's** *Charm Person* in S1 and left **1x uneaten Dream Pastry** with **King Jacomir**; **Strahd** & **Madam Eva** confirmed **Oakenshire subjects are in Barovia**; **Cael** is rebuilding trust after freezing around Derek; **Yvaine's** *Speak with Dead* note points to **Van Richten's** blast marks on Tser Falls Bridge.
+* **How It Runs (`3.5 – 4.0 Hours`):**
+  1. **Act I — Tser Pool Morning & Petru's Vistani Bazaar (`55 mins`):** Settle morning fallout around Cael, shop/loot at **Petru's Forge & Stanimir's Camp** (silvering, Cold-Iron Caltrops, Incendiary Bullets, Mist-Ward Camp Kit, optional **Bloodwell Vial `+1`** for Piper), and hear Stanimir's scouts drop the **first Oakenshire rumor** (lost green-cloaked foreigners heading west past the mill ridge!).
+  2. **Act II — Tser Falls Scars, Keeper Raven & Knocking on the Mill (`50 mins`):** Spot Van Richten's scorch marks & bent silver bolt on Tser Falls Bridge, heed the frantic **blue-winged Keeper Raven**, optionally cleanse the **Four Megaliths** (`+1d4` all saves), and confront **Bella & Offalia** inside Floor 1/2 (spotting a **torn emerald-and-gold Oak-Leaf cloth scrap** and hearing weeping from Floor 3!).
+  3. **Act III — Option A: Staggered Coven Climax (`85 mins`):** **Bella Sunbane (`68 HP`) & Offalia Wormwiggle (`68 HP`)** fight on Rounds 1–2 with **NO Coven Spells**, while **Morgantha (`112 HP`, *Bone-Flour Combustion Cloud*)** rolls her cart up the ridge to enter on Round 2/3! Keeping them `>30 ft` apart, dropping one sister, or smashing the Floor 4 **Mother-of-Pearl Toad Chest** breaks Coven spellcasting; below `35 HP`, Morgantha slips Ethereal. *(Full stealth heist, hag bargain, & flour-sabotage alternatives included!)*
+  4. **Act IV — The Oak-Leaf Cage, Vasili Deed, LEVEL 4 & Vallaki Gates (`40 mins`):** Rescue **Myrtle (7)** and **Bram of Oakenshire (8 — Oak-Leaf tunic!)** from Floor 3 (`O3`), claim the **Cracked Heartstone**, **Hag's Debt Ledger**, **Oakenshire Guard Cloak-Clasp**, and **Windmill Deed signed by *"Lord Vasili von Holtz"*** (`O4`). Learn **Hannah & ~20 Oakenshire refugees** are in Vallaki while **Captain Alaric's Royal Guards** went west / 2 were taken by Strahd's black riders! **Award LEVEL 4** and cut at the wolf-piked gates of **Vallaki** at dusk!
 
 ---
 
-#### 📌 SESSION 4: The Walled Powderkeg of Vallaki (Level 4)
+### 🔥 ACT II: THE POWDERKEG OF VALLAKI & THE DEVIL'S DINNER (SESSIONS 4–9 • LEVELS 4 ➔ 6)
+
+#### 📌 SESSION 4: The Walled Powderkeg of Vallaki *(Act II Opener • Level 4)*
 * **Book Reference:** Chapter 5 (`Town of Vallaki: Gates, N2 Blue Water Inn, N3 Town Square, N1 St. Andral's Church`).
 * **How It Runs:**
   1. **Scene 1 — The Pike-Lined Gates of Vallaki (30 mins):** Emerging from the dark woods just before nightfall, the party reaches the wooden palisade walls of **Vallaki**. Wolf heads are impaled on iron pikes outside the gate. The nervous guards let them in only after warning them of the town law: *"In Vallaki, declaring that 'All Will Be Well' is mandatory. Mentioning the name 'Strahd' or frowning in public is punishable by the stocks!"*
@@ -158,8 +160,6 @@ Whenever you open `Curse of Strahd.pdf`, use this table to know which chapters m
      * Questioning the terrified altar boy **Yeska** and the sullen teen gravedigger **Milivoj** (who stole the bones to buy food for his orphan siblings) reveals who paid for the bones: **Henrik van der Voort, the town Coffin Maker**!
 
 ---
-
-### 🔥 ACT II: THE POWDERKEG OF VALLAKI & THE DEVIL'S DINNER (SESSIONS 5–9 • LEVELS 4 ➔ 6)
 
 #### 📌 SESSION 5: The Coffin Maker's Shop & The Feast of St. Andral (Level 4)
 * **Book Reference:** Chapter 5 (`Area N6: Coffin Maker's Shop` & `St. Andral's Feast Special Event`).
