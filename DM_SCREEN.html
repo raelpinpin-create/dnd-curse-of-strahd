@@ -2732,6 +2732,17 @@
             border-color: #fde047;
             color: #ffffff;
         }
+        .nav-btn.nav-btn-gold {
+            background: linear-gradient(135deg, rgba(234, 179, 8, 0.26), rgba(161, 98, 7, 0.34));
+            border-color: #facc15;
+            color: #fef08a;
+            font-weight: 700;
+        }
+        .nav-btn.nav-btn-gold:hover {
+            background: linear-gradient(135deg, rgba(250, 204, 21, 0.44), rgba(180, 115, 12, 0.5));
+            border-color: #fef08a;
+            color: #ffffff;
+        }
         .container {
             padding-bottom: 28px;
         }
@@ -2916,7 +2927,7 @@
         <span class="badge-mode">🩸 S2 READY • CHURCH ATTIC CLIFFHANGER (LVL 3)</span>
     </div>
     <div class="dm-header-right">
-        <span class="dm-hotkey-hint" title="Keyboard Hotkeys (when not typing in a field)">⌨️ Hotkeys: <strong>F</strong> Forge · <strong>D</strong> Drop · <strong>C</strong> Combat · <strong>N</strong> Next Turn · <strong>1–9</strong> Tabs · <strong>0</strong> Focus/All · <strong>/</strong> Search</span>
+        <span class="dm-hotkey-hint" title="Keyboard Hotkeys (when not typing in a field)">⌨️ Hotkeys: <strong>G</strong> Gold · <strong>F</strong> Forge · <strong>D</strong> Drop · <strong>C</strong> Combat · <strong>N</strong> Next Turn · <strong>1–9</strong> Tabs · <strong>0</strong> Focus/All · <strong>/</strong> Search</span>
     </div>
 </header>
 
@@ -2943,7 +2954,8 @@
         <button type="button" class="nav-btn" onclick="openWorldMapLightbox()" title="Open Full High-Res Map of Barovia">🗺️ Map</button>
         <button type="button" id="dm-nav-sync-all-btn" class="nav-btn" style="border-color:#38bdf8; color:#bae6fd; background:rgba(14,116,144,0.22);" onclick="dmSyncAllPlayersToFirebase(this)" aria-label="Sync all players' live sheets to Firebase checkpoints">☁️ Sync All</button>
         <button type="button" class="nav-btn" style="border-color:#34d399; color:#86efac;" onclick="openDmCustomDropModal('party')" aria-label="Open Live Party Monitor, Remote Inventory, and Checkpoints">📡 Monitor</button>
-        <button type="button" class="nav-btn nav-btn-forge" onclick="openDmCustomDropModal('forge')" title="Open Custom Item Forge from any section (Hotkey: F • Quick Drop Hotkey: D)">🛠️ Forge</button>
+        <button type="button" class="nav-btn nav-btn-forge" onclick="openDmCustomDropModal('forge')" title="Open Custom Item Forge from any section (Hotkey: F)">🛠️ Forge</button>
+        <button type="button" class="nav-btn nav-btn-gold" onclick="openDmCustomDropModal('handout', { focusGold: true })" title="Quick Give Gold / Silver or Split Party Coin from any section (Hotkey: G)">💰 Give Gold</button>
         <button type="button" id="dm-whisper-btn" class="nav-btn" style="border-color:#60a5fa; color:#bfdbfe;" onclick="openDmWhisperModal()" title="Private DM-to-Player Whispers">💬 Whispers</button>
         <div class="dm-theme-wrap" id="dm-theme-wrap">
             <button type="button" id="dm-theme-btn" class="nav-btn" aria-expanded="false" onclick="toggleDmThemePopover()" title="Switch DM Screen Color Theme">🎨 Theme</button>
@@ -3363,6 +3375,7 @@
             <button type="button" class="btn-loot-filter" data-loottag="Jacomir" onclick="filterLootVault('Jacomir', this)">👑 Jacomir</button>
             <button type="button" class="btn-loot-filter" data-loottag="Yvaine" onclick="filterLootVault('Yvaine', this)">🔫 Yvaine</button>
             <span style="margin-left:auto; display:inline-flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn-loot-filter" style="border-color:rgba(250,204,21,0.75); color:#fef08a; background:rgba(161,98,7,0.22); font-weight:700;" onclick="openDmCustomDropModal('handout', { focusGold: true })" title="Give Gold / Silver or Split Coin Loot (Hotkey: G)">💰 Give Gold</button>
                 <button type="button" id="btn-toggle-explore" class="btn-loot-filter" style="border-color:rgba(52,211,153,0.6); color:#6ee7b7;" aria-expanded="false" aria-controls="loot-scene-bar" onclick="toggleLootExploreBar()">🔎 Exploring ▾</button>
                 <button type="button" id="btn-toggle-shops" class="btn-loot-filter" style="border-color:rgba(251,191,36,0.65); color:#fde68a;" aria-expanded="false" aria-controls="loot-shop-panel" onclick="toggleLootShopBar()">🏪 Shopkeepers ▾</button>
             </span>
@@ -21616,6 +21629,11 @@ function openDmCustomDropModal(initialTab, opts = {}) {
     if (!modal.open) modal.showModal();
     if (dmDropActiveTab === 'forge') {
         setTimeout(() => document.getElementById('dm-forge-name')?.focus(), 40);
+    } else if (dmDropActiveTab === 'handout' && opts.focusGold) {
+        setTimeout(() => {
+            const gEl = document.getElementById('dm-quick-gold-gp');
+            if (gEl) { gEl.focus(); gEl.select(); }
+        }, 40);
     }
 }
 
@@ -21772,13 +21790,68 @@ function renderDmDropModalBody() {
                 `<option value="${it.name.replace(/"/g, '&quot;')}">${it.name} (${it.location.split('•')[0].trim()})</option>`
             ).join('');
 
+        const pursePills = DM_PARTY_TARGETS.map(t => {
+            const st = dmLiveHeroes[t.id] || dmSyncedCheckpoints[t.id] || null;
+            const g = st ? (st.gp || 0) : (t.id === 'cael' ? 13 : 0);
+            const s = st ? (st.sp || 0) : (t.id === 'cael' ? 6 : 0);
+            return `<span class="pill" style="background:#0f172a; border:1px solid #334155; color:#fde68a; font-size:0.69rem;">${t.label}: <strong style="font-family:'JetBrains Mono',monospace; color:#facc15;">${g}g${s ? ' ' + s + 's' : ''}</strong></span>`;
+        });
+        const irBag = getNpcBag('ireena');
+        pursePills.push(`<span class="pill" style="background:#0f172a; border:1px solid #4c1d2c; color:#fda4af; font-size:0.69rem;">🌹 Ireena: <strong style="font-family:'JetBrains Mono',monospace; color:#facc15;">${irBag.gp}g${irBag.sp ? ' ' + irBag.sp + 's' : ''}</strong></span>`);
+
         contentEl.innerHTML = tabsHtml + `
             <div class="nbox ${fbLive ? 'nbox-emerald' : 'nbox-amber'}" style="margin-bottom:10px;">
                 ${fbLive
-                    ? '🟢 <strong>Live Firebase Connected (dnd-curse-of-strahd-467ea)!</strong> Hand over any Vault item, crafting material, or gold on the fly.'
+                    ? '🟢 <strong>Live Firebase Connected (dnd-curse-of-strahd-467ea)!</strong> Drop gold, split treasure, or send any Vault item straight to player sheets.'
                     : '🟡 <strong>Offline Trade Code Mode:</strong> Clicking Send copies an instant <code>COSTRADE:...</code> claim code.'}
             </div>
+
+            <div style="background:linear-gradient(180deg, rgba(161,98,7,0.14), rgba(11,17,32,0.95)); border:1px solid rgba(250,204,21,0.45); border-radius:8px; padding:12px; margin-bottom:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+                    <span style="font-size:0.84rem; font-weight:800; color:#fef08a;">💰 Quick Gold / Silver Drop &amp; Party Split</span>
+                    <div id="dm-quick-gold-purses" style="display:flex; flex-wrap:wrap; gap:4px;">${pursePills.join('')}</div>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:8px;">
+                    <div style="display:inline-flex; align-items:center; gap:5px;">
+                        <input type="number" id="dm-quick-gold-gp" value="0" min="0" max="999999" aria-label="Gold pieces to give" style="width:76px; text-align:center; padding:6px 6px; background:#111827; border:1px solid #eab308; border-radius:6px; color:#facc15; font-family:'JetBrains Mono',monospace; font-size:0.9rem; font-weight:800;">
+                        <span style="font-size:0.76rem; font-weight:800; color:#fde68a;">GP</span>
+                        <input type="number" id="dm-quick-gold-sp" value="0" min="0" max="999999" aria-label="Silver pieces to give" style="width:62px; text-align:center; padding:6px 6px; background:#111827; border:1px solid #475569; border-radius:6px; color:#cbd5e1; font-family:'JetBrains Mono',monospace; font-size:0.9rem; font-weight:800;">
+                        <span style="font-size:0.76rem; font-weight:800; color:#cbd5e1;">SP</span>
+                    </div>
+                    <div style="display:inline-flex; flex-wrap:wrap; gap:4px;">
+                        <button type="button" class="btn-modal-mini" style="border-color:#ca8a04; color:#fef08a;" onclick="dmBumpQuickGold(1, 0)">+1</button>
+                        <button type="button" class="btn-modal-mini" style="border-color:#ca8a04; color:#fef08a;" onclick="dmBumpQuickGold(5, 0)">+5</button>
+                        <button type="button" class="btn-modal-mini" style="border-color:#ca8a04; color:#fef08a;" onclick="dmBumpQuickGold(10, 0)">+10</button>
+                        <button type="button" class="btn-modal-mini" style="border-color:#ca8a04; color:#fef08a;" onclick="dmBumpQuickGold(25, 0)">+25</button>
+                        <button type="button" class="btn-modal-mini" style="border-color:#ca8a04; color:#fef08a;" onclick="dmBumpQuickGold(50, 0)">+50</button>
+                        <button type="button" class="btn-modal-mini" style="border-color:#ca8a04; color:#fef08a;" onclick="dmBumpQuickGold(100, 0)">+100</button>
+                        <button type="button" class="btn-modal-mini" style="border-color:#64748b; color:#cbd5e1;" onclick="dmBumpQuickGold(0, 5)">+5 SP</button>
+                        <button type="button" class="btn-modal-mini" style="border-color:#ef4444; color:#fca5a5;" onclick="dmClearQuickGold()" title="Reset GP &amp; SP to 0">Clear</button>
+                    </div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+                    <input type="text" id="dm-quick-gold-note" aria-label="Gold drop flavor note" placeholder="Optional note (e.g. Campfire tip, Chest loot, Quest bounty)..." style="padding:6px 9px; background:#111827; border:1px solid #475569; border-radius:6px; color:#f8fafc; font-size:0.78rem;">
+                    <select id="dm-quick-gold-mode" aria-label="Gold delivery mode" style="padding:6px 9px; background:#111827; border:1px solid #475569; border-radius:6px; color:#f8fafc; font-size:0.78rem;">
+                        <option value="offer">📨 Normal Trade Banner (Player Clicks Accept)</option>
+                        <option value="direct">⚡ Direct-Inject Straight into Purse</option>
+                    </select>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:5px;">
+                    <span style="font-size:0.72rem; font-weight:800; color:#fde68a; margin-right:2px;">Send To:</span>
+                    <button type="button" class="btn-modal-mini" style="padding:5px 10px; font-size:0.76rem; border-color:#60a5fa; color:#dbeafe; font-weight:700;" onclick="dmQuickGoldSend('piper', '🎩 Piper')">🎩 Piper</button>
+                    <button type="button" class="btn-modal-mini" style="padding:5px 10px; font-size:0.76rem; border-color:#f59e0b; color:#fef3c7; font-weight:700;" onclick="dmQuickGoldSend('jacomir', '👑 Jacomir')">👑 Jacomir</button>
+                    <button type="button" class="btn-modal-mini" style="padding:5px 10px; font-size:0.76rem; border-color:#c084fc; color:#f3e8ff; font-weight:700;" onclick="dmQuickGoldSend('yvaine', '🔫 Yvaine')">🔫 Yvaine</button>
+                    <button type="button" class="btn-modal-mini" style="padding:5px 10px; font-size:0.76rem; border-color:#34d399; color:#d1fae5; font-weight:700;" onclick="dmQuickGoldSend('cael', '🌟 Cael')">🌟 Cael</button>
+                    <button type="button" class="btn-modal-mini" style="padding:5px 10px; font-size:0.76rem; border-color:#fb7185; color:#ffe4e6; font-weight:700;" onclick="dmQuickGoldSend('npc:ireena', '🌹 Ireena Kolyana')">🌹 Ireena</button>
+                    <span style="color:#334155;">|</span>
+                    <button type="button" class="btn-modal-mini" style="padding:5px 10px; font-size:0.75rem; background:rgba(180,83,9,0.28); border-color:#fbbf24; color:#fef08a; font-weight:700;" onclick="dmQuickGoldSend('each3', '👥 Piper, Jacomir &amp; Yvaine')" title="Send the FULL entered coin amount to EACH of the 3 PCs">👥 Each ×3</button>
+                    <button type="button" class="btn-modal-mini" style="padding:5px 10px; font-size:0.75rem; background:rgba(6,95,70,0.34); border-color:#34d399; color:#a7f3d0; font-weight:700;" onclick="dmQuickGoldSend('split3', '👥 Party (3 PCs)')" title="Split entered total coin evenly across Piper, Jacomir &amp; Yvaine">✂️ Split ÷3</button>
+                    <button type="button" class="btn-modal-mini" style="padding:5px 10px; font-size:0.75rem; background:rgba(14,116,144,0.32); border-color:#38bdf8; color:#bae6fd; font-weight:700;" onclick="dmQuickGoldSend('split4', '👥 All 4 (+ Cael)')" title="Split entered total coin evenly across Piper, Jacomir, Yvaine &amp; Cael">✂️ Split ÷4</button>
+                </div>
+            </div>
+
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; background:#0b1120; border:1px solid #334155; border-radius:8px; padding:12px;">
+                <div style="grid-column:span 2; font-size:0.8rem; font-weight:800; color:#93c5fd;">📦 Vault Item / Custom Drop (or Any NPC Target)</div>
                 <label style="display:flex; flex-direction:column; gap:4px; font-size:0.76rem; color:#fde68a; font-weight:700;">
                     Target Hero, Ally, or NPC
                     <select id="dm-drop-target" style="padding:7px 9px; background:#111827; border:1px solid #475569; border-radius:6px; color:#f8fafc; font-size:0.82rem;">
@@ -22784,6 +22857,87 @@ function renderDmDropModalBody() {
     `;
 }
 
+function dmBumpQuickGold(gpDelta, spDelta) {
+    const gpEl = document.getElementById('dm-quick-gold-gp');
+    const spEl = document.getElementById('dm-quick-gold-sp');
+    const curGp = Math.max(0, parseInt(gpEl?.value, 10) || 0);
+    const curSp = Math.max(0, parseInt(spEl?.value, 10) || 0);
+    let totalSp = Math.max(0, (curGp * 10) + curSp + (gpDelta * 10) + spDelta);
+    if (gpEl) gpEl.value = String(Math.floor(totalSp / 10));
+    if (spEl) spEl.value = String(totalSp % 10);
+}
+
+function dmClearQuickGold() {
+    const gpEl = document.getElementById('dm-quick-gold-gp');
+    const spEl = document.getElementById('dm-quick-gold-sp');
+    if (gpEl) gpEl.value = '0';
+    if (spEl) spEl.value = '0';
+    if (gpEl) { gpEl.focus(); gpEl.select(); }
+}
+
+function dmQuickGoldSend(modeOrId, label) {
+    const gpEl = document.getElementById('dm-quick-gold-gp');
+    const spEl = document.getElementById('dm-quick-gold-sp');
+    const rawGp = Math.max(0, parseInt(gpEl?.value, 10) || 0);
+    const rawSp = Math.max(0, parseInt(spEl?.value, 10) || 0);
+    const totalSp = (rawGp * 10) + rawSp;
+    if (totalSp <= 0) {
+        setModalLogsHtml('⚠️ Enter or click a GP/SP amount first!');
+        dmShowQuickToast('⚠️ Enter or click a GP/SP amount first!');
+        if (gpEl) { gpEl.focus(); gpEl.select(); }
+        return;
+    }
+    const directMode = document.getElementById('dm-quick-gold-mode')?.value === 'direct';
+    const note = (document.getElementById('dm-quick-gold-note')?.value || '').trim() || 'DM Loot / Reward';
+    const normGp = Math.floor(totalSp / 10);
+    const normSp = totalSp % 10;
+    const totalStr = dmFormatCoinParts(normGp, normSp);
+
+    if (modeOrId === 'each3' || modeOrId === 'each4') {
+        const targets = modeOrId === 'each3'
+            ? DM_PARTY_TARGETS.filter(t => t.id !== 'cael')
+            : DM_PARTY_TARGETS;
+        targets.forEach(t => {
+            dmSendLootDrop(t.id, t.label, '', 1, normGp, normSp, note, null, directMode, '', true);
+        });
+        const msg = `💰 Sent <strong>${totalStr} EACH</strong> to <strong>${targets.length} heroes</strong> (${directMode ? 'Direct-Injected' : 'Live Trade Banner'})!`;
+        setModalLogsHtml(msg);
+        dmShowQuickToast(msg);
+        return;
+    }
+
+    if (modeOrId === 'split3' || modeOrId === 'split4') {
+        const targets = modeOrId === 'split3'
+            ? DM_PARTY_TARGETS.filter(t => t.id !== 'cael')
+            : DM_PARTY_TARGETS;
+        const count = targets.length;
+        const perSp = Math.floor(totalSp / count);
+        if (perSp <= 0) {
+            const warn = `⚠️ Need at least <strong>${count} SP</strong> to split evenly across ${count} heroes!`;
+            setModalLogsHtml(warn);
+            dmShowQuickToast(warn);
+            return;
+        }
+        const remSp = totalSp - (perSp * count);
+        const shareGp = Math.floor(perSp / 10);
+        const shareSp = perSp % 10;
+        const shareStr = dmFormatCoinParts(shareGp, shareSp);
+        targets.forEach(t => {
+            dmSendLootDrop(t.id, t.label, '', 1, shareGp, shareSp, `${note} (Split ${count} ways)`, null, directMode, '', true);
+        });
+        const msg = `✂️ Split <strong>${totalStr}</strong> across <strong>${count} heroes</strong>: <strong>${shareStr} each</strong>${remSp ? ` (${remSp} SP indivisible remainder)` : ''}!`;
+        setModalLogsHtml(msg);
+        dmShowQuickToast(msg);
+        return;
+    }
+
+    dmSendLootDrop(modeOrId, label, '', 1, normGp, normSp, note, null, directMode);
+    setModalLogsHtml(`💰 Sent <strong>${totalStr}</strong> to <strong>${label}</strong> (${directMode ? 'Direct-Injected' : 'Live Trade Banner'})!`);
+    if (String(modeOrId).startsWith('npc:')) {
+        renderDmDropModalBody();
+    }
+}
+
 function submitDmCustomDrop() {
     const targetVal = (document.getElementById('dm-drop-target')?.value || 'piper|🎩 Piper').split('|');
     const directMode = document.getElementById('dm-drop-mode')?.value === 'direct';
@@ -22796,7 +22950,12 @@ function submitDmCustomDrop() {
         setModalLogsHtml('⚠️ Enter an Item Name or Gold/Silver amount first!');
         return;
     }
-    dmSendLootDrop(targetVal[0], targetVal[1], item, qty, item ? 0 : gp, item ? 0 : sp, note, null, directMode);
+    if (item) {
+        dmSendLootDrop(targetVal[0], targetVal[1], item, qty, 0, 0, note, null, directMode);
+    }
+    if (gp > 0 || sp > 0) {
+        dmSendLootDrop(targetVal[0], targetVal[1], '', 1, gp, sp, note, null, directMode);
+    }
 }
 
 function submitDmForgeItem(andSendToHero = true) {
@@ -28504,7 +28663,7 @@ document.addEventListener('click', (e) => {
     }
 });
 
-// Fast DM Keyboard Hotkeys (F = Forge, D = Drop, C = Combat, N = Next Turn, 1-9 = Tabs, 0 = Focus/All, / = Search)
+// Fast DM Keyboard Hotkeys (G = Give Gold, F = Forge, D = Drop, C = Combat, N = Next Turn, 1-9 = Tabs, 0 = Focus/All, / = Search)
 document.addEventListener('keydown', (e) => {
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
     const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
@@ -28516,6 +28675,9 @@ document.addEventListener('keydown', (e) => {
         e.preventDefault();
         const s = document.getElementById('global-search');
         if (s) { s.focus(); s.select(); }
+    } else if (e.key === 'g' || e.key === 'G') {
+        e.preventDefault();
+        openDmCustomDropModal('handout', { focusGold: true });
     } else if (e.key === 'f' || e.key === 'F') {
         e.preventDefault();
         openDmCustomDropModal('forge');
