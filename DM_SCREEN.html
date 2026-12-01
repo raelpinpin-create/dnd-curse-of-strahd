@@ -3391,7 +3391,7 @@
             <button type="button" id="btn-loot-scene-clear" class="btn-modal-mini" style="margin-left:auto; border-color:#f87171; color:#fca5a5;" onclick="closeLootExploreBar()">✕ Close Exploring</button>
         </div>
         <div class="loot-tier-bar" id="loot-tier-bar" role="group" aria-label="Filter or roll exploration loot by check tier"></div>
-        <div id="loot-shop-panel" class="loot-shop-panel" role="region" aria-label="Barovian Area Shopkeeper Stock Generator"></div>
+        <div id="loot-shop-panel" class="loot-shop-panel" role="region" aria-label="Barovian Area Fixed Shopkeeper Storefronts and High-Persuasion Back-Room"></div>
         <div class="loot-cat-bar" id="loot-cat-bar">
             <span style="font-family:'Cinzel',serif; font-size:0.74rem; color:#93c5fd; font-weight:700; margin-right:2px;">2. Category:</span>
             <button type="button" id="btn-lcat-overview" class="btn-loot-cat active" data-lootcat="overview" onclick="filterLootCategory('overview', this)">📋 Overview</button>
@@ -26387,98 +26387,226 @@ let activeLootRollTier = 'all';
 let rolledSceneFinds = null;
 let lootExploreBarOpen = false;
 let lootShopBarOpen = false;
-let activeShopId = 'bildrath';
-let activeShopMult = 3;
-let activeShopShowAll = false;
-let generatedShopShelf = null;
+let activeShopId = 'arasek';
+let activeShopMult = 1.2;
 
 const DM_AREA_SHOPS = {
     bildrath: {
         id: 'bildrath',
         actTier: 1,
-        potionKey: 'healing_potion',
-        label: "🏪 Bildrath's Mercantile (Barovia • 3x)",
+        actBadge: '🩸 Act I',
+        label: "🏪 Bildrath's (Act I • 3x)",
         title: "Bildrath's Mercantile — Village of Barovia (Area E1 • Act I)",
         keeper: 'Bildrath Cantemir & nephew Parriwimple ("If you want it badly enough, you\'ll pay for it!")',
+        scenario: 'Starved border village under Strahd\'s shadow: Bildrath gouges outsiders 3x on survival basics while stashing fallen-outlander silver under the counter.',
         defaultMult: 3,
-        maxRarity: ['common', 'uncommon', 'rare'],
-        guaranteedKeys: ['healing_potion', 'mist_ward_camp_kit', 'silvered_bullets', 'liquid_silver_coating', 'bandages_field', 'leather_armor_common', 'iron_heater_shield', 'traveler_leather_boots', 'bandit_iron_sallet', 'silvered_bolts', 'silvered_arrows', 'sturdy_hempen_rope', 'bent_iron_crowbar', 'box_beeswax_candles', 'iron_hunters_bear_trap', 'empty_glass_vials_3', 'pitch_oil', 'clean_linen_cloth', 'light_crossbow', 'shortbow', 'heirloom_luckstone_charm', 'fallen_hunters_silvered_dagger', 'master_hunter_concealed_pack', 'scroll_misty_step']
+        persuasionCue: 'DC 15–18 Persuasion, befriending nephew Parriwimple, or proving Ismark/Kolyan sent you.',
+        coreKeys: ['healing_potion', 'mist_ward_camp_kit', 'bandages_field', 'specialty_cartridge_rig'],
+        stockKeys: [
+            'barovian_salt_pork_rations', 'sturdy_hempen_rope', 'bent_iron_crowbar', 'box_beeswax_candles',
+            'iron_hunters_bear_trap', 'pitch_oil', 'clean_linen_cloth', 'empty_glass_vials_3',
+            'leather_armor_common', 'iron_heater_shield', 'traveler_leather_boots', 'bandit_iron_sallet',
+            'light_crossbow', 'shortbow'
+        ],
+        persuasionStock: [
+            { key: 'silvered_bullets', dc: 15, note: 'Hoarded "dead outlander lead" hidden behind grain sacks' },
+            { key: 'liquid_silver_coating', dc: 16, note: 'Salvaged off a fallen monster hunter on the Svalich Road' },
+            { key: 'fallen_hunters_silvered_dagger', dc: 17, note: 'Locked inside Bildrath\'s strongbox beneath the floorboards' },
+            { key: 'master_hunter_concealed_pack', dc: 18, note: 'Stripped off a slain Van Richten disciple — Bildrath swears he doesn\'t own it' }
+        ]
     },
     tser_pool: {
         id: 'tser_pool',
         actTier: 1,
-        potionKey: 'healing_potion',
-        label: "🔮 Tser Pool Vistani & Petru (1x)",
-        title: "Tser Pool Vistani Wagons & Petru's Crucible (Area G • Act I)",
-        keeper: "Madam Eva's Vistani Traders & silversmith Petru (Fair 1x prices to honored guests)",
+        actBadge: '🩸 Act I',
+        label: "🔮 Tser Pool & Petru (Act I • 1x)",
+        title: "Tser Pool Vistani Bazaar, Petru's Crucible & Arga's Infirmary (Area G • Act I)",
+        keeper: "Master Silversmith Petru, Elder Stanimir & Infirmary Specialist Arga (Fair 1x prices to honored guests)",
+        scenario: 'Post-Tarokka camp & Old Bonegrinder prep: first fair access to silvered blades, firearm ammo, Vistani tonics, and early weapon mods.',
         defaultMult: 1,
-        maxRarity: ['common', 'uncommon', 'rare'],
-        guaranteedKeys: ['healing_potion', 'mist_ward_camp_kit', 'silvered_bullets', 'liquid_silver_coating', 'silvered_bolts', 'silvered_arrows', 'bullet_sling', 'studded_leather_common', 'stalker_wolf_hood', 'mistweaver_circlet', 'mistweaver_shawl', 'vistani_stag_tonic', 'quicksilver_quickdraw_pommel', 'vistani_snap_sight', 'powdered_silver_dust', 'scroll_identify', 'scroll_mage_armor', 'scroll_protection_evil', 'scroll_detect_magic', 'vistani_gamblers_bones', 'fallen_hunters_silvered_dagger', 'whisper_muzzle_shroud']
+        persuasionCue: 'DC 15–18 Persuasion, royal respect for King Jacomir, or pleasing Madam Eva / Arga.',
+        coreKeys: ['healing_potion', 'mist_ward_camp_kit', 'silvered_bullets', 'liquid_silver_coating'],
+        stockKeys: [
+            'potion_false_vitality', 'vistani_stag_tonic', 'incendiary_bullets', 'silvered_arrows', 'silvered_bolts',
+            'incendiary_vial', 'silvered_shortsword', 'silvered_rapier', 'silvered_greatsword',
+            'studded_leather_common', 'powdered_silver_dust', 'duelist_feather_wrap', 'duelist_iron_sights',
+            'ironwood_brass_core', 'scroll_detect_magic'
+        ],
+        persuasionStock: [
+            { key: 'silver_runed_pommel', dc: 15, note: 'Petru\'s private forge chest — reserved for warriors he respects' },
+            { key: 'quicksilver_quickdraw_pommel', dc: 15, note: 'Custom balanced Vistani duelist hilt counterweight' },
+            { key: 'vistani_snap_sight', dc: 15, note: 'Fast-draw brass bead sight crafted for mist skirmishes' },
+            { key: 'extended_speed_clip', dc: 16, note: 'Precision brass speed-cylinder salvaged from beyond the Mists' },
+            { key: 'recipe_silver_oil', dc: 16, note: 'Petru\'s Silver-Suspend Foundry Ledger — family silversmith secret!' },
+            { key: 'mistweaver_circlet', dc: 17, note: 'Woven by Vistani seers for gifted arcane performers' },
+            { key: 'bloodwell_vial', dc: 18, note: 'Rare Vistani Bloodwell Vial (+1) — only shown to honored blood-mages!' }
+        ]
     },
     arasek: {
         id: 'arasek',
         actTier: 2,
-        potionKey: 'greater_healing',
-        label: "📦 Vallaki Arasek & Smithy (1.2x)",
-        title: "Arasek Stockyard & Vallaki Master Smithy (Area N5 • Act II)",
-        keeper: "Gunther & Yelena Arasek + Vallaki Town Weaponsmith",
+        actBadge: '⚔️ Act II',
+        label: "📦 Vallaki Arasek & Smithy (Act II • 1.2x)",
+        title: "Arasek Stockyard & Vallaki Master Smithy (Vallaki Area N5 • Act II)",
+        keeper: "Gunther & Yelena Arasek + Vallaki Town Weaponsmith (Careful around Baron Vargas's Silver Tax!)",
+        scenario: 'Act II Vallaki armory (Lvl 4–5): gearing up for St. Andral\'s Vampire Spawn, Festival riots, Wizard of Wines Blights & Yester Hill Druids.',
         defaultMult: 1.2,
-        maxRarity: ['common', 'uncommon', 'rare'],
-        guaranteedKeys: ['greater_healing', 'healing_potion', 'mist_ward_camp_kit', 'silvered_bullets', 'liquid_silver_coating', 'studded_leather_common', 'chain_shirt_common', 'breastplate_armor', 'half_plate_armor', 'iron_heater_shield', 'padded_iron_greaves', 'sentinel_shield', 'vanguard_greaves', 'stalker_strider_trousers', 'mistweaver_silk_leggings', 'silvered_bolts', 'silvered_arrows', 'fire_bolts', 'fire_arrows', 'heavy_crossbow', 'hand_crossbow', 'longbow', 'rapier_martial', 'alchemists_fire', 'ash_smoke_bomb', 'balinok_frost_sight', 'iron_bastion_crossguard', 'stalker_studded_coat', 'sunburst_bolts', 'sunburst_arrows', 'scroll_dispel_magic']
+        persuasionCue: 'DC 15–19 Persuasion, bypassing Baron Vargas\'s "Silver Tax," or after saving St. Andral\'s Church.',
+        coreKeys: ['greater_healing', 'silvered_bullets', 'incendiary_bullets', 'liquid_silver_coating'],
+        stockKeys: [
+            'healing_potion', 'mist_ward_camp_kit', 'specialty_cartridge_rig',
+            'silvered_arrows', 'fire_arrows', 'silvered_bolts', 'fire_bolts',
+            'incendiary_vial', 'alchemists_fire', 'cold_iron_caltrops',
+            'studded_leather_common', 'chain_shirt_common', 'breastplate_armor', 'half_plate_armor',
+            'iron_heater_shield', 'padded_iron_greaves',
+            'hand_crossbow', 'heavy_crossbow', 'longbow', 'silvered_rapier',
+            'charcoal_sulfur', 'cold_iron_scrap_shards'
+        ],
+        persuasionStock: [
+            { key: 'ashen_cinder_guard', dc: 15, note: 'Forged in the back-anvil away from Izek\'s watch patrols' },
+            { key: 'heavy_bore_barrel', dc: 15, note: 'Heavy-gauge barrel kept wrapped in oiled rags under the bench' },
+            { key: 'frostbite_silver_fuller', dc: 16, note: 'Rare Balinok steel edge-fuller — hidden from Baron\'s Silver Tax!' },
+            { key: 'iron_bastion_crossguard', dc: 16, note: 'Old Order of the Silver Dragon crossguard (+1 AC parry!)' },
+            { key: 'recipe_fire_flask', dc: 16, note: 'Volatile Oil & Sulfur Mixing Chart — deadly vs. Winery Blights!' },
+            { key: 'sentinel_shield', dc: 17, note: 'Quietly smuggled out of Vallaki\'s Guard Vault (Adv Init & Perception!)' },
+            { key: 'vanguard_greaves', dc: 17, note: 'Masterwork Silver Vanguard Greaves saved for a true champion' },
+            { key: 'mithral_half_plate', dc: 19, note: 'Priceless silent Mithral Half Plate — kept hidden from Izek & Strahd!' }
+        ]
     },
     blinsky: {
         id: 'blinsky',
         actTier: 2,
-        potionKey: 'greater_healing',
-        label: "🧸 Blinsky's Curios (Vallaki • 1x)",
-        title: "Blinsky Toys & Clockwork Oddities (Vallaki Area N7 • Act II)",
-        keeper: 'Gadof Blinsky & Piccolo ("Is No Fun, Is No Blinsky!")',
+        actBadge: '⚔️ Act II',
+        label: "🧸 Blinsky's Curios (Act II • 1x)",
+        title: "Is No Fun, Is No Blinsky! — Toys & Clockwork Oddities (Vallaki Area N7 • Act II)",
+        keeper: 'Gadof Blinsky & capuchin monkey Piccolo ("Is No Fun, Is No Blinsky!")',
+        scenario: 'Act II Vallaki clockwork shop: eerie toys, stealth/trickster gadgets, stage-cane & crossbow mods, and hidden workbench curios.',
         defaultMult: 1,
-        maxRarity: ['common', 'uncommon', 'rare'],
-        guaranteedKeys: ['greater_healing', 'mist_ward_camp_kit', 'silvered_bullets', 'liquid_silver_coating', 'carved_blinsky_toy', 'whisper_silk_snare', 'ash_smoke_bomb', 'vistani_snap_sight', 'quicksilver_quickdraw_pommel', 'bag_of_tricks', 'hat_of_disguise', 'sewing_mending_kit', 'brass_chamber_candlestick', 'scroll_feather_fall', 'scroll_invisibility', 'eyeglass_arcane_appraisal', 'heirloom_luckstone_charm', 'vistani_gamblers_bones', 'volatile_wild_prism', 'scroll_misty_step']
+        persuasionCue: 'DC 15–17 Persuasion, showing genuine warmth to Gadof & Piccolo, or buying a toy.',
+        coreKeys: ['carved_blinsky_toy', 'blinsky_clockwork_curios', 'ash_smoke_bomb', 'whisper_silk_snare'],
+        stockKeys: [
+            'ironwood_brass_core', 'cracked_brass_magnifying_glass', 'sewing_mending_kit',
+            'brass_chamber_candlestick', 'chalk_charcoal_sticks', 'parchment_crow_quill_set',
+            'scroll_detect_magic'
+        ],
+        persuasionStock: [
+            { key: 'quick_release_crossbow_cam', dc: 15, note: 'Gadof\'s finest clockwork draw-cam & hair trigger from his back desk' },
+            { key: 'eyeglass_arcane_appraisal', dc: 16, note: 'Jewel-lens appraisal monocle Gadof uses to inspect odd antiques' },
+            { key: 'heirloom_luckstone_charm', dc: 16, note: 'Lucky brass charm found inside a broken music box — hates parting with it!' },
+            { key: 'volatile_wild_prism', dc: 17, note: 'Strange humming Chaos-Quartz Core — sparks wildly whenever Piper walks by!' },
+            { key: 'scroll_invisibility', dc: 17, note: 'Old stage-magician scroll tucked inside a hollow jester puppet' }
+        ]
     },
     jeny: {
         id: 'jeny',
         actTier: 2,
-        potionKey: 'greater_healing',
-        label: "🌿 Herbalist / Apothecary (1x)",
-        title: "Barovian Herbalist & Apothecary Stall (Jeny Greenteeth / Vistani • Act II)",
-        keeper: "Hedge-herbalist remedies, poultices, reagents & restoration scrolls",
+        actBadge: '⚔️ Act II',
+        label: "🌿 Vallaki Herbalist (Act II • 1x)",
+        title: "Vallaki Apothecary & Hedge-Herbalist Stall (Act II • Vallaki / Svalich Edge)",
+        keeper: "Barovian Hedge-Herbalist / Jeny Greenteeth Remedies, Antitoxins & Restoration Scrolls",
+        scenario: 'Act II survival & cure prep: counters Winery vat poison, Arrigal\'s venom, Stella Wachter\'s madness (Lesser Restoration), & night blindness.',
         defaultMult: 1,
-        maxRarity: ['common', 'uncommon', 'rare'],
-        guaranteedKeys: ['greater_healing', 'healing_potion', 'superior_healing', 'mist_ward_camp_kit', 'silvered_bullets', 'liquid_silver_coating', 'barovian_antitoxin', 'ghost_cap_night_sight', 'bandages_field', 'medicinal_herbs', 'wolfbane_root', 'ghost_cap_mushrooms', 'alchemical_catalyst', 'sun_ash_balm', 'witch_iron_vial', 'scroll_cure_wounds', 'scroll_lesser_restoration', 'scroll_remove_curse', 'recipe_greater_healing', 'recipe_antitoxin']
+        persuasionCue: 'DC 15–18 Persuasion, Herbalism/Druid camaraderie (Cael!), or trading rare monster reagents.',
+        coreKeys: ['greater_healing', 'healing_potion', 'barovian_antitoxin', 'ghost_cap_night_sight'],
+        stockKeys: [
+            'potion_false_vitality', 'bandages_field', 'empty_glass_vials_3',
+            'medicinal_herbs', 'wolfbane_root', 'ghost_cap_mushrooms', 'pure_spring_water',
+            'clean_linen_cloth', 'alchemical_catalyst',
+            'scroll_healing_word', 'scroll_shield', 'scroll_lesser_restoration'
+        ],
+        persuasionStock: [
+            { key: 'recipe_antitoxin', dc: 15, note: 'Wolfbane & Marsh-Herb Herbalist Treatise for brewing your own antitoxin' },
+            { key: 'superior_healing', dc: 16, note: 'Private cellar distillation (8d4+8 HP) — only 1–2 vials on hand!' },
+            { key: 'recipe_greater_healing', dc: 16, note: 'Apothecary\'s Stained Distillation Folio — prized family recipe!' },
+            { key: 'scroll_remove_curse', dc: 16, note: 'Breaks werewolf curses, hag hexes & cursed gear' },
+            { key: 'scroll_moonbeam', dc: 16, note: 'Silver-light scroll that forces shapeshifters & vampires out of form' },
+            { key: 'sealed_alchemist_reagent_satchel', dc: 16, note: 'Sealed master reagent kit for brewing high-tier potions' },
+            { key: 'witch_iron_vial', dc: 18, note: 'Rare bog-witch anti-fey / anti-hag weapon oil — whispered about in fear!' }
+        ]
+    },
+    vallaki_camp: {
+        id: 'vallaki_camp',
+        actTier: 2,
+        actBadge: '⚔️ Act II',
+        label: "🍺 Blue Water Inn & Camp N9 (Act II • 1x)",
+        title: "Blue Water Inn Fare & Vallaki Vistani / Dusk Elf Camp Traders (Areas N2 & N9 • Act II)",
+        keeper: "Urwin & Danika Martikov (Inn Fare) + Vallaki Vistani Smugglers & Dusk Elf Enclave (N9 / N9a)",
+        scenario: 'Act II Vallaki social & smuggling hub: warm hearth rations, Martikov wines, lockpicks, poison ammo, and Dusk Elf / Keepers stealth relics.',
+        defaultMult: 1,
+        persuasionCue: 'DC 15–18 Persuasion, showing Burgomaster Kolyan\'s Diary at the Inn, or rescuing Arabelle for Camp N9!',
+        coreKeys: ['spiced_garlic_turnip_stew', 'dragon_crush', 'vistani_stag_tonic', 'yvaine_lockpicks'],
+        stockKeys: [
+            'spiced_roast_mutton', 'smoked_wolf_jerky', 'loaf_dark_rye_bread', 'wheel_aged_goat_cheese',
+            'purple_grapemash', 'mug_warm_mulled_wine', 'innkeepers_honey_mead',
+            'poison_bullets', 'poison_bolts', 'poison_arrows', 'ash_smoke_bomb',
+            'mist_ward_camp_kit', 'predator_fang_talisman'
+        ],
+        persuasionStock: [
+            { key: 'dusk_prism_lens', dc: 15, note: 'Kasimir\'s Dusk Elf enclave — crystal low-light optic for Yvaine!' },
+            { key: 'starlight_tarokka_finial', dc: 15, note: 'Vistani Tarokka Star-Prism Grip-Charm for Piper\'s staff!' },
+            { key: 'recipe_smoke_bomb', dc: 15, note: 'Arrigal\'s Scout Shadow-Pellet Scrap — Vistani stealth craft' },
+            { key: 'balinok_frost_sight', dc: 16, note: 'Rare Balinok Frost-Lens Hunter\'s Sight from Dusk Elf hunters' },
+            { key: 'scroll_pass_without_trace', dc: 16, note: 'Keepers of the Feather infiltration scroll for Wachterhaus / Tsolenka!' },
+            { key: 'frostveil_crystal_crown', dc: 17, note: 'Dusk Elf Balinok Frostveil Resonator Crown for Piper!' },
+            { key: 'stalker_silent_boots', dc: 17, note: 'Keepers Shadow-Stalker Silent Boots — sold only to trusted allies!' },
+            { key: 'mistweaver_shawl', dc: 18, note: 'Enchanted Vistani Starlight Shawl from the sealed camp wagons' }
+        ]
     },
     ezmerelda: {
         id: 'ezmerelda',
         actTier: 3,
-        potionKey: 'superior_healing',
-        label: "⚔️ Ezmerelda / Hunter Wagon (1x)",
-        title: "Monster Hunter's Supply Cache (Ezmerelda / Van Richten • Act III)",
-        keeper: "Vampire-slaying ordnance, sanctified coatings, optics & tactical scrolls",
+        actBadge: '🐉 Act III',
+        label: "⚔️ Ezmerelda / Hunter Cache (Act III • 1x)",
+        title: "Monster Hunter's Arsenal — Ezmerelda & Van Richten's Supply Cache (Act III)",
+        keeper: "Ezmerelda d'Avenir & Rudolph van Richten (Vampire, Hag & Lycanthrope Slaying Ordnance)",
+        scenario: 'Act III apex-hunt prep (Lvl 6–8): gearing up for Argynvostholt, Baba Lysaga, Werewolves, Tsolenka Pass & Castle Ravenloft!',
         defaultMult: 1,
-        maxRarity: ['common', 'uncommon', 'rare'],
-        guaranteedKeys: ['superior_healing', 'greater_healing', 'mist_ward_camp_kit', 'silvered_bullets', 'liquid_silver_coating', 'holy_water', 'phosphor_grenades', 'alchemists_fire', 'sun_ash_balm', 'grave_salt_coating', 'sunburst_bolts', 'sunburst_arrows', 'storm_coil_barrel', 'scroll_protection_evil', 'scroll_see_invisibility', 'scroll_daylight', 'scroll_revivify']
+        persuasionCue: 'DC 15–19 Persuasion or proving your resolve against Strahd\'s Brides / Old Bonegrinder.',
+        coreKeys: ['superior_healing', 'ezmerelda_ammo', 'phosphor_grenades', 'sun_ash_balm'],
+        stockKeys: [
+            'greater_healing', 'mist_ward_camp_kit',
+            'silvered_bullets', 'silvered_arrows', 'silvered_bolts', 'liquid_silver_coating',
+            'sunburst_arrows', 'sunburst_bolts', 'holy_water', 'alchemists_fire', 'grave_salt_coating',
+            'vampire_hunter_pitons_stakes', 'scroll_prot_evil_good', 'scroll_dispel_magic'
+        ],
+        persuasionStock: [
+            { key: 'recipe_phosphor_bomb', dc: 15, note: 'Silver-Flash Powder Diagram from Van Richten\'s tower workbench' },
+            { key: 'whisper_muzzle_shroud', dc: 16, note: 'Vistani Ash-Steel Silencer Shroud — silent ambush eliminations!' },
+            { key: 'scroll_daylight', dc: 16, note: 'Shatters Neferon\'s Darkness & magical shadows in one cast' },
+            { key: 'scroll_dimension_door', dc: 17, note: '500-ft emergency extraction scroll from Ravenloft / Berez' },
+            { key: 'storm_coil_barrel', dc: 17, note: 'Experimental Storm-Coil Arc Barrel from Van Richten\'s Tower V4!' },
+            { key: 'van_richten_barrel', dc: 18, note: 'Masterwork Clockwork Rifled Barrel — Van Richten\'s pride & joy!' },
+            { key: 'stalker_studded_coat', dc: 19, note: 'Shadow-Stalker Studded Coat reserved for a peerless monster hunter' }
+        ]
     },
     abbey_church: {
         id: 'abbey_church',
         actTier: 3,
-        potionKey: 'superior_healing',
-        label: "⛪ Church / Abbey Sanctum (1x)",
-        title: "Morninglord Parish & Abbey Sanctum Offerings (St. Andral / Krezk • Act III)",
-        keeper: "Father Lucian Petrovich / Parish Vestry Donations & Sanctified Rites",
+        actBadge: '⛪ Act II–III',
+        label: "⛪ Church & Abbey Sanctum (Act II–III • 1x)",
+        title: "Morninglord Parish & Abbey Sanctum Tithes (St. Andral N1 / Krezk S13 • Act II–III)",
+        keeper: "Father Lucian Petrovich & Morninglord Vestry Reliquary (Consecrated Tithes & Lifesaving Rites)",
+        scenario: 'Sacred sanctuary provisions: Holy Water, anti-undead wards, consecrated grips, curse-breaking & emergency revival scrolls for Ravenloft!',
         defaultMult: 1,
-        maxRarity: ['common', 'uncommon', 'rare', 'very_rare'],
-        guaranteedKeys: ['superior_healing', 'greater_healing', 'healing_potion', 'mist_ward_camp_kit', 'silvered_bullets', 'liquid_silver_coating', 'holy_water', 'bundle_morninglord_incense', 'grave_salt_ward_pouch', 'sun_ash_balm', 'scroll_cure_wounds', 'scroll_protection_evil', 'scroll_lesser_restoration', 'scroll_prayer_of_healing', 'scroll_remove_curse', 'scroll_revivify', 'scroll_death_ward', 'scroll_greater_restoration']
+        persuasionCue: 'DC 15–19 Persuasion, restoring the Sacred Bones of Saint Andral, or devout Morninglord reverence.',
+        coreKeys: ['greater_healing', 'holy_water', 'morninglord_overflow_elixir', 'scroll_prot_evil_good'],
+        stockKeys: [
+            'healing_potion', 'superior_healing', 'sun_spun_aegis_draught',
+            'grave_salt_coating', 'grave_salt_ward_pouch', 'bundle_morninglord_incense',
+            'consecrated_prayer_medallion', 'warding_silk_grip',
+            'scroll_healing_word', 'scroll_guiding_bolt', 'scroll_lesser_restoration', 'scroll_daylight'
+        ],
+        persuasionStock: [
+            { key: 'recipe_holy_water', dc: 15, note: 'Morninglord Sacristan Prayer Rubric — bless your own Holy Water!' },
+            { key: 'sun_ruby_pommel_stone', dc: 16, note: 'Consecrated Sunstone Pommel Gem kept inside St. Andral\'s locked reliquary' },
+            { key: 'scroll_remove_curse', dc: 16, note: 'Vestry rite for breaking lycanthropy & Dark Gifts' },
+            { key: 'scroll_revivify', dc: 17, note: 'Includes 300 GP diamond dust — sacred life-or-death church reserve!' },
+            { key: 'scroll_death_ward', dc: 17, note: 'Shields a hero from instant-death spells (Finger of Death / Strahd)' },
+            { key: 'raven_conc_wrap', dc: 18, note: 'Sanctified Raven-Feather Concentration Wrap from Krezk Abbey S13!' },
+            { key: 'scroll_greater_restoration', dc: 19, note: 'Restores Exethanter\'s memory in Amber Temple or clears Strahd\'s HP drain!' }
+        ]
     }
 };
-
-function getShopNecessityKeys(shopId) {
-    const shop = DM_AREA_SHOPS[shopId] || DM_AREA_SHOPS.bildrath;
-    const tier = Number(shop.actTier || 1);
-    const scaledPotion = shop.potionKey || (tier >= 3 ? 'superior_healing' : (tier === 2 ? 'greater_healing' : 'healing_potion'));
-    const raw = [scaledPotion, 'mist_ward_camp_kit', 'silvered_bullets', 'liquid_silver_coating'];
-    return raw.filter((k, idx) => Boolean(LOOT_DATA[k]) && raw.indexOf(k) === idx);
-}
 
 function dmParseShopPriceSp(costStr, mult = 1) {
     const raw = String(costStr || '');
@@ -26497,100 +26625,11 @@ function dmParseShopPriceSp(costStr, mult = 1) {
     return { gp, sp, totalSp: scaledSp, label };
 }
 
-function getShopEligiblePool(shopId) {
-    const shop = DM_AREA_SHOPS[shopId] || DM_AREA_SHOPS.bildrath;
-    const allowedRar = new Set(shop.maxRarity || ['common', 'uncommon', 'rare']);
-    const pool = [];
-    const seen = new Set();
-    getShopNecessityKeys(shopId).forEach(k => {
-        if (LOOT_DATA[k] && !seen.has(k)) {
-            seen.add(k);
-            pool.push([k, LOOT_DATA[k]]);
-        }
-    });
-    (shop.guaranteedKeys || []).forEach(k => {
-        if (LOOT_DATA[k] && !seen.has(k)) {
-            seen.add(k);
-            pool.push([k, LOOT_DATA[k]]);
-        }
-    });
-    // Also include matching location items that have an actual GP/SP price and aren't unique story artifacts/upgrades
-    const locKw = shopId === 'bildrath' ? ['bildrath'] : (shopId === 'tser_pool' ? ['tser pool', 'petru'] : (shopId === 'arasek' ? ['arasek', 'vallaki smithy', 'vallaki armory'] : (shopId === 'blinsky' ? ['blinsky'] : (shopId === 'jeny' ? ['jeny', 'apothecary', 'herbalist'] : (shopId === 'ezmerelda' ? ['ezmerelda', 'richten'] : ['st. andral', 'krezk abbey'])))));
-    Object.entries(LOOT_DATA).forEach(([k, it]) => {
-        if (seen.has(k) || !it || it.isUpgradeItem || it.isAwakeningItem || it.cat === 'quest') return;
-        const rar = detectLootRarityTier(it);
-        if (!allowedRar.has(rar)) return;
-        const c = String(it.cost || '').toLowerCase();
-        if (!/\d+\s*(?:gp|sp)/i.test(c) || c.includes('priceless') || c.includes('no sale')) return;
-        const loc = String(it.location || '').toLowerCase();
-        if (locKw.some(kw => loc.includes(kw))) {
-            seen.add(k);
-            pool.push([k, it]);
-        }
-    });
-    return pool;
-}
-
-function buildShopkeeperShelf(shopId = activeShopId) {
-    const pool = getShopEligiblePool(shopId);
-    const necessityKeys = getShopNecessityKeys(shopId);
-    const picked = [...necessityKeys];
-    const used = new Set(picked);
-    const extras = pool.filter(([k]) => !used.has(k));
-
-    const shuffle = (arr) => {
-        const copy = [...arr];
-        for (let i = copy.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [copy[i], copy[j]] = [copy[j], copy[i]];
-        }
-        return copy;
-    };
-
-    const commons = shuffle(extras.filter(([, it]) => detectLootRarityTier(it) === 'common'));
-    const uncommons = shuffle(extras.filter(([, it]) => detectLootRarityTier(it) === 'uncommon'));
-    const rares = shuffle(extras.filter(([, it]) => {
-        const r = detectLootRarityTier(it);
-        return r === 'rare' || r === 'very_rare';
-    }));
-
-    const takeFrom = (bucket, maxCount) => {
-        let taken = 0;
-        for (const [k] of bucket) {
-            if (taken >= maxCount) break;
-            if (!used.has(k)) {
-                used.add(k);
-                picked.push(k);
-                taken++;
-            }
-        }
-    };
-
-    // Always roll at least: 2 Common, 2 Uncommon, and 1 Rare/Very Rare on top of the 4 Core Necessities
-    takeFrom(commons, 2);
-    takeFrom(uncommons, 2);
-    takeFrom(rares, 1);
-
-    // Top up to 10 total shelf slots (4 Core Necessities + 6 Rolled Variety) with remaining shuffled shop stock
-    const TARGET_SHELF_SIZE = 10;
-    if (picked.length < TARGET_SHELF_SIZE) {
-        takeFrom(shuffle(extras), TARGET_SHELF_SIZE - picked.length);
-    }
-    return picked;
-}
-
-function rollShopkeeperStock(shopId = activeShopId) {
-    activeShopId = shopId || 'bildrath';
-    activeShopShowAll = false;
-    generatedShopShelf = buildShopkeeperShelf(activeShopId);
-    renderLootShopPanel();
-}
-
 function selectShopkeeperPreset(shopId) {
-    activeShopId = shopId || 'bildrath';
-    const shop = DM_AREA_SHOPS[activeShopId] || DM_AREA_SHOPS.bildrath;
+    activeShopId = shopId || 'arasek';
+    const shop = DM_AREA_SHOPS[activeShopId] || DM_AREA_SHOPS.arasek;
     activeShopMult = shop.defaultMult || 1;
-    rollShopkeeperStock(activeShopId);
+    renderLootShopPanel();
 }
 
 function setShopMultiplier(mult) {
@@ -26598,16 +26637,11 @@ function setShopMultiplier(mult) {
     renderLootShopPanel();
 }
 
-function toggleShopShowAll() {
-    activeShopShowAll = !activeShopShowAll;
-    renderLootShopPanel();
-}
-
 function dmSellShopItem(lootKey, toId, toName, ev) {
     if (ev) ev.stopPropagation();
     const it = LOOT_DATA[lootKey];
     if (!it) return;
-    const shop = DM_AREA_SHOPS[activeShopId] || DM_AREA_SHOPS.bildrath;
+    const shop = DM_AREA_SHOPS[activeShopId] || DM_AREA_SHOPS.arasek;
     const price = dmParseShopPriceSp(it.cost, activeShopMult);
     const spec = dmParseDropItemAndQty(it.name);
     if (String(toId || '').startsWith('npc:')) {
@@ -26649,6 +26683,55 @@ function dmSellShopItem(lootKey, toId, toName, ev) {
     });
 }
 
+function renderShopItemCardHtml(k, opts = {}) {
+    const it = LOOT_DATA[k];
+    if (!it) return '';
+    const isCore = Boolean(opts.isCore);
+    const persDc = opts.persuasionDc || 0;
+    const persNote = opts.persuasionNote || '';
+    const price = dmParseShopPriceSp(it.cost, activeShopMult);
+    const spec = dmParseDropItemAndQty(it.name);
+    const plainMech = String(it.mechanics || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const shortMech = plainMech.length > 115 ? plainMech.slice(0, 112) + '…' : plainMech;
+    const escName = escapeEncounterHtml(it.name);
+    const coreBadge = isCore
+        ? `<span class="pill" style="background:rgba(16,185,129,0.16); border-color:#10b981; color:#6ee7b7; font-size:0.57rem; padding:1px 5px; margin-left:4px;">🧭 CORE</span>`
+        : '';
+    const persBadge = persDc
+        ? `<span class="pill" style="background:rgba(168,85,247,0.2); border-color:#c084fc; color:#e9d5ff; font-size:0.58rem; padding:1px 6px; margin-left:4px; font-weight:800;">🤫 DC ${persDc} PERSUASION</span>`
+        : '';
+    const cardBorder = persDc
+        ? ' style="border-color:rgba(192,132,252,0.5); background:linear-gradient(180deg, rgba(88,28,135,0.16), rgba(15,23,42,0.96));"'
+        : (isCore ? ' style="border-color:rgba(16,185,129,0.45);"' : '');
+    const noteLine = persNote
+        ? `<div style="font-size:0.68rem; color:#e9d5ff; background:rgba(88,28,135,0.22); border-left:2px solid #c084fc; padding:3px 6px; border-radius:3px; margin-top:2px;">🤫 ${escapeEncounterHtml(persNote)}</div>`
+        : '';
+    return `
+        <div class="loot-shop-card"${cardBorder}>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+                <div>
+                    <button type="button" class="link-btn" style="font-size:0.81rem;" onclick="openItemModal('${k}')">${escName}</button>
+                    ${renderRarityBadgeHtml(it)}${coreBadge}${persBadge}
+                </div>
+                <span class="loot-cost-pill" style="background:rgba(250,204,21,0.18); border-color:#facc15; color:#fef08a; font-weight:800;">💰 ${escapeEncounterHtml(price.label)}</span>
+            </div>
+            ${noteLine}
+            <div style="font-size:0.7rem; color:#94a3b8; line-height:1.35;">${escapeEncounterHtml(shortMech)}</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:4px; margin-top:auto; padding-top:4px; border-top:1px solid #1e293b;">
+                <span style="font-size:0.65rem; color:#6ee7b7; font-weight:700;">${spec.defaultQty > 1 ? `Pack: ${spec.defaultQty}x` : '1x Stock'}</span>
+                <span style="display:inline-flex; gap:3px; align-items:center;">
+                    <span style="font-size:0.63rem; color:#fde68a; font-weight:700;">Sell:</span>
+                    <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.64rem; border-color:#f59e0b; color:#fef08a;" onclick="dmSellShopItem('${k}', 'piper', '🎩 Piper', event)" title="Deduct ${price.label} from Piper &amp; add item">💰🎩</button>
+                    <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.64rem; border-color:#f59e0b; color:#fef08a;" onclick="dmSellShopItem('${k}', 'jacomir', '👑 Jacomir', event)" title="Deduct ${price.label} from Jacomir &amp; add item">💰👑</button>
+                    <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.64rem; border-color:#f59e0b; color:#fef08a;" onclick="dmSellShopItem('${k}', 'yvaine', '🔫 Yvaine', event)" title="Deduct ${price.label} from Yvaine &amp; add item">💰🔫</button>
+                    <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.64rem; border-color:#34d399; color:#a7f3d0;" onclick="dmSellShopItem('${k}', 'cael', '🌟 Cael', event)" title="Deduct ${price.label} from Cael &amp; add item">💰🌟</button>
+                    <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.64rem; border-color:#fb7185; color:#ffe4e6;" onclick="dmSellShopItem('${k}', 'npc:ireena', '🌹 Ireena Kolyana', event)" title="Buy/Add to Ireena's Bag (${price.label})">💰🌹</button>
+                </span>
+            </div>
+        </div>
+    `;
+}
+
 function renderLootShopPanel() {
     const panel = document.getElementById('loot-shop-panel');
     const btn = document.getElementById('btn-toggle-shops');
@@ -26663,62 +26746,38 @@ function renderLootShopPanel() {
         panel.innerHTML = '';
         return;
     }
-    const shop = DM_AREA_SHOPS[activeShopId] || DM_AREA_SHOPS.bildrath;
-    const fullPool = getShopEligiblePool(activeShopId);
-    const necessitySet = new Set(getShopNecessityKeys(activeShopId));
-    if (!Array.isArray(generatedShopShelf) || generatedShopShelf.length === 0) {
-        generatedShopShelf = buildShopkeeperShelf(activeShopId);
-    }
-    const visibleKeys = activeShopShowAll ? fullPool.map(([k]) => k) : generatedShopShelf;
-    const shelfCount = generatedShopShelf.length;
+    const shop = DM_AREA_SHOPS[activeShopId] || DM_AREA_SHOPS.arasek;
+    const coreKeys = (shop.coreKeys || []).filter(k => Boolean(LOOT_DATA[k]));
+    const coreSet = new Set(coreKeys);
+    const openKeys = [
+        ...coreKeys,
+        ...(shop.stockKeys || []).filter(k => Boolean(LOOT_DATA[k]) && !coreSet.has(k))
+    ];
+    const persItems = (shop.persuasionStock || []).filter(entry => entry && LOOT_DATA[entry.key]);
+
     const multOptions = [
-        { v: 0.8, lbl: '0.8x Ally' },
+        { v: 0.8, lbl: '0.8x Ally / Persuaded' },
         { v: 1,   lbl: '1x Fair' },
         { v: 1.2, lbl: '1.2x Town' },
         { v: 1.5, lbl: '1.5x Steep' },
         { v: 3,   lbl: '3x Bildrath Gouge' }
     ];
 
-    const cardsHtml = visibleKeys.map(k => {
-        const it = LOOT_DATA[k];
-        if (!it) return '';
-        const isNec = necessitySet.has(k);
-        const price = dmParseShopPriceSp(it.cost, activeShopMult);
-        const spec = dmParseDropItemAndQty(it.name);
-        const plainMech = String(it.mechanics || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-        const shortMech = plainMech.length > 115 ? plainMech.slice(0, 112) + '…' : plainMech;
-        const escName = escapeEncounterHtml(it.name);
-        const necBadge = isNec ? `<span class="pill" style="background:rgba(16,185,129,0.16); border-color:#10b981; color:#6ee7b7; font-size:0.57rem; padding:1px 5px; margin-left:4px;">🧭 NECESSITY</span>` : '';
-        return `
-            <div class="loot-shop-card"${isNec ? ' style="border-color:rgba(16,185,129,0.45);"' : ''}>
-                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
-                    <div>
-                        <button type="button" class="link-btn" style="font-size:0.81rem;" onclick="openItemModal('${k}')">${escName}</button>
-                        ${renderRarityBadgeHtml(it)}${necBadge}
-                    </div>
-                    <span class="loot-cost-pill" style="background:rgba(250,204,21,0.18); border-color:#facc15; color:#fef08a; font-weight:800;">💰 ${escapeEncounterHtml(price.label)}</span>
-                </div>
-                <div style="font-size:0.7rem; color:#94a3b8; line-height:1.35;">${escapeEncounterHtml(shortMech)}</div>
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:4px; margin-top:auto; padding-top:4px; border-top:1px solid #1e293b;">
-                    <span style="font-size:0.65rem; color:#6ee7b7; font-weight:700;">${spec.defaultQty > 1 ? `Pack: ${spec.defaultQty}x` : '1x Stock'}</span>
-                    <span style="display:inline-flex; gap:3px; align-items:center;">
-                        <span style="font-size:0.63rem; color:#fde68a; font-weight:700;">Sell:</span>
-                        <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.64rem; border-color:#f59e0b; color:#fef08a;" onclick="dmSellShopItem('${k}', 'piper', '🎩 Piper', event)" title="Deduct ${price.label} from Piper &amp; add item">💰🎩</button>
-                        <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.64rem; border-color:#f59e0b; color:#fef08a;" onclick="dmSellShopItem('${k}', 'jacomir', '👑 Jacomir', event)" title="Deduct ${price.label} from Jacomir &amp; add item">💰👑</button>
-                        <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.64rem; border-color:#f59e0b; color:#fef08a;" onclick="dmSellShopItem('${k}', 'yvaine', '🔫 Yvaine', event)" title="Deduct ${price.label} from Yvaine &amp; add item">💰🔫</button>
-                        <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.64rem; border-color:#34d399; color:#a7f3d0;" onclick="dmSellShopItem('${k}', 'cael', '🌟 Cael', event)" title="Deduct ${price.label} from Cael &amp; add item">💰🌟</button>
-                        <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.64rem; border-color:#fb7185; color:#ffe4e6;" onclick="dmSellShopItem('${k}', 'npc:ireena', '🌹 Ireena Kolyana', event)" title="Buy/Add to Ireena's Bag (${price.label})">💰🌹</button>
-                    </span>
-                </div>
-            </div>
-        `;
-    }).join('');
+    const openCardsHtml = openKeys.map(k => renderShopItemCardHtml(k, { isCore: coreSet.has(k) })).join('');
+    const persCardsHtml = persItems.map(entry => renderShopItemCardHtml(entry.key, {
+        persuasionDc: entry.dc || 16,
+        persuasionNote: entry.note || ''
+    })).join('');
 
     panel.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:6px;">
             <div>
-                <div style="font-family:'Cinzel',serif; font-size:0.84rem; font-weight:800; color:#fde68a;">🏪 ${escapeEncounterHtml(shop.title)}</div>
-                <div style="font-size:0.72rem; color:#cbd5e1;">${escapeEncounterHtml(shop.keeper)} • Always stocks <strong>4 Core Necessities</strong> (Scaled Potion, Camp Kit, Silvered Bullets, Liquid Silver Vial) + <strong>Common, Uncommon &amp; Rare+</strong> picks!</div>
+                <div style="font-family:'Cinzel',serif; font-size:0.86rem; font-weight:800; color:#fde68a;">
+                    🏪 ${escapeEncounterHtml(shop.title)}
+                    <span class="pill gold" style="font-size:0.62rem; margin-left:6px; vertical-align:middle;">${escapeEncounterHtml(shop.actBadge || '')} • FIXED STOCK</span>
+                </div>
+                <div style="font-size:0.73rem; color:#e2e8f0; margin-top:2px;">${escapeEncounterHtml(shop.keeper)}</div>
+                <div style="font-size:0.71rem; color:#93c5fd; margin-top:2px;">🎯 <strong>Scenario Fit:</strong> ${escapeEncounterHtml(shop.scenario || '')}</div>
             </div>
             <button type="button" class="btn-modal-mini" style="border-color:#f87171; color:#fca5a5;" onclick="toggleLootShopBar(false)">✕ Close Shop</button>
         </div>
@@ -26730,15 +26789,27 @@ function renderLootShopPanel() {
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; padding-top:4px; border-top:1px solid #1e293b;">
             <div style="display:flex; flex-wrap:wrap; gap:4px; align-items:center;">
-                <span style="font-size:0.7rem; color:#fde68a; font-weight:700;">⚖️ Markup:</span>
+                <span style="font-size:0.7rem; color:#fde68a; font-weight:700;">⚖️ Price Markup:</span>
                 ${multOptions.map(m => `<button type="button" class="btn-loot-rarity ${activeShopMult === m.v ? 'active' : ''}" aria-pressed="${activeShopMult === m.v ? 'true' : 'false'}" onclick="setShopMultiplier(${m.v})">${m.lbl}</button>`).join('')}
             </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="btn-modal-mini" style="border-color:#38bdf8; color:#bae6fd;" onclick="rollShopkeeperStock('${activeShopId}')">🎲 Re-Roll Shelf (${shelfCount})</button>
-                <button type="button" class="btn-modal-mini" style="border-color:#a78bfa; color:#ddd6fe;" onclick="toggleShopShowAll()">${activeShopShowAll ? `📋 Shelf Only (${shelfCount})` : `📦 Full Merchant Pool (${fullPool.length})`}</button>
-            </div>
+            <span class="pill" style="background:#0f172a; border:1px solid #334155; color:#a7f3d0; font-size:0.68rem;">🛒 ${openKeys.length} Open Counter • 🤫 ${persItems.length} High-Persuasion Specials</span>
         </div>
-        <div class="loot-shop-grid">${cardsHtml}</div>
+
+        <div style="margin-top:4px;">
+            <div style="font-size:0.74rem; font-weight:800; color:#86efac; margin-bottom:6px; letter-spacing:0.3px;">🛒 OPEN COUNTER STOCK (${openKeys.length} Guaranteed Items — Always For Sale)</div>
+            <div class="loot-shop-grid">${openCardsHtml}</div>
+        </div>
+
+        <div style="margin-top:10px; padding:10px; background:rgba(59,7,100,0.18); border:1px solid rgba(192,132,252,0.45); border-radius:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+                <div>
+                    <div style="font-size:0.76rem; font-weight:800; color:#e9d5ff;">🤫 BACK-ROOM / HIGH-PERSUASION SPECIALS (${persItems.length} Hidden Items)</div>
+                    <div style="font-size:0.7rem; color:#d8b4fe; margin-top:2px;">🗣️ <strong>How Players Unlock:</strong> ${escapeEncounterHtml(shop.persuasionCue || 'High Persuasion check')}</div>
+                </div>
+                <button type="button" class="btn-modal-mini" style="border-color:#c084fc; color:#f3e8ff; background:rgba(107,33,168,0.35); font-weight:700;" onclick="setShopMultiplier(0.8)" title="Drop shop markup to 0.8x when players roll a stellar Persuasion check!">🤝 Apply 0.8x Persuasion Discount</button>
+            </div>
+            <div class="loot-shop-grid">${persCardsHtml}</div>
+        </div>
     `;
 }
 
@@ -26759,11 +26830,9 @@ function closeLootExploreBar() {
 
 function toggleLootShopBar(forceState) {
     lootShopBarOpen = typeof forceState === 'boolean' ? forceState : !lootShopBarOpen;
-    if (lootShopBarOpen && (!generatedShopShelf || generatedShopShelf.length === 0)) {
-        const defShop = DM_AREA_SHOPS[activeShopId] || DM_AREA_SHOPS.bildrath;
-        activeShopMult = defShop.defaultMult || 3;
-        rollShopkeeperStock(activeShopId);
-        return;
+    if (lootShopBarOpen) {
+        const defShop = DM_AREA_SHOPS[activeShopId] || DM_AREA_SHOPS.arasek;
+        if (!activeShopMult) activeShopMult = defShop.defaultMult || 1;
     }
     renderLootShopPanel();
 }
