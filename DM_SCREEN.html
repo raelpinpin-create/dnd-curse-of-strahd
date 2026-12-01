@@ -2937,7 +2937,7 @@
             ⚔️ Combat <span id="nav-combat-badge" class="nav-count-pill">0</span>
         </button>
         <button type="button" class="nav-btn" data-dm-tab="party-specs" onclick="selectDmSection('party-specs')" title="1. Live Party Vitals &amp; Allies (Hotkey: 1)">1. 🛡️ Party</button>
-        <button type="button" id="nav-npc-link" class="nav-btn" data-dm-tab="npc-directory" onclick="selectDmSection('npc-directory')" title="2. 36 Barovian NPCs &amp; Dossiers (Hotkey: 2)">2. 👥 NPCs</button>
+        <button type="button" id="nav-npc-link" class="nav-btn" data-dm-tab="npc-directory" onclick="selectDmSection('npc-directory')" title="2. 49 Barovian NPCs &amp; Dossiers (Hotkey: 2)">2. 👥 NPCs</button>
         <button type="button" id="nav-monster-link" class="nav-btn" data-dm-tab="monsters-section" onclick="selectDmSection('monsters-section')" title="3. Encounter Board &amp; 57 Enemies/Bosses (Hotkey: 3)">3. 💀 Bestiary</button>
         <button type="button" id="nav-loot-link" class="nav-btn" data-dm-tab="loot-vault" onclick="selectDmSection('loot-vault')" title="4. World Loot Vault, Armors, Shops &amp; Crafting (Hotkey: 4)">4. 🎒 Loot</button>
         <button type="button" class="nav-btn" data-dm-tab="biomes-explorer" onclick="selectDmSection('biomes-explorer')" title="5. 25 Barovian Locations, Biomes &amp; Maps (Hotkey: 5)">5. 🗺️ Locations</button>
@@ -3154,7 +3154,7 @@
     <!-- SECTION 2: MASTER NPC DIRECTORY -->
     <section id="npc-directory">
         <div class="section-header">
-            <span id="npc-sec-title">👥 SECTION 2: MASTER BAROVIAN NPC DIRECTORY &amp; DOSSIERS (36 NPCS)</span>
+            <span id="npc-sec-title">👥 SECTION 2: MASTER BAROVIAN NPC DIRECTORY &amp; DOSSIERS (49 NPCS)</span>
             <search class="section-search-wrap" aria-label="Search Barovian NPCs">
                 <label class="visually-hidden" for="npc-search">Search Section 2 NPCs</label>
                 <input type="search" id="npc-search" class="section-search-input" placeholder="🔍 Search NPCs, roles, towns, offerings..." autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" oninput="filterSectionSearch('npc', this.value)">
@@ -4360,7 +4360,19 @@ const monsterHPs = {
     'van_richten': { cur: 77, max: 77 },
     'sir_godfrey': { cur: 136, max: 136 },
     'zuleika': { cur: 58, max: 58 },
-    'escher': { cur: 82, max: 82 }
+    'escher': { cur: 82, max: 82 },
+    'muriel': { cur: 31, max: 31 },
+    'henrik': { cur: 4, max: 4 },
+    'milivoj': { cur: 4, max: 4 },
+    'yeska': { cur: 2, max: 2 },
+    'ernst_larnak': { cur: 27, max: 27 },
+    'lydia_vallakovich': { cur: 9, max: 9 },
+    'stella_wachter': { cur: 4, max: 4 },
+    'wachter_brothers': { cur: 9, max: 9 },
+    'szoldar_yevgeni': { cur: 16, max: 16 },
+    'luvash_arabelle': { cur: 65, max: 65 },
+    'bluto': { cur: 4, max: 4 },
+    'dmitri_krezkov': { cur: 9, max: 9 }
 };
 
 function setModalLogsHtml(html) {
@@ -10906,6 +10918,62 @@ const NPC_DATA = {
         ]
     },
 
+    muriel: {
+        encounterMeta: "Act I S3 (Warned Party at Old Bonegrinder!) ➔ Act II (Vallaki & Winery Scout) ➔ Act III (Watches Baba Lysaga in Berez!)",
+        biomeKey: "bonegrinder",
+        loreKey: "keepers",
+        name: "🪶 Muriel Vinshaw (Keepers Raven Scout)",
+        region: "⚔️ Old Bonegrinder & Town of Vallaki (Act II)",
+        role: "Wereraven Field Guide & Spy • Keepers of the Feather (Book Ch. 10 & Reloaded)",
+        alignment: "Lawful Good",
+        status: "🟢 Met & Active (Warned Party at Old Bonegrinder S3!)",
+        hpKey: "muriel", ac: 12, acWhenFlag: { flag: "ravenAura", val: "12 (Non-Silver Immune)" }, maxHp: 31, speed: "30 ft (Fly 50 ft Raven)", init: "+2",
+        statsStrip: "STR 10 (+0) | DEX 15 (+2) | CON 11 (+0) | INT 13 (+1) | WIS 15 (+2) | CHA 14 (+2)",
+        senses: "Passive Perception 16 • Insight +4, Perception +6, Stealth +6, Survival +4 • Immune: Non-Silvered, Non-Magical B/P/S",
+        saves: "DEX (+4), WIS (+4)",
+        defaultToggles: { ravenAura: false },
+        toggleButtons: [
+            { flag: "ravenAura", label: "🦅 True Wereraven Form (Immunities Active)", cls: "active-sky", notice: "🪶 <strong>Muriel Vinshaw:</strong> Wereraven hybrid/raven shape &amp; non-silver immunity active ({STATE})!" }
+        ],
+        voice: "Crisp, quiet, alert scout's cadence with birdlike warmth. 'I flapped my wings half off trying to warn you away from that mill! Come on—keep your cloaks low, follow the ridge, and stay off the mud-flats after dark.'",
+        look: "Lithe, sharp-eyed Barovian woman in a patched raven-dark hooded cloak with streaks of silver in her cropped hair; in raven form, unmistakably marked by a splash of <strong>deep midnight-blue feathers</strong> along her wingtips.",
+        philosophy: "<strong>Vigilance Without Glory.</strong> Unlike the cautious innkeepers behind Vallaki's walls, Muriel lives out on the wet roads and drowned marshes—risking her own neck to warn strangers before Barovia swallows them whole.",
+        problem: "Monitoring three simultaneous disasters for the Keepers of the Feather: <strong>Morgantha's daytime hunting patrols</strong> after the Session 3 heist, Vallaki's looming Feast of St. Andral, and <strong>Baba Lysaga's scarecrows</strong> closing in around Berez!",
+        involves: "Urwin & Danika Martikov (Blue Water Inn), Davian Martikov (Wizard of Wines), Old Bonegrinder Hags (warned party in S3!), Baba Lysaga & Ruins of Berez (Area U1–U3).",
+        approach: "First shadows the party silently in blue-tipped raven form, dropping pebbles, cawing sharp warnings, or leading them along safe game trails—only revealing her human voice once they prove trustworthy or mention Urwin/Davian/Kolyan!",
+        morals: "Fiercely protective of innocents and rescued children (like Hannah & Johnny); refuses to abandon stranded travelers, yet avoids suicidal frontal fights.",
+        secrets: "Muriel is one of the <strong>Keepers of the Feather's</strong> boldest independent <strong>Wereraven</strong> field agents—immune to nonmagical, non-silvered weapons. Later in Act III, she is the sole spy brave enough to perch inside the flooded ruins of <strong>Berez</strong> keeping watch on Baba Lysaga's Creeping Hut and trapped raven cages!",
+        traits: [
+            { name: "Shapechanger & Non-Silvered Immunity (Wereraven p. 242)", text: "Polymorphs between Human, Tiny Raven (Fly 50 ft), and Hybrid. Immune to Bludgeoning, Piercing, and Slashing damage from nonmagical attacks NOT made with silvered weapons!" },
+            { name: "Mimicry & Trail Scout", text: "Can mimic simple voices or animal sounds cleanly and guides the party past road ambushes with Advantage on Survival/Stealth checks." }
+        ],
+        actions: [
+            "⚔️ Multiattack (Human/Hybrid): 2x Silvered Shortsword or Hand Crossbow (+4 hit, 1d6+2) or Beak (+4 hit, 1d4+2).",
+            "🪶 Aerial Warning: Swoops down to grant Help Action Advantage or flush hidden traps/scarecrows."
+        ],
+        attacks: [
+            {
+                name: "🗡️ Silvered Shortsword (x2 Multiattack)",
+                desc: "Melee Weapon Attack: +4 to hit, 5 ft. Hit: 1d6+2 silvered piercing.",
+                hitBtn: { label: "🗡️ Silver Sword (+4)", func: "rollAttack('Muriel Silvered Shortsword', 4, '1d6+2', '0', 'silvered piercing')" },
+                dmgBtn: { label: "💥 Sword (1d6+2)", func: "rollDamage('Muriel Silvered Shortsword', '1d6+2', '0', 8, 'silvered piercing')" }
+            },
+            {
+                name: "🏹 Hand Crossbow (+4) / Raven Beak",
+                desc: "Ranged Weapon Attack (30/120 ft) or Raven Form Beak: +4 to hit, 1d6+2 piercing.",
+                hitBtn: { label: "🏹 Crossbow (+4)", func: "rollAttack('Muriel Hand Crossbow', 4, '1d6+2', '0', 'piercing')" },
+                dmgBtn: { label: "💥 Bolt (1d6+2)", func: "rollDamage('Muriel Hand Crossbow', '1d6+2', '0', 8, 'piercing')" }
+            }
+        ],
+        rp: "Quick-glancing, wry, fiercely compassionate; tilts her head when listening and always checks the roofline before speaking.",
+        offerings: "Warned party outside Old Bonegrinder (S3); guides travelers safely to Vallaki/Blue Water Inn, tracks Morgantha's daytime patrols, and later scouts Baba Lysaga's scarecrows & Creeping Hut in Berez!",
+        loot: "Silvered Shortsword, Hand Crossbow + 10x Silvered Bolts, Potion of Healing, Antitoxin, Keepers Svalich/Berez Scout Map, Blue-Tipped Feather Token, 15 GP 5 SP.",
+        lootLinks: [{ key: "silvered_shortsword", note: "Scout Sidearm" }, { key: "barovian_antitoxin", note: "Marsh Survival Brew" }, { key: "healing_potion", note: "Roadside Reserve" }],
+        loreDrawers: [
+            { title: "🪶 Role in Book & Reloaded: The Blue-Winged Guardian", body: "<p>In both official <em>Curse of Strahd</em> (Ch. 10, Berez) and DragnaCarta's <em>Reloaded</em>, <strong>Muriel Vinshaw</strong> is the Keepers of the Feather's bravest forward scout. She perches on the stones near Old Bonegrinder trying to warn travelers away from the Night Hags, guides survivors safely toward Urwin &amp; Danika at the Blue Water Inn, and risks her life spying on <strong>Baba Lysaga's</strong> walking hut in the flooded ruins of Berez!</p>" }
+        ]
+    },
+
     martikov: {
         encounterMeta: "Act I Lead (Named in Kolyan's Diary!) ➔ Act II S4 (Blue Water Inn N2, Vallaki)",
         biomeKey: "blue_water_inn",
@@ -11504,6 +11572,430 @@ const NPC_DATA = {
         ]
     },
 
+    henrik: {
+        encounterMeta: "Act II • Sessions 4–5 (Coffin Maker's Shop, Vallaki Area N6 — holds St. Andral's Bones & 6 Vampire Spawn!)",
+        biomeKey: "coffin_shop",
+        loreKey: "lore_coffin_shop",
+        name: "⚰️ Henrik van der Voort (Coffin Maker)",
+        region: "⚔️ Old Bonegrinder & Town of Vallaki (Act II)",
+        role: "Blackmailed Coffin Maker • St. Andral's Feast Hub (Book Area N6)",
+        alignment: "Lawful Evil (Cowardly Self-Preservation)",
+        status: "🟡 Unmet (Coffin Shop N6)",
+        hpKey: "henrik", ac: 10, maxHp: 4, speed: "30 ft", init: "+0",
+        statsStrip: "STR 10 (+0) | DEX 10 (+0) | CON 10 (+0) | INT 11 (+0) | WIS 10 (+0) | CHA 9 (-1)",
+        senses: "Passive Perception 10 • Carpenter's Tools +3",
+        saves: "None (+0 all)",
+        voice: "Shaking, hollow, sleep-deprived whisper behind bolted shutters. 'Keep your voices down! They're upstairs in the crates! I didn't want to steal the bones—she said she'd peel me alive if I didn't!'",
+        look: "Gaunt, sawdust-dusted middle-aged woodworker with bloodshot eyes and trembling knuckles, reeking of wood varnish and cold sweat.",
+        philosophy: "<strong>Desperate Survival Through Silence.</strong> Neither hero nor true villain—just a lonely craftsman whose terror of Strahd's Brides drove him into complicity.",
+        problem: "Paid teenage gravedigger <strong>Milivoj</strong> to steal the <strong>Sacred Bones of Saint Andral</strong>, hid them in his upstairs bedroom wardrobe (<code>N6d</code>), and is now a hostage in his own home while <strong>Bride Anastrasya &amp; 5 Vampire Spawn</strong> sleep inside six dirt-filled crates in his storage room (<code>N6f</code>)!",
+        involves: "Sacred Bones of Saint Andral (N6d!), Milivoj (the thief), Father Lucian Petrovich, Bride Anastrasya Karelova &amp; 5 Vampire Spawn (N6f crate ambush!).",
+        approach: "Refuses entry through locked shutters until persuaded or intimidated (<code>DC 10</code>); cracks immediately once confronted, begging the party to take the Bones quietly and spare his life!",
+        morals: "Utterly spineless yet genuinely horrified by the slaughter coming to St. Andral's Church; surrenders immediately to any show of steel.",
+        secrets: "A charismatic noble ('Vasili von Holtz') and Bride Anastrasya personally orchestrated the theft so St. Andral's Church loses its <em>Hallow</em> ward before the Feast!",
+        actions: ["⚰️ Breaks Down & Confesses: Points shakily to the upstairs bedroom wardrobe (Bones!) and the storage room next door (6 Vampire Spawn crates!)."],
+        attacks: [
+            {
+                name: "🔨 Coffin-Nail Mallet",
+                desc: "Desperate Commoner swing (+2 hit, 1d4 bludgeoning — prefers groveling!).",
+                hitBtn: { label: "🔨 Mallet (+2)", func: "rollAttack('Henrik Mallet', 2, '1d4', '0', 'bludgeoning')" }
+            }
+        ],
+        rp: "Glances nervously at the floorboards overhead every time a boot creaks; wipes sawdust endlessly off his apron.",
+        offerings: "Reveals the exact hiding spot of the Sacred Bones of Saint Andral (N6d), warns of the 6 Vampire Spawn crates (N6f), and names 'Vasili von Holtz' / Anastrasya as the mastermind!",
+        loot: "Sacred Bones of Saint Andral (Upstairs Wardrobe N6d!), Wooden Stakes & Nails, Crowbar, Coffin Shop Keys, Anastrasya Bribe Note, 18 GP 5 SP.",
+        lootLinks: [{ key: "st_andral_bones", note: "Hidden in Bedroom Wardrobe N6d!" }, { key: "vampire_hunter_pitons_stakes", note: "Workshop Stakes" }],
+        loreDrawers: [
+            { title: "⚰️ Reloaded & Book Notes: The St. Andral Relay Trap", body: "<p>Once the party enters upstairs storage room <code>N6f</code> (or loudly grabs the Bones from <code>N6d</code>), the six grave-dirt crates explode outward with <strong>Anastrasya &amp; Vampire Spawn</strong>—kicking off the explosive rooftop-and-street chase to slam the Bones back under St. Andral's altar before dusk!</p>" }
+        ]
+    },
+
+    milivoj: {
+        encounterMeta: "Act II • Sessions 4–5 (St. Andral's Churchyard N1 & Orphanage — Thief of the Bones & Marionette Decoy!)",
+        biomeKey: "st_andral",
+        loreKey: "lore_st_andral",
+        name: "⛏️ Milivoj (Church Gravedigger)",
+        region: "⚔️ Old Bonegrinder & Town of Vallaki (Act II)",
+        role: "Teenage Gravedigger & Orphan Protector • (Book Area N1 & Reloaded)",
+        alignment: "Neutral Good (Desperate)",
+        status: "🟡 Unmet (St. Andral's N1)",
+        hpKey: "milivoj", ac: 10, maxHp: 4, speed: "30 ft", init: "+0",
+        statsStrip: "STR 15 (+2) | DEX 11 (+0) | CON 12 (+1) | INT 10 (+0) | WIS 11 (+0) | CHA 10 (+0)",
+        senses: "Passive Perception 10 • Athletics +4",
+        saves: "None (+0/+2)",
+        voice: "Defensive, gravel-throated teenage pride hiding shaking guilt. 'Leave me alone, strangers! I dig graves, I feed my little brothers, and I don't owe anyone in Vallaki an explanation!'",
+        look: "Broad-shouldered, mud-spattered 18-year-old youth leaning tightly on an iron spade, dark feverish circles beneath his eyes.",
+        philosophy: "<strong>Feed the Living Before Guarding the Dead.</strong> Loves Father Lucian like a father, yet broke when Vallaki's food prices left his younger orphan siblings starving.",
+        problem: "Stole the <strong>Sacred Bones of Saint Andral</strong> after Yeska accidentally told him where they lay, sold them to <strong>Henrik van der Voort</strong> for a pouch of coin, and now trembles in guilt (in <em>Reloaded</em>, slipping into a cursed feverish stupor after a fiendish locket/nightmare haunts the orphanage!).",
+        involves: "Yeska (accidental witness), Father Lucian Petrovich, Henrik van der Voort (Coffin Maker N6!), <strong>Tarokka Card #4 'The Marionette' Decoy</strong>!",
+        approach: "Hostile and sullen if accused like a criminal (<code>DC 14 Intimidation</code> or <code>DC 10 Persuasion</code> with compassion); breaks into sobs and confesses Henrik's name immediately if assured his younger siblings won't be thrown into Baron Vargas's stocks!",
+        morals: "Good heart crushed by Barovian poverty; would gladly lay down his life for Vallaki's orphans.",
+        secrets: "Acts as a brilliant <strong>Act II red herring for Madam Eva's 'The Marionette' card</strong>—making players wonder if Milivoj was the 'puppet with kind fingers,' hiding Caelum Jude's true Session 20 secret!",
+        actions: ["⛏️ Confesses to Henrik's Shop (N6): Reveals where he delivered the leather sack of Saint Andral's Bones!"],
+        attacks: [
+            {
+                name: "⛏️ Iron Gravedigger's Shovel",
+                desc: "Melee Weapon Attack: +4 to hit, 5 ft. Hit: 1d4+2 bludgeoning.",
+                hitBtn: { label: "⛏️ Shovel (+4)", func: "rollAttack('Milivoj Shovel', 4, '1d4+2', '0', 'bludgeoning')" }
+            }
+        ],
+        rp: "Grips his spade handle white-knuckled; flinches whenever Father Lucian's name is spoken.",
+        offerings: "Primary investigative key pointing straight from St. Andral's Church (N1) to Henrik van der Voort's Coffin Shop (N6)!",
+        loot: "Iron Gravedigger's Shovel, 2x Dark Rye Bread (orphan rations), Grave-Salt Ward Pouch, 4 GP 5 SP (leftover Henrik blood-money).",
+        lootLinks: [{ key: "loaf_dark_rye_bread", note: "Orphan Food" }, { key: "grave_salt_ward_pouch", note: "Churchyard Salt" }],
+        loreDrawers: [
+            { title: "🧵 DM Tip: Playing Milivoj as a 'Marionette' Red Herring", body: "<p>When Milivoj confesses he was manipulated into unlocking St. Andral's sanctuary, echo a subtle line from Madam Eva's Card #4 (<em>'not every instrument knows the hand that pulls its thread'</em>)—letting players feel clever catching a clue while keeping <strong>Cael's</strong> deeper Session 20 twist completely disguised!</p>" }
+        ]
+    },
+
+    yeska: {
+        encounterMeta: "Act II • Sessions 4–5 (St. Andral's Church Nave, Vallaki Area N1)",
+        biomeKey: "st_andral",
+        loreKey: "lore_st_andral",
+        name: "🕯️ Yeska (St. Andral's Altar Boy)",
+        region: "⚔️ Old Bonegrinder & Town of Vallaki (Act II)",
+        role: "Terrified 9-Year-Old Altar Boy & Key Witness • (Book Area N1)",
+        alignment: "Lawful Good",
+        status: "🟡 Unmet (St. Andral's N1)",
+        hpKey: "yeska", ac: 10, maxHp: 2, speed: "25 ft", init: "+0",
+        statsStrip: "STR 6 (-2) | DEX 11 (+0) | CON 9 (-1) | INT 9 (-1) | WIS 10 (+0) | CHA 11 (+0)",
+        senses: "Passive Perception 10",
+        saves: "None",
+        voice: "Small, tearful, breathless whisper clutching a candle-snuffer. 'Please don't tell Father Lucian I told! Milivoj swore he only wanted to make sure the church was safe—I didn't know he'd take them!'",
+        look: "Scrawny 9-year-old boy in an oversized patched white acolyte smock with wax dripped down his sleeves.",
+        philosophy: "<strong>Childlike Faith Against the Dark.</strong> Believed the Morninglord's bones beneath the altar were the one thing keeping vampires out of his dreams.",
+        problem: "Father Lucian confided the bones' secret location to calm Yeska's nightmares—and Yeska slipped up and told older boy <strong>Milivoj</strong>!",
+        involves: "Father Lucian Petrovich, Milivoj, Sacred Bones of Saint Andral (N1 -> N6).",
+        approach: "Shies away from stern armor or yelling, yet immediately trusts gentle heroes (especially Piper's showmanship, Cael's warmth, or anyone carrying candy/kindness—<code>DC 10 Persuasion</code>!).",
+        morals: "Pure innocent child; devastated at hurting Father Lucian.",
+        secrets: "Knows BOTH that Milivoj asked oddly detailed questions about the crypt stones AND noticed Milivoj suddenly buying extra bread and firewood the next morning!",
+        actions: ["🕯️ Points Straight to Milivoj: Unlocks the St. Andral's Bones investigation cleanly without dead ends."],
+        attacks: [],
+        rp: "Fidgets nervously with his sleeve hems and looks down at his scuffed boots whenever grown-ups raise their voices.",
+        offerings: "First link in the St. Andral's Bones mystery; immediately points the party to Milivoj if treated kindly.",
+        loot: "Box of Beeswax Candles, Carved Blinsky Wooden Toy (broken wooden angel), Brass Altar Bell, 4 SP.",
+        lootLinks: [{ key: "box_beeswax_candles", note: "Altar Candles" }, { key: "carved_blinsky_toy", note: "Broken Wooden Angel" }],
+        loreDrawers: [
+            { title: "🕯️ Table Flow: Fast-Tracking St. Andral's Clue Chain", body: "<p>Father Lucian (N1) ➔ Yeska (N1 vestry) ➔ Milivoj (N1 churchyard/orphanage) ➔ Henrik van der Voort (N6 Coffin Shop) ➔ Rooftop Relay Chase back to St. Andral's Altar!</p>" }
+        ]
+    },
+
+    ernst_larnak: {
+        encounterMeta: "Act II • Sessions 4–6 (Tails Party Through Vallaki Streets ➔ Wachterhaus Area N4k)",
+        biomeKey: "wachterhaus",
+        loreKey: "lore_wachterhaus",
+        name: "🕵️ Ernst Larnak (Wachter's Spy)",
+        region: "⚔️ Old Bonegrinder & Town of Vallaki (Act II)",
+        role: "Mercenary Spy & Emissary for Lady Fiona Wachter • (Book Area N4)",
+        alignment: "Lawful Evil (Mercenary)",
+        status: "🟡 Unmet (Vallaki Streets / N4)",
+        hpKey: "ernst_larnak", ac: 12, maxHp: 27, speed: "30 ft", init: "+2",
+        statsStrip: "STR 10 (+0) | DEX 15 (+2) | CON 10 (+0) | INT 12 (+1) | WIS 14 (+2) | CHA 16 (+3)",
+        senses: "Passive Perception 16 • Deception +5, Insight +4, Investigation +5, Perception +6, Persuasion +5, Sleight of Hand +4, Stealth +4",
+        saves: "None (+0/+2)",
+        voice: "Dry, unhurried, half-smirking fixer leaning against a rain-slicked alley wall. 'Relax, friends—if I wanted you dead, I'd have let Izek find you first. Lady Wachter invites you to tea... and my silence is always for sale.'",
+        look: "Wiry, clean-shaven Vallakian in a dark oiled-leather trenchcoat, wide-brimmed rain hat, and ink-stained gloves, nursing a 250 GP golden goblet inside Wachterhaus.",
+        philosophy: "<strong>Everything in Vallaki Has a Price Tag.</strong> Doesn't care a copper for Strahd, Vargas, or Fiona's devil-book club—only cares about coin and surviving the coming riot.",
+        problem: "Paid by Lady Fiona Wachter to shadow newcomers from the moment they enter Vallaki's gates and deliver her dinner invitation—while keeping one eye on Izek Strazni's guards.",
+        involves: "Lady Fiona Wachter (employer), Wachterhaus Den (N4k), Baron Vargas's guards, Vallaki Black-Market Rumors.",
+        approach: "Shadows the party from alleys (<code>Perception DC 14</code> to spot him!), tips his hat smoothly if caught, delivers Fiona's wax-sealed invite, and quietly hints he'll sell Wachterhaus secrets for <strong>50 GP</strong>!",
+        morals: "Zero loyalty to anyone who stops paying; strictly avoids fair fights and vanishes via smoke bombs if cornered.",
+        secrets: "Knows about Fiona's cellar 'book club' cult, her dead husband Nikolai preserved upstairs, AND the hidden iron chest in Master Bedroom <code>N4o</code>—and will gladly leak it to Yvaine or Jacomir for 50 GP!",
+        traits: [
+            { name: "Cunning Action", text: "Bonus Action each turn to Dash, Disengage, or Hide in Vallaki's fog." },
+            { name: "Sneak Attack (2d6 — 1/Turn)", text: "Deals an extra <strong>2d6 damage</strong> when attacking with Advantage or an adjacent ally." }
+        ],
+        actions: [
+            "⚔️ Multiattack: 2x Shortsword (+4 hit, 1d6+2) or Hand Crossbow (+4 hit, 1d6+2 + optional Venom)."
+        ],
+        attacks: [
+            {
+                name: "🗡️ Concealed Shortsword (x2 Multiattack)",
+                desc: "Melee Weapon Attack: +4 to hit, 5 ft. Hit: 1d6+2 piercing (+2d6 Sneak Attack).",
+                hitBtn: { label: "🗡️ Shortsword (+4)", func: "rollAttack('Ernst Larnak Shortsword', 4, '1d6+2', '0', 'piercing')" },
+                dmgBtn: { label: "🎯 +Sneak (2d6)", func: "rollSimpleDamage('Ernst Sneak Attack', '2d6', 'piercing bonus')" }
+            },
+            {
+                name: "🏹 Hand Crossbow (+4)",
+                desc: "Ranged Weapon Attack (30/120 ft): +4 to hit, 1d6+2 piercing.",
+                hitBtn: { label: "🏹 Crossbow (+4)", func: "rollAttack('Ernst Hand Crossbow', 4, '1d6+2', '0', 'piercing')" }
+            }
+        ],
+        rp: "Flips a silver coin lazily across his knuckles; always stands near a side door or alley exit.",
+        offerings: "Delivers Lady Fiona Wachter's dinner invitation, sells Wachterhaus / Vallaki political intel for 50 GP, and acts as an underworld broker.",
+        loot: "Masterwork Lockpicks, Hand Crossbow + 5x Poisoned Bolts, Ash-Cloud Smoke Bomb, Fiona's Dinner Invitation, Wachterhaus Golden Goblet (250 GP — N4k), 35 GP.",
+        lootLinks: [{ key: "yvaine_lockpicks", note: "Spy Lockpicks" }, { key: "ash_smoke_bomb", note: "Escape Smoke Bomb" }],
+        loreDrawers: [
+            { title: "🕵️ Reloaded & RAW Role: Your Vallaki Info-Broker", body: "<p>Ernst is the smoothest way to pull the party into <strong>Wachterhaus</strong> (and toward Tarokka Relic #1, <em>The Tome of Strahd</em>) without railroading—if the party hates Lady Wachter, Ernst happily takes a bribe to sketch the upstairs floorplan instead!</p>" }
+        ]
+    },
+
+    vasili: {
+        encounterMeta: "Act II • Sessions 4–6 (Vallaki Square / Blue Water Inn) & Act III (Krezk Backstory — Secret Alias of Count Strahd!)",
+        biomeKey: "vallaki",
+        loreKey: "town_vallaki",
+        name: "🎩 Lord Vasili von Holtz (Strahd's Alias)",
+        region: "⚔️ Old Bonegrinder & Town of Vallaki (Act II)",
+        role: "Charming Antiquarian Nobleman • Count Strahd in Disguise (Book & Reloaded)",
+        alignment: "Lawful Evil (Masked as Lawful Good)",
+        status: "🟡 Unmet (Vallaki Disguise)",
+        linkedMonster: "strahd",
+        statsStrip: "STR 18 (+4) | DEX 18 (+4) | CON 18 (+4) | INT 20 (+5) | WIS 15 (+2) | CHA 18 (+4)",
+        senses: "Darkvision 120 ft • Passive Perception 22 • Masked via Nystul's Magic Aura (Detects as Mortal Human!)",
+        saves: "DEX (+9), WIS (+7), CHA (+9)",
+        voice: "Warm, self-deprecating, bookish gentleman with effortless Barovian charm. 'Forgive my dusty coat—bookkeeping for old Vallakian estates pays terribly, though it does let me keep fine Red Dragon Crush on hand for heroes of the road!'",
+        look: "Handsome, warm-eyed young nobleman with tousled auburn-brown hair, spectacles perched lightly on his nose, ink smudges on his cuffs, and a modest wool cloak—nothing outwardly vampiric!",
+        philosophy: "<strong>The Wolf Dining Beside the Lamb.</strong> Allows Count Strahd to walk freely inside Vallaki's walls, test the party's true character off-guard, and court <strong>Ireena Kolyana</strong> gently without triggering her terror of the Devil!",
+        problem: "Maintaining his flawless disguise while quietly steering St. Andral's Feast, gauging whether King Jacomir keeps their Session 2 private promise, and enjoying tea beside Ireena!",
+        involves: "Ireena Kolyana (courts her gently!), Old Bonegrinder Windmill Deed (signed 'Vasili von Holtz'!), Henrik van der Voort (hired him!), The Abbot in Krezk (gifted him the 3rd Winery Gem!), Lady Fiona Wachter!",
+        approach: "Rescues a villager from clumsy guards or buys the party a round of wine at the Blue Water Inn; offers helpful Vallaki legal/historical advice and warm courtesy—NEVER breaks cover unless forced or dramatically unveiling at the climax of Act II!",
+        morals: "Impeccably polite, generous, and witty while in character—making the eventual reveal that their 'favorite Vallaki friend' IS Count Strahd utterly devastating!",
+        secrets: "1) <em>Nystul's Magic Aura</em> foils <em>Detect Evil and Good</em> and <em>Divine Sense</em> completely! 2) His signature on the <strong>Old Bonegrinder Windmill Deed</strong> and letters inside Wachterhaus matches Strahd's handwriting (<code>DC 18 Investigation</code> when compared to Strahd's Black Sealed Letter Jacomir carries!). 3) In <em>Reloaded</em>, he can gift the party an 'heirloom' suit of armor (secretly Strahd's Animated Armor!) that betrays them in Ravenloft!",
+        actions: [
+            "🎩 Flawless Mortal Cover: Fakes clumsy swordplay or stays back during street tussles to avoid blowing his disguise!",
+            "💡 Linked directly to Count Strahd Apex Boss Card in Tab 2 if his cover ever shatters!"
+        ],
+        rp: "Chuckles softly, adjusts his spectacles, asks thoughtful questions about Oakenshire, Solmere, and Piper's performances, and treats Ireena with tender patience.",
+        offerings: "Vallaki legal advice & introductions, free Red Dragon Crush, arcane appraisal, warm friendship with Ireena, and optional 'generous' heirloom gear (secretly Strahd's trap!).",
+        loot: "2x Red Dragon Crush, Silvered Rapier, Eyeglass of Arcane Appraisal, Fresh Croissants, Notary Copy of Old Bonegrinder Deed, Signed Letters ('V. von Holtz'), 120 GP.",
+        lootLinks: [{ key: "dragon_crush", note: "Gentleman's Vintage" }, { key: "eyeglass_arcane_appraisal", note: "Antiquarian Lens" }, { key: "windmill_deed", note: "Handwriting Clue!" }],
+        loreDrawers: [
+            { title: "🎩 Reloaded Masterstroke: The Handwriting Clue Jacomir Already Holds!", body: "<p>Because <strong>King Jacomir</strong> already carries <strong>Strahd's Black Sealed Letter</strong> from Session 2's cemetery burial, if the party ever compares Vasili's handwriting on a Vallaki letter or the <em>Deed to Old Bonegrinder</em> side-by-side (<code>DC 18 Investigation</code>), the loops of the calligraphy are identical—an unforgettable table jaw-drop!</p>" }
+        ]
+    },
+
+    lydia_vallakovich: {
+        encounterMeta: "Act II • Sessions 4–6 (Burgomaster's Mansion Parlor, Vallaki Area N3)",
+        biomeKey: "vallaki",
+        loreKey: "town_vallaki",
+        name: "💐 Baroness Lydia Vallakovich",
+        region: "⚔️ Old Bonegrinder & Town of Vallaki (Act II)",
+        role: "Baron Vargas's Wife & Father Lucian's Sister • (Book Area N3)",
+        alignment: "Lawful Good",
+        status: "🟡 Unmet (Mansion N3)",
+        hpKey: "lydia_vallakovich", ac: 12, maxHp: 9, speed: "30 ft", init: "+1",
+        statsStrip: "STR 9 (-1) | DEX 12 (+1) | CON 10 (+0) | INT 11 (+0) | WIS 12 (+1) | CHA 14 (+2)",
+        senses: "Passive Perception 11 • Insight +3, Persuasion +4",
+        saves: "None (+0/+1)",
+        voice: "Bright, brittle, fluttering teacup hostess hiding desperate tears. 'More chamomile, dear guests? Isn't the rain simply invigorating? All will be well—oh, please don't mind the thunder from the attic, Victor is just... reading!'",
+        look: "Frail, impeccably powdered noblewoman in faded canary-yellow silk with nervous darting eyes and needle-pricked fingertips from sewing endless festival banners.",
+        philosophy: "<strong>Desperate Grace Under Tyranny.</strong> Clings to forced tea-party cheerfulness because admitting how broken her husband and son have become would shatter her completely.",
+        problem: "Trapped between a manic tyrant husband (<strong>Baron Vargas</strong>), a secretive dark-magic son locked in the attic (<strong>Victor</strong>), and terrifying dread for her beloved brother <strong>Father Lucian Petrovich</strong> at St. Andral's Church!",
+        involves: "Father Lucian Petrovich (her younger brother!), Baron Vargas Vallakovich, Victor Vallakovich (attic N3t), <strong>Heirloom Bridal Gown of Vallaki (N3p — Abbot Quest!)</strong>.",
+        approach: "Hosts polite parlors while Vargas boasts; if spoken to privately—especially after the party saves her brother Father Lucian's church—her brave mask drops and she quietly helps them access her parlor or <strong>gifts her Heirloom Bridal Gown (N3p)</strong>!",
+        morals: "Genuinely devout Morninglord believer; despises the town stocks secretly and loves her brother Father Lucian above all.",
+        secrets: "Knows Victor has been scaring away servants from the 3rd-floor attic and secretly holds the parlor key to the <strong>Heirloom Bridal Gown</strong> the Abbot in Krezk desperately demands!",
+        actions: ["💐 Quiet Parlor Ally: Can discreetly grant the Heirloom Bridal Gown (N3p) or mansion access if Father Lucian is saved!"],
+        attacks: [],
+        rp: "Pours tea with trembling wrists, straightens lace napkins whenever Vargas shouts, and glows warmly at any mention of her brother Lucian.",
+        offerings: "Peaceful path to the Heirloom Bridal Gown of Vallaki (N3p for Krezk's Abbot!), mansion rumor intel, and gratitude/sanctuary if Father Lucian survives.",
+        loot: "Heirloom Bridal Gown of Vallaki (N3p!), Sewing & Mending Kit, Silver Locket (Father Lucian portrait), 2x Fresh Croissants, Mansion Parlor Keyring, 25 GP.",
+        lootLinks: [{ key: "vasilka_gown", note: "Abbot's Bridal Gown Quest (N3p)!" }, { key: "tarnished_silver_locket", note: "Lucian Portrait" }],
+        loreDrawers: [
+            { title: "💐 Family Bond: The Bridge Between Church & Mansion", body: "<p>Players often forget <strong>Baroness Lydia is Father Lucian's sister</strong>! Mentioning St. Andral's Church—or rescuing Father Lucian during the Feast—gives the party an organic, non-combat key into the Burgomaster's Mansion and a heartfelt peaceful way to obtain the Bridal Gown for Krezk!</p>" }
+        ]
+    },
+
+    stella_wachter: {
+        encounterMeta: "Act II • Sessions 5–6 (Wachterhaus Locked Upstairs Bedroom, Vallaki Area N4n)",
+        biomeKey: "wachterhaus",
+        loreKey: "lore_wachterhaus",
+        name: "🐱 Stella Wachter (The Broken Daughter)",
+        region: "⚔️ Old Bonegrinder & Town of Vallaki (Act II)",
+        role: "Lady Fiona Wachter's Cat-Mad Daughter • (Book Area N4n)",
+        alignment: "Lawful Good (Afflicted by Madness)",
+        status: "🟡 Unmet (Wachterhaus N4n)",
+        hpKey: "stella_wachter", ac: 10, maxHp: 4, speed: "30 ft", init: "+0",
+        statsStrip: "STR 8 (-1) | DEX 11 (+0) | CON 10 (+0) | INT 10 (+0) | WIS 9 (-1) | CHA 12 (+1)",
+        senses: "Passive Perception 9",
+        saves: "None",
+        voice: "Soft, eerie meowing and giggling curled atop velvet pillows—until cured: 'Wait... why am I wearing ribbons? Victor—he dragged me into the attic circle, the purple sparks burned my head, I couldn't stop screaming!'",
+        look: "Pale teenage noblewoman curled on a four-poster bed swatting gently at silk tassels, dressed in torn lace with dried tear tracks beneath wide hazel eyes.",
+        philosophy: "<strong>Innocent Casualty of Vallaki's Blood Feud.</strong> Never wanted politics or devil cults—simply fell for charming young Victor until his cruelty and failed attic magic broke her mind.",
+        problem: "Locked inside bedroom <code>N4n</code> under indefinite madness believing she is a housecat—fueling Lady Fiona Wachter's consuming hatred for Baron Vargas and Victor!",
+        involves: "Lady Fiona Wachter (desperate mother!), Victor Vallakovich (drove her mad in N3t!), <strong>Greater / Lesser Restoration Cure Quest</strong>!",
+        approach: "Hisses playfully at loud armor but purrs around <strong>Cael in Black Cat form</strong>! Curing her via <em>Greater Restoration</em> (RAW) or <em>Lesser Restoration</em> (<em>Reloaded</em> compassionate ruling!) restores her tearful lucidity immediately!",
+        morals: "Gentle, honest, horrified by her mother's cellar cult AND terrified of Victor's attic experiments.",
+        secrets: "Once cured, Stella reveals BOTH <strong>Victor's dangerous broken teleportation circle &amp; Glyph traps in Attic N3t</strong> AND quietly warns the party about her mother Fiona's iron chest in Master Bedroom <code>N4o</code> (where <em>The Tome of Strahd</em> hides)!",
+        actions: ["🐱 Cael Black-Cat Synergy: Instantly calms down and curls beside Cael if he speaks/purrs in cat form!"],
+        attacks: [],
+        rp: "Tilts her chin curiously at dangling jewelry or feathers; once cured, clings gratefully to whoever healed her and begs them to stop both Victor and her mother's cult.",
+        offerings: "Curing Stella earns Lady Fiona Wachter's huge gratitude/gold reward AND unlocks eyewitness intel on Victor's attic traps (N3t) and Wachterhaus's secrets (N4o)!",
+        loot: "Stella's Ribbon-Tied Diary (Victor Attic Clue!), Velvet Ribbon & Bell Collar, Cracked Cameo Locket of Victor.",
+        lootLinks: [{ key: "old_family_diary", note: "Stella's Diary (Victor N3t Clue)" }, { key: "tarnished_silver_locket", note: "Victor's Cameo" }],
+        loreDrawers: [
+            { title: "🐾 Table Gold: Cael's Black Cat Form + Stella Wachter!", body: "<p>Because <strong>Cael</strong> literally Wild Shapes into a Black Cat, letting Stella immediately trust Cael—and letting a compassionate <em>Lesser Restoration</em> (<em>Reloaded</em>) or <em>Greater Restoration</em> heal her—creates an unforgettable heartwarming Vallaki roleplay scene!</p>" }
+        ]
+    },
+
+    wachter_brothers: {
+        encounterMeta: "Act II • Sessions 4–6 (Blue Water Inn Common Room N2 & Wachterhaus N4)",
+        biomeKey: "blue_water_inn",
+        loreKey: "lore_wachterhaus",
+        name: "🍷 Nikolai & Karl Wachter (Noble Twins)",
+        region: "⚔️ Old Bonegrinder & Town of Vallaki (Act II)",
+        role: "Carousing Noble Sons of Lady Fiona Wachter • (Book Areas N2 & N4)",
+        alignment: "Neutral",
+        status: "🟡 Unmet (Blue Water Inn N2)",
+        hpKey: "wachter_brothers", ac: 15, maxHp: 9, speed: "30 ft", init: "+1",
+        statsStrip: "STR 11 (+0) | DEX 12 (+1) | CON 11 (+0) | INT 12 (+1) | WIS 14 (+2) | CHA 16 (+3)",
+        senses: "Passive Perception 12 • Deception +5, Insight +4, Persuasion +5",
+        saves: "None (+0/+1)",
+        voice: "Slurred, posh tavern swagger clinking wine goblets. 'To the Festival of the Blazing Sun, cheers! All will be well—hic—provided nobody looks at Father's bedroom or asks why Izek collects dolls!'",
+        look: "Identical twenty-something aristocrats in rumpled burgundy velvet waistcoats, half-unbuttoned ruffled shirts, and gleaming ceremonial rapiers, permanently planted at a corner table of the Blue Water Inn.",
+        philosophy: "<strong>Drink Until Vallaki Burns Down.</strong> Too jaded to respect Baron Vargas and too uneasy about their mother Fiona's eerie basement cult—so they drown both in Purple Grapemash.",
+        problem: "Blowing through Wachter coin at the Blue Water Inn while nervously avoiding Wachterhaus's dark parlor and their sister Stella's locked door.",
+        involves: "Lady Fiona Wachter (mother), Stella Wachter (sister), Urwin & Danika Martikov (barkeeps), Vallaki Gossip Mill!",
+        approach: "Buy them one round of wine or match Piper's wit, and they spill EVERYTHING: Baron Vargas's madness, Izek's demon arm, their mother's dislike of the Baron, and even drunk hints about Wachterhaus's 'book club'!",
+        morals: "Spoiled and cowardly in real swordfights, yet genuinely fond of Stella and harmless to friendly drinking buddies.",
+        secrets: "Neither brother knows Fiona keeps their dead father's corpse preserved in bed via <em>Gentle Repose</em>—they honestly think he's 'resting upstairs recovering from gout'!",
+        actions: [
+            "🍷 Loose-Lipped Barroom Gossip: Spill Vallaki faction lore, introduce the party to Wachterhaus, or wager gold at dice!"
+        ],
+        attacks: [
+            {
+                name: "⚔️ Ornamental Dueling Rapier (x1 + Parry +2 AC)",
+                desc: "Melee Weapon Attack: +3 to hit, 5 ft. Hit: 1d8+1 piercing (Reaction Parry +2 AC).",
+                hitBtn: { label: "⚔️ Rapier (+3)", func: "rollAttack('Wachter Brother Rapier', 3, '1d8+1', '0', 'piercing')" }
+            }
+        ],
+        rp: "Finish each other's sarcastic jokes, toast sarcastically with 'All will be well!', and sober up instantly if Izek walks through the inn door.",
+        offerings: "Best tavern gossip hub in Vallaki (Baron vs. Fiona feud, Stella's tragedy, Izek rumors), free Wachterhaus introduction, and high-stakes dice games!",
+        loot: "2x Red Dragon Crush, Loaded Ivory Gambler's Bones, Silvered Rapier (dueling blade), Wachter Signet Cufflinks, 40 GP.",
+        lootLinks: [{ key: "dragon_crush", note: "Noble Table Vintage" }, { key: "vistani_gamblers_bones", note: "Tavern Dice" }, { key: "silvered_rapier", note: "Dueling Blade" }],
+        loreDrawers: [
+            { title: "🍷 DM Roleplay Tip: Instant Vallaki Exposition Over Drinks", body: "<p>Drop Nikolai &amp; Karl right into the party's first night at the <strong>Blue Water Inn (Session 4)</strong>! They give Piper a fun drinking/gambling audience while naturally introducing the Vallakovich vs. Wachter cold war before the party even picks a side.</p>" }
+        ]
+    },
+
+    szoldar_yevgeni: {
+        encounterMeta: "Act II • Sessions 4–7 (Blue Water Inn N2 — Hireable Wilderness Guides & Wolf Hunters!)",
+        biomeKey: "blue_water_inn",
+        loreKey: "lore_blue_water_inn",
+        name: "🐺 Szoldar & Yevgeni (Wolf Hunters)",
+        region: "⚔️ Old Bonegrinder & Town of Vallaki (Act II)",
+        role: "Veteran Wolf Hunters & Wilderness Guides • (Blue Water Inn N2)",
+        alignment: "Neutral",
+        status: "🟡 Unmet (Blue Water Inn N2)",
+        hpKey: "szoldar_yevgeni", ac: 13, maxHp: 16, speed: "30 ft", init: "+2",
+        statsStrip: "STR 11 (+0) | DEX 14 (+2) | CON 12 (+1) | INT 11 (+0) | WIS 13 (+1) | CHA 11 (+0)",
+        senses: "Passive Perception 15 • Keen Hearing & Sight (Adv) • Nature +4, Perception +5, Stealth +6, Survival +5",
+        saves: "None (+0/+2)",
+        voice: "Gravelly, pragmatic woodsmen cutting wolf-jerky with hunting knives. 'Five gold a day to guide you to Lake Zarovich or the Winery. Ten if we're walking past sunset—and we don't fight devils for anybody's coin.'",
+        look: "Two weathered, scarred trappers draped in grey wolf-skin cloaks nursing dark ales near the Blue Water Inn hearth, longbows leaning against their stools.",
+        philosophy: "<strong>Read the Tracks, Take the Coin, Live to Dawn.</strong> Keep Vallaki fed on wolf-steak and keep Baron Vargas's gate pikes lined with wolf heads—never meddling in noble politics.",
+        problem: "Wolves are growing bolder and weirder west of Vallaki (werewolf pack scouts from Kiril's Den!), and local drunk <strong>Bluto</strong> was seen rowing out into Lake Zarovich with a moving sack!",
+        involves: "Blue Water Inn (N2), Bluto & Arabelle (Lake Zarovich lead!), Wizard of Wines Road, Argynvostholt & Van Richten's Tower trails, Oakenshire refugee tracks!",
+        approach: "Blunt and mercenary at first—yet deeply respectful of skilled archers/marksmen like <strong>Yvaine</strong> and royal soldiers like <strong>Jacomir</strong>! Hireable for <strong>5 GP/day</strong> (guide only) or share trail intel over a bought round!",
+        morals: "Honest woodsmen who honor a paid contract; won't betray employers, though they bolt immediately if vampires or giant monsters show up.",
+        secrets: "Spotted <strong>Bluto Krogarov</strong> sneaking down to Lake Zarovich's south shore with a squirming burlap sack (Arabelle!) AND have spotted strange green-cloaked foreigners (Oakenshire survivors!) camping outside the gates!",
+        traits: [
+            { name: "Keen Hearing and Sight", text: "Advantage on Wisdom (Perception) checks that rely on hearing or sight." },
+            { name: "Barovian Trailmasters", text: "Reduce wilderness ambush chance and guide parties cleanly to Lake Zarovich, Wizard of Wines, Baratok Tower, or Argynvostholt!" }
+        ],
+        actions: [
+            "⚔️ Multiattack (Each): 2x Longbow (+4 hit, 150/600 ft, 1d8+2 piercing) or 2x Shortsword (+4 hit, 1d6+2)."
+        ],
+        attacks: [
+            {
+                name: "🏹 Hunter's Longbow (x2 Multiattack)",
+                desc: "Ranged Weapon Attack (150/600 ft): +4 to hit. Hit: 1d8+2 piercing.",
+                hitBtn: { label: "🏹 Longbow (+4)", func: "rollAttack('Szoldar/Yevgeni Longbow', 4, '1d8+2', '0', 'piercing')" },
+                dmgBtn: { label: "💥 Arrow (1d8+2)", func: "rollDamage('Hunter Longbow', '1d8+2', '0', 10, 'piercing')" }
+            },
+            {
+                name: "🗡️ Hunting Shortsword (x2 Multiattack)",
+                desc: "Melee Weapon Attack: +4 to hit, 5 ft. Hit: 1d6+2 piercing.",
+                hitBtn: { label: "🗡️ Shortsword (+4)", func: "rollAttack('Szoldar/Yevgeni Shortsword', 4, '1d6+2', '0', 'piercing')" }
+            }
+        ],
+        rp: "Szoldar speaks in blunt one-liners while Yevgeni quietly sharpens arrowheads and nods.",
+        offerings: "Hireable wilderness guides (5 GP/day), Lake Zarovich / Bluto & Arabelle sighting clue, wolf-pelt & trap trade, and Silvered Arrows!",
+        loot: "Longbow, 10x Silvered Arrows, 2x Iron Bear Traps, 3x Smoked Wolf-Jerky, 2x Raw Wolf Pelts, 2x Dire Wolf Fangs, 50 ft Hempen Rope, 30 GP.",
+        lootLinks: [{ key: "silvered_arrows", note: "Anti-Werewolf Quiver" }, { key: "iron_hunters_bear_trap", note: "Camp Perimeter Traps" }, { key: "smoked_wolf_jerky", note: "Trail Rations" }],
+        loreDrawers: [
+            { title: "🐺 Reloaded Hook: Linking Bluto, Oakenshire & the Winery", body: "<p>Szoldar &amp; Yevgeni are your easiest natural tavern hook in Session 4: they can confirm seeing <strong>Bluto</strong> hauling a squirming sack toward Lake Zarovich (<em>Arabelle!</em>), report sightings of <strong>Oakenshire refugees</strong> near the woods, and point out the fallen wine wagons west toward the <strong>Wizard of Wines</strong>!</p>" }
+        ]
+    },
+
+    luvash_arabelle: {
+        encounterMeta: "Act II • Sessions 5–6 (Vallaki Vistani Camp Area N9 & Lake Zarovich Rescue — 500 GP / Treasure Wagon Reward!)",
+        biomeKey: "vallaki",
+        loreKey: "vistani",
+        name: "🎪 Luvash & Little Arabelle",
+        region: "⚔️ Old Bonegrinder & Town of Vallaki (Act II)",
+        role: "Vistani Camp Co-Leader & Gifted 7-Year-Old Seer • (Book Area N9 & Reloaded Arc E)",
+        alignment: "Chaotic Evil (Luvash) / Lawful Neutral (Arabelle)",
+        status: "🟡 Unmet (Camp N9 / Lake Zarovich)",
+        hpKey: "luvash_arabelle", ac: 15, maxHp: 65, speed: "30 ft", init: "+3",
+        statsStrip: "STR 15 (+2) | DEX 16 (+3) | CON 14 (+2) | INT 14 (+2) | WIS 11 (+0) | CHA 14 (+2)",
+        senses: "Passive Perception 10 • Athletics +4, Deception +4 (Luvash) | Uncanny Seer Intuition (Arabelle)",
+        saves: "STR (+4), DEX (+5), WIS (+2)",
+        voice: "Luvash (booming drunken fury -> weeping gratitude): 'Find my daughter and the Treasure Wagon is yours—cross me and I'll skin you!' | Arabelle (eerily fearless 7-yr-old): 'Stop crying, Papa! These strangers didn't even get my dress wet!'",
+        look: "Towering, barrel-chested Vistani warrior dripping purple wine down his mustache while gripping a cat-o'-nine-tails—softening instantly beside sharp-eyed 7-year-old <strong>Arabelle</strong> in a bright patchwork shawl.",
+        philosophy: "<strong>Fierce Clan Blood Above All Laws.</strong> Luvash is loud, hot-tempered, and ruthless toward trespassers—yet worships his brilliant little daughter Arabelle with every shred of his soul.",
+        problem: "<strong>Arabelle vanished</strong> from camp while guard Alexei fell asleep! Luvash is drinking himself blind whipping Alexei in panic, offering up to <strong>500 GP or a prize from the Sealed Treasure Wagon (N9i)</strong> to anyone who brings his daughter home alive!",
+        involves: "Arrigal (Luvash's cooler younger brother), Bluto Krogarov (kidnapped Arabelle on Lake Zarovich!), Kasimir Velikov (Reloaded Arc E platinum signet clue!), <strong>Sealed Vistani Treasure Wagon (N9i)</strong>!",
+        approach: "Hostile and volatile on arrival until the party offers to track Arabelle; once Arabelle returns unharmed, Luvash breaks into bear-hugs, opens the Treasure Wagon (<code>N9i</code>), and declares the party blood-friends of the camp!",
+        morals: "Brutal bully when drunk, yet strictly honors his Vistani blood-oath of reward when his child is saved.",
+        secrets: "<strong>Arabelle</strong> carries Madam Eva's ancient von Zarovich bloodline—making her a genuine prodigy seer! Once rescued, she stares intently at <strong>Piper's Blank Tarokka Card</strong> or <strong>Cael</strong> and murmurs an eerie one-line omen about 'threads tied in the dark'!",
+        traits: [
+            { name: "Parry (Reaction — Luvash)", text: "Adds <strong>+2 to AC</strong> against one melee attack that would hit him." },
+            { name: "Child Prodigy Seer (Arabelle)", text: "Unnervingly calm, fearless, and naturally attuned to Tarokka omens & hidden lies!" }
+        ],
+        actions: [
+            "⚔️ Multiattack (Luvash): 3 melee attacks (2x Scimitar +5 hit, 1d6+3 slashing & 1x Dagger +5 hit, 1d4+3) or Whip!",
+            "🎁 Arabelle Rescue Reward: Unlocks Sealed Vistani Treasure Wagon (N9i) or pays up to 500 GP (Reloaded Arc E)!"
+        ],
+        attacks: [
+            {
+                name: "⚔️ Vistani Scimitar (x2) + Dagger (x1)",
+                desc: "Melee Weapon Attack: +5 to hit, 5 ft. Hit: 1d6+3 slashing (x2) + 1d4+3 piercing dagger.",
+                hitBtn: { label: "⚔️ Scimitar (+5)", func: "rollAttack('Luvash Scimitar', 5, '1d6+3', '0', 'slashing')" },
+                dmgBtn: { label: "💥 Scimitar (1d6+3)", func: "rollDamage('Luvash Scimitar', '1d6+3', '0', 9, 'slashing')" }
+            }
+        ],
+        rp: "Luvash roars like thunder and weeps like a child; Arabelle speaks with the uncanny composure of an 80-year-old queen trapped in a 7-year-old's boots.",
+        offerings: "Arabelle Rescue Quest (Reloaded Arc E): pays up to 500 GP or unlocks 1 prize from the Sealed Vistani Treasure Wagon (N9i), camp safe-rest, & Arabelle's prophetic omens!",
+        loot: "Sealed Vistani Treasure Wagon Access (N9i!), 500 GP Rescue Bounty, Tarokka Deck of Illusions, Silver-Runed Hilt Counterweight, 2x Vistani Stag-Blood Tonic, 2x Purple Grapemash.",
+        lootLinks: [{ key: "vistani_treasure_wagon", note: "Padlocked Hoard N9i (Arabelle Prize!)" }, { key: "deck_of_illusions", note: "Arabelle's Cards" }, { key: "silver_runed_pommel", note: "Vistani Trade Heirloom" }],
+        loreDrawers: [
+            { title: "🎪 Reloaded Arc E: The Missing Vistana & 500 GP Reward", body: "<p>In both RAW and DragnaCarta's <em>Reloaded</em>, rescuing <strong>Arabelle</strong> from Bluto's rowboat on Lake Zarovich is one of Vallaki's richest non-combat hero moments—earning up to <strong>500 GP or a choice treasure from Wagon N9i</strong> and winning Luvash's loud loyalty even while cool-headed Arrigal remains quietly dangerous!</p>" }
+        ]
+    },
+
+    bluto: {
+        encounterMeta: "Act II • Sessions 4–6 (Lake Zarovich Rowing Fog North of Vallaki — Urgent Arabelle Rescue!)",
+        biomeKey: "vallaki",
+        loreKey: "town_vallaki",
+        name: "🎣 Bluto Krogarov (Lake Fisherman)",
+        region: "⚔️ Old Bonegrinder & Town of Vallaki (Act II)",
+        role: "Mad Town Drunk & Arabelle's Kidnapper • (Lake Zarovich, Area L)",
+        alignment: "Neutral (Broken by Starvation & Madness)",
+        status: "🟡 Unmet (Lake Zarovich)",
+        hpKey: "bluto", ac: 10, maxHp: 4, speed: "30 ft", init: "+0",
+        statsStrip: "STR 10 (+0) | DEX 10 (+0) | CON 10 (+0) | INT 8 (-1) | WIS 9 (-1) | CHA 8 (-1)",
+        senses: "Passive Perception 9",
+        saves: "None",
+        voice: "Empty, flat, half-drunk muttering into the grey lake fog. 'No fish in seven days... old wives say Vistani bring luck... just drop the bundle over the side and the nets'll come up silver...'",
+        look: "Hollow-eyed, soaking-wet middle-aged Vallakian slumped inside a leaky wooden skiff 400 feet offshore, gripping an empty wine jug beside a squirming burlap sack.",
+        philosophy: "<strong>Desperate Superstition Over Reason.</strong> Starving, drunk, and broken by Barovian despair; truly believes tossing a 'lucky Vistana' into Lake Zarovich will end the famine.",
+        problem: "Rowing out into freezing Lake Zarovich with 7-year-old <strong>Arabelle</strong> bound inside a weighted burlap sack—moments away from dropping her overboard unless the party intercepts his boat!",
+        involves: "Arabelle (trapped inside his burlap sack!), Luvash & Arrigal (who will butcher him if handed over!), Szoldar & Yevgeni (saw him drag the sack down to the shore!).",
+        approach: "Completely catatonic and non-violent—barely reacts until someone boards his boat or shouts; offers zero fight and collapses weeping if the sack is cut open!",
+        morals: "Pathetic rather than malicious; creates a stark moral dilemma—hand him to Luvash's wrath, turn him in to Baron Vargas's stocks, or pity a broken starving madman?",
+        secrets: "Does not even realize he kidnapped the daughter of Vallaki's deadliest Vistani camp leaders—or that she carries Madam Eva's royal blood!",
+        actions: ["🎣 Ticking Clock Rescue: Drops the weighted burlap sack into Lake Zarovich if the party hesitates (Arabelle can hold breath briefly—swim/misty-step/row rescue!)."],
+        attacks: [],
+        rp: "Stares blankly at the dark water, repeating 'no fish... no fish...' even when swords are pointed at his chest.",
+        offerings: "Urgent timed rescue encounter unlocking Luvash's 500 GP / Treasure Wagon reward and Arabelle's prophetic friendship!",
+        loot: "50 ft Hempen Rope, Rotgut Mulled Wine Flask, Wooden Rowboat Oar & Fishing Net, 6 SP.",
+        lootLinks: [{ key: "sturdy_hempen_rope", note: "Boat Rope" }, { key: "mug_warm_mulled_wine", note: "Cheap Rotgut" }],
+        loreDrawers: [
+            { title: "🌊 DM Scene Tip: High-Tension Lake Zarovich Rescue", body: "<p>Place two spare leaky rowboats on the muddy shoreline so Jacomir/Yvaine/Ireena can row furiously while Piper (<em>Misty Step</em> / <em>Magic Missile</em> to snap the rope!) or Cael (<em>Entangle</em> / <em>Healing Word</em>) pulls little Arabelle cleanly out of the freezing black lake!</p>" }
+        ]
+    },
+
     ezmerelda: {
         encounterMeta: "Act II–III • Sessions 8–12 (Wagon at Baratok Tower V1, Krezk Abbey S13, or hunting beside party in Argynvostholt/Berez)",
         biomeKey: "abbey_markovia",
@@ -11778,6 +12270,46 @@ const NPC_DATA = {
         lootLinks: [{ key: "holy_symbol", note: "Order Beacon Sanctum (Q53)" }],
         loreDrawers: [
             { title: "🛡️ Origins & Why Godfrey Defies His Own Commander", body: "<p>While Vladimir Horngaard vowed never to grant Count Strahd the sweet release of destruction, Sir Godfrey watched fellow fallen brothers turn bitter and cruel inside their cold keep. Whispering prayers in Chapel Q37 for decades, Godfrey prays true heroes restore Lord Argynvost's Dragon Skull to the beacon tower—allowing Vladimir's tortured soul to rest at last in the Dawn!</p>" }
+        ]
+    },
+
+    dmitri_krezkov: {
+        encounterMeta: "Act III • Session 12 (Village of Krezk Gates & Burgomaster's Cottage, Areas S1–S3)",
+        biomeKey: "abbey_markovia",
+        loreKey: "commune_krezk",
+        name: "🏔️ Burgomaster Dmitri & Anna Krezkova",
+        region: "🐉 Argynvostholt, Krezk, Berez & Mt. Baratok (Act III)",
+        role: "Mourning Burgomaster & Wife of Walled Krezk • (Book Ch. 8, Areas S1–S3)",
+        alignment: "Lawful Good",
+        status: "🟡 Unmet (Krezk Gates S1)",
+        hpKey: "dmitri_krezkov", ac: 12, maxHp: 9, speed: "30 ft", init: "+1",
+        statsStrip: "STR 11 (+0) | DEX 12 (+1) | CON 11 (+0) | INT 12 (+1) | WIS 14 (+2) | CHA 15 (+2)",
+        senses: "Passive Perception 12 • Insight +4, Persuasion +4, Survival +4",
+        saves: "None (+0/+2)",
+        voice: "Weary, dignified mountain burr heavy with fresh grief. 'Krezk survives because our walls stay shut and our people share every crust. Bring us wine from the Martikovs—and our gate opens. Otherwise, walk back down the pass.'",
+        look: "Broad-shouldered, grey-bearded mountain elder in heavy sheepskin wool beside his tear-rimmed wife <strong>Anna</strong>, both wearing black mourning armbands for their recently buried son Ilya.",
+        philosophy: "<strong>Communal Survival Behind Thick Stone.</strong> Unlike paranoid Baron Vargas, Dmitri genuinely loves his people—ruling Krezk as a self-sufficient mountain commune with no shops, no money-hoarding, and strict gate quarantine.",
+        problem: "All four of Dmitri &amp; Anna's children died of illness—the youngest, <strong>Ilya</strong>, just days ago! Meanwhile Krezk's wine cellar ran dry when Wizard of Wines fell, and <strong>The Abbot</strong> offered to resurrect Ilya if Dmitri procures a wedding gown!",
+        involves: "Wizard of Wines Delivery Quest (opens Krezk's gates!), The Pool of the White Sun (S4 — Ireena & Sergei!), The Abbot (S13 — Ilya's resurrection dilemma in Reloaded!).",
+        approach: "Turns away armed strangers firmly at the snow-dusted palisade until they deliver a wagon of wine from Davian Martikov (or prove Ireena's urgent need); once trusted, offers warm fireside hospitality and access to the Shrine of the White Sun!",
+        morals: "Deeply honorable, protective of Krezk's families, terrified of angering the 'holy' Abbot on the hill above town.",
+        secrets: "In DragnaCarta's <em>Reloaded</em>, if the Abbot raises young <strong>Ilya</strong> without true divine grace, the boy returns hollow-eyed with an insatiable monstrous hunger—sparking the tragic <em>Something Borrowed</em> horror crisis inside Krezk!",
+        actions: [
+            "🏔️ Gatekeeper's Authority: Commands Krezk's 12 militia archers on the wall; grants free hearth shelter & Pool of the White Sun access!"
+        ],
+        attacks: [
+            {
+                name: "⚔️ Mountain Woodsman's Hatchet / Rapier",
+                desc: "Melee Weapon Attack: +3 to hit, 5 ft. Hit: 1d8+1 piercing/slashing.",
+                hitBtn: { label: "⚔️ Blade (+3)", func: "rollAttack('Dmitri Krezkov Blade', 3, '1d8+1', '0', 'slashing')" }
+            }
+        ],
+        rp: "Stoic, quiet, speaks with measured care; Anna touches her mourning ribbon whenever children are mentioned.",
+        offerings: "Opens Krezk's walled sanctuary after Winery delivery, grants access to the Shrine of the White Sun (S4 — Ireena's climax!), mountain furs & food, and Krezk Abbey introduction.",
+        loot: "Krezk Gate Pass & Burgomaster's Key, Winter Wool Cloaks, Salt-Pork Rations, Aged Goat Cheese, Potion of Healing, 40 GP Communal Reserve.",
+        lootLinks: [{ key: "healing_potion", note: "Cottage Supply" }, { key: "moth_eaten_wool_cloak", note: "Mountain Furs" }],
+        loreDrawers: [
+            { title: "🏔️ Origins & Krezk's Commune Law", body: "<p>Founded by an ancient Barovian lord who survived Strahd's conquest by shutting his gates to the valley's politics, <strong>Krezk</strong> has no tavern and no coin-shops—every villager farms, chops wood, and shares food equally under Dmitri Krezkov's quiet stewardship. Their sole external dependence is wine from the Martikovs to keep Barovian despair at bay.</p>" }
         ]
     },
 
@@ -18513,8 +19045,8 @@ const DM_PARTY_TARGETS = [
     { id: 'cael',    label: '🌟 Cael' }
 ];
 const DM_ALLY_BAG_KEYS = ['ireena', 'ismark', 'ezmerelda', 'van_richten'];
-const DM_NPC_BAG_SCHEMA_VER = 3;
-const DM_NPC_INV_STORAGE_KEY = 'cos_dm_npc_inventories_v3';
+const DM_NPC_BAG_SCHEMA_VER = 4;
+const DM_NPC_INV_STORAGE_KEY = 'cos_dm_npc_inventories_v4';
 const DM_NPC_DEFAULT_BAGS = {
     // ── ACT I PRESERVED ALLIES ─────────────────────────────────────────────
     ireena: {
@@ -18557,6 +19089,19 @@ const DM_NPC_DEFAULT_BAGS = {
     },
 
     // ── ACT II: VALLAKI, WIZARD OF WINES & VALLAKI VISTANI CAMP ────────────
+    muriel: {
+        gp: 15,
+        sp: 5,
+        items: [
+            { raw: 'Silvered Shortsword', qty: 1, note: 'Equipped Keepers field-scout blade' },
+            { raw: 'Hand Crossbow', qty: 1, note: 'Concealed scout sidearm (+4 hit)' },
+            { raw: 'Silvered Crossbow Bolts', qty: 10, note: 'Anti-monster quiver' },
+            { raw: 'Potion of Healing', qty: 1, note: 'Roadside emergency reserve' },
+            { raw: 'Barovian Antitoxin Tonic', qty: 1, note: 'Berez swamp & hag poison survival brew' },
+            { raw: 'Blue-Tipped Raven Feather Token', qty: 1, note: 'Instant trust mark for Urwin & Davian Martikov' },
+            { raw: 'Keepers Scout Sketch-Map (Vallaki, Winery & Berez)', qty: 1, note: 'Marks safe ridges & Baba Lysaga scarecrow perimeter' }
+        ]
+    },
     martikov: {
         gp: 75,
         sp: 0,
@@ -18687,6 +19232,123 @@ const DM_NPC_DEFAULT_BAGS = {
             { raw: 'Platinum Signet Clue Ring (Reloaded Arc E)', qty: 1, note: "Found where Arabelle vanished — leads to Ezmerelda's Wagon" }
         ]
     },
+    henrik: {
+        gp: 18,
+        sp: 5,
+        items: [
+            { raw: 'Sacred Bones of Saint Andral', qty: 1, note: "⭐ Upstairs Bedroom Wardrobe N6d — Grab & Sprint to St. Andral's!" },
+            { raw: "Vampire-Hunter's Steel Pitons & Stakes", qty: 1, note: 'Coffin-shop wooden stakes & iron nails' },
+            { raw: 'Bent Iron Crowbar', qty: 1, note: 'Crate-prying tool' },
+            { raw: 'Box of Beeswax Candles', qty: 1, note: 'Workshop lighting' },
+            { raw: "Coffin Shop Keys & Anastrasya's Bribe Note", qty: 1, note: 'Proves Vasili/Anastrasya blackmailed Henrik!' }
+        ]
+    },
+    milivoj: {
+        gp: 4,
+        sp: 5,
+        items: [
+            { raw: 'Loaf of Dark Rye Bread', qty: 2, note: 'Bought for his hungry younger orphan siblings' },
+            { raw: 'Grave-Salt Ward Pouch', qty: 1, note: 'Churchyard protective salt' },
+            { raw: "Iron Gravedigger's Shovel", qty: 1, note: 'St. Andral churchyard tool' },
+            { raw: "St. Andral's Crypt Floorboard Sketch", qty: 1, note: 'Shows where he pried up the Bones' }
+        ]
+    },
+    yeska: {
+        gp: 0,
+        sp: 4,
+        items: [
+            { raw: 'Box of Beeswax Candles', qty: 1, note: 'St. Andral altar supply' },
+            { raw: 'Carved Blinsky Wooden Toy', qty: 1, note: 'Slightly creepy wooden angel' },
+            { raw: "Altar Boy's Brass Bell", qty: 1, note: 'Morninglord service bell' }
+        ]
+    },
+    ernst_larnak: {
+        gp: 35,
+        sp: 0,
+        items: [
+            { raw: 'Masterwork Lockpicks', qty: 1, note: 'Vallaki spy toolkit' },
+            { raw: 'Hand Crossbow', qty: 1, note: 'Concealed trenchcoat sidearm' },
+            { raw: 'Poisoned Crossbow Bolts', qty: 5, note: 'Emergency getaway bolts' },
+            { raw: 'Ash-Cloud Smoke Bomb', qty: 1, note: 'Alleyway escape trick' },
+            { raw: "Lady Fiona Wachter's Wax-Sealed Dinner Invitation", qty: 1, note: 'Delivered to impressive newcomers' },
+            { raw: 'Wachterhaus Den Golden Goblet (250 GP — N4k)', qty: 1, note: 'Book Area N4k — Ernst drinks wine from it!' }
+        ]
+    },
+    vasili: {
+        gp: 120,
+        sp: 0,
+        items: [
+            { raw: 'Red Dragon Crush', qty: 2, note: 'Warm gentleman gift vintage' },
+            { raw: 'Fresh Barovian Croissants', qty: 2, note: 'Morning bakery charm gift' },
+            { raw: 'Silvered Rapier', qty: 1, note: 'Antiquarian noble dueling blade' },
+            { raw: 'Eyeglass of Arcane Appraisal', qty: 1, note: 'Scholarly spectacles / lens' },
+            { raw: 'Deed to Old Bonegrinder', qty: 1, note: 'Notary ledger copy signed "V. von Holtz" (handwriting match DC 18!)' },
+            { raw: 'Wax-Sealed Estate Letters ("V. von Holtz")', qty: 1, note: "Matches Count Strahd's Black Sealed Letter (Jacomir S2!)" }
+        ]
+    },
+    lydia_vallakovich: {
+        gp: 25,
+        sp: 0,
+        items: [
+            { raw: 'Heirloom Bridal Gown of Vallaki', qty: 1, note: 'Mansion N3p — Peaceful Abbot quest reward if Lucian is saved!' },
+            { raw: 'Sewing & Mending Kit', qty: 1, note: 'Festival banner & lace kit' },
+            { raw: 'Tarnished Silver Locket', qty: 1, note: 'Portrait of her younger brother Father Lucian' },
+            { raw: 'Fresh Barovian Croissants', qty: 2, note: 'Afternoon parlor tea pastries' },
+            { raw: 'Mansion Parlor Keyring', qty: 1, note: 'Unlocks N3 parlor & bridal closet N3p' }
+        ]
+    },
+    stella_wachter: {
+        gp: 0,
+        sp: 0,
+        items: [
+            { raw: 'Old Barovian Family Diary', qty: 1, note: "Stella's ribbon-tied diary describing Victor's attic teleportation circle!" },
+            { raw: 'Tarnished Silver Locket', qty: 1, note: 'Cracked cameo of Victor Vallakovich' },
+            { raw: 'Velvet Hair Ribbon & Tiny Brass Bell', qty: 1, note: 'Worn during her cat-madness affliction' }
+        ]
+    },
+    wachter_brothers: {
+        gp: 40,
+        sp: 0,
+        items: [
+            { raw: 'Red Dragon Crush', qty: 2, note: 'Blue Water Inn corner-table stock' },
+            { raw: "Loaded Ivory Gambler's Bones of Vistani Luck", qty: 1, note: 'Tavern dice-wagering set' },
+            { raw: 'Silvered Rapier', qty: 1, note: 'Ornamental twin dueling blade' },
+            { raw: 'Wachter Family Silver Signet Cufflinks', qty: 1, note: 'Proof of noble introduction to Wachterhaus' }
+        ]
+    },
+    szoldar_yevgeni: {
+        gp: 30,
+        sp: 0,
+        items: [
+            { raw: 'Longbow', qty: 1, note: 'Veteran wolf-hunter bow' },
+            { raw: 'Silvered Arrows', qty: 10, note: 'Kept for strange wolves west of Vallaki' },
+            { raw: "Iron Hunter's Bear Trap", qty: 2, note: 'Perimeter wolf traps' },
+            { raw: 'Smoked Wolf-Jerky Strips', qty: 3, note: 'Blue Water Inn trail rations' },
+            { raw: 'Raw Wolf / Beast Pelt', qty: 2, note: 'Fresh Svalich hides' },
+            { raw: 'Dire Wolf Fangs', qty: 2, note: 'Hunter trophies' },
+            { raw: 'Sturdy Hempen Rope (50 ft)', qty: 1, note: 'Wilderness guide gear' }
+        ]
+    },
+    luvash_arabelle: {
+        gp: 500,
+        sp: 0,
+        items: [
+            { raw: 'Sealed Vistani Treasure Wagon', qty: 1, note: 'Padlocked N9i Hoard — Luvash opens it if Arabelle is rescued!' },
+            { raw: 'Tarokka Deck of Illusions', qty: 1, note: "Little Arabelle's eerily prophetic Tarokka cards!" },
+            { raw: 'Silver-Runed Hilt Counterweight', qty: 1, note: 'Vistani camp heirloom trade/rescue prize' },
+            { raw: 'Vistani Stag-Blood Tonic', qty: 2, note: 'Camp endurance brew' },
+            { raw: 'Purple Grapemash No. 3', qty: 2, note: "Luvash's heavy drinking supply" }
+        ]
+    },
+    bluto: {
+        gp: 0,
+        sp: 6,
+        items: [
+            { raw: 'Sturdy Hempen Rope (50 ft)', qty: 1, note: 'Used to tie Arabelle\'s burlap sack' },
+            { raw: 'Mug of Warm Mulled Wine', qty: 1, note: 'Cheap Vallaki rotgut flask' },
+            { raw: 'Wooden Rowboat Oar & Tattered Fishing Net', qty: 1, note: 'Lake Zarovich skiff gear' }
+        ]
+    },
     van_richten: {
         gp: 85,
         sp: 0,
@@ -18747,6 +19409,17 @@ const DM_NPC_DEFAULT_BAGS = {
             { raw: 'Argynvost Bastion Crossguard', qty: 1, note: 'Order weapon attachment (+1 AC parry!)' },
             { raw: 'Order of the Silver Dragon Consecration Scroll', qty: 1, note: 'Sun-Ash Vial recipe' },
             { raw: "Map of Ravenloft's Hall of Bones (K67 Skull Lead)", qty: 1, note: 'Points directly to Argynvost\'s Dragon Skull!' }
+        ]
+    },
+    dmitri_krezkov: {
+        gp: 40,
+        sp: 0,
+        items: [
+            { raw: 'Barovian Salt-Pork Rations', qty: 3, note: 'Krezk communal winter stores' },
+            { raw: 'Wheel of Aged Goat Cheese', qty: 2, note: 'Mountain cottage provisions' },
+            { raw: 'Moth-Eaten Winter Wool Cloak', qty: 2, note: 'Heavy Mount Baratok cold-weather cloaks' },
+            { raw: 'Potion of Healing', qty: 1, note: 'Cottage medicine chest' },
+            { raw: "Krezk Gate Pass & Burgomaster's Brass Key", qty: 1, note: 'Grants sanctuary & Pool of the White Sun access' }
         ]
     },
     abbot_npc: {
@@ -18911,12 +19584,18 @@ const DM_NPC_DEFAULT_BAGS = {
 };
 let dmNpcInventories = (() => {
     try {
-        const rawV3 = localStorage.getItem(DM_NPC_INV_STORAGE_KEY);
-        if (rawV3) {
-            const parsed = JSON.parse(rawV3);
+        const rawV4 = localStorage.getItem(DM_NPC_INV_STORAGE_KEY);
+        if (rawV4) {
+            const parsed = JSON.parse(rawV4);
             if (parsed && typeof parsed === 'object') return parsed;
         }
-        // Migrate Ireena & Ismark live bags cleanly from v2 while allowing new Act II-IV defaults to load!
+        // Carry forward all existing v3 bags cleanly while allowing newly added v4 Vallaki/Muriel/Krezk defaults to load!
+        const rawV3 = localStorage.getItem('cos_dm_npc_inventories_v3');
+        if (rawV3) {
+            const parsedV3 = JSON.parse(rawV3);
+            if (parsedV3 && typeof parsedV3 === 'object') return parsedV3;
+        }
+        // Legacy v2 fallback: preserve Ireena & Ismark live bags cleanly!
         const rawV2 = localStorage.getItem('cos_dm_npc_inventories_v2');
         if (rawV2) {
             const parsedV2 = JSON.parse(rawV2);
@@ -21042,10 +21721,14 @@ function initDmFirebaseSync() {
         isApplyingRemoteDmState = true;
         try {
             if (val.bags && typeof val.bags === 'object') {
-                if (Number(val.schemaVersion || 0) >= DM_NPC_BAG_SCHEMA_VER) {
+                const remoteVer = Number(val.schemaVersion || 0);
+                if (remoteVer >= DM_NPC_BAG_SCHEMA_VER) {
                     dmNpcInventories = val.bags;
+                } else if (remoteVer >= 3) {
+                    // Carry forward all v3 live bags while letting newly added v4 NPCs auto-seed from defaults!
+                    dmNpcInventories = { ...val.bags };
                 } else {
-                    // Legacy v2 cloud snapshot: preserve live Ireena/Ismark edits while letting v3 Act II-IV book/Reloaded bags load!
+                    // Legacy v2 cloud snapshot: preserve live Ireena/Ismark edits while letting Act II-IV book/Reloaded bags load!
                     const merged = {};
                     ['ireena', 'ismark'].forEach(k => {
                         if (val.bags[k] && typeof val.bags[k] === 'object') merged[k] = val.bags[k];
@@ -24825,10 +25508,10 @@ function applyDirectoryLocationFilter(barId, dataAttr, locTag, btnEl, renderFn) 
 
 const NPC_LOCATION_MAP = {
     village: ['derek', 'cael', 'ireena', 'ismark', 'donavich', 'doru_npc', 'parriwimple', 'mad_mary'],
-    tser_mill: ['madam_eva', 'morgantha_npc'],
-    vallaki: ['martikov', 'davian', 'father_lucian', 'vargas', 'victor', 'izek_npc', 'fiona', 'blinsky', 'van_richten', 'arrigal', 'kasimir', 'anastrasya_npc'],
-    argyn_krezk: ['davian', 'ezmerelda', 'horngaard_npc', 'sir_godfrey', 'abbot_npc'],
-    berez_baratok: ['ezmerelda', 'van_richten', 'kiril_npc', 'zuleika', 'baba_lysaga_npc'],
+    tser_mill: ['madam_eva', 'morgantha_npc', 'muriel'],
+    vallaki: ['muriel', 'martikov', 'davian', 'father_lucian', 'vargas', 'victor', 'izek_npc', 'fiona', 'blinsky', 'van_richten', 'arrigal', 'kasimir', 'henrik', 'milivoj', 'yeska', 'ernst_larnak', 'vasili', 'lydia_vallakovich', 'stella_wachter', 'wachter_brothers', 'szoldar_yevgeni', 'luvash_arabelle', 'bluto', 'anastrasya_npc'],
+    argyn_krezk: ['davian', 'ezmerelda', 'horngaard_npc', 'sir_godfrey', 'dmitri_krezkov', 'abbot_npc', 'vasili'],
+    berez_baratok: ['muriel', 'ezmerelda', 'van_richten', 'kiril_npc', 'zuleika', 'baba_lysaga_npc'],
     pass_temple: ['kasimir', 'ludmilla_npc', 'neferon_npc', 'exethanter_npc'],
     ravenloft: ['volenta_npc', 'anastrasya_npc', 'ludmilla_npc', 'escher', 'rahadin_npc', 'strahd_npc']
 };
