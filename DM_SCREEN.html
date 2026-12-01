@@ -3118,7 +3118,7 @@
                         <p style="font-size:0.78rem; color:var(--text-muted);"><strong>Vistani Monster Hunter (Act II–III).</strong> +1 Rapier, silvered prosthetic, &amp; Wizard spells.</p>
                         <div style="font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--accent-purple-soft); margin-top:auto;">⚔️ 2x +1 Rapier (+8, 1d8+5) • ⚡ Lightning Bolt</div>
                         <div style="display:flex; gap:4px; flex-wrap:wrap; margin-top:7px; padding-top:6px; border-top:1px solid rgba(148,163,184,0.16);" onclick="event.stopPropagation();">
-                            <button type="button" class="btn-modal-mini" style="border-color:#34d399; color:#a7f3d0;" onclick="openNpcModal('ezmerelda', { initialTab: 'bag' })" title="Open Ezmerelda's Live Inventory Bag">🎒 Bag (<span id="dm-npc-bag-cnt-ezmerelda">6</span>)</button>
+                            <button type="button" class="btn-modal-mini" style="border-color:#34d399; color:#a7f3d0;" onclick="openNpcModal('ezmerelda', { initialTab: 'bag' })" title="Open Ezmerelda's Live Inventory Bag">🎒 Bag (<span id="dm-npc-bag-cnt-ezmerelda">12</span>)</button>
                             <button type="button" class="btn-modal-mini" style="border-color:#f59e0b; color:#fde68a;" onclick="openDmQuickHandoutFor('npc:ezmerelda|⚔️ Ezmerelda d\'Avenir')" title="Give Item or Gold to Ezmerelda">🎁 Give</button>
                             <button type="button" class="btn-modal-mini" onclick="openNpcModal('ezmerelda')">📄 Dossier</button>
                         </div>
@@ -18501,8 +18501,10 @@ const DM_PARTY_TARGETS = [
     { id: 'cael',    label: '🌟 Cael' }
 ];
 const DM_ALLY_BAG_KEYS = ['ireena', 'ismark', 'ezmerelda', 'van_richten'];
-const DM_NPC_INV_STORAGE_KEY = 'cos_dm_npc_inventories_v2';
+const DM_NPC_BAG_SCHEMA_VER = 3;
+const DM_NPC_INV_STORAGE_KEY = 'cos_dm_npc_inventories_v3';
 const DM_NPC_DEFAULT_BAGS = {
+    // ── ACT I PRESERVED ALLIES ─────────────────────────────────────────────
     ireena: {
         gp: 13,
         sp: 5,
@@ -18527,37 +18529,392 @@ const DM_NPC_DEFAULT_BAGS = {
             { raw: "Burgomaster's Signet & Village Keys", qty: 1, note: 'Barovia Village seal' }
         ]
     },
-    ezmerelda: {
+
+    // ── ACTIVE RECURRING NEMESIS (SURVIVED ACT I -> HUNTS DAYTIME IN ACT II+) ──
+    morgantha_npc: {
+        gp: 28,
+        sp: 5,
+        items: [
+            { raw: "Morgantha's Night Hag Heartstone", qty: 1, note: 'Enables Etherealness; cures any disease on touch' },
+            { raw: "Morgantha's Dream Pastry", qty: 3, note: 'Sells for 1 GP each (trance addiction)' },
+            { raw: 'Deed to Old Bonegrinder', qty: 1, note: 'Signed by "Lord Vasili von Holtz" (Strahd clue!)' },
+            { raw: 'Potion of Clairvoyance', qty: 1, note: 'Hag scrying brew' },
+            { raw: 'Carved Bog-Witch Runestone', qty: 1, note: 'Witch-Iron Oil crafting recipe!' },
+            { raw: 'Svalich Wolfbane Root', qty: 2, note: 'Coven apothecary reagent' }
+        ]
+    },
+
+    // ── ACT II: VALLAKI, WIZARD OF WINES & VALLAKI VISTANI CAMP ────────────
+    martikov: {
+        gp: 75,
+        sp: 0,
+        items: [
+            { raw: 'Martikov Gray Bag of Tricks', qty: 1, note: 'Blue Water Inn loft N2h — Keepers reward!' },
+            { raw: 'Elixir of Health', qty: 2, note: 'Hidden loft N2h — cures poison/disease/paralysis' },
+            { raw: 'Potion of Healing', qty: 3, note: 'Hidden loft N2h/N2q cache' },
+            { raw: 'Potion of Greater Healing', qty: 1, note: 'Emergency Keepers reserve (4d4+4 HP)' },
+            { raw: 'Wereraven Feather Cloak of Protection', qty: 1, note: 'Keepers of the Feather trust gift (+1 AC/Saves)' },
+            { raw: 'Purple Grapemash No. 3', qty: 2, note: 'House wine — free to friends of Kolyan!' },
+            { raw: 'Spiced Garlic & Turnip Stew', qty: 2, note: 'Warm Blue Water Inn hearth fare' },
+            { raw: 'Hand Crossbow', qty: 1, note: 'Urwin & Danika sidearm (+4 hit)' },
+            { raw: 'False-Bottom Heirloom Jewelry Box', qty: 1, note: 'Secret attic N2q reserve (Keepers heirloom stash)' }
+        ]
+    },
+    davian: {
+        gp: 35,
+        sp: 5,
+        items: [
+            { raw: 'Wereraven Feather Cloak of Protection', qty: 1, note: 'Patriarch reward after saving Wizard of Wines!' },
+            { raw: 'Red Dragon Crush', qty: 3, note: 'Winery Cellar W16 fine vintage' },
+            { raw: 'Purple Grapemash No. 3', qty: 3, note: 'Winery Reserve W9' },
+            { raw: 'Cellar-Aged Martikov Reserve Cask', qty: 1, note: 'Pre-siege master vintage cask' },
+            { raw: 'Barovian Antitoxin Tonic', qty: 2, note: 'Counters druid poison in the wine vats' },
+            { raw: 'Potion of Healing', qty: 2, note: 'Winery cellar emergency cache' },
+            { raw: 'Hand Crossbow', qty: 1, note: 'Equipped ranged weapon' },
+            { raw: 'Silvered Shortsword', qty: 1, note: 'Keeper patriarch sidearm' },
+            { raw: 'Stamped Keepers Brass Raven Token', qty: 1, note: 'Unlocks safe houses with any Barovian Keeper' },
+            { raw: 'Encrypted Letters from Kolyan Indirovich', qty: 1, note: "Matches Jacomir's Kolyan Wizard Diary" }
+        ]
+    },
+    father_lucian: {
+        gp: 12,
+        sp: 5,
+        items: [
+            { raw: 'Sacred Bones of Saint Andral', qty: 1, note: "⚠️ STOLEN -> At Henrik's Shop N6! Restore under N1 altar" },
+            { raw: 'Flask of Morninglord Spring Water', qty: 3, note: 'Sanctified church font (2d6 Radiant vs Undead)' },
+            { raw: 'Morninglord Sacristan Prayer Rubric', qty: 1, note: 'Crafting recipe for Holy Water!' },
+            { raw: 'Spell Scroll of Protection from Evil and Good', qty: 1, note: 'Vestry sanctuary ward scroll' },
+            { raw: 'Scroll of Lesser Restoration', qty: 1, note: 'Emergency Morninglord blessing scroll' },
+            { raw: 'Consecrated Silver Prayer Medallion', qty: 1, note: 'Morninglord vestry keepsake' },
+            { raw: 'Bundle of Morninglord Incense', qty: 2, note: 'Altar consecration supply' },
+            { raw: 'Tarnished Silver Censer', qty: 1, note: 'Church ritual censer' }
+        ]
+    },
+    vargas: {
+        gp: 150,
+        sp: 0,
+        items: [
+            { raw: 'Heirloom Bridal Gown of Vallaki', qty: 1, note: 'Mansion N3p — Quest prize for The Abbot in Krezk!' },
+            { raw: "Magic Mirror of Ba'al Verzi Assassination", qty: 1, note: 'Hidden room N3p — summons Ba\'al Verzi assassin!' },
+            { raw: 'Silvered Rapier', qty: 1, note: "Baron's silver-hilted dueling blade" },
+            { raw: 'Tarnished Silver Cutlery Set', qty: 1, note: 'Mansion Pantry N3d silverware (150 GP value)' },
+            { raw: 'Powdered Silver Dust', qty: 2, note: 'Reloaded "Silver Tax" confiscation reserve' },
+            { raw: 'Bottle of Vintage Barovian Wine', qty: 2, note: 'Festival banquet stock' },
+            { raw: 'Vallakovich Signet Ring & Safe-Conduct Writ', qty: 1, note: 'Official Vallaki decree & gate seal' }
+        ]
+    },
+    victor: {
+        gp: 8,
+        sp: 5,
+        items: [
+            { raw: "Victor Vallakovich's Attic Spellbook", qty: 1, note: 'Area N3t — 24 Wizard spells (Fireball, Fly, Cone of Cold, Animate Dead!)' },
+            { raw: "Victor Vallakovich's Wand of Wonder", qty: 1, note: 'Attic workroom N3t bench' },
+            { raw: 'Scroll of Misty Step', qty: 1, note: 'Failed teleportation circle research' },
+            { raw: 'Scroll of Shield', qty: 1, note: 'Attic defensive spell draft' },
+            { raw: 'Chalk & Charcoal Sticks', qty: 2, note: 'Teleportation circle sigil chalk' },
+            { raw: 'Parchment & Crow-Quill Ink Set', qty: 1, note: 'Glyph of Warding research notes' },
+            { raw: 'Silvered Pocket Dagger', qty: 1, note: 'Concealed attic blade' }
+        ]
+    },
+    izek_npc: {
         gp: 25,
         sp: 0,
         items: [
-            { raw: 'Studded Leather Armor (AC 17)', qty: 1, note: 'Equipped armor' },
-            { raw: '+1 Rapier', qty: 1, note: '+8 hit, 1d8+5 piercing' },
-            { raw: '+1 Silvered Handaxe', qty: 1, note: 'Thrown / off-hand' },
-            { raw: 'Potion of Greater Healing', qty: 2, note: '4d4+4 HP' },
-            { raw: 'Flask of Holy Water', qty: 2, note: '2d6 Radiant vs Undead' },
-            { raw: "Silvered Stakes & Monster Hunter's Kit", qty: 1, note: 'Vistani hunting tools' }
+            { raw: "Izek Strazni's Hellfire Brute Battleaxe +1", qty: 1, note: 'Boss drop weapon (+1d6 Fire on hit!)' },
+            { raw: "Blinsky's Porcelain Ireena Doll", qty: 1, note: 'Secret bedroom N3j — looks identical to Ireena!' },
+            { raw: 'Reinforced Studded Leather', qty: 1, note: 'Spiked Vallaki Guard Captain armor' },
+            { raw: 'Vallaki Stockade & Mansion Master Keys', qty: 1, note: 'Unlocks town stocks & locked doll room N3j' },
+            { raw: "Izek's Wanted Poster (5 GP Reward for Ireena)", qty: 1, note: 'Reloaded Arc G — pays 5 GP for leads on Ireena' }
+        ]
+    },
+    fiona: {
+        gp: 200,
+        sp: 0,
+        items: [
+            { raw: 'The Tome of Strahd', qty: 1, note: '⭐ CURATED TAROKKA RELIC #1! Locked iron chest in Master Bedroom N4o' },
+            { raw: 'Scroll of Dispel Magic', qty: 1, note: 'Wachter cellar cult library' },
+            { raw: 'Red Dragon Crush', qty: 2, note: 'High-tea parlor vintage (N4k)' },
+            { raw: 'False-Bottom Heirloom Jewelry Box', qty: 1, note: 'Wachterhaus N4k den treasures (250 GP goblet, decanter & onyx)' },
+            { raw: 'Brass Cult Chest Key', qty: 1, note: 'Unlocks N4o Tome chest & N4q deed strongbox' },
+            { raw: 'Notarized Wachter Estate Land Deeds (5x)', qty: 1, note: 'Area N4q iron chest — Vallaki political leverage' }
+        ]
+    },
+    blinsky: {
+        gp: 4,
+        sp: 5,
+        items: [
+            { raw: "Blinsky's Porcelain Ireena Doll", qty: 1, note: 'Window display — forced monthly commission from Izek Strazni!' },
+            { raw: "Blinsky's Wind-Up Pidlwick Prototype", qty: 1, note: 'Clockwork jester curio & Pidlwick II lead' },
+            { raw: 'Carved Blinsky Wooden Toy', qty: 3, note: 'Wind-up Hangman, Strahd Dummy & Armored Tiger Plush (Rictavio clue!)' },
+            { raw: 'Sewing & Mending Kit', qty: 1, note: '"Is No Fun, Is No Blinsky!" workshop tools' },
+            { raw: "Piccolo's Leather Vest & Brass Bell", qty: 1, note: "Left in Gadof's care by Rictavio" }
+        ]
+    },
+    arrigal: {
+        gp: 250,
+        sp: 0,
+        items: [
+            { raw: "Arrigal's Twin Assassin Shortswords", qty: 1, note: 'Equipped curved Vistani blades' },
+            { raw: "Arrigal's Wyvern Venom Vial", qty: 2, note: 'DC 15 CON or 7d6 Poison' },
+            { raw: 'Sealed Vistani Treasure Wagon', qty: 1, note: 'Padlocked N9i hoard (1,200 EP, 650 GP, Gold Throne — Arabelle rescue reward!)' },
+            { raw: 'Light Crossbow', qty: 1, note: 'Concealed assassin sidearm' },
+            { raw: 'Poisoned Crossbow Bolts', qty: 10, note: 'Venom-coated bolts' },
+            { raw: "Loaded Ivory Gambler's Bones of Vistani Luck", qty: 1, note: 'Camp fireside wagering dice' },
+            { raw: "Strahd's Wax-Sealed Courier Writ", qty: 1, note: 'Safe-conduct seal from Castle Ravenloft' }
+        ]
+    },
+    kasimir: {
+        gp: 20,
+        sp: 0,
+        items: [
+            { raw: 'Ring of Warmth', qty: 1, note: 'Worn on finger (Book N9a) — Cold resistance for Mount Ghakis!' },
+            { raw: "Kasimir Velikov's Dusk Elf Spellbook", qty: 1, note: 'Area N9a grimoire (Cone of Cold, Fly, Counterspell, Greater Invisibility)' },
+            { raw: 'Moth-Eaten Winter Wool Cloak', qty: 1, note: 'Heavy Mount Ghakis climbing furs' },
+            { raw: 'Scroll of Pass without Trace', qty: 1, note: 'For slipping past Tsolenka Pass' },
+            { raw: 'Dusk-Silver Dagger', qty: 1, note: 'Ancient pre-purge Dusk Elf blade' },
+            { raw: 'Platinum Signet Clue Ring (Reloaded Arc E)', qty: 1, note: "Found where Arabelle vanished — leads to Ezmerelda's Wagon" }
         ]
     },
     van_richten: {
-        gp: 40,
+        gp: 85,
         sp: 0,
         items: [
-            { raw: 'Hat of Disguise', qty: 1, note: 'Rictavio persona' },
-            { raw: 'Ring of Mind Shielding', qty: 1, note: 'Blocks divination' },
-            { raw: 'Silvered Shortsword', qty: 1, note: 'Anti-vampire blade' },
-            { raw: 'Hand Crossbow', qty: 1, note: 'Concealed sidearm' },
-            { raw: 'Silvered Crossbow Bolts', qty: 20, note: 'Anti-spawn ammo' },
-            { raw: 'Spell Scroll of Raise Dead', qty: 1, note: 'Emergency scroll' }
+            { raw: "Rictavio's Hat of Disguise", qty: 1, note: 'Maintains flamboyant Rictavio bard persona' },
+            { raw: "Van Richten's Ring of Mind Shielding", qty: 1, note: "Blocks Strahd's telepathy & alignment reading" },
+            { raw: 'Spell Scroll of Raise Dead', qty: 1, note: 'Emergency ally revival scroll' },
+            { raw: "Van Richten's Silver-Runed Scope", qty: 1, note: 'Wagon N5 / Tower gunsmith attachment for Yvaine!' },
+            { raw: "Rictavio's Jeweled Hand Crossbow", qty: 1, note: 'Wagon N5 secret compartment (250 GP)' },
+            { raw: "Rictavio's Silvered Crossbow Bolts", qty: 20, note: 'Wagon N5 bundle — bypasses vampire/werewolf resistance' },
+            { raw: "Rictavio's Silvered Shortsword", qty: 1, note: 'Wagon N5 anti-spawn blade' },
+            { raw: 'Spell Scroll of Protection from Fiends & Undead', qty: 2, note: 'Wagon N5 secret compartment (RAW)' },
+            { raw: "Vampire-Hunter's Steel Pitons & Stakes", qty: 1, note: 'Monster-hunting kit & Healer\'s Kit' },
+            { raw: 'Cut Gemstones (100 GP each — Wagon N5 Coffer)', qty: 6, note: 'Book N5 wooden coffer (600 GP total in gems)' }
+        ]
+    },
+    ezmerelda: {
+        gp: 45,
+        sp: 0,
+        items: [
+            { raw: "Ezmerelda's +1 Silvered Rapier", qty: 1, note: '+8 hit, 1d8+5 magic silvered piercing' },
+            { raw: "Ezmerelda's +1 Throwing Handaxe", qty: 1, note: 'Off-hand / thrown silvered axe' },
+            { raw: "Ezmerelda's Vistani Hunter Bandolier", qty: 1, note: 'Stakes, mirror, holy symbols & V1 wagon kit' },
+            { raw: 'Potion of Greater Healing', qty: 2, note: '4d4+4 HP hunter reserve' },
+            { raw: 'Flask of Morninglord Spring Water', qty: 2, note: '2d6 Radiant vs Undead' },
+            { raw: "Alchemist's Fire Flask", qty: 2, note: '1d4 ongoing fire vs regeneration' },
+            { raw: 'Silvered Bullets', qty: 10, note: 'Silvered ammunition cache for Yvaine' },
+            { raw: 'Sunburst Rounds', qty: 5, note: 'Radiant anti-vampire munitions (Tower V1 cache)' },
+            { raw: 'Liquid Silver Vial', qty: 1, note: 'Coat any blade in silver for 1 hour' },
+            { raw: 'Spell Scroll of Major Image', qty: 1, note: "Ezmerelda's Wagon V1 trunk (RAW)" },
+            { raw: 'Spell Scroll of Remove Curse', qty: 1, note: "Ezmerelda's Wagon V1 trunk (RAW)" },
+            { raw: 'Spell Scroll of Protection from Evil and Good', qty: 1, note: 'Anti-vampire charm ward' }
+        ]
+    },
+
+    // ── ACT III: ARGYNVOSTHOLT, KREZK & ABBEY, WEREWOLF DEN, BEREZ ─────────
+    horngaard_npc: {
+        gp: 0,
+        sp: 0,
+        items: [
+            { raw: 'The Holy Symbol of Ravenkind', qty: 1, note: '⭐ CURATED TAROKKA RELIC #2! Beacon Sanctum Q53 / Q36' },
+            { raw: "Vladimir Horngaard's +2 Greatsword", qty: 1, note: 'Area Q36 Throne Room boss weapon' },
+            { raw: 'Silvered Dragonplate +1', qty: 1, note: 'Order of the Silver Dragon relic plate' },
+            { raw: '+2 Heraldic Shield of the Silver Dragon', qty: 1, note: 'Argynvostholt Order vault shield' },
+            { raw: 'Potion of Invulnerability', qty: 1, note: 'Book Argynvostholt cache (Resistance to ALL dmg 1 min!)' },
+            { raw: 'Order of the Silver Dragon Consecration Scroll', qty: 1, note: 'Sun-Ash Vial crafting recipe!' },
+            { raw: 'Platinum Holy Symbol of the Morninglord (250 GP)', qty: 1, note: 'Book Area Q42 Order treasure' }
+        ]
+    },
+    sir_godfrey: {
+        gp: 30,
+        sp: 0,
+        items: [
+            { raw: 'Silvered Greatsword', qty: 1, note: "Order Paladin's ancestral blade" },
+            { raw: 'Potion of Invulnerability', qty: 1, note: 'Argynvostholt Knights\' Quarters Q28 cache' },
+            { raw: 'Potion of Greater Healing', qty: 2, note: 'Knights\' Quarters Q28 reserve' },
+            { raw: 'Sun-Ash Vial', qty: 1, note: 'Consecrated Silver Dragon blade oil' },
+            { raw: 'Argynvost Bastion Crossguard', qty: 1, note: 'Order weapon attachment (+1 AC parry!)' },
+            { raw: 'Order of the Silver Dragon Consecration Scroll', qty: 1, note: 'Sun-Ash Vial recipe' },
+            { raw: "Map of Ravenloft's Hall of Bones (K67 Skull Lead)", qty: 1, note: 'Points directly to Argynvost\'s Dragon Skull!' }
+        ]
+    },
+    abbot_npc: {
+        gp: 100,
+        sp: 0,
+        items: [
+            { raw: 'Wizard of Wines Magic Life-Gems', qty: 1, note: "💚 3rd Winery Gem (Champagne du le Stomp — inside Vasilka's chest S13!)" },
+            { raw: 'Fallen Angelic Feather', qty: 1, note: '1-use Revivify celestial drop' },
+            { raw: 'Ring of Regeneration', qty: 1, note: 'Abbey of Saint Markovia / Reloaded sanctum relic' },
+            { raw: 'Sun Disk of Saint Markovia', qty: 1, note: 'Book Abbey S13 treasure (750 GP)' },
+            { raw: 'Gold Statuette of Saint Markovia', qty: 1, note: 'Book Abbey S13 relic (250 GP)' },
+            { raw: 'Abbey Silver Candelabras & Lectern Stash', qty: 1, note: 'Book Abbey S13–S20 silverwork (1,000 GP)' },
+            { raw: 'Potion of Superior Healing', qty: 1, note: 'Book Abbey treasure (8d4+8 HP)' },
+            { raw: "Spell Scroll of Heroes' Feast", qty: 1, note: 'High-tier celestial miracle scroll' },
+            { raw: 'Scroll of Greater Restoration', qty: 1, note: 'Bridal Gown bargain miracle' }
+        ]
+    },
+    kiril_npc: {
+        gp: 45,
+        sp: 0,
+        items: [
+            { raw: "Predator's Fang Talisman", qty: 1, note: 'Silvered Wolf-Fang Clasp of Mother Night' },
+            { raw: 'Barbed Wolf-Tooth Edge Spine', qty: 1, note: 'Feral pack-alpha weapon attachment' },
+            { raw: 'Dire Wolf Fangs', qty: 2, note: 'Pack trophies' },
+            { raw: 'Raw Wolf / Beast Pelt', qty: 2, note: 'Thick winter pelts' },
+            { raw: 'Notched Boar Spear', qty: 1, note: 'Primary hunting spear' },
+            { raw: 'Iron Child-Cage Keys (Area Z5b)', qty: 1, note: 'Frees kidnapped Barovian children in the Den!' }
+        ]
+    },
+    zuleika: {
+        gp: 250,
+        sp: 0,
+        items: [
+            { raw: "Mother Night's Tribute Hoard", qty: 1, note: 'Shrine Area Z7 hoard (4,500 CP, 900 SP, 37 Gems, Electrum Flute — ⚠️ cursed if stolen!)' },
+            { raw: 'Vistani Stag-Blood Tonic', qty: 1, note: 'Endurance hunter brew' },
+            { raw: 'Svalich Moonpetal Blossom', qty: 2, note: 'Rare mountain moonlight herb' },
+            { raw: 'Moonpetal Infusion Vellum', qty: 1, note: 'Potion of Superior Healing crafting recipe!' },
+            { raw: "Silvered Hunter's Spear", qty: 1, note: 'Kept to challenge Kiril' },
+            { raw: "Emil's Iron Pack-Totem (K75 Rescue Token)", qty: 1, note: 'Proves blood-oath to free Emil from Ravenloft' }
+        ]
+    },
+    baba_lysaga_npc: {
+        gp: 650,
+        sp: 0,
+        items: [
+            { raw: 'The Sunsword', qty: 1, note: '⭐ CURATED TAROKKA RELIC #3! Buried beneath crib in Creeping Hut U3' },
+            { raw: 'Wizard of Wines Magic Life-Gems', qty: 1, note: '💚 2nd Winery Gem — powers her Gargantuan Creeping Walking Hut!' },
+            { raw: 'Oil of Sharpness', qty: 1, note: 'Book Berez Chest U3 (+3 weapon oil for 1 hr!)' },
+            { raw: 'Stone of Good Luck', qty: 1, note: 'Book Berez Chest U3 (+1 all Ability Checks & Saves)' },
+            { raw: 'Pipes of Haunting', qty: 1, note: 'Book Berez Chest U3 (30-ft Fear aura)' },
+            { raw: "Baba Lysaga's Swamp Grimoire", qty: 1, note: 'Arch-witch spellbook (Finger of Death, Cloudkill, Polymorph)' },
+            { raw: 'Spell Scroll of Revivify', qty: 1, note: 'Book Berez Chest U3' },
+            { raw: 'Spell Scroll of Mass Cure Wounds', qty: 1, note: 'Book Berez Chest U3' },
+            { raw: 'Witch-Iron Oil Vial', qty: 1, note: 'Bog-witch weapon coating' },
+            { raw: 'Carved Bog-Witch Runestone', qty: 1, note: 'Witch-Iron Oil crafting recipe!' },
+            { raw: 'Enchanted +1 Sling / Firearm Bullets', qty: 5, note: 'Book Berez Chest U3 (+1 magical bullets)' },
+            { raw: 'Berez Swamp Chest Gems & Silver Ingots (1,200 GP)', qty: 1, note: 'Book U3 iron-bound chest art & gem hoard' }
+        ]
+    },
+
+    // ── ACT IV: AMBER TEMPLE & CASTLE RAVENLOFT COURT ──────────────────────
+    neferon_npc: {
+        gp: 150,
+        sp: 0,
+        items: [
+            { raw: 'Robe of Useful Items', qty: 1, note: 'Book X5a — includes 100 GP sack, healing potions & utility patches!' },
+            { raw: 'Amber Temple Spell Scrolls', qty: 1, note: 'Chain Lightning & Wall of Stone scrolls' },
+            { raw: 'Amber-Inlaid Focusing Collar', qty: 1, note: 'Amber Temple arcane staff attachment' },
+            { raw: 'Scroll of Fireball', qty: 1, note: 'Study X5a battle scroll' },
+            { raw: 'Scroll of Dimension Door', qty: 1, note: 'Emergency yugoloth escape scroll' },
+            { raw: 'Amber Temple Heartstone Wall-Rubbing', qty: 1, note: 'Elixir of Health crafting recipe!' },
+            { raw: 'Gold Spectacles w/ Pink Crystal Lenses (250 GP)', qty: 1, note: 'Book Area X5a worn by Neferon' }
+        ]
+    },
+    exethanter_npc: {
+        gp: 0,
+        sp: 0,
+        items: [
+            { raw: 'Tome of Understanding', qty: 1, note: 'Vault Area X20 — permanent +2 WIS!' },
+            { raw: 'Staff of Frost', qty: 1, note: 'West Hall X17 — Cold resistance + Cone of Cold / Ice Storm' },
+            { raw: 'Shield Guardian Control Amulet', qty: 1, note: 'Book Amber Temple X35 — commands the temple Shield Guardian!' },
+            { raw: 'Scroll of Greater Restoration', qty: 1, note: 'Library X30 reserve' },
+            { raw: 'Scroll of Death Ward', qty: 1, note: 'Anti-vestige survival ward' },
+            { raw: 'Amber Temple Astral-Prism Scope', qty: 1, note: 'Act IV Amber Vault sniper relic' },
+            { raw: 'Amber Temple Master Command Passwords (X27/X30/X42)', qty: 1, note: 'Unlocks all sealed vaults & library safely after Greater Restoration!' }
+        ]
+    },
+    volenta_npc: {
+        gp: 45,
+        sp: 0,
+        items: [
+            { raw: "Volenta's Bone-Spiked Returning Dagger +1", qty: 1, note: 'Boss drop weapon (+1 returning bone dagger)' },
+            { raw: "Volenta's Porcelain Skull-Mask Charm", qty: 1, note: 'Signature cracked porcelain mask relic' },
+            { raw: "Royal Brides' Court Jewelry", qty: 1, note: 'Ruby hairpin & bone-silver regalia' },
+            { raw: 'Ash-Cloud Smoke Bomb', qty: 2, note: 'Ambush concealment trick' },
+            { raw: 'Pale Tincture Vial', qty: 1, note: 'Sadistic bridal poison' }
+        ]
+    },
+    anastrasya_npc: {
+        gp: 120,
+        sp: 0,
+        items: [
+            { raw: "Anastrasya's +1 Gilded Razor-Fan", qty: 1, note: 'Boss drop weapon (+1 steel-ribbed noble fan)' },
+            { raw: 'Karelova Ruby Engagement Ring', qty: 1, note: 'House Karelova blood-ruby signet (250 GP)' },
+            { raw: "Royal Brides' Court Jewelry", qty: 1, note: 'Raven-feather silver brooch & earrings' },
+            { raw: 'Red Dragon Crush', qty: 1, note: 'Vallakian noble parlor vintage' },
+            { raw: 'St. Andral Feast Plot Decree', qty: 1, note: 'Implicates Henrik van der Voort & coffin crates' }
+        ]
+    },
+    ludmilla_npc: {
+        gp: 95,
+        sp: 0,
+        items: [
+            { raw: "Ludmilla's Silver Ring of Spell Storing", qty: 1, note: 'Stores up to 3 levels of spells!' },
+            { raw: "Ludmilla's Amber Temple Cipher Notes", qty: 1, note: 'Decodes Tsolenka Pass & Amber seals' },
+            { raw: 'Scroll of Fireball', qty: 1, note: 'Eldest Bride combat scroll' },
+            { raw: 'Scroll of Dispel Magic', qty: 1, note: 'Anti-ward dispel scroll' },
+            { raw: 'Alchemical Catalyst', qty: 2, note: 'Mount Ghakis arcane reagents' },
+            { raw: 'Consort Astrolabe Brooch (600 GP)', qty: 1, note: 'Obsidian-and-gold scholarly jewelry' }
+        ]
+    },
+    escher: {
+        gp: 35,
+        sp: 0,
+        items: [
+            { raw: 'Doss Lute of Ravenloft', qty: 1, note: 'Book Castle Ravenloft bardic instrument (K36 lead/gift!)' },
+            { raw: 'Champagne du le Stomp', qty: 1, note: 'Priceless last bottle from Ravenloft cellar' },
+            { raw: 'Bottle of Vintage Barovian Wine', qty: 2, note: 'Royal Lounge K49 stock' },
+            { raw: 'Antique Silver-Inlaid Music Box', qty: 1, note: 'Keepsake from his mortal adventurer days' },
+            { raw: 'Secret Map of Ravenloft Passages (K20 Heart & K42 Gertruda)', qty: 1, note: "Escher's whispered castle intel" }
+        ]
+    },
+    rahadin_npc: {
+        gp: 125,
+        sp: 0,
+        items: [
+            { raw: "Rahadin's +1 Dusk-Forged Scimitar", qty: 1, note: 'Chamberlain signature +1 scimitar' },
+            { raw: "Rahadin's Poisoned Darts", qty: 10, note: 'Bandolier of dusk-venom darts' },
+            { raw: "Rahadin's Choir of Screams Bead Sash", qty: 1, note: 'Woven elf-bone & psychic relic sash' },
+            { raw: 'Master Catacomb & Castle Ravenloft Keyring', qty: 1, note: 'Unlocks Crypts K84–K86 & K75 dungeons (Emil!)' },
+            { raw: "Strahd's Black Wax-Sealed Dinner Invitation", qty: 1, note: 'Delivered in Session 8/9 under Law of Hospitality' },
+            { raw: "Chamberlain's Vault Ledger (K15 Icon & K84 Crypt Map)", qty: 1, note: 'Maps Icon of Ravenloft & Luck Blade crypt' }
+        ]
+    },
+    strahd_npc: {
+        gp: 500,
+        sp: 0,
+        items: [
+            { raw: 'Animated Cloak of Ravenloft', qty: 1, note: 'Campaign Boss Drop (+2 AC, Fly 30 ft)' },
+            { raw: 'Obsidian Barovian Crown & Royal Signet', qty: 1, note: 'Darklord regalia of Barovia' },
+            { raw: "Strahd's +2 Plate Armor", qty: 1, note: 'Animated war-plate (K20 / Catacombs)' },
+            { raw: "Count Strahd's Master Study Spellbook", qty: 1, note: 'Castle Study K37 arcane grimoire' },
+            { raw: 'The Icon of Ravenloft', qty: 1, note: 'Castle Ravenloft Chapel K15 anti-undead relic' },
+            { raw: 'Luck Blade', qty: 1, note: 'Ravenloft Crypt 13 (K84) — 1 Wish remaining!' },
+            { raw: 'Manual of Bodily Health', qty: 1, note: 'Castle Study K37 (+2 CON permanent!)' },
+            { raw: "Ba'al Verzi Assassin's Mirror Dagger +1", qty: 1, note: 'Dark heirloom gift/relic from Ravenloft' },
+            { raw: 'Red Dragon Crush', qty: 2, note: 'Cruelty Reward gift vintage sent with praise notes!' },
+            { raw: 'Champagne du le Stomp', qty: 1, note: 'Session 9 Royal Dinner vintage' },
+            { raw: "Vasili's Wax-Sealed Praise Note & Ravenloft Crest", qty: 1, note: 'Act II Cruelty Reward / Vasili von Holtz correspondence' }
         ]
     }
 };
 let dmNpcInventories = (() => {
     try {
-        const raw = localStorage.getItem(DM_NPC_INV_STORAGE_KEY);
-        if (raw) {
-            const parsed = JSON.parse(raw);
+        const rawV3 = localStorage.getItem(DM_NPC_INV_STORAGE_KEY);
+        if (rawV3) {
+            const parsed = JSON.parse(rawV3);
             if (parsed && typeof parsed === 'object') return parsed;
+        }
+        // Migrate Ireena & Ismark live bags cleanly from v2 while allowing new Act II-IV defaults to load!
+        const rawV2 = localStorage.getItem('cos_dm_npc_inventories_v2');
+        if (rawV2) {
+            const parsedV2 = JSON.parse(rawV2);
+            if (parsedV2 && typeof parsedV2 === 'object') {
+                const migrated = {};
+                ['ireena', 'ismark'].forEach(k => {
+                    if (parsedV2[k] && typeof parsedV2[k] === 'object') migrated[k] = parsedV2[k];
+                });
+                return migrated;
+            }
         }
     } catch (e) {}
     return {};
@@ -18614,11 +18971,32 @@ function saveDmNpcInventories(skipCloud = false) {
             const room = window.COS_CAMPAIGN_ROOM || 'curse_of_strahd_main';
             rtdb.ref(`campaigns/${room}/heroes/_dm_state/npc_inventories`).set({
                 clientId: DM_CLIENT_ID,
+                schemaVersion: DM_NPC_BAG_SCHEMA_VER,
                 updatedAt: Date.now(),
                 bags: dmNpcInventories
             }).catch(() => {});
         }
     }
+}
+
+function getNpcBagCoinTotals(npcKey) {
+    if (npcKey === 'cael') {
+        const st = dmLiveHeroes.cael || dmSyncedCheckpoints.cael || null;
+        return { gp: st ? (st.gp || 0) : 13, sp: st ? (st.sp || 0) : 6 };
+    }
+    const bag = dmNpcInventories[npcKey]
+        ? normalizeNpcBagData(dmNpcInventories[npcKey], npcKey)
+        : normalizeNpcBagData(null, npcKey);
+    return { gp: bag.gp, sp: bag.sp };
+}
+
+function formatNpcRowBagBadgeText(npcKey) {
+    const cnt = getNpcBagItemCount(npcKey);
+    const { gp, sp } = getNpcBagCoinTotals(npcKey);
+    const coinStr = (gp > 0 || sp > 0)
+        ? (sp > 0 ? ` • ${gp}g ${sp}s` : ` • ${gp} GP`)
+        : '';
+    return `🎒 ${cnt}${coinStr}`;
 }
 
 function updateSection1AllyBagBadges() {
@@ -18631,7 +19009,14 @@ function updateSection1AllyBagBadges() {
     if (sumIr) sumIr.textContent = `🎒 ${getNpcBagItemCount('ireena')}`;
     Object.keys(NPC_DATA).forEach(k => {
         const rowBadge = document.getElementById(`dm-npc-row-bag-${k}`);
-        if (rowBadge) rowBadge.textContent = `🎒 ${getNpcBagItemCount(k)}`;
+        if (rowBadge) {
+            const cnt = getNpcBagItemCount(k);
+            const { gp, sp } = getNpcBagCoinTotals(k);
+            const hasAny = cnt > 0 || gp > 0 || sp > 0;
+            rowBadge.textContent = formatNpcRowBagBadgeText(k);
+            rowBadge.style.borderColor = hasAny ? '#34d399' : '#475569';
+            rowBadge.style.color = hasAny ? '#a7f3d0' : '#94a3b8';
+        }
     });
 }
 
@@ -20645,7 +21030,16 @@ function initDmFirebaseSync() {
         isApplyingRemoteDmState = true;
         try {
             if (val.bags && typeof val.bags === 'object') {
-                dmNpcInventories = val.bags;
+                if (Number(val.schemaVersion || 0) >= DM_NPC_BAG_SCHEMA_VER) {
+                    dmNpcInventories = val.bags;
+                } else {
+                    // Legacy v2 cloud snapshot: preserve live Ireena/Ismark edits while letting v3 Act II-IV book/Reloaded bags load!
+                    const merged = {};
+                    ['ireena', 'ismark'].forEach(k => {
+                        if (val.bags[k] && typeof val.bags[k] === 'object') merged[k] = val.bags[k];
+                    });
+                    dmNpcInventories = merged;
+                }
                 saveDmNpcInventories(true);
                 if (activeModalKind === 'npc' && activeModalNpcKey) {
                     const uiSt = getMonsterState('npc_ui::' + activeModalNpcKey);
@@ -24339,6 +24733,9 @@ function renderNpcTable(locTag = activeNpcLocation, preserveActive = false) {
         }
 
         const npcBagCnt = typeof getNpcBagItemCount === 'function' ? getNpcBagItemCount(key) : 0;
+        const npcCoins = typeof getNpcBagCoinTotals === 'function' ? getNpcBagCoinTotals(key) : { gp: 0, sp: 0 };
+        const npcHasBag = npcBagCnt > 0 || npcCoins.gp > 0 || npcCoins.sp > 0;
+        const npcBagLabel = typeof formatNpcRowBagBadgeText === 'function' ? formatNpcRowBagBadgeText(key) : `🎒 ${npcBagCnt}`;
         const npcGiveTarget = key === 'cael'
             ? 'cael|🌟 Cael'
             : `npc:${key}|${String(n.name || key).replace(/'/g, "\\'")}`;
@@ -24349,7 +24746,7 @@ function renderNpcTable(locTag = activeNpcLocation, preserveActive = false) {
                     <button class="link-btn" onclick="openNpcModal('${key}')">${n.name}</button><br>
                     <span class="pill gold" style="margin-top:4px;">${n.role.split('•')[0]}</span> ${vitalsBadge}
                     <div style="display:flex; gap:4px; flex-wrap:wrap; margin-top:5px;">
-                        <button type="button" class="btn-modal-mini" id="dm-npc-row-bag-${key}" style="padding:1px 6px; font-size:0.65rem; border-color:${npcBagCnt > 0 ? '#34d399' : '#475569'}; color:${npcBagCnt > 0 ? '#a7f3d0' : '#94a3b8'};" onclick="openNpcModal('${key}', { initialTab: 'bag' })" title="Open ${escapeEncounterHtml(n.name)}'s Inventory Bag">🎒 ${npcBagCnt}</button>
+                        <button type="button" class="btn-modal-mini" id="dm-npc-row-bag-${key}" style="padding:1px 6px; font-size:0.65rem; border-color:${npcHasBag ? '#34d399' : '#475569'}; color:${npcHasBag ? '#a7f3d0' : '#94a3b8'};" onclick="openNpcModal('${key}', { initialTab: 'bag' })" title="Open ${escapeEncounterHtml(n.name)}'s Inventory Bag">${npcBagLabel}</button>
                         <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.65rem; border-color:#f59e0b; color:#fde68a;" onclick="openDmQuickHandoutFor('${npcGiveTarget}')" title="Give Item or Gold to ${escapeEncounterHtml(n.name)}">🎁 Give</button>
                     </div>
                 </td>
