@@ -18741,22 +18741,114 @@ function dmQuickAddNpcBagItem(npcKey, ev) {
     dmShowQuickToast(`🎒 Added <strong>${escapeEncounterHtml(added)}</strong> to ${escapeEncounterHtml(npcName)}'s bag.`);
 }
 
+function dmFormatCoinParts(gp, sp) {
+    const parts = [];
+    if (gp > 0) parts.push(`${gp} GP`);
+    if (sp > 0) parts.push(`${sp} SP`);
+    return parts.join(', ') || '0 GP';
+}
+
 function dmTransferNpcItemToTarget(npcKey, idx, targetId, targetLabel, ev) {
     if (ev) ev.stopPropagation();
     const bag = getNpcBag(npcKey);
     const it = bag.items[idx];
     if (!it) return;
     const npcName = NPC_DATA[npcKey]?.name || npcKey;
+    const npcFromLabel = `${npcKey === 'ireena' ? '🌹' : '🎒'} ${npcName}`;
     const sendQty = 1;
     const vKey = dmFindVaultKeyByName(it.raw);
     const customMeta = (vKey && LOOT_DATA[vKey] && LOOT_DATA[vKey].customMeta) || null;
-    dmSendLootDrop(targetId, targetLabel, it.raw, sendQty, 0, 0, `Handed over by ${npcName}`, customMeta, false);
+    dmSendLootDrop(targetId, targetLabel, it.raw, sendQty, 0, 0, `Handed over by ${npcName}`, customMeta, false, npcFromLabel);
     if (it.qty > 1) {
         it.qty -= 1;
     } else {
         bag.items.splice(idx, 1);
     }
     saveDmNpcInventories();
+    dmRefreshAfterNpcBagChange(npcKey);
+}
+
+function dmTransferNpcGoldToTarget(npcKey, targetId, targetLabel, ev) {
+    if (ev) ev.stopPropagation();
+    const npcName = NPC_DATA[npcKey]?.name || npcKey;
+    const npcFromLabel = `${npcKey === 'ireena' ? '🌹' : (npcKey === 'cael' ? '🌟' : '💰')} ${npcName}`;
+    const gpEl = document.getElementById(`dm-npc-give-gp-${npcKey}`);
+    const spEl = document.getElementById(`dm-npc-give-sp-${npcKey}`);
+    const reqGp = Math.max(0, parseInt(gpEl?.value, 10) || 0);
+    const reqSp = Math.max(0, parseInt(spEl?.value, 10) || 0);
+    const reqTotalSp = (reqGp * 10) + reqSp;
+    if (reqTotalSp <= 0) {
+        dmShowQuickToast(`⚠️ Enter a GP or SP amount to give from <strong>${escapeEncounterHtml(npcName)}</strong>.`);
+        if (gpEl) gpEl.focus();
+        return;
+    }
+
+    const isCael = npcKey === 'cael';
+    const caelState = isCael ? (dmLiveHeroes.cael || dmSyncedCheckpoints.cael || null) : null;
+    const bag = isCael ? null : getNpcBag(npcKey);
+    const availGp = isCael ? (caelState ? (caelState.gp || 0) : 13) : bag.gp;
+    const availSp = isCael ? (caelState ? (caelState.sp || 0) : 6) : bag.sp;
+    const availTotalSp = (availGp * 10) + availSp;
+
+    if (reqTotalSp > availTotalSp) {
+        dmShowQuickToast(`⚠️ <strong>${escapeEncounterHtml(npcName)}</strong> only has <strong>${dmFormatCoinParts(availGp, availSp)}</strong> in their purse!`);
+        return;
+    }
+
+    const deductCoin = (spentSp, noteLabel) => {
+        const leftSp = Math.max(0, availTotalSp - spentSp);
+        const spendGp = Math.floor(spentSp / 10);
+        const spendSpRem = spentSp % 10;
+        if (isCael) {
+            if (caelState) {
+                caelState.gp = Math.floor(leftSp / 10);
+                caelState.sp = leftSp % 10;
+            }
+            const rtdb = dmGetRtdb();
+            if (rtdb) {
+                const room = window.COS_CAMPAIGN_ROOM || 'curse_of_strahd_main';
+                rtdb.ref(`campaigns/${room}/heroes/cael/dm_commands`).push({
+                    action: 'spend_gold',
+                    gp: spendGp,
+                    sp: spendSpRem,
+                    note: noteLabel,
+                    createdAt: Date.now()
+                });
+            }
+        } else {
+            bag.gp = Math.floor(leftSp / 10);
+            bag.sp = leftSp % 10;
+            saveDmNpcInventories();
+        }
+    };
+
+    if (targetId === 'split3' || targetId === 'split4') {
+        const targets = targetId === 'split3'
+            ? DM_PARTY_TARGETS.filter(t => t.id !== 'cael')
+            : DM_PARTY_TARGETS.filter(t => !(isCael && t.id === 'cael'));
+        const count = targets.length;
+        const perHeroSp = Math.floor(reqTotalSp / count);
+        if (perHeroSp <= 0) {
+            dmShowQuickToast(`⚠️ Need at least <strong>${count} SP</strong> to split evenly across ${count} heroes.`);
+            return;
+        }
+        const spentSp = perHeroSp * count;
+        const remSp = reqTotalSp - spentSp;
+        const shareGp = Math.floor(perHeroSp / 10);
+        const shareSp = perHeroSp % 10;
+        deductCoin(spentSp, `Split coin with party (${count} ways)`);
+        targets.forEach(t => {
+            dmSendLootDrop(t.id, t.label, '', 1, shareGp, shareSp, `Shared coin from ${npcName}`, null, false, npcFromLabel, true);
+        });
+        dmRefreshAfterNpcBagChange(npcKey);
+        dmShowQuickToast(`💸 <strong>${escapeEncounterHtml(npcName)}</strong> split coin across <strong>${count} heroes</strong>: <strong>${dmFormatCoinParts(shareGp, shareSp)}</strong> each${remSp ? ` (${remSp} SP kept in purse)` : ''}!`);
+        return;
+    }
+
+    const sendGp = Math.floor(reqTotalSp / 10);
+    const sendSp = reqTotalSp % 10;
+    deductCoin(reqTotalSp, `Handed coin to ${targetLabel}`);
+    dmSendLootDrop(targetId, targetLabel, '', 1, sendGp, sendSp, `Coin handed over by ${npcName}`, null, false, npcFromLabel, false);
     dmRefreshAfterNpcBagChange(npcKey);
 }
 
@@ -18858,14 +18950,32 @@ function renderNpcInventoryBagPaneHtml(npcKey) {
             `;
         }).join('');
         return `
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; background:#0b1120; border:1px solid #1e3a5f; border-radius:7px; padding:9px 12px; margin-bottom:10px;">
-                <div>
-                    <div style="font-size:0.8rem; font-weight:800; color:#86efac;">🌟 Cael's Live Character Sheet Inventory (Firebase Synced)</div>
-                    <div style="font-size:0.72rem; color:#94a3b8;">💰 Purse: <strong style="color:#facc15;">${gp} GP, ${sp} SP</strong> • ${items.length} items tracked directly on <code>CAEL_PLAYER_SHEET.html</code>.</div>
+            <div style="background:#0b1120; border:1px solid #1e3a5f; border-radius:7px; padding:9px 12px; margin-bottom:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                    <div>
+                        <div style="font-size:0.8rem; font-weight:800; color:#86efac;">🌟 Cael's Live Character Sheet Inventory (Firebase Synced)</div>
+                        <div style="font-size:0.72rem; color:#94a3b8;">💰 Purse: <strong style="color:#facc15;">${gp} GP, ${sp} SP</strong> • ${items.length} items tracked directly on <code>CAEL_PLAYER_SHEET.html</code>.</div>
+                    </div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        <button type="button" class="btn-modal-mini" style="border-color:#34d399; color:#d1fae5;" onclick="openDmQuickHandoutFor('cael|🌟 Cael')">🎁 Give Item / Gold</button>
+                        <button type="button" class="btn-modal-mini" style="border-color:#38bdf8; color:#bae6fd;" onclick="openAllyCharacterWindow('cael')">📄 Open Full Sheet</button>
+                    </div>
                 </div>
-                <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                    <button type="button" class="btn-modal-mini" style="border-color:#34d399; color:#d1fae5;" onclick="openDmQuickHandoutFor('cael|🌟 Cael')">🎁 Give Item / Gold</button>
-                    <button type="button" class="btn-modal-mini" style="border-color:#38bdf8; color:#bae6fd;" onclick="openAllyCharacterWindow('cael')">📄 Open Full Sheet</button>
+                <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px; border-top:1px solid #1e293b; padding-top:8px; margin-top:8px;">
+                    <span style="font-size:0.73rem; font-weight:800; color:#fde68a;">💸 Give Coin:</span>
+                    <div style="display:inline-flex; align-items:center; gap:4px;">
+                        <input type="number" id="dm-npc-give-gp-cael" value="${gp}" min="0" max="99999" aria-label="Gold pieces to give from Cael" style="width:54px; text-align:center; padding:3px 4px; background:#111827; border:1px solid #475569; border-radius:4px; color:#facc15; font-family:'JetBrains Mono',monospace; font-size:0.74rem; font-weight:700;">
+                        <span style="font-size:0.7rem; color:#fde68a; font-weight:700;">GP</span>
+                        <input type="number" id="dm-npc-give-sp-cael" value="${sp}" min="0" max="99999" aria-label="Silver pieces to give from Cael" style="width:48px; text-align:center; padding:3px 4px; background:#111827; border:1px solid #475569; border-radius:4px; color:#cbd5e1; font-family:'JetBrains Mono',monospace; font-size:0.74rem; font-weight:700;">
+                        <span style="font-size:0.7rem; color:#cbd5e1; font-weight:700;">SP</span>
+                    </div>
+                    <div style="display:inline-flex; align-items:center; gap:4px; flex-wrap:wrap;">
+                        <button type="button" class="btn-modal-mini" style="padding:2px 7px; font-size:0.7rem;" onclick="dmTransferNpcGoldToTarget('cael', 'piper', '🎩 Piper', event)" title="Give entered coin to Piper">🎩</button>
+                        <button type="button" class="btn-modal-mini" style="padding:2px 7px; font-size:0.7rem;" onclick="dmTransferNpcGoldToTarget('cael', 'jacomir', '👑 Jacomir', event)" title="Give entered coin to Jacomir">👑</button>
+                        <button type="button" class="btn-modal-mini" style="padding:2px 7px; font-size:0.7rem;" onclick="dmTransferNpcGoldToTarget('cael', 'yvaine', '🔫 Yvaine', event)" title="Give entered coin to Yvaine">🔫</button>
+                        <button type="button" class="btn-modal-mini" style="padding:2px 7px; font-size:0.7rem;" onclick="dmTransferNpcGoldToTarget('cael', 'npc:ireena', '🌹 Ireena Kolyana', event)" title="Give entered coin to Ireena">🌹</button>
+                        <button type="button" class="btn-modal-mini" style="padding:2px 7px; font-size:0.68rem; border-color:#f59e0b; color:#fde68a;" onclick="dmTransferNpcGoldToTarget('cael', 'split3', '👥 Party (3 PCs)', event)" title="Split entered coin evenly across Piper, Jacomir & Yvaine">👥 ÷3</button>
+                    </div>
                 </div>
             </div>
             <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:6px;">
@@ -18927,20 +19037,42 @@ function renderNpcInventoryBagPaneHtml(npcKey) {
         }).join('');
 
     return `
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; background:#0b1120; border:1px solid #334155; border-radius:7px; padding:9px 12px; margin-bottom:10px;">
-            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                <span style="font-size:0.8rem; font-weight:800; color:#fde68a;">💰 Purse: <span style="font-family:'JetBrains Mono',monospace; color:#facc15;">${bag.gp} GP, ${bag.sp} SP</span></span>
-                <div style="display:inline-flex; gap:3px; flex-wrap:wrap;">
-                    <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.68rem; border-color:#ef4444; color:#fca5a5;" onclick="dmStepNpcBagCoin('${npcKey}', 'gp', -5)">-5 GP</button>
-                    <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.68rem; border-color:#ef4444; color:#fca5a5;" onclick="dmStepNpcBagCoin('${npcKey}', 'gp', -1)">-1 GP</button>
-                    <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.68rem; border-color:#22c55e; color:#86efac;" onclick="dmStepNpcBagCoin('${npcKey}', 'gp', 1)">+1 GP</button>
-                    <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.68rem; border-color:#22c55e; color:#86efac;" onclick="dmStepNpcBagCoin('${npcKey}', 'gp', 5)">+5 GP</button>
-                    <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.68rem; border-color:#94a3b8; color:#cbd5e1;" onclick="dmStepNpcBagCoin('${npcKey}', 'sp', 5)">+5 SP</button>
+        <div style="background:#0b1120; border:1px solid #334155; border-radius:7px; padding:9px 12px; margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <span style="font-size:0.8rem; font-weight:800; color:#fde68a;">💰 Purse: <span style="font-family:'JetBrains Mono',monospace; color:#facc15;">${bag.gp} GP, ${bag.sp} SP</span></span>
+                    <div style="display:inline-flex; gap:3px; flex-wrap:wrap;">
+                        <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.68rem; border-color:#ef4444; color:#fca5a5;" onclick="dmStepNpcBagCoin('${npcKey}', 'gp', -5)">-5 GP</button>
+                        <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.68rem; border-color:#ef4444; color:#fca5a5;" onclick="dmStepNpcBagCoin('${npcKey}', 'gp', -1)">-1 GP</button>
+                        <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.68rem; border-color:#22c55e; color:#86efac;" onclick="dmStepNpcBagCoin('${npcKey}', 'gp', 1)">+1 GP</button>
+                        <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.68rem; border-color:#22c55e; color:#86efac;" onclick="dmStepNpcBagCoin('${npcKey}', 'gp', 5)">+5 GP</button>
+                        <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.68rem; border-color:#22c55e; color:#86efac;" onclick="dmStepNpcBagCoin('${npcKey}', 'gp', 10)">+10 GP</button>
+                        <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.68rem; border-color:#94a3b8; color:#cbd5e1;" onclick="dmStepNpcBagCoin('${npcKey}', 'sp', -1)">-1 SP</button>
+                        <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.68rem; border-color:#94a3b8; color:#cbd5e1;" onclick="dmStepNpcBagCoin('${npcKey}', 'sp', 5)">+5 SP</button>
+                    </div>
+                </div>
+                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                    <button type="button" class="btn-modal-mini" style="border-color:#34d399; color:#d1fae5;" onclick="openDmQuickHandoutFor('${safeTarget}')">🎁 Give from Vault</button>
+                    ${DM_NPC_DEFAULT_BAGS[npcKey] ? `<button type="button" class="btn-modal-mini" onclick="dmResetNpcBag('${npcKey}')" title="Restore starter ally equipment">↺ Starter Bag</button>` : ''}
                 </div>
             </div>
-            <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                <button type="button" class="btn-modal-mini" style="border-color:#34d399; color:#d1fae5;" onclick="openDmQuickHandoutFor('${safeTarget}')">🎁 Give from Vault</button>
-                ${DM_NPC_DEFAULT_BAGS[npcKey] ? `<button type="button" class="btn-modal-mini" onclick="dmResetNpcBag('${npcKey}')" title="Restore starter ally equipment">↺ Starter Bag</button>` : ''}
+            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px; border-top:1px solid #1e293b; padding-top:8px; margin-top:8px;">
+                <span style="font-size:0.73rem; font-weight:800; color:#fde68a;">💸 Give Coin:</span>
+                <div style="display:inline-flex; align-items:center; gap:4px;">
+                    <input type="number" id="dm-npc-give-gp-${npcKey}" value="${bag.gp}" min="0" max="99999" aria-label="Gold pieces to give from ${escNpcName}" style="width:54px; text-align:center; padding:3px 4px; background:#111827; border:1px solid #475569; border-radius:4px; color:#facc15; font-family:'JetBrains Mono',monospace; font-size:0.74rem; font-weight:700;">
+                    <span style="font-size:0.7rem; color:#fde68a; font-weight:700;">GP</span>
+                    <input type="number" id="dm-npc-give-sp-${npcKey}" value="${bag.sp}" min="0" max="99999" aria-label="Silver pieces to give from ${escNpcName}" style="width:48px; text-align:center; padding:3px 4px; background:#111827; border:1px solid #475569; border-radius:4px; color:#cbd5e1; font-family:'JetBrains Mono',monospace; font-size:0.74rem; font-weight:700;">
+                    <span style="font-size:0.7rem; color:#cbd5e1; font-weight:700;">SP</span>
+                </div>
+                <div style="display:inline-flex; align-items:center; gap:4px; flex-wrap:wrap;">
+                    <button type="button" class="btn-modal-mini" style="padding:2px 7px; font-size:0.7rem;" onclick="dmTransferNpcGoldToTarget('${npcKey}', 'piper', '🎩 Piper', event)" title="Give entered coin to Piper">🎩</button>
+                    <button type="button" class="btn-modal-mini" style="padding:2px 7px; font-size:0.7rem;" onclick="dmTransferNpcGoldToTarget('${npcKey}', 'jacomir', '👑 Jacomir', event)" title="Give entered coin to Jacomir">👑</button>
+                    <button type="button" class="btn-modal-mini" style="padding:2px 7px; font-size:0.7rem;" onclick="dmTransferNpcGoldToTarget('${npcKey}', 'yvaine', '🔫 Yvaine', event)" title="Give entered coin to Yvaine">🔫</button>
+                    <button type="button" class="btn-modal-mini" style="padding:2px 7px; font-size:0.7rem;" onclick="dmTransferNpcGoldToTarget('${npcKey}', 'cael', '🌟 Cael', event)" title="Give entered coin to Cael">🌟</button>
+                    ${npcKey !== 'ireena' ? `<button type="button" class="btn-modal-mini" style="padding:2px 7px; font-size:0.7rem;" onclick="dmTransferNpcGoldToTarget('${npcKey}', 'npc:ireena', '🌹 Ireena Kolyana', event)" title="Give entered coin to Ireena">🌹</button>` : ''}
+                    <button type="button" class="btn-modal-mini" style="padding:2px 7px; font-size:0.68rem; border-color:#f59e0b; color:#fde68a;" onclick="dmTransferNpcGoldToTarget('${npcKey}', 'split3', '👥 Party (3 PCs)', event)" title="Split entered coin evenly across Piper, Jacomir & Yvaine (remainder SP stays in purse)">👥 ÷3</button>
+                    <button type="button" class="btn-modal-mini" style="padding:2px 7px; font-size:0.68rem; border-color:#34d399; color:#a7f3d0;" onclick="dmTransferNpcGoldToTarget('${npcKey}', 'split4', '👥 Entire Party (+ Cael)', event)" title="Split entered coin evenly across all 4 party sheets including Cael (remainder SP stays in purse)">👥 ÷4</button>
+                </div>
             </div>
         </div>
 
@@ -19108,30 +19240,32 @@ function dmLookupCustomMetaForItem(itemRaw) {
     return null;
 }
 
-function dmSendLootDrop(toId, toName, itemRaw, qty = 1, gp = 0, sp = 0, note = '', customMeta = null, directInject = false) {
+function dmSendLootDrop(toId, toName, itemRaw, qty = 1, gp = 0, sp = 0, note = '', customMeta = null, directInject = false, fromNameOverride = '', suppressToast = false) {
     if (toId === 'all') {
         DM_PARTY_TARGETS.forEach(t => {
-            dmSendLootDrop(t.id, t.label, itemRaw, qty, gp, sp, note, customMeta, directInject);
+            dmSendLootDrop(t.id, t.label, itemRaw, qty, gp, sp, note, customMeta, directInject, fromNameOverride, suppressToast);
         });
         return;
     }
     if (String(toId || '').startsWith('npc:')) {
         const npcKey = String(toId).slice(4);
         if (npcKey === 'cael') {
-            dmSendLootDrop('cael', '🌟 Cael', itemRaw, qty, gp, sp, note, customMeta, directInject);
+            dmSendLootDrop('cael', '🌟 Cael', itemRaw, qty, gp, sp, note, customMeta, directInject, fromNameOverride, suppressToast);
             return;
         }
         const npcDef = NPC_DATA[npcKey];
         const cleanLabel = toName || (npcDef ? npcDef.name : npcKey);
         const addedDesc = dmAddItemToNpcBag(npcKey, itemRaw, qty, gp, sp, note);
-        dmShowQuickToast(`🎒 <strong>Added to ${escapeEncounterHtml(cleanLabel)}'s Inventory Bag:</strong> ${escapeEncounterHtml(addedDesc)}! <button type="button" class="btn-modal-mini" style="margin-left:6px; padding:1px 7px; font-size:0.68rem; border-color:#34d399; color:#d1fae5;" onclick="openNpcModal('${npcKey}', { initialTab: 'bag' })">🎒 Open Bag</button>`);
+        if (!suppressToast) {
+            dmShowQuickToast(`🎒 <strong>Added to ${escapeEncounterHtml(cleanLabel)}'s Inventory Bag:</strong> ${escapeEncounterHtml(addedDesc)}! <button type="button" class="btn-modal-mini" style="margin-left:6px; padding:1px 7px; font-size:0.68rem; border-color:#34d399; color:#d1fae5;" onclick="openNpcModal('${npcKey}', { initialTab: 'bag' })">🎒 Open Bag</button>`);
+        }
         return;
     }
     const resolvedMeta = customMeta || dmLookupCustomMetaForItem(itemRaw);
     const payload = {
         cid: 'dm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
         fromId: 'dm',
-        fromName: '🛡️ Dungeon Master',
+        fromName: fromNameOverride || '🛡️ Dungeon Master',
         toId,
         toName,
         kind: (gp > 0 || sp > 0) ? 'gold' : 'item',
@@ -19143,7 +19277,7 @@ function dmSendLootDrop(toId, toName, itemRaw, qty = 1, gp = 0, sp = 0, note = '
         customMeta: resolvedMeta
     };
     const desc = payload.kind === 'gold'
-        ? `💰 ${payload.gp} GP${payload.sp ? ', ' + payload.sp + ' SP' : ''}`
+        ? `💰 ${dmFormatCoinParts(payload.gp, payload.sp)}`
         : `${payload.qty > 1 ? payload.qty + 'x ' : ''}${payload.itemRaw}`;
 
     const room = window.COS_CAMPAIGN_ROOM || 'curse_of_strahd_main';
@@ -19154,7 +19288,9 @@ function dmSendLootDrop(toId, toName, itemRaw, qty = 1, gp = 0, sp = 0, note = '
                 ? { action: 'inject_gold', gp: payload.gp, sp: payload.sp, note: payload.note, createdAt: Date.now() }
                 : { action: 'inject_item', itemRaw: payload.itemRaw, qty: payload.qty, customMeta: resolvedMeta, note: payload.note, createdAt: Date.now() };
             rtdb.ref(`campaigns/${room}/heroes/${toId}/dm_commands`).push(cmdPayload).then(() => {
-                dmShowQuickToast(`⚡ <strong>DIRECT-INJECTED to ${toName}:</strong> ${desc}! Added straight into their Backpack.`);
+                if (!suppressToast) {
+                    dmShowQuickToast(`⚡ <strong>DIRECT-INJECTED to ${toName}:</strong> ${desc}! Added straight into their Backpack.`);
+                }
             }).catch(err => {
                 dmShowQuickToast(`⚠️ Direct-inject error: ${err.message}`);
             });
@@ -19166,7 +19302,9 @@ function dmSendLootDrop(toId, toName, itemRaw, qty = 1, gp = 0, sp = 0, note = '
             refunded: true,
             createdAt: Date.now()
         }).then(() => {
-            dmShowQuickToast(`🚀 <strong>LIVE LOOT DROP SENT to ${toName}:</strong> ${desc}! It popped up on their sheet immediately.`);
+            if (!suppressToast) {
+                dmShowQuickToast(`🚀 <strong>LIVE LOOT DROP SENT to ${toName}:</strong> ${desc}! It popped up on their sheet immediately.`);
+            }
         }).catch(err => {
             const code = dmEncodeTradeCode(payload);
             navigator.clipboard?.writeText(code).catch(() => {});
@@ -19183,7 +19321,9 @@ function dmSendLootDrop(toId, toName, itemRaw, qty = 1, gp = 0, sp = 0, note = '
             refunded: true,
             createdAt: Date.now()
         }).then(() => {
-            dmShowQuickToast(`🚀 <strong>LIVE LOOT DROP SENT to ${toName}:</strong> ${desc}! It popped up on their sheet immediately.`);
+            if (!suppressToast) {
+                dmShowQuickToast(`🚀 <strong>LIVE LOOT DROP SENT to ${toName}:</strong> ${desc}! It popped up on their sheet immediately.`);
+            }
         }).catch(err => {
             const code = dmEncodeTradeCode(payload);
             navigator.clipboard?.writeText(code).catch(() => {});
