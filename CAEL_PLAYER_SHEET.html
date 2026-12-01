@@ -1457,10 +1457,10 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="cos_firebase_config.js"></script>
-<script src="cos_rpg_engine.js?v=20261125v11"></script>
+<script src="cos_rpg_engine.js?v=20261201v12"></script>
 <script>
     // ==========================================
-    // 🌟 CAELUM JUDE ("CAEL") MASTER STATE VARIABLES
+    // 🌟 CAELUM JUDE ("CAEL") MASTER STATE VARIABLES (POST-SESSION 3)
     // ==========================================
     let characterLevel = 3;
     let curHP = 24;
@@ -3347,7 +3347,7 @@
     // ==========================================
     // 💰 GOLD PURSE & CURRENCY LEDGER (10 SP = 1 GP)
     // ==========================================
-    const DEFAULT_START_GP = 0;
+    const DEFAULT_START_GP = 13;
     const DEFAULT_START_SP = 6;
 
     function getStoredGold(key, defaultVal) {
@@ -3530,15 +3530,17 @@
     }
 
     // ==========================================
-    // 🎒 INVENTORY & BAROVIAN FIELD CRAFTING
+    // 🎒 INVENTORY & BAROVIAN FIELD CRAFTING (POST-SESSION 3)
     // ==========================================
     const defaultItems = [
+        "Shortbow",
+        "10x Silvered Arrows",
         "Starlit Bone Star Chart",
         "Yew Star-Wand Quarterstaff",
         "Studded Leather Travel Vest",
         "Silvered Hunting Dagger",
         "10x Healer's Kit Uses",
-        "2x Potion of Healing",
+        "4x Potion of Healing",
         "2x Medicinal Herbs",
         "5x Goodberries",
         "Herbalism Kit",
@@ -3547,6 +3549,20 @@
     ];
 
     const worldLootVault = {
+        "shortbow": {
+            name: "Shortbow",
+            category: "SIMPLE RANGED WEAPON • Gifted by King Jacomir (Session 3)",
+            origin: "Gifted to Cael by King Jacomir Yulle at Tser Pool / Session 3",
+            desc: "A supple, lightweight wooden shortbow strung cleanly for rapid field shots through Barovia's fog.",
+            effect: "• <strong>Ranged Attack (80/320 ft):</strong> <strong>+4 to Hit</strong> (DEX +2, PB +2), <strong>1d6 + 2 Piercing</strong> (Two-Handed, Ammunition).<br>• <strong>5.5e Vex Mastery:</strong> Hitting grants <strong>Advantage</strong> on your next attack roll against that target.<br>• Pairs cleanly with <strong>10x Silvered Arrows</strong>!"
+        },
+        "silvered arrow": {
+            name: "Silvered Arrows",
+            category: "SPECIALTY AMMUNITION • Anti-Monster Arrows (Session 3)",
+            origin: "Gifted to Cael by King Jacomir Yulle (Session 3)",
+            desc: "Ten fletched bow arrows tipped with gleaming silver broadheads forged for Barovia's night terrors.",
+            effect: "• <strong>Silvered Edge:</strong> Bypasses nonmagical B/P/S damage resistances and immunities of <strong>Vampire Spawn, Werewolves, and Night Hags</strong>!<br>• Load directly into Cael's <strong>Shortbow</strong> via the Weapon Ammo Loader."
+        },
         "star chart": {
             name: "Starlit Bone Star Chart",
             category: "DRUIDIC STAR MAP FOCUS • Circle of the Stars (2024)",
@@ -4133,8 +4149,8 @@
             heroId: 'cael',
             heroName: 'Cael',
             heroEmoji: '🌟',
-            baselineTimestamp: 1795595400000,
-            baselineLabel: 'Post-Session 2 Baseline',
+            baselineTimestamp: 1796116200000,
+            baselineLabel: 'Post-Session 3 Baseline',
             defaultNotes: defaultPlayerNotes,
             proficiencies: {
                 armor: ['light', 'medium', 'shield'],
@@ -4265,13 +4281,14 @@
                 body: "studded leather travel vest",
                 amulet: "starlit bone star chart",
                 mainHand: "yew star-wand quarterstaff",
+                ranged: "shortbow",
                 _grip: '2h'
             },
             weaponsGridSelector: '#weapons-grid-cael',
             nativeWeaponTags: ['staff', 'dagger'],
             presets: [
-                { label: 'Starlit Healer (2H Yew Staff)', slots: { body: 'studded leather', amulet: 'starlit bone star chart', mainHand: 'yew star-wand quarterstaff', _grip: '2h' } },
-                { label: 'Close Quarters (Dagger + Focus)', slots: { body: 'studded leather', amulet: 'starlit bone star chart', mainHand: 'silvered hunting dagger', _grip: '1h' } }
+                { label: 'Starlit Healer (2H Yew Staff)', slots: { body: 'studded leather', amulet: 'starlit bone star chart', mainHand: 'yew star-wand quarterstaff', ranged: 'shortbow', _grip: '2h' } },
+                { label: 'Close Quarters (Dagger + Focus)', slots: { body: 'studded leather', amulet: 'starlit bone star chart', mainHand: 'silvered hunting dagger', ranged: 'shortbow', _grip: '1h' } }
             ],
             onEquipmentChange: (bonuses) => {
                 window.__caelGearCache = bonuses;

@@ -3057,17 +3057,25 @@
             <!-- CAEL -->
             <div class="dm-hero-strip-card" style="border-top-color:#34d399;">
                 <div class="dm-hero-strip-top">
-                    <button type="button" class="dm-hero-strip-name" onclick="openAllyCharacterWindow('cael')" title="Open Cael's Interactive Character Sheet">🌟 Caelum Jude ("Cael" — Stars Druid)</button>
+                    <button type="button" class="dm-hero-strip-name" onclick="openAllyCharacterWindow('cael')" title="Open Cael's Interactive Character Sheet">🌟 Caelum Jude (Lvl 3 ➔ 4 Ready Stars Druid)</button>
                     <span class="pill green" id="dm-sec0-vitals-cael">HP 24/24 • AC 14</span>
                 </div>
                 <div id="dm-sec0-res-cael" style="font-family:'JetBrains Mono',monospace; font-size:0.73rem; color:var(--accent-green-soft);">
-                    ✨ Chalice (Dual Heals 1d8+3) • 🏹 Archer (+5, 1d8+3) • ⚡ Guiding Bolt 3/3
+                    ✨ Chalice (1d8+3) • 🏹 Archer (+5) • ⚡ Guiding Bolt 3/3 • 🐈 Cat
                 </div>
-                <div style="font-size:0.73rem; color:var(--text-muted);">Main Party Healer • Vow of Dark Powers: Stabilizes at 1 HP (cannot die before Act IV)</div>
+                <div style="font-size:0.73rem; color:var(--text-muted);">🏹 Shortbow + 10x Silvered Arrows • 🧪 4x Healing Pots • Stabilizes at 1 HP (Card #4)</div>
+                <div id="dm-sec0-sync-cael" class="dm-hero-sync-meta"><span>📡 Connecting to Firebase live stream...</span><span>💰 13 GP, 6 SP</span></div>
                 <div class="dm-hero-strip-actions">
-                    <span class="pill gold" style="font-size:0.65rem;">Inside Shepherd (Card #4)</span>
+                    <div style="display:inline-flex; gap:3px;">
+                        <button type="button" class="btn-modal-mini" style="border-color:#ef4444; color:#fca5a5;" onclick="dmRemoteAdjustHeroHp('cael', '🌟 Cael', -5)">-5</button>
+                        <button type="button" class="btn-modal-mini" style="border-color:#ef4444; color:#fca5a5;" onclick="dmRemoteAdjustHeroHp('cael', '🌟 Cael', -1)">-1</button>
+                        <button type="button" class="btn-modal-mini" style="border-color:#22c55e; color:#86efac;" onclick="dmRemoteAdjustHeroHp('cael', '🌟 Cael', 1)">+1</button>
+                        <button type="button" class="btn-modal-mini" style="border-color:#22c55e; color:#86efac;" onclick="dmRemoteAdjustHeroHp('cael', '🌟 Cael', 5)">+5</button>
+                    </div>
                     <div style="display:inline-flex; gap:4px;">
-                        <button type="button" class="btn-modal-mini" onclick="openNpcModal('cael')">📄 Dossier &amp; Rolls</button>
+                        <button type="button" class="btn-modal-mini" onclick="openDmQuickHandoutFor('cael|🌟 Cael')" title="Send Loot or Gold to Cael">🎁 Drop</button>
+                        <button type="button" class="btn-modal-mini" onclick="openDmWhisperModal('cael')" title="Whisper to Cael">💬</button>
+                        <button type="button" class="btn-modal-mini" onclick="openNpcModal('cael')" title="Open Cael DM Dossier">📖</button>
                         <button type="button" class="btn-modal-mini" onclick="openAllyCharacterWindow('cael')">📄 Sheet</button>
                     </div>
                 </div>
@@ -3076,15 +3084,20 @@
 
         <details class="dm-escort-drawer">
             <summary>
-                <span>🌹 Escort &amp; Story Allies Roster — Ireena, Ismark, Ezmerelda &amp; Derek (Click to Expand)</span>
-                <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-muted);">4 Dossiers ▾</span>
+                <span>🌹 Escort &amp; Party Allies Roster — Ireena (<span id="dm-summary-bag-ireena">🎒 5</span>), Ismark, Ezmerelda &amp; Derek (Click to Expand)</span>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-muted);">4 Dossiers &amp; Live Bags ▾</span>
             </summary>
             <div class="grid-4" style="padding:10px 12px;">
                 <div class="card clickable" onclick="openNpcModal('ireena')">
                     <div class="card-header"><span class="card-title">🌹 Ireena Kolyana</span><span class="pill crimson">HP 28/28 • AC 15</span></div>
                     <div class="card-body">
-                        <p style="font-size:0.78rem; color:var(--text-muted);"><strong>Escort Heroine (Tatyana Reborn).</strong> Twice-bitten by Strahd; fights shoulder-to-shoulder with Silvered Rapier.</p>
+                        <p style="font-size:0.78rem; color:var(--text-muted);"><strong>Party Escort Heroine (Tatyana Reborn).</strong> Twice-bitten by Strahd; fights shoulder-to-shoulder &amp; carries party haul.</p>
                         <div style="font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--accent-gold-soft); margin-top:auto;">⚔️ Silvered Rapier +5 (1d8+3) • 🛡️ Parry (+2 AC)</div>
+                        <div style="display:flex; gap:4px; flex-wrap:wrap; margin-top:7px; padding-top:6px; border-top:1px solid rgba(148,163,184,0.16);" onclick="event.stopPropagation();">
+                            <button type="button" class="btn-modal-mini" style="border-color:#34d399; color:#a7f3d0;" onclick="openNpcModal('ireena', { initialTab: 'bag' })" title="Open Ireena's Live Inventory Bag">🎒 Bag (<span id="dm-npc-bag-cnt-ireena">5</span>)</button>
+                            <button type="button" class="btn-modal-mini" style="border-color:#f59e0b; color:#fde68a;" onclick="openDmQuickHandoutFor('npc:ireena|🌹 Ireena Kolyana')" title="Give Item or Gold to Ireena">🎁 Give</button>
+                            <button type="button" class="btn-modal-mini" onclick="openNpcModal('ireena')">📄 Dossier</button>
+                        </div>
                     </div>
                 </div>
                 <div class="card clickable" onclick="openNpcModal('ismark')">
@@ -3092,6 +3105,11 @@
                     <div class="card-body">
                         <p style="font-size:0.78rem; color:var(--text-muted);"><strong>New Burgomaster &amp; Defender.</strong> Holds village barricades and grants Silvered Armory Cache.</p>
                         <div style="font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--accent-gold-soft); margin-top:auto;">⚔️ 2x Longsword +5 (1d10+3) • ☕ Second Wind</div>
+                        <div style="display:flex; gap:4px; flex-wrap:wrap; margin-top:7px; padding-top:6px; border-top:1px solid rgba(148,163,184,0.16);" onclick="event.stopPropagation();">
+                            <button type="button" class="btn-modal-mini" style="border-color:#34d399; color:#a7f3d0;" onclick="openNpcModal('ismark', { initialTab: 'bag' })" title="Open Ismark's Live Inventory Bag">🎒 Bag (<span id="dm-npc-bag-cnt-ismark">4</span>)</button>
+                            <button type="button" class="btn-modal-mini" style="border-color:#f59e0b; color:#fde68a;" onclick="openDmQuickHandoutFor('npc:ismark|🗡️ Ismark Indirovich')" title="Give Item or Gold to Ismark">🎁 Give</button>
+                            <button type="button" class="btn-modal-mini" onclick="openNpcModal('ismark')">📄 Dossier</button>
+                        </div>
                     </div>
                 </div>
                 <div class="card clickable" onclick="openNpcModal('ezmerelda')">
@@ -3099,6 +3117,11 @@
                     <div class="card-body">
                         <p style="font-size:0.78rem; color:var(--text-muted);"><strong>Vistani Monster Hunter (Act II–III).</strong> +1 Rapier, silvered prosthetic, &amp; Wizard spells.</p>
                         <div style="font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--accent-purple-soft); margin-top:auto;">⚔️ 2x +1 Rapier (+8, 1d8+5) • ⚡ Lightning Bolt</div>
+                        <div style="display:flex; gap:4px; flex-wrap:wrap; margin-top:7px; padding-top:6px; border-top:1px solid rgba(148,163,184,0.16);" onclick="event.stopPropagation();">
+                            <button type="button" class="btn-modal-mini" style="border-color:#34d399; color:#a7f3d0;" onclick="openNpcModal('ezmerelda', { initialTab: 'bag' })" title="Open Ezmerelda's Live Inventory Bag">🎒 Bag (<span id="dm-npc-bag-cnt-ezmerelda">6</span>)</button>
+                            <button type="button" class="btn-modal-mini" style="border-color:#f59e0b; color:#fde68a;" onclick="openDmQuickHandoutFor('npc:ezmerelda|⚔️ Ezmerelda d\'Avenir')" title="Give Item or Gold to Ezmerelda">🎁 Give</button>
+                            <button type="button" class="btn-modal-mini" onclick="openNpcModal('ezmerelda')">📄 Dossier</button>
+                        </div>
                     </div>
                 </div>
                 <div class="card clickable" onclick="openNpcModal('derek')">
@@ -3106,6 +3129,10 @@
                     <div class="card-body">
                         <p style="font-size:0.78rem; color:var(--text-muted);"><strong>Avatar of Dark Powers.</strong> Froze time (<code>tap, tap, tap</code>) in S1 Church! Invisible to Strahd's spies.</p>
                         <div style="font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--accent-blue-soft); margin-top:auto;">⏳ Frozen Time Blind Spot • 🎯 Goal: Kill Strahd</div>
+                        <div style="display:flex; gap:4px; flex-wrap:wrap; margin-top:7px; padding-top:6px; border-top:1px solid rgba(148,163,184,0.16);" onclick="event.stopPropagation();">
+                            <button type="button" class="btn-modal-mini" style="border-color:#34d399; color:#a7f3d0;" onclick="openNpcModal('derek', { initialTab: 'bag' })" title="Open Derek's Inventory Bag">🎒 Bag (<span id="dm-npc-bag-cnt-derek">0</span>)</button>
+                            <button type="button" class="btn-modal-mini" onclick="openNpcModal('derek')">📄 Dossier</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -10421,7 +10448,7 @@ const NPC_DATA = {
         },
         rp: "Loves warm tea, mapping stars through cloudy Barovian skies, and bantering with Jacomir about royalty.",
         offerings: "Primary Healer (Starry Chalice dual-heals 1d8+3, free Guiding Bolts, Goodberries, Purr-Heal, aerial raven scout).",
-        loot: "Yew Star-Wand Focus, Star Chart Ivory Scroll, Healer's Kit, 6 Silver Pieces.",
+        loot: "Shortbow & 10x Silvered Arrows (gifted by Jacomir S3), 4x Potion of Healing (+2 from Jacomir), Yew Star-Wand Focus, Star Chart Ivory Scroll, Healer's Kit, 13 GP 6 SP.",
         lootLinks: [],
         loreDrawers: [
             { title: "🌟 Origins: The Boy Marked by the Night Sky", body: "<p>Before arriving in Barovia, Caelum Jude wandered mist-bound borders as a runaway acolyte who learned star-mapping from cracked slate tablets—never realizing the constellations he followed were mirrored inside the <strong>Amber Temple</strong>.</p><p>On Day 1 in Svalich Woods, Cael assumed the form of a ragged silver-eyed black cat to observe Jacomir, Yvaine, and Piper silently before revealing his humanity outside Barovia's square.</p>" },
@@ -17989,6 +18016,10 @@ function openNpcModal(key, opts = {}) {
     );
     const spellCount = combatDef && combatDef.spellcasting && combatDef.spellcasting.spells ? combatDef.spellcasting.spells.length : 0;
     const loreCount = n.loreDrawers ? n.loreDrawers.length : 0;
+    const bagCount = typeof getNpcBagItemCount === 'function' ? getNpcBagItemCount(key) : 0;
+    const giveTargetVal = key === 'cael'
+        ? 'cael|🌟 Cael'
+        : `npc:${key}|${String(n.name || key).replace(/'/g, "\\'")}`;
 
     let html = `
         <div style="background:#131c2c; border-left:3.5px solid var(--accent-gold); padding:9px 14px; border-radius:0 6px 6px 0; margin-bottom:10px;">
@@ -17998,6 +18029,7 @@ function openNpcModal(key, opts = {}) {
                         <strong style="color:var(--accent-gold-soft); font-size:1.04rem; margin-right:2px;">${n.name}</strong>
                         ${linkedBossKey ? `<button class="btn-modal-mini" style="background:linear-gradient(135deg,#2c1219,#15090d); border-color:#f87171; color:#fecaca;" onclick="navigateModalFromInside('monster', '${linkedBossKey}')" title="Open Further Combat: Enemy & Boss Sheet">⚔️ Enemy / Boss Sheet</button>` : ''}
                         <button id="npc-switch-char-btn" class="btn-modal-mini" style="display:${activeTab === 'character' ? 'none' : 'inline-flex'}; background:linear-gradient(135deg,#1e3a5f,#0f2342); border-color:#38bdf8; color:#e0f2fe;" onclick="setNpcModalTab('${key}', 'character')" title="Switch to NPC Character Sheet & Roleplay">🎭 Sheet &amp; Roleplay</button>
+                        <button type="button" class="btn-modal-mini" style="background:linear-gradient(135deg,#064e3b,#022c22); border-color:#34d399; color:#d1fae5;" onclick="openDmQuickHandoutFor('${giveTargetVal}')" title="Send Vault Item or Gold to ${escapeEncounterHtml(n.name)}">🎁 Give Item</button>
                         ${n.loreKey && LORE_DATA[n.loreKey] ? `<button class="btn-modal-mini" style="background:linear-gradient(135deg,#78350f,#451a03); border-color:#f59e0b; color:#fef3c7;" onclick="navigateModalFromInside('lore', '${n.loreKey}')" title="Open Codex / Faction Lore">🏛️ Faction Lore</button>` : ''}
                         ${n.biomeKey && BIOME_DATA[resolveBiomeKey(n.biomeKey)] ? `<button class="btn-modal-mini" onclick="navigateModalFromInside('biome', '${resolveBiomeKey(n.biomeKey)}')" title="Open Location Guide">🗺️ Location Guide</button>` : ''}
                     </div>
@@ -18052,12 +18084,13 @@ function openNpcModal(key, opts = {}) {
         }).join('')}</div>`;
     }
 
-    // 3-TAB NAVIGATION (CHARACTER-FIRST!)
+    // 4-TAB NAVIGATION (CHARACTER-FIRST + LIVE INVENTORY BAG!)
     html += `
         <div class="modal-tabs">
-            <button class="modal-tab-btn ${activeTab === 'character' ? 'active' : ''}" data-tab="character" onclick="setNpcModalTab('${key}', 'character')">🎭 Character, Dilemma, Secrets & Gear</button>
-            ${hasCombatContent ? `<button class="modal-tab-btn ${activeTab === 'combat' ? 'active' : ''}" data-tab="combat" onclick="setNpcModalTab('${key}', 'combat')">⚔️ Combat, Actions${spellCount ? ` & Spells (${spellCount})` : ' & Traits'}</button>` : ''}
-            <button class="modal-tab-btn ${activeTab === 'lore' ? 'active' : ''}" data-tab="lore" onclick="setNpcModalTab('${key}', 'lore')">📜 Lore, History & Background (${loreCount})</button>
+            <button class="modal-tab-btn ${activeTab === 'character' ? 'active' : ''}" data-tab="character" onclick="setNpcModalTab('${key}', 'character')">🎭 Character &amp; Secrets</button>
+            <button class="modal-tab-btn ${activeTab === 'bag' ? 'active' : ''}" data-tab="bag" onclick="setNpcModalTab('${key}', 'bag')">🎒 Inventory Bag (${bagCount})</button>
+            ${hasCombatContent ? `<button class="modal-tab-btn ${activeTab === 'combat' ? 'active' : ''}" data-tab="combat" onclick="setNpcModalTab('${key}', 'combat')">⚔️ Combat${spellCount ? ` &amp; Spells (${spellCount})` : ' &amp; Traits'}</button>` : ''}
+            <button class="modal-tab-btn ${activeTab === 'lore' ? 'active' : ''}" data-tab="lore" onclick="setNpcModalTab('${key}', 'lore')">📜 Lore (${loreCount})</button>
         </div>
     `;
 
@@ -18089,9 +18122,21 @@ function openNpcModal(key, opts = {}) {
         <h4>🎒 Offerings, Quests & Signature Gear</h4>
         <div style="background:#090e18; border:1px solid var(--border-color); border-radius:6px; padding:10px 12px;">
             <p style="font-size:0.82rem; color:#cbd5e1; margin-bottom:4px;"><strong>🤝 Offerings & Quest Hooks:</strong> ${n.offerings}</p>
-            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0;"><strong>📦 Carried Gear / Loot:</strong> ${n.loot}</p>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:6px;"><strong>📦 Signature Gear / Loot:</strong> ${n.loot}</p>
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; background:rgba(16,185,129,0.08); border:1px solid rgba(52,211,153,0.3); border-radius:6px; padding:6px 9px; margin-bottom:6px;">
+                <span style="font-size:0.76rem; color:#a7f3d0;"><strong>🎒 Live Inventory Bag:</strong> ${bagCount} item stack${bagCount === 1 ? '' : 's'} tracked (Firebase synced)</span>
+                <div style="display:flex; gap:5px;">
+                    <button type="button" class="btn-modal-mini" style="border-color:#34d399; color:#d1fae5;" onclick="setNpcModalTab('${key}', 'bag')">🎒 Open Bag</button>
+                    <button type="button" class="btn-modal-mini" style="border-color:#f59e0b; color:#fde68a;" onclick="openDmQuickHandoutFor('${giveTargetVal}')">🎁 Give Item</button>
+                </div>
+            </div>
             ${lootPillsHtml}
         </div>
+    </div>`;
+
+    // TAB 2: LIVE INVENTORY BAG (FIREBASE-SYNCED FOR ALLIES & ALL NPCS!)
+    html += `<div class="modal-tab-pane ${activeTab === 'bag' ? 'active' : ''}" data-pane="bag">
+        ${typeof renderNpcInventoryBagPaneHtml === 'function' ? renderNpcInventoryBagPaneHtml(key) : ''}
     </div>`;
 
     // TAB 2: COMBAT, ACTIONS & FULL SPELLBOOK
@@ -18452,8 +18497,494 @@ function dmEncodeTradeCode(payload) {
 const DM_PARTY_TARGETS = [
     { id: 'piper',   label: '🎩 Piper' },
     { id: 'jacomir', label: '👑 Jacomir' },
-    { id: 'yvaine',  label: '🔫 Yvaine' }
+    { id: 'yvaine',  label: '🔫 Yvaine' },
+    { id: 'cael',    label: '🌟 Cael' }
 ];
+const DM_ALLY_BAG_KEYS = ['ireena', 'ismark', 'ezmerelda', 'van_richten'];
+const DM_NPC_INV_STORAGE_KEY = 'cos_dm_npc_inventories_v1';
+const DM_NPC_DEFAULT_BAGS = {
+    ireena: {
+        gp: 5,
+        sp: 0,
+        items: [
+            { raw: 'Breastplate Armor (AC 15)', qty: 1, note: 'Equipped armor' },
+            { raw: 'Heirloom Silvered Rapier', qty: 1, note: '+5 hit, 1d8+3 silvered piercing' },
+            { raw: "Noble's Light Crossbow", qty: 1, note: '80/320 ft, 1d8+3 piercing' },
+            { raw: 'Crossbow Bolts', qty: 20, note: 'Quiver' },
+            { raw: "Traveler's Pack & Fur-Trimmed Cloak", qty: 1, note: 'Road essentials' }
+        ]
+    },
+    ismark: {
+        gp: 10,
+        sp: 0,
+        items: [
+            { raw: 'Splint Armor (AC 17)', qty: 1, note: 'Equipped armor' },
+            { raw: 'Longsword', qty: 1, note: 'Primary steel blade' },
+            { raw: 'Shortsword', qty: 1, note: 'Off-hand blade' },
+            { raw: "Burgomaster's Signet & Village Keys", qty: 1, note: 'Barovia Village seal' }
+        ]
+    },
+    ezmerelda: {
+        gp: 25,
+        sp: 0,
+        items: [
+            { raw: 'Studded Leather Armor (AC 17)', qty: 1, note: 'Equipped armor' },
+            { raw: '+1 Rapier', qty: 1, note: '+8 hit, 1d8+5 piercing' },
+            { raw: '+1 Silvered Handaxe', qty: 1, note: 'Thrown / off-hand' },
+            { raw: 'Potion of Greater Healing', qty: 2, note: '4d4+4 HP' },
+            { raw: 'Flask of Holy Water', qty: 2, note: '2d6 Radiant vs Undead' },
+            { raw: "Silvered Stakes & Monster Hunter's Kit", qty: 1, note: 'Vistani hunting tools' }
+        ]
+    },
+    van_richten: {
+        gp: 40,
+        sp: 0,
+        items: [
+            { raw: 'Hat of Disguise', qty: 1, note: 'Rictavio persona' },
+            { raw: 'Ring of Mind Shielding', qty: 1, note: 'Blocks divination' },
+            { raw: 'Silvered Shortsword', qty: 1, note: 'Anti-vampire blade' },
+            { raw: 'Hand Crossbow', qty: 1, note: 'Concealed sidearm' },
+            { raw: 'Silvered Crossbow Bolts', qty: 20, note: 'Anti-spawn ammo' },
+            { raw: 'Spell Scroll of Raise Dead', qty: 1, note: 'Emergency scroll' }
+        ]
+    }
+};
+let dmNpcInventories = (() => {
+    try {
+        const raw = localStorage.getItem(DM_NPC_INV_STORAGE_KEY);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') return parsed;
+        }
+    } catch (e) {}
+    return {};
+})();
+
+function normalizeNpcBagData(rawBag, npcKey) {
+    if (!rawBag || typeof rawBag !== 'object') {
+        const def = DM_NPC_DEFAULT_BAGS[npcKey];
+        if (def) return JSON.parse(JSON.stringify(def));
+        return { gp: 0, sp: 0, items: [] };
+    }
+    const items = Array.isArray(rawBag.items)
+        ? rawBag.items.filter(it => it && it.raw).map(it => ({
+            raw: String(it.raw).trim(),
+            qty: Math.max(1, parseInt(it.qty, 10) || 1),
+            note: String(it.note || '').trim()
+        }))
+        : [];
+    let gp = Math.max(0, parseInt(rawBag.gp, 10) || 0);
+    let sp = Math.max(0, parseInt(rawBag.sp, 10) || 0);
+    if (sp >= 10) { gp += Math.floor(sp / 10); sp = sp % 10; }
+    return { gp, sp, items };
+}
+
+function getNpcBag(npcKey) {
+    if (!dmNpcInventories[npcKey]) {
+        dmNpcInventories[npcKey] = normalizeNpcBagData(null, npcKey);
+    } else {
+        dmNpcInventories[npcKey] = normalizeNpcBagData(dmNpcInventories[npcKey], npcKey);
+    }
+    return dmNpcInventories[npcKey];
+}
+
+function getNpcBagItemCount(npcKey) {
+    if (npcKey === 'cael') {
+        const st = dmLiveHeroes.cael || dmSyncedCheckpoints.cael;
+        if (st && Array.isArray(st.items)) return st.items.length;
+        return 13;
+    }
+    const bag = dmNpcInventories[npcKey]
+        ? normalizeNpcBagData(dmNpcInventories[npcKey], npcKey)
+        : normalizeNpcBagData(null, npcKey);
+    return bag.items.length;
+}
+
+function saveDmNpcInventories(skipCloud = false) {
+    try {
+        localStorage.setItem(DM_NPC_INV_STORAGE_KEY, JSON.stringify(dmNpcInventories));
+    } catch (e) {}
+    updateSection1AllyBagBadges();
+    if (!skipCloud && !isApplyingRemoteDmState) {
+        const rtdb = dmGetRtdb();
+        if (rtdb) {
+            const room = window.COS_CAMPAIGN_ROOM || 'curse_of_strahd_main';
+            rtdb.ref(`campaigns/${room}/heroes/_dm_state/npc_inventories`).set({
+                clientId: DM_CLIENT_ID,
+                updatedAt: Date.now(),
+                bags: dmNpcInventories
+            }).catch(() => {});
+        }
+    }
+}
+
+function updateSection1AllyBagBadges() {
+    ['ireena', 'ismark', 'ezmerelda', 'derek'].forEach(k => {
+        const cnt = getNpcBagItemCount(k);
+        const el = document.getElementById(`dm-npc-bag-cnt-${k}`);
+        if (el) el.textContent = String(cnt);
+    });
+    const sumIr = document.getElementById('dm-summary-bag-ireena');
+    if (sumIr) sumIr.textContent = `🎒 ${getNpcBagItemCount('ireena')}`;
+    Object.keys(NPC_DATA).forEach(k => {
+        const rowBadge = document.getElementById(`dm-npc-row-bag-${k}`);
+        if (rowBadge) rowBadge.textContent = `🎒 ${getNpcBagItemCount(k)}`;
+    });
+}
+
+function dmFindVaultKeyByName(rawName) {
+    if (!rawName) return null;
+    const norm = String(rawName).toLowerCase().replace(/^[^\w"+]+/, '').replace(/\s*\([^)]*\)\s*/g, '').trim();
+    if (!norm) return null;
+    for (const [k, it] of Object.entries(LOOT_DATA)) {
+        if (!it || !it.name) continue;
+        const n2 = it.name.toLowerCase().replace(/^[^\w"+]+/, '').replace(/\s*\([^)]*\)\s*/g, '').trim();
+        if (n2 === norm) return k;
+    }
+    for (const [k, it] of Object.entries(LOOT_DATA)) {
+        if (!it || !it.name) continue;
+        const n2 = it.name.toLowerCase().replace(/^[^\w"+]+/, '').replace(/\s*\([^)]*\)\s*/g, '').trim();
+        if (norm.length >= 4 && (n2.includes(norm) || norm.includes(n2))) return k;
+    }
+    return null;
+}
+
+function dmRefreshAfterNpcBagChange(npcKey) {
+    if (activeModalKind === 'npc' && activeModalNpcKey === npcKey) {
+        openNpcModal(npcKey, { preserveScroll: true, initialTab: 'bag' });
+    } else if (activeModalKind === 'dm_drop' && dmDropActiveTab === 'party') {
+        renderDmDropModalBody();
+    }
+}
+
+function dmAddItemToNpcBag(npcKey, itemRaw, qty = 1, gp = 0, sp = 0, note = '') {
+    const bag = getNpcBag(npcKey);
+    const addGp = Math.max(0, parseInt(gp, 10) || 0);
+    const addSp = Math.max(0, parseInt(sp, 10) || 0);
+    const parts = [];
+    if (addGp > 0 || addSp > 0) {
+        let totalSp = (bag.gp * 10) + bag.sp + (addGp * 10) + addSp;
+        bag.gp = Math.floor(totalSp / 10);
+        bag.sp = totalSp % 10;
+        parts.push(`💰 ${addGp ? addGp + ' GP' : ''}${addGp && addSp ? ', ' : ''}${addSp ? addSp + ' SP' : ''}`);
+    }
+    const cleanRaw = String(itemRaw || '').trim();
+    const addQty = Math.max(1, parseInt(qty, 10) || 1);
+    if (cleanRaw) {
+        const cleanLower = cleanRaw.toLowerCase();
+        const existing = bag.items.find(it => it.raw.toLowerCase() === cleanLower);
+        if (existing) {
+            existing.qty += addQty;
+            if (note && !existing.note) existing.note = String(note).trim();
+        } else {
+            bag.items.unshift({ raw: cleanRaw, qty: addQty, note: String(note || '').trim() });
+        }
+        parts.push(`${addQty > 1 ? addQty + 'x ' : ''}${cleanRaw}`);
+    }
+    saveDmNpcInventories();
+    dmRefreshAfterNpcBagChange(npcKey);
+    return parts.join(' + ') || 'Updated bag';
+}
+
+function dmStepNpcBagItem(npcKey, idx, delta) {
+    const bag = getNpcBag(npcKey);
+    const it = bag.items[idx];
+    if (!it) return;
+    const next = (it.qty || 1) + (parseInt(delta, 10) || 0);
+    if (next <= 0) {
+        bag.items.splice(idx, 1);
+    } else {
+        it.qty = Math.min(999, next);
+    }
+    saveDmNpcInventories();
+    dmRefreshAfterNpcBagChange(npcKey);
+}
+
+function dmRemoveNpcBagItem(npcKey, idx) {
+    const bag = getNpcBag(npcKey);
+    if (!bag.items[idx]) return;
+    const removed = bag.items.splice(idx, 1)[0];
+    saveDmNpcInventories();
+    dmRefreshAfterNpcBagChange(npcKey);
+    const npcName = NPC_DATA[npcKey]?.name || npcKey;
+    dmShowQuickToast(`🗑️ Removed <strong>${escapeEncounterHtml(removed.raw)}</strong> from ${escapeEncounterHtml(npcName)}'s bag.`);
+}
+
+function dmStepNpcBagCoin(npcKey, unit, delta) {
+    const bag = getNpcBag(npcKey);
+    let totalSp = (bag.gp * 10) + bag.sp + (unit === 'sp' ? delta : delta * 10);
+    totalSp = Math.max(0, totalSp);
+    bag.gp = Math.floor(totalSp / 10);
+    bag.sp = totalSp % 10;
+    saveDmNpcInventories();
+    dmRefreshAfterNpcBagChange(npcKey);
+}
+
+function dmQuickAddNpcBagItem(npcKey, ev) {
+    if (ev) ev.preventDefault();
+    const inp = document.getElementById(`dm-npc-bag-add-name-${npcKey}`);
+    const qtyEl = document.getElementById(`dm-npc-bag-add-qty-${npcKey}`);
+    const noteEl = document.getElementById(`dm-npc-bag-add-note-${npcKey}`);
+    const raw = (inp?.value || '').trim();
+    if (!raw) {
+        if (inp) inp.focus();
+        return;
+    }
+    const spec = dmParseDropItemAndQty(raw);
+    const qty = Math.max(1, parseInt(qtyEl?.value, 10) || spec.defaultQty || 1);
+    const note = (noteEl?.value || '').trim();
+    const npcName = NPC_DATA[npcKey]?.name || npcKey;
+    const added = dmAddItemToNpcBag(npcKey, spec.itemRaw || raw, qty, 0, 0, note);
+    dmShowQuickToast(`🎒 Added <strong>${escapeEncounterHtml(added)}</strong> to ${escapeEncounterHtml(npcName)}'s bag.`);
+}
+
+function dmTransferNpcItemToTarget(npcKey, idx, targetId, targetLabel, ev) {
+    if (ev) ev.stopPropagation();
+    const bag = getNpcBag(npcKey);
+    const it = bag.items[idx];
+    if (!it) return;
+    const npcName = NPC_DATA[npcKey]?.name || npcKey;
+    const sendQty = 1;
+    const vKey = dmFindVaultKeyByName(it.raw);
+    const customMeta = (vKey && LOOT_DATA[vKey] && LOOT_DATA[vKey].customMeta) || null;
+    dmSendLootDrop(targetId, targetLabel, it.raw, sendQty, 0, 0, `Handed over by ${npcName}`, customMeta, false);
+    if (it.qty > 1) {
+        it.qty -= 1;
+    } else {
+        bag.items.splice(idx, 1);
+    }
+    saveDmNpcInventories();
+    dmRefreshAfterNpcBagChange(npcKey);
+}
+
+function dmResetNpcBag(npcKey) {
+    const npcName = NPC_DATA[npcKey]?.name || npcKey;
+    if (DM_NPC_DEFAULT_BAGS[npcKey]) {
+        dmNpcInventories[npcKey] = JSON.parse(JSON.stringify(DM_NPC_DEFAULT_BAGS[npcKey]));
+    } else {
+        dmNpcInventories[npcKey] = { gp: 0, sp: 0, items: [] };
+    }
+    saveDmNpcInventories();
+    dmRefreshAfterNpcBagChange(npcKey);
+    dmShowQuickToast(`↺ Reset <strong>${escapeEncounterHtml(npcName)}'s</strong> bag to starter gear.`);
+}
+
+function buildDmDropTargetOptionsHtml(selectedVal = '', includeAllParty = true) {
+    const normSel = String(selectedVal || '');
+    const isSel = (val, shortId) => (normSel === val || (shortId && normSel === shortId)) ? ' selected' : '';
+    const partyOpts = [
+        `<option value="piper|🎩 Piper"${isSel('piper|🎩 Piper', 'piper')}>🎩 Piper ("The Incomparable")</option>`,
+        `<option value="jacomir|👑 Jacomir"${isSel('jacomir|👑 Jacomir', 'jacomir')}>👑 Jacomir Yulle ("King of Oakenshire")</option>`,
+        `<option value="yvaine|🔫 Yvaine"${isSel('yvaine|🔫 Yvaine', 'yvaine')}>🔫 Eclipsa "Yvaine" the First</option>`,
+        `<option value="cael|🌟 Cael"${isSel('cael|🌟 Cael', 'cael')}>🌟 Caelum Jude ("Cael" — Companion Sheet)</option>`
+    ];
+    if (includeAllParty) {
+        partyOpts.push(`<option value="all|👥 Entire Party"${isSel('all|👥 Entire Party', 'all')}>👥 Entire Party (Send to All 4 Sheets)</option>`);
+    }
+    const allyKeys = DM_ALLY_BAG_KEYS.filter(k => NPC_DATA[k]);
+    const allyOpts = allyKeys.map(k => {
+        const n = NPC_DATA[k];
+        const v = `npc:${k}|${n.name}`;
+        return `<option value="${escapeEncounterHtml(v)}"${isSel(v, `npc:${k}`)}>${escapeEncounterHtml(n.name)} (🎒 ${getNpcBagItemCount(k)} items)</option>`;
+    });
+    const otherNpcEntries = Object.entries(NPC_DATA)
+        .filter(([k]) => k !== 'cael' && !allyKeys.includes(k))
+        .sort((a, b) => String(a[1].name || '').localeCompare(String(b[1].name || '')));
+    const otherNpcOpts = otherNpcEntries.map(([k, n]) => {
+        const v = `npc:${k}|${n.name}`;
+        const cnt = getNpcBagItemCount(k);
+        return `<option value="${escapeEncounterHtml(v)}"${isSel(v, `npc:${k}`)}>${escapeEncounterHtml(n.name)}${cnt > 0 ? ` (🎒 ${cnt})` : ''}</option>`;
+    });
+    return `
+        <optgroup label="⚔️ Party Character Sheets (Live Firebase)">
+            ${partyOpts.join('')}
+        </optgroup>
+        <optgroup label="🤝 Party Allies &amp; Escorts (NPC Inventory Bags)">
+            ${allyOpts.join('')}
+        </optgroup>
+        <optgroup label="👥 All Barovian NPCs (NPC Inventory Bags)">
+            ${otherNpcOpts.join('')}
+        </optgroup>
+    `;
+}
+
+function dmOpenQuickHandoutForLootToNpc(lootKey, ev) {
+    if (ev) ev.stopPropagation();
+    const it = LOOT_DATA[lootKey];
+    if (!it) return;
+    const spec = dmParseDropItemAndQty(it.name);
+    const rowInp = document.getElementById(`dm-row-qty-${lootKey}`);
+    const qty = rowInp ? (parseInt(rowInp.value, 10) || spec.defaultQty) : spec.defaultQty;
+    openDmCustomDropModal('handout');
+    const sel = document.getElementById('dm-drop-target');
+    if (sel) sel.value = `npc:ireena|${NPC_DATA.ireena ? NPC_DATA.ireena.name : '🌹 Ireena Kolyana'}`;
+    const itemInp = document.getElementById('dm-drop-item');
+    if (itemInp) itemInp.value = spec.itemRaw;
+    const qtyInp = document.getElementById('dm-drop-qty');
+    if (qtyInp) qtyInp.value = String(Math.max(1, Math.min(999, qty)));
+    if (sel) sel.focus();
+}
+
+function renderNpcInventoryBagPaneHtml(npcKey) {
+    const n = NPC_DATA[npcKey];
+    if (!n) return '';
+    if (npcKey === 'cael') {
+        const st = dmLiveHeroes.cael || dmSyncedCheckpoints.cael || null;
+        const items = (st && Array.isArray(st.items)) ? st.items : [
+            'Shortbow', '10x Silvered Arrows', 'Starlit Bone Star Chart', 'Yew Star-Wand Quarterstaff',
+            'Studded Leather Travel Vest', 'Silvered Hunting Dagger', "10x Healer's Kit Uses",
+            '4x Potion of Healing', '2x Medicinal Herbs', '5x Goodberries', 'Herbalism Kit',
+            'Campfire Sketch Journal & Charcoal', "Explorer's Pack (Waterskin, Rations, Rope)"
+        ];
+        const gp = st ? (st.gp || 0) : 13;
+        const sp = st ? (st.sp || 0) : 6;
+        const rowsHtml = items.map((raw, idx) => {
+            const safeRaw = String(raw).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            const vKey = dmFindVaultKeyByName(raw);
+            const nameHtml = vKey
+                ? `<button type="button" class="link-btn" style="font-size:0.78rem; text-align:left;" onclick="navigateModalFromInside('item', '${vKey}')">${escapeEncounterHtml(raw)}</button>`
+                : `<span style="color:#f8fafc; font-size:0.78rem; font-weight:600;">${escapeEncounterHtml(raw)}</span>`;
+            return `
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:#0f172a; border:1px solid #1e293b; border-radius:6px; padding:6px 9px;">
+                    <div style="min-width:0;">${nameHtml}</div>
+                    <div style="display:flex; gap:4px; flex-shrink:0;">
+                        <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.66rem;" onclick="dmSendLootDrop('cael', '🌟 Cael', '${safeRaw}', 1, 0, 0, 'DM +1 Stack', null, true)" title="Inject +1 into Cael's live sheet">+1</button>
+                        <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.66rem; border-color:#ef4444; color:#fca5a5;" onclick="dmRemoteRemoveHeroItem('cael', '🌟 Cael', ${idx}, '${safeRaw}')" title="Remove from Cael's live sheet">✕</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+        return `
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; background:#0b1120; border:1px solid #1e3a5f; border-radius:7px; padding:9px 12px; margin-bottom:10px;">
+                <div>
+                    <div style="font-size:0.8rem; font-weight:800; color:#86efac;">🌟 Cael's Live Character Sheet Inventory (Firebase Synced)</div>
+                    <div style="font-size:0.72rem; color:#94a3b8;">💰 Purse: <strong style="color:#facc15;">${gp} GP, ${sp} SP</strong> • ${items.length} items tracked directly on <code>CAEL_PLAYER_SHEET.html</code>.</div>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" class="btn-modal-mini" style="border-color:#34d399; color:#d1fae5;" onclick="openDmQuickHandoutFor('cael|🌟 Cael')">🎁 Give Item / Gold</button>
+                    <button type="button" class="btn-modal-mini" style="border-color:#38bdf8; color:#bae6fd;" onclick="openAllyCharacterWindow('cael')">📄 Open Full Sheet</button>
+                </div>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:6px;">
+                ${rowsHtml}
+            </div>
+        `;
+    }
+
+    const bag = getNpcBag(npcKey);
+    const escNpcName = escapeEncounterHtml(n.name);
+    const safeTarget = `npc:${npcKey}|${String(n.name || npcKey).replace(/'/g, "\\'")}`;
+    const vaultDatalistOpts = Object.values(LOOT_DATA)
+        .filter(it => it && it.name)
+        .map(it => `<option value="${escapeEncounterHtml(it.name)}"></option>`)
+        .join('');
+
+    const itemsHtml = bag.items.length === 0
+        ? `<div style="text-align:center; padding:18px 12px; background:#0b1120; border:1px dashed #334155; border-radius:7px; color:#94a3b8; font-size:0.78rem;">
+                🎒 <strong>${escNpcName}'s inventory bag is empty.</strong><br>
+                Add an item below, or drop any item straight from Section 4 Loot Vault / Forge!
+           </div>`
+        : bag.items.map((it, idx) => {
+            const vKey = dmFindVaultKeyByName(it.raw);
+            const titleHtml = vKey
+                ? `<button type="button" class="link-btn" style="font-size:0.8rem; text-align:left;" onclick="navigateModalFromInside('item', '${vKey}')" title="Open World Loot Vault details">${escapeEncounterHtml(it.raw)}</button>`
+                : `<span style="font-size:0.8rem; font-weight:700; color:#f8fafc;">${escapeEncounterHtml(it.raw)}</span>`;
+            const giveBtns = [
+                `<button type="button" class="btn-modal-mini" style="padding:1px 5px; font-size:0.65rem;" onclick="dmTransferNpcItemToTarget('${npcKey}', ${idx}, 'piper', '🎩 Piper', event)" title="Give 1x to Piper">🎩</button>`,
+                `<button type="button" class="btn-modal-mini" style="padding:1px 5px; font-size:0.65rem;" onclick="dmTransferNpcItemToTarget('${npcKey}', ${idx}, 'jacomir', '👑 Jacomir', event)" title="Give 1x to Jacomir">👑</button>`,
+                `<button type="button" class="btn-modal-mini" style="padding:1px 5px; font-size:0.65rem;" onclick="dmTransferNpcItemToTarget('${npcKey}', ${idx}, 'yvaine', '🔫 Yvaine', event)" title="Give 1x to Yvaine">🔫</button>`,
+                `<button type="button" class="btn-modal-mini" style="padding:1px 5px; font-size:0.65rem;" onclick="dmTransferNpcItemToTarget('${npcKey}', ${idx}, 'cael', '🌟 Cael', event)" title="Give 1x to Cael">🌟</button>`
+            ];
+            if (npcKey !== 'ireena') {
+                giveBtns.push(`<button type="button" class="btn-modal-mini" style="padding:1px 5px; font-size:0.65rem;" onclick="dmTransferNpcItemToTarget('${npcKey}', ${idx}, 'npc:ireena', '🌹 Ireena Kolyana', event)" title="Give 1x to Ireena">🌹</button>`);
+            }
+            return `
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px 10px; background:#0f172a; border:1px solid #26314d; border-radius:6px; padding:7px 10px;">
+                    <div style="flex:1 1 200px; min-width:160px;">
+                        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                            ${titleHtml}
+                            <span class="pill gold" style="font-size:0.65rem; padding:1px 6px;">${it.qty}x</span>
+                        </div>
+                        ${it.note ? `<div style="font-size:0.7rem; color:#94a3b8; margin-top:2px;">${escapeEncounterHtml(it.note)}</div>` : ''}
+                    </div>
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <div style="display:inline-flex; align-items:center; gap:2px; background:#090e1a; border:1px solid #334155; border-radius:5px; padding:1px 3px;">
+                            <button type="button" class="btn-modal-mini" style="padding:1px 6px; border:none; font-size:0.7rem;" onclick="dmStepNpcBagItem('${npcKey}', ${idx}, -1)" title="Use / remove 1">−</button>
+                            <span style="font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:#fde68a; min-width:22px; text-align:center;">${it.qty}</span>
+                            <button type="button" class="btn-modal-mini" style="padding:1px 6px; border:none; font-size:0.7rem;" onclick="dmStepNpcBagItem('${npcKey}', ${idx}, 1)" title="Add 1">+</button>
+                        </div>
+                        <div style="display:inline-flex; align-items:center; gap:3px; padding-left:4px; border-left:1px solid #1e293b;">
+                            <span style="font-size:0.64rem; color:#6ee7b7; font-weight:700;">Give:</span>
+                            ${giveBtns.join('')}
+                        </div>
+                        <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.66rem; border-color:#ef4444; color:#fca5a5;" onclick="dmRemoveNpcBagItem('${npcKey}', ${idx})" title="Discard item">✕</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+    return `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; background:#0b1120; border:1px solid #334155; border-radius:7px; padding:9px 12px; margin-bottom:10px;">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span style="font-size:0.8rem; font-weight:800; color:#fde68a;">💰 Purse: <span style="font-family:'JetBrains Mono',monospace; color:#facc15;">${bag.gp} GP, ${bag.sp} SP</span></span>
+                <div style="display:inline-flex; gap:3px; flex-wrap:wrap;">
+                    <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.68rem; border-color:#ef4444; color:#fca5a5;" onclick="dmStepNpcBagCoin('${npcKey}', 'gp', -5)">-5 GP</button>
+                    <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.68rem; border-color:#ef4444; color:#fca5a5;" onclick="dmStepNpcBagCoin('${npcKey}', 'gp', -1)">-1 GP</button>
+                    <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.68rem; border-color:#22c55e; color:#86efac;" onclick="dmStepNpcBagCoin('${npcKey}', 'gp', 1)">+1 GP</button>
+                    <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.68rem; border-color:#22c55e; color:#86efac;" onclick="dmStepNpcBagCoin('${npcKey}', 'gp', 5)">+5 GP</button>
+                    <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.68rem; border-color:#94a3b8; color:#cbd5e1;" onclick="dmStepNpcBagCoin('${npcKey}', 'sp', 5)">+5 SP</button>
+                </div>
+            </div>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button type="button" class="btn-modal-mini" style="border-color:#34d399; color:#d1fae5;" onclick="openDmQuickHandoutFor('${safeTarget}')">🎁 Give from Vault</button>
+                ${DM_NPC_DEFAULT_BAGS[npcKey] ? `<button type="button" class="btn-modal-mini" onclick="dmResetNpcBag('${npcKey}')" title="Restore starter ally equipment">↺ Starter Bag</button>` : ''}
+            </div>
+        </div>
+
+        <form onsubmit="dmQuickAddNpcBagItem('${npcKey}', event)" style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; background:#090e1a; border:1px solid #26314d; border-radius:7px; padding:8px 10px; margin-bottom:10px;">
+            <label for="dm-npc-bag-add-name-${npcKey}" class="visually-hidden">Add item to ${escNpcName}'s bag</label>
+            <input type="text" id="dm-npc-bag-add-name-${npcKey}" list="dm-npc-vault-datalist-${npcKey}" placeholder="Quick-add item (e.g. Original Windmill Deed, Potion of Healing, Rope)..." style="flex:1 1 220px; padding:6px 9px; background:#111827; border:1px solid #475569; border-radius:5px; color:#f8fafc; font-size:0.78rem;">
+            <datalist id="dm-npc-vault-datalist-${npcKey}">${vaultDatalistOpts}</datalist>
+            <input type="number" id="dm-npc-bag-add-qty-${npcKey}" value="1" min="1" max="999" aria-label="Quantity" style="width:54px; text-align:center; padding:6px 4px; background:#111827; border:1px solid #475569; border-radius:5px; color:#fde68a; font-family:'JetBrains Mono',monospace; font-size:0.78rem; font-weight:700;">
+            <input type="text" id="dm-npc-bag-add-note-${npcKey}" placeholder="Optional note..." style="flex:0 1 150px; padding:6px 8px; background:#111827; border:1px solid #475569; border-radius:5px; color:#cbd5e1; font-size:0.75rem;">
+            <button type="submit" class="btn-modal-mini" style="background:linear-gradient(135deg,#065f46,#047857); border-color:#34d399; color:#ecfdf5; padding:6px 12px; font-weight:700;">➕ Add to Bag</button>
+        </form>
+
+        <div style="display:flex; flex-direction:column; gap:6px;">
+            ${itemsHtml}
+        </div>
+    `;
+}
+
+function renderDmPartyAllyBagsSummaryHtml() {
+    const allyKeys = DM_ALLY_BAG_KEYS.filter(k => NPC_DATA[k]);
+    const cards = allyKeys.map(k => {
+        const n = NPC_DATA[k];
+        const bag = getNpcBag(k);
+        const safeTarget = `npc:${k}|${String(n.name || k).replace(/'/g, "\\'")}`;
+        const preview = bag.items.length > 0
+            ? bag.items.slice(0, 6).map(it => `<span class="pill" style="background:#111827; border:1px solid #334155; color:#e2e8f0; font-size:0.66rem;">${it.qty > 1 ? it.qty + 'x ' : ''}${escapeEncounterHtml(it.raw)}</span>`).join(' ')
+            : '<span style="font-size:0.72rem; color:#64748b; font-style:italic;">Empty bag</span>';
+        return `
+            <div style="background:#0f172a; border:1px solid #26314d; border-radius:7px; padding:8px 10px; display:flex; flex-direction:column; gap:6px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                    <strong style="color:#fde68a; font-size:0.82rem;">${escapeEncounterHtml(n.name)} <span style="font-size:0.7rem; color:#6ee7b7;">(🎒 ${bag.items.length} • 💰 ${bag.gp} GP${bag.sp ? ', ' + bag.sp + ' SP' : ''})</span></strong>
+                    <div style="display:flex; gap:4px;">
+                        <button type="button" class="btn-modal-mini" style="border-color:#34d399; color:#a7f3d0; font-size:0.68rem;" onclick="openNpcModal('${k}', { initialTab: 'bag' })">🎒 Open Bag</button>
+                        <button type="button" class="btn-modal-mini" style="border-color:#f59e0b; color:#fde68a; font-size:0.68rem;" onclick="openDmQuickHandoutFor('${safeTarget}')">🎁 Give</button>
+                    </div>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:4px;">${preview}${bag.items.length > 6 ? `<span class="pill gold" style="font-size:0.64rem;">+${bag.items.length - 6} more</span>` : ''}</div>
+            </div>
+        `;
+    }).join('');
+    return `
+        <div style="background:#0b1120; border:1px solid #334155; border-radius:8px; padding:10px 12px;">
+            <div style="font-size:0.78rem; font-weight:800; color:#fda4af; margin-bottom:8px;">🌹 Party Allies' Inventory Bags (Synced Across Devices — Click 🎒 Open Bag to Manage or Transfer to Heroes)</div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:8px;">${cards}</div>
+        </div>
+    `;
+}
 let dmDropActiveTab = 'handout'; // 'handout' | 'forge' | 'party'
 let dmForgeKind = 'weapon'; // 'weapon' | 'ammo' | 'armor' | 'magic' | 'food' | 'consumable' | 'material' | 'loot'
 let dmForgeEditKey = null; // null when creating new, or lootKey when editing existing custom item
@@ -18579,6 +19110,18 @@ function dmSendLootDrop(toId, toName, itemRaw, qty = 1, gp = 0, sp = 0, note = '
         DM_PARTY_TARGETS.forEach(t => {
             dmSendLootDrop(t.id, t.label, itemRaw, qty, gp, sp, note, customMeta, directInject);
         });
+        return;
+    }
+    if (String(toId || '').startsWith('npc:')) {
+        const npcKey = String(toId).slice(4);
+        if (npcKey === 'cael') {
+            dmSendLootDrop('cael', '🌟 Cael', itemRaw, qty, gp, sp, note, customMeta, directInject);
+            return;
+        }
+        const npcDef = NPC_DATA[npcKey];
+        const cleanLabel = toName || (npcDef ? npcDef.name : npcKey);
+        const addedDesc = dmAddItemToNpcBag(npcKey, itemRaw, qty, gp, sp, note);
+        dmShowQuickToast(`🎒 <strong>Added to ${escapeEncounterHtml(cleanLabel)}'s Inventory Bag:</strong> ${escapeEncounterHtml(addedDesc)}! <button type="button" class="btn-modal-mini" style="margin-left:6px; padding:1px 7px; font-size:0.68rem; border-color:#34d399; color:#d1fae5;" onclick="openNpcModal('${npcKey}', { initialTab: 'bag' })">🎒 Open Bag</button>`);
         return;
     }
     const resolvedMeta = customMeta || dmLookupCustomMetaForItem(itemRaw);
@@ -19640,7 +20183,7 @@ function dmCopyAllSyncedCheckpoints() {
         return;
     }
     navigator.clipboard?.writeText(blocks.join('\n\n\n')).then(() => {
-        dmShowQuickToast(`📋 <strong>Copied All 3 Heroes' Synced Checkpoints &amp; Verbatim Notes</strong> to clipboard!`);
+        dmShowQuickToast(`📋 <strong>Copied All 4 Party Sheets' Synced Checkpoints &amp; Verbatim Notes</strong> to clipboard!`);
     }).catch(() => {});
 }
 
@@ -19942,6 +20485,31 @@ function initDmFirebaseSync() {
             renderMonsterTable(activeMonsterLocation, true);
             if ((activeModalKind === 'monster' && activeModalMonsterKey) || (activeModalKind === 'npc' && activeModalNpcKey)) {
                 rerenderActiveEntityModal(activeModalMonsterKey || activeModalNpcKey);
+            }
+        } finally {
+            isApplyingRemoteDmState = false;
+        }
+    });
+
+    // 6. Cross-device live sync for Ally & NPC Inventory Bags
+    rtdb.ref(`campaigns/${room}/heroes/_dm_state/npc_inventories`).on('value', snap => {
+        const val = snap.val();
+        if (!val || typeof val !== 'object') {
+            if (Object.keys(dmNpcInventories).length > 0) saveDmNpcInventories(false);
+            return;
+        }
+        if (val.clientId === DM_CLIENT_ID) return;
+        isApplyingRemoteDmState = true;
+        try {
+            if (val.bags && typeof val.bags === 'object') {
+                dmNpcInventories = val.bags;
+                saveDmNpcInventories(true);
+                if (activeModalKind === 'npc' && activeModalNpcKey) {
+                    const uiSt = getMonsterState('npc_ui::' + activeModalNpcKey);
+                    if (uiSt && uiSt.npcTab === 'bag') openNpcModal(activeModalNpcKey, { preserveScroll: true, initialTab: 'bag' });
+                } else if (activeModalKind === 'dm_drop' && dmDropActiveTab === 'party') {
+                    renderDmDropModalBody();
+                }
             }
         } finally {
             isApplyingRemoteDmState = false;
@@ -20675,13 +21243,9 @@ function renderDmDropModalBody() {
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; background:#0b1120; border:1px solid #334155; border-radius:8px; padding:12px;">
                 <label style="display:flex; flex-direction:column; gap:4px; font-size:0.76rem; color:#fde68a; font-weight:700;">
-                    Target Hero
+                    Target Hero, Ally, or NPC
                     <select id="dm-drop-target" style="padding:7px 9px; background:#111827; border:1px solid #475569; border-radius:6px; color:#f8fafc; font-size:0.82rem;">
-                        <option value="piper|🎩 Piper">🎩 Piper ("The Incomparable")</option>
-                        <option value="jacomir|👑 Jacomir">👑 Jacomir Yulle ("King of Oakenshire")</option>
-                        <option value="yvaine|🔫 Yvaine">🔫 Eclipsa "Yvaine" the First</option>
-                        <option value="cael|🐾 Cael">🐾 Caelum Jude ("Cael" — Companion)</option>
-                        <option value="all|👥 Entire Party">👥 Entire Party (Send to All 3 Heroes)</option>
+                        ${buildDmDropTargetOptionsHtml('piper|🎩 Piper', true)}
                     </select>
                 </label>
                 <label style="display:flex; flex-direction:column; gap:4px; font-size:0.76rem; color:#6ee7b7; font-weight:700;">
@@ -21439,13 +22003,9 @@ function renderDmDropModalBody() {
                         </select>
                     </div>
                     <div class="dm-forge-field">
-                        <label for="dm-forge-target" style="color:#fde68a;">Send Target / Best Fit Hero</label>
+                        <label for="dm-forge-target" style="color:#fde68a;">Send Target / Hero, Ally, or NPC</label>
                         <select id="dm-forge-target" class="dm-forge-select">
-                            <option value="all|👥 Entire Party" ${pfHero === 'all' ? 'selected' : ''}>👥 Entire Party (Best for All 3 PCs)</option>
-                            <option value="piper|🎩 Piper" ${pfHero === 'piper' ? 'selected' : ''}>🎩 Piper ("The Incomparable")</option>
-                            <option value="jacomir|👑 Jacomir" ${pfHero === 'jacomir' ? 'selected' : ''}>👑 Jacomir Yulle ("King of Oakenshire")</option>
-                            <option value="yvaine|🔫 Yvaine" ${pfHero === 'yvaine' ? 'selected' : ''}>🔫 Eclipsa "Yvaine" the First</option>
-                            <option value="cael|🐾 Cael" ${pfHero === 'cael' ? 'selected' : ''}>🐾 Caelum Jude ("Cael" — Companion)</option>
+                            ${buildDmDropTargetOptionsHtml(pfHero || 'all', true)}
                         </select>
                     </div>
                     <div class="dm-forge-field">
@@ -21675,13 +22235,14 @@ function renderDmDropModalBody() {
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <button type="button" id="dm-modal-sync-all-btn" class="btn-modal-mini" style="border-color:#38bdf8; background:rgba(14,116,144,0.35); color:#e0f2fe; font-weight:700; padding:4px 10px;" onclick="dmSyncAllPlayersToFirebase(this)">☁️ Sync All Players to Firebase</button>
-                <button type="button" class="btn-modal-mini" style="border-color:#34d399; color:#a7f3d0; padding:4px 10px;" onclick="dmCopyAllSyncedCheckpoints()">📋 Copy All 3 Heroes' Synced Data &amp; Notes</button>
-                <button type="button" class="btn-modal-mini" style="border-color:#ef4444; color:#fca5a5; padding:4px 10px;" onclick="dmResetAllPartyToBaseline()" title="Reset Piper, Jacomir &amp; Yvaine back to Official Campaign Baseline / last checkpoint">🔄 Reset All 3 Sheets to Baseline</button>
+                <button type="button" class="btn-modal-mini" style="border-color:#34d399; color:#a7f3d0; padding:4px 10px;" onclick="dmCopyAllSyncedCheckpoints()">📋 Copy All 4 Party Sheets &amp; Notes</button>
+                <button type="button" class="btn-modal-mini" style="border-color:#ef4444; color:#fca5a5; padding:4px 10px;" onclick="dmResetAllPartyToBaseline()" title="Reset Piper, Jacomir, Yvaine &amp; Cael back to Official Campaign Baseline / last checkpoint">🔄 Reset All 4 Sheets to Baseline</button>
             </div>
         </div>
         <div style="display:flex; flex-direction:column; gap:10px;">
             ${renderDmSignatureAwakeningPanelHtml(false)}
             ${heroCards}
+            ${renderDmPartyAllyBagsSummaryHtml()}
         </div>
     `;
 }
@@ -22550,11 +23111,28 @@ function openItemModal(key, fromNav = false) {
                 })()}
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="btn-modal-mini" style="background:#3b0764; border-color:#a855f7; color:#f3e8ff;" onclick="dmQuickDropByKey('${key}', 'piper', '🎩 Piper', event, document.getElementById('dm-modal-drop-qty')?.value)">🎩 Send to Piper</button>
-                <button type="button" class="btn-modal-mini" style="background:#78350f; border-color:#f59e0b; color:#fef3c7;" onclick="dmQuickDropByKey('${key}', 'jacomir', '👑 Jacomir', event, document.getElementById('dm-modal-drop-qty')?.value)">👑 Send to Jacomir</button>
-                <button type="button" class="btn-modal-mini" style="background:#7f1d1d; border-color:#ef4444; color:#fee2e2;" onclick="dmQuickDropByKey('${key}', 'yvaine', '🔫 Yvaine', event, document.getElementById('dm-modal-drop-qty')?.value)">🔫 Send to Yvaine</button>
-                <button type="button" class="btn-modal-mini" style="background:#064e3b; border-color:#34d399; color:#ecfdf5;" onclick="dmQuickDropByKey('${key}', 'all', '👥 Entire Party', event, document.getElementById('dm-modal-drop-qty')?.value)">👥 All 3</button>
+                <button type="button" class="btn-modal-mini" style="background:#3b0764; border-color:#a855f7; color:#f3e8ff;" onclick="dmQuickDropByKey('${key}', 'piper', '🎩 Piper', event, document.getElementById('dm-modal-drop-qty')?.value)">🎩 Piper</button>
+                <button type="button" class="btn-modal-mini" style="background:#78350f; border-color:#f59e0b; color:#fef3c7;" onclick="dmQuickDropByKey('${key}', 'jacomir', '👑 Jacomir', event, document.getElementById('dm-modal-drop-qty')?.value)">👑 Jacomir</button>
+                <button type="button" class="btn-modal-mini" style="background:#7f1d1d; border-color:#ef4444; color:#fee2e2;" onclick="dmQuickDropByKey('${key}', 'yvaine', '🔫 Yvaine', event, document.getElementById('dm-modal-drop-qty')?.value)">🔫 Yvaine</button>
+                <button type="button" class="btn-modal-mini" style="background:#064e3b; border-color:#34d399; color:#d1fae5;" onclick="dmQuickDropByKey('${key}', 'cael', '🌟 Cael', event, document.getElementById('dm-modal-drop-qty')?.value)">🌟 Cael</button>
+                <button type="button" class="btn-modal-mini" style="background:#4c0519; border-color:#fb7185; color:#ffe4e6;" onclick="dmQuickDropByKey('${key}', 'npc:ireena', '🌹 Ireena Kolyana', event, document.getElementById('dm-modal-drop-qty')?.value)">🌹 Ireena</button>
+                <button type="button" class="btn-modal-mini" style="background:#064e3b; border-color:#34d399; color:#ecfdf5;" onclick="dmQuickDropByKey('${key}', 'all', '👥 Entire Party', event, document.getElementById('dm-modal-drop-qty')?.value)">👥 All 4</button>
                 ${it.isCustomForged ? `<button type="button" class="btn-modal-mini" style="background:#78350f; border-color:#fbbf24; color:#fef3c7;" onclick="dmEditCustomLoot('${key}')">🛠️ Edit in Forge</button><button type="button" class="btn-modal-mini" style="background:#450a0a; border-color:#ef4444; color:#fca5a5;" onclick="dmDeleteCustomLoot('${key}')">🗑️ Delete Custom</button>` : ''}
+            </div>
+            <div style="width:100%; display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding-top:6px; margin-top:2px; border-top:1px solid rgba(52,211,153,0.18);">
+                <label for="dm-item-modal-npc-sel" style="font-size:0.71rem; font-weight:700; color:#93c5fd;">👤 Give to Any Ally / NPC Bag:</label>
+                <select id="dm-item-modal-npc-sel" style="flex:1 1 200px; max-width:300px; padding:4px 8px; background:#090e1a; border:1px solid #475569; border-radius:5px; color:#f8fafc; font-size:0.74rem;">
+                    ${(() => {
+                        const allyKeys = DM_ALLY_BAG_KEYS.filter(k2 => NPC_DATA[k2]);
+                        const g1 = allyKeys.map(k2 => `<option value="npc:${k2}|${escapeEncounterHtml(NPC_DATA[k2].name)}">${escapeEncounterHtml(NPC_DATA[k2].name)} (🎒 ${getNpcBagItemCount(k2)})</option>`).join('');
+                        const g2 = Object.entries(NPC_DATA)
+                            .filter(([k2]) => k2 !== 'cael' && !allyKeys.includes(k2))
+                            .sort((a, b) => String(a[1].name || '').localeCompare(String(b[1].name || '')))
+                            .map(([k2, nd]) => `<option value="npc:${k2}|${escapeEncounterHtml(nd.name)}">${escapeEncounterHtml(nd.name)}</option>`).join('');
+                        return `<optgroup label="🤝 Party Allies &amp; Escorts">${g1}</optgroup><optgroup label="👥 All Barovian NPCs">${g2}</optgroup>`;
+                    })()}
+                </select>
+                <button type="button" class="btn-modal-mini" style="background:#1e3a5f; border-color:#38bdf8; color:#e0f2fe;" onclick="(() => { const v = (document.getElementById('dm-item-modal-npc-sel')?.value || 'npc:ireena|🌹 Ireena Kolyana').split('|'); dmQuickDropByKey('${key}', v[0], v[1], event, document.getElementById('dm-modal-drop-qty')?.value); })()">🎒 Give to NPC</button>
             </div>
         </div>
         `}
@@ -23617,9 +24195,21 @@ function renderNpcTable(locTag = activeNpcLocation, preserveActive = false) {
             vitalsBadge = `<span class="npc-vitals-tag">AC ${acVal} • <span id="npc-hp-${hpKey}">HP ${hpObj.cur}/${hpObj.max}</span></span>`;
         }
 
+        const npcBagCnt = typeof getNpcBagItemCount === 'function' ? getNpcBagItemCount(key) : 0;
+        const npcGiveTarget = key === 'cael'
+            ? 'cael|🌟 Cael'
+            : `npc:${key}|${String(n.name || key).replace(/'/g, "\\'")}`;
+
         html += `
             <tr class="searchable-row ${deadClass}" id="npc-row-${key}">
-                <td><button class="link-btn" onclick="openNpcModal('${key}')">${n.name}</button><br><span class="pill gold" style="margin-top:4px;">${n.role.split('•')[0]}</span> ${vitalsBadge}</td>
+                <td>
+                    <button class="link-btn" onclick="openNpcModal('${key}')">${n.name}</button><br>
+                    <span class="pill gold" style="margin-top:4px;">${n.role.split('•')[0]}</span> ${vitalsBadge}
+                    <div style="display:flex; gap:4px; flex-wrap:wrap; margin-top:5px;">
+                        <button type="button" class="btn-modal-mini" id="dm-npc-row-bag-${key}" style="padding:1px 6px; font-size:0.65rem; border-color:${npcBagCnt > 0 ? '#34d399' : '#475569'}; color:${npcBagCnt > 0 ? '#a7f3d0' : '#94a3b8'};" onclick="openNpcModal('${key}', { initialTab: 'bag' })" title="Open ${escapeEncounterHtml(n.name)}'s Inventory Bag">🎒 ${npcBagCnt}</button>
+                        <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.65rem; border-color:#f59e0b; color:#fde68a;" onclick="openDmQuickHandoutFor('${npcGiveTarget}')" title="Give Item or Gold to ${escapeEncounterHtml(n.name)}">🎁 Give</button>
+                    </div>
+                </td>
                 <td>
                     <select class="status-select" onchange="updateNpcStatus('${key}', this.value)">
                         <option value="🟢 Met & Active" ${savedStatus.includes('Active') || savedStatus.includes('Met') ? 'selected' : ''}>🟢 Met & Active</option>
@@ -24639,6 +25229,23 @@ function dmSellShopItem(lootKey, toId, toName, ev) {
     const shop = DM_AREA_SHOPS[activeShopId] || DM_AREA_SHOPS.bildrath;
     const price = dmParseShopPriceSp(it.cost, activeShopMult);
     const spec = dmParseDropItemAndQty(it.name);
+    if (String(toId || '').startsWith('npc:')) {
+        const npcKey = String(toId).slice(4);
+        const bag = getNpcBag(npcKey);
+        const totalSp = (bag.gp * 10) + bag.sp;
+        const costSp = (price.gp * 10) + price.sp;
+        let paidNote = `Bought at ${shop.title.split('—')[0].trim()} (${price.label})`;
+        if (totalSp >= costSp) {
+            const rem = totalSp - costSp;
+            bag.gp = Math.floor(rem / 10);
+            bag.sp = rem % 10;
+        } else {
+            paidNote = `Added from ${shop.title.split('—')[0].trim()} (party paid ${price.label})`;
+        }
+        dmAddItemToNpcBag(npcKey, spec.itemRaw, spec.defaultQty, 0, 0, paidNote);
+        dmShowQuickToast(`🏪 <strong>Added to ${escapeEncounterHtml(toName)}'s Bag:</strong> ${spec.defaultQty > 1 ? spec.defaultQty + 'x ' : ''}<strong>${escapeEncounterHtml(spec.itemRaw)}</strong> (${escapeEncounterHtml(paidNote)})!`);
+        return;
+    }
     const rtdb = dmGetRtdb();
     const room = window.COS_CAMPAIGN_ROOM || 'curse_of_strahd_main';
     if (!rtdb) {
@@ -24718,6 +25325,8 @@ function renderLootShopPanel() {
                         <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.64rem; border-color:#f59e0b; color:#fef08a;" onclick="dmSellShopItem('${k}', 'piper', '🎩 Piper', event)" title="Deduct ${price.label} from Piper &amp; add item">💰🎩</button>
                         <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.64rem; border-color:#f59e0b; color:#fef08a;" onclick="dmSellShopItem('${k}', 'jacomir', '👑 Jacomir', event)" title="Deduct ${price.label} from Jacomir &amp; add item">💰👑</button>
                         <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.64rem; border-color:#f59e0b; color:#fef08a;" onclick="dmSellShopItem('${k}', 'yvaine', '🔫 Yvaine', event)" title="Deduct ${price.label} from Yvaine &amp; add item">💰🔫</button>
+                        <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.64rem; border-color:#34d399; color:#a7f3d0;" onclick="dmSellShopItem('${k}', 'cael', '🌟 Cael', event)" title="Deduct ${price.label} from Cael &amp; add item">💰🌟</button>
+                        <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.64rem; border-color:#fb7185; color:#ffe4e6;" onclick="dmSellShopItem('${k}', 'npc:ireena', '🌹 Ireena Kolyana', event)" title="Buy/Add to Ireena's Bag (${price.label})">💰🌹</button>
                     </span>
                 </div>
             </div>
@@ -24826,8 +25435,9 @@ function renderLootCardHtml(k, it) {
                 <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.65rem; border-color:${dmHeroOwnsUpgradeBase('piper', it) ? '#34d399' : '#f59e0b'}; color:${dmHeroOwnsUpgradeBase('piper', it) ? '#a7f3d0' : '#fde68a'};" onclick="dmSendItemUpgrade('${k}', 'piper', '🎩 Piper', event)" title="Upgrade Piper's base item">⬆️ 🎩</button>
                 <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.65rem; border-color:${dmHeroOwnsUpgradeBase('jacomir', it) ? '#34d399' : '#f59e0b'}; color:${dmHeroOwnsUpgradeBase('jacomir', it) ? '#a7f3d0' : '#fde68a'};" onclick="dmSendItemUpgrade('${k}', 'jacomir', '👑 Jacomir', event)" title="Upgrade Jacomir's base item">⬆️ 👑</button>
                 <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.65rem; border-color:${dmHeroOwnsUpgradeBase('yvaine', it) ? '#34d399' : '#f59e0b'}; color:${dmHeroOwnsUpgradeBase('yvaine', it) ? '#a7f3d0' : '#fde68a'};" onclick="dmSendItemUpgrade('${k}', 'yvaine', '🔫 Yvaine', event)" title="Upgrade Yvaine's base item">⬆️ 🔫</button>
+                <button type="button" class="btn-modal-mini" style="padding:1px 6px; font-size:0.65rem; border-color:${dmHeroOwnsUpgradeBase('cael', it) ? '#34d399' : '#f59e0b'}; color:${dmHeroOwnsUpgradeBase('cael', it) ? '#a7f3d0' : '#fde68a'};" onclick="dmSendItemUpgrade('${k}', 'cael', '🌟 Cael', event)" title="Upgrade Cael's base item">⬆️ 🌟</button>
            </span>`
-        : `<span class="loot-row-actions" title="Set quantity then click a hero to live-drop">
+        : `<span class="loot-row-actions" title="Set quantity then click a hero, ally, or NPC to drop">
                 <span style="display:inline-flex; align-items:center; background:#090e1a; border:1px solid #334155; border-radius:4px; padding:0 2px;" onclick="event.stopPropagation()">
                     <button type="button" class="btn-modal-mini" style="padding:0 4px; font-size:0.64rem; border:none;" onclick="event.stopPropagation(); dmStepInputQty('dm-row-qty-${k}', -1, 999)" aria-label="Decrease quantity of ${escItemAttr}">-</button>
                     <input type="number" id="dm-row-qty-${k}" class="loot-row-qty-input" value="${rowDropSpec.defaultQty}" min="1" max="999" aria-label="Quantity for ${escItemAttr}" onclick="event.stopPropagation()">
@@ -24836,6 +25446,9 @@ function renderLootCardHtml(k, it) {
                 <button type="button" class="btn-modal-mini" style="padding:1px 5px; font-size:0.64rem;" onclick="dmQuickDropByKey('${k}', 'piper', '🎩 Piper', event)" title="Drop to Piper" aria-label="Drop ${escItemAttr} to Piper">🎩</button>
                 <button type="button" class="btn-modal-mini" style="padding:1px 5px; font-size:0.64rem;" onclick="dmQuickDropByKey('${k}', 'jacomir', '👑 Jacomir', event)" title="Drop to Jacomir" aria-label="Drop ${escItemAttr} to Jacomir">👑</button>
                 <button type="button" class="btn-modal-mini" style="padding:1px 5px; font-size:0.64rem;" onclick="dmQuickDropByKey('${k}', 'yvaine', '🔫 Yvaine', event)" title="Drop to Yvaine" aria-label="Drop ${escItemAttr} to Yvaine">🔫</button>
+                <button type="button" class="btn-modal-mini" style="padding:1px 5px; font-size:0.64rem; border-color:#34d399;" onclick="dmQuickDropByKey('${k}', 'cael', '🌟 Cael', event)" title="Drop to Cael" aria-label="Drop ${escItemAttr} to Cael">🌟</button>
+                <button type="button" class="btn-modal-mini" style="padding:1px 5px; font-size:0.64rem; border-color:#fb7185;" onclick="dmQuickDropByKey('${k}', 'npc:ireena', '🌹 Ireena Kolyana', event)" title="Add to Ireena's Inventory Bag" aria-label="Add ${escItemAttr} to Ireena's Bag">🌹</button>
+                <button type="button" class="btn-modal-mini" style="padding:1px 5px; font-size:0.64rem; border-color:#38bdf8;" onclick="dmOpenQuickHandoutForLootToNpc('${k}', event)" title="Give to Any Ally or NPC Bag" aria-label="Give ${escItemAttr} to any NPC">👤</button>
                 <button type="button" class="btn-modal-mini" style="padding:1px 5px; font-size:0.64rem;" data-loot-edit-btn="${k}" onclick="dmStartInlineLootRename('${k}', event)" title="Edit item name" aria-label="Edit name of ${escItemAttr}">✏️</button>
            </span>`);
     const inlineFormHtml = (dmEditingLootKey === k) ? `
@@ -24912,6 +25525,8 @@ function renderDmCraftingTableHtml() {
                     <button type="button" class="btn-modal-mini" style="padding:0 4px; font-size:0.6rem;" onclick="dmQuickDropByKey('${r.recipeLootKey}', 'piper', '🎩 Piper', event, 1)" title="Give recipe writing to Piper">🎩</button>
                     <button type="button" class="btn-modal-mini" style="padding:0 4px; font-size:0.6rem;" onclick="dmQuickDropByKey('${r.recipeLootKey}', 'jacomir', '👑 Jacomir', event, 1)" title="Give recipe writing to Jacomir">👑</button>
                     <button type="button" class="btn-modal-mini" style="padding:0 4px; font-size:0.6rem;" onclick="dmQuickDropByKey('${r.recipeLootKey}', 'yvaine', '🔫 Yvaine', event, 1)" title="Give recipe writing to Yvaine">🔫</button>
+                    <button type="button" class="btn-modal-mini" style="padding:0 4px; font-size:0.6rem; border-color:#34d399;" onclick="dmQuickDropByKey('${r.recipeLootKey}', 'cael', '🌟 Cael', event, 1)" title="Give recipe writing to Cael">🌟</button>
+                    <button type="button" class="btn-modal-mini" style="padding:0 4px; font-size:0.6rem; border-color:#fb7185;" onclick="dmQuickDropByKey('${r.recipeLootKey}', 'npc:ireena', '🌹 Ireena Kolyana', event, 1)" title="Give recipe writing to Ireena">🌹</button>
                </div>`
             : '';
         const ingBtns = r.ingredients.map(ing => {
@@ -24945,6 +25560,8 @@ function renderDmCraftingTableHtml() {
                             <button type="button" class="btn-modal-mini" style="padding:1px 5px; font-size:0.64rem;" onclick="dmQuickDropByKey('${r.lootKey}', 'piper', '🎩 Piper', event, 1)" title="Drop finished item to Piper">🎩</button>
                             <button type="button" class="btn-modal-mini" style="padding:1px 5px; font-size:0.64rem;" onclick="dmQuickDropByKey('${r.lootKey}', 'jacomir', '👑 Jacomir', event, 1)" title="Drop finished item to Jacomir">👑</button>
                             <button type="button" class="btn-modal-mini" style="padding:1px 5px; font-size:0.64rem;" onclick="dmQuickDropByKey('${r.lootKey}', 'yvaine', '🔫 Yvaine', event, 1)" title="Drop finished item to Yvaine">🔫</button>
+                            <button type="button" class="btn-modal-mini" style="padding:1px 5px; font-size:0.64rem; border-color:#34d399;" onclick="dmQuickDropByKey('${r.lootKey}', 'cael', '🌟 Cael', event, 1)" title="Drop finished item to Cael">🌟</button>
+                            <button type="button" class="btn-modal-mini" style="padding:1px 5px; font-size:0.64rem; border-color:#fb7185;" onclick="dmQuickDropByKey('${r.lootKey}', 'npc:ireena', '🌹 Ireena Kolyana', event, 1)" title="Add finished item to Ireena's Bag">🌹</button>
                         </span>
                     </div>
                     ${learnedHtml}
@@ -25066,7 +25683,10 @@ function renderRolledScenePanel() {
                         <button type="button" class="btn-modal-mini" style="font-size:0.65rem; padding:2px 6px;" onclick="dmQuickDropByKey('${k}', 'piper', '🎩 Piper', event, 1)" title="Drop to Piper" aria-label="Drop ${escName} to Piper">🎩</button>
                         <button type="button" class="btn-modal-mini" style="font-size:0.65rem; padding:2px 6px;" onclick="dmQuickDropByKey('${k}', 'jacomir', '👑 Jacomir', event, 1)" title="Drop to Jacomir" aria-label="Drop ${escName} to Jacomir">👑</button>
                         <button type="button" class="btn-modal-mini" style="font-size:0.65rem; padding:2px 6px;" onclick="dmQuickDropByKey('${k}', 'yvaine', '🔫 Yvaine', event, 1)" title="Drop to Yvaine" aria-label="Drop ${escName} to Yvaine">🔫</button>
-                        <button type="button" class="btn-modal-mini" style="font-size:0.65rem; padding:2px 6px; border-color:#34d399; color:#a7f3d0;" onclick="dmQuickDropByKey('${k}', 'all', '👥 Entire Party', event, 1)" title="Drop to Entire Party" aria-label="Drop ${escName} to Entire Party">👥</button>
+                        <button type="button" class="btn-modal-mini" style="font-size:0.65rem; padding:2px 6px; border-color:#34d399;" onclick="dmQuickDropByKey('${k}', 'cael', '🌟 Cael', event, 1)" title="Drop to Cael" aria-label="Drop ${escName} to Cael">🌟</button>
+                        <button type="button" class="btn-modal-mini" style="font-size:0.65rem; padding:2px 6px; border-color:#fb7185;" onclick="dmQuickDropByKey('${k}', 'npc:ireena', '🌹 Ireena Kolyana', event, 1)" title="Add to Ireena's Bag" aria-label="Add ${escName} to Ireena's Bag">🌹</button>
+                        <button type="button" class="btn-modal-mini" style="font-size:0.65rem; padding:2px 6px; border-color:#38bdf8;" onclick="dmOpenQuickHandoutForLootToNpc('${k}', event)" title="Give to Any NPC Bag" aria-label="Give ${escName} to any NPC">👤</button>
+                        <button type="button" class="btn-modal-mini" style="font-size:0.65rem; padding:2px 6px; border-color:#34d399; color:#a7f3d0;" onclick="dmQuickDropByKey('${k}', 'all', '👥 Entire Party', event, 1)" title="Drop to Entire Party (All 4)" aria-label="Drop ${escName} to Entire Party">👥</button>
                     </span>
                 </div>
             </div>
@@ -27272,7 +27892,14 @@ function rollCustomEncounterDmg(uid) {
 function openDmQuickHandoutFor(targetVal) {
     openDmCustomDropModal('handout');
     const sel = document.getElementById('dm-drop-target');
-    if (sel && targetVal) sel.value = targetVal;
+    if (sel && targetVal) {
+        sel.value = targetVal;
+        if (sel.value !== targetVal) {
+            const wantId = String(targetVal).split('|')[0];
+            const hit = Array.from(sel.options).find(o => String(o.value).split('|')[0] === wantId);
+            if (hit) sel.value = hit.value;
+        }
+    }
 }
 
 // 5-Theme Engine for DM Screen
@@ -27378,6 +28005,7 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('DOMContentLoaded', () => {
     loadDmCockpitPrefs();
     loadEncounterPresetsStore();
+    updateSection1AllyBagBadges();
     decorateDmSectionCollapseHeaders();
     renderEncounterPresetButtons();
     applyPinEncounterBoardPosition();
