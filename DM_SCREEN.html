@@ -3084,17 +3084,17 @@
 
         <details class="dm-escort-drawer">
             <summary>
-                <span>🌹 Escort &amp; Party Allies Roster — Ireena (<span id="dm-summary-bag-ireena">🎒 5</span>), Ismark, Ezmerelda &amp; Derek (Click to Expand)</span>
+                <span>🌹 Escort &amp; Party Allies Roster — Ireena (<span id="dm-summary-bag-ireena">🎒 8</span>), Ismark, Ezmerelda &amp; Derek (Click to Expand)</span>
                 <span style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-muted);">4 Dossiers &amp; Live Bags ▾</span>
             </summary>
             <div class="grid-4" style="padding:10px 12px;">
                 <div class="card clickable" onclick="openNpcModal('ireena')">
                     <div class="card-header"><span class="card-title">🌹 Ireena Kolyana</span><span class="pill crimson">HP 28/28 • AC 15</span></div>
                     <div class="card-body">
-                        <p style="font-size:0.78rem; color:var(--text-muted);"><strong>Party Escort Heroine (Tatyana Reborn).</strong> Twice-bitten by Strahd; fights shoulder-to-shoulder &amp; carries party haul.</p>
+                        <p style="font-size:0.78rem; color:var(--text-muted);"><strong>Party Escort Heroine (Tatyana Reborn).</strong> Twice-bitten by Strahd; fights shoulder-to-shoulder &amp; carries S3 Floor 4 mill haul (13 GP 5 SP, Elixir of Youth, Pale Tincture, Herbalist Treatise).</p>
                         <div style="font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--accent-gold-soft); margin-top:auto;">⚔️ Silvered Rapier +5 (1d8+3) • 🛡️ Parry (+2 AC)</div>
                         <div style="display:flex; gap:4px; flex-wrap:wrap; margin-top:7px; padding-top:6px; border-top:1px solid rgba(148,163,184,0.16);" onclick="event.stopPropagation();">
-                            <button type="button" class="btn-modal-mini" style="border-color:#34d399; color:#a7f3d0;" onclick="openNpcModal('ireena', { initialTab: 'bag' })" title="Open Ireena's Live Inventory Bag">🎒 Bag (<span id="dm-npc-bag-cnt-ireena">5</span>)</button>
+                            <button type="button" class="btn-modal-mini" style="border-color:#34d399; color:#a7f3d0;" onclick="openNpcModal('ireena', { initialTab: 'bag' })" title="Open Ireena's Live Inventory Bag">🎒 Bag (<span id="dm-npc-bag-cnt-ireena">8</span>)</button>
                             <button type="button" class="btn-modal-mini" style="border-color:#f59e0b; color:#fde68a;" onclick="openDmQuickHandoutFor('npc:ireena|🌹 Ireena Kolyana')" title="Give Item or Gold to Ireena">🎁 Give</button>
                             <button type="button" class="btn-modal-mini" onclick="openNpcModal('ireena')">📄 Dossier</button>
                         </div>
@@ -12754,7 +12754,7 @@ const BIOME_DATA = {
             • <strong>The Great Escape:</strong> After a <code>30+</code> Shark Tank franchise pitch stalled Bella &amp; Offalia, Morgantha returned early, shifted Ethereal, and paralyzed Jacomir with <em>Hold Person</em>—only for Cael's mid-air <em>Entangle</em>, Piper's <em>Chaos Bolt</em> + <em>Bend Fate Web</em>, Yvaine's shot-to-free + <em>Smokescreen</em>, and Jacomir's window-crash dash to secure a legendary escape!<br>
             • <strong>Morgantha Killed the 2 Oakenshire Soldiers (NOT Strahd!) &amp; Night Watch Law:</strong> Morgantha personally slew Jacomir's two soldiers and now hunts the party <strong>strictly in the MORNING and AFTERNOON</strong> because she MUST stay behind to guard Old Bonegrinder every night!</div>
             <div class="nbox nbox-emerald"><strong>🎁 Session 3 Loot &amp; 🎉 LEVEL 4 MILESTONE:</strong><br>
-            • <strong>Claimed / Unsplit Mill Haul:</strong> ☠️ <em>10x Poisoned Bullets</em> (Yvaine), Floor 2 <em>Worn Staff w/ Warding Grip Wrap</em> + <em>Rope</em> (Yvaine, unsplit), plus <strong>Ireena's</strong> Floor 4 attic loot (to be divided at Session 4 opening!) ➔ <strong>🎉 LEVEL 4 MILESTONE AWARDED!</strong></div>
+            • <strong>Claimed / Carried Mill Haul:</strong> ☠️ <em>10x Poisoned Bullets</em> (Yvaine), Floor 2 <em>Worn Staff w/ Warding Grip Wrap</em> + <em>Rope</em> (Yvaine, unsplit), plus <strong>Ireena's Floor 4 Attic Haul</strong> (<code>13 GP, 5 SP</code>, <em>Old Bonegrinder Elixir of Youth</em>, <em>Pale Tincture Vial</em>, &amp; <em>Wolfbane &amp; Marsh-Herb Herbalist Treatise</em> — stored in Ireena's live Inventory Bag!) ➔ <strong>🎉 LEVEL 4 MILESTONE AWARDED!</strong></div>
         `
     },
 
@@ -18501,12 +18501,15 @@ const DM_PARTY_TARGETS = [
     { id: 'cael',    label: '🌟 Cael' }
 ];
 const DM_ALLY_BAG_KEYS = ['ireena', 'ismark', 'ezmerelda', 'van_richten'];
-const DM_NPC_INV_STORAGE_KEY = 'cos_dm_npc_inventories_v1';
+const DM_NPC_INV_STORAGE_KEY = 'cos_dm_npc_inventories_v2';
 const DM_NPC_DEFAULT_BAGS = {
     ireena: {
-        gp: 5,
-        sp: 0,
+        gp: 13,
+        sp: 5,
         items: [
+            { raw: 'Old Bonegrinder Elixir of Youth', qty: 1, note: 'S3 Floor 4 attic loot (Old Bonegrinder)' },
+            { raw: 'Pale Tincture Vial', qty: 1, note: 'S3 Floor 4 attic loot (Old Bonegrinder)' },
+            { raw: 'Wolfbane & Marsh-Herb Herbalist Treatise', qty: 1, note: 'S3 Floor 4 attic loot (Antitoxin recipe!)' },
             { raw: 'Breastplate Armor (AC 15)', qty: 1, note: 'Equipped armor' },
             { raw: 'Heirloom Silvered Rapier', qty: 1, note: '+5 hit, 1d8+3 silvered piercing' },
             { raw: "Noble's Light Crossbow", qty: 1, note: '80/320 ft, 1d8+3 piercing' },

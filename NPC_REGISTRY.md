@@ -103,7 +103,7 @@
 * **Stat Block Snapshot:** AC 15 (Breastplate) | HP 28 *(Upgraded for Party Survival!)* | Speed 30 ft | Silvered Rapier (`+5 hit`, `1d8+2` piercing) | *Parry Reaction (+2 AC)* | *Help Action*.
 * **Psychological Dossier:**
   * 🧭 **Core Philosophy:** **Defiant Self-Sovereignty**. Refuses to be a passive victim or bargaining chip. Proved her steel in Session 2 with a **Nat 20 Medicine check** to rescue dying Yvaine, and again in Session 3 by scaling Old Bonegrinder's outer wall with Yvaine like Lara Croft, climbing solo to loot Floor 4 (`O4`), sliding down the rope right under Morgantha's Ethereal gaze, and sprinting **Hannah** and **Johnny** safely away from the mill!
-  * ⚡ **Immediate Situation:** Reunited with the party outside the **wolf-piked gates of Vallaki** alongside rescued children **Hannah** and **Johnny** and camped Barovian refugees—still completely unaware that Strahd privately asked **King Jacomir** to convince her to join him!
+  * ⚡ **Immediate Situation:** Reunited with the party outside the **wolf-piked gates of Vallaki** alongside rescued children **Hannah** and **Johnny** and camped Barovian refugees—carrying her Floor 4 Old Bonegrinder haul (**`13 GP, 5 SP`**, **`Old Bonegrinder Elixir of Youth`**, **`Pale Tincture Vial`**, and **`Wolfbane & Marsh-Herb Herbalist Treatise`** *[Antitoxin recipe]* inside her live DM Screen bag) and still completely unaware that Strahd privately asked **King Jacomir** to convince her to join him!
   * 🗣️ **Voice & Cue:** Fierce, clear-voiced, sleepless resolve. *"Count Strahd may own the dirt of this valley, but he does not own my soul. Give me a blade and tell me where to stand."*
 
 ---
