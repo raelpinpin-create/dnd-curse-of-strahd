@@ -23,15 +23,15 @@
 ---
 
 ### 🐾 Caelum Jude ("Cael") — The Starlit Healer & Scion of the Dark Powers (The Inside Shepherd)
-* **Status:** `🟢 JOINED PARTY IN SESSION 2 (Busted as Talking Cat -> Human Stars Druid • Currently Under Suspicion After Freezing Up Around Derek!)`
+* **Status:** `🟢 JOINED PARTY IN SESSION 2 (S3 Heroics: Black Cat Lookout, Guidance on 30+ Shark Tank Pitch, & Creative Mid-Air Entangle Catch Saving Yvaine, Hannah & Johnny!)`
 * **Role:** Dedicated Main Party Companion, Primary Healer, & Secret Shepherd of the Dark Powers / Vecna Pact
 * **Full Master Dossier:** [`CAEL_MASTER_DOSSIER.md`](file:///D:/Dungeons%20and%20Dragons%20Campaigns/CURSE%20OF%20STRAHD/CAEL_MASTER_DOSSIER.md)
-* **Archetype & Class:** Level 3 Druid (Circle of the Stars • 2024 5.5e) | 19-Year-Old Athletic "Percy Jackson" Vibe (messy black hair, stormy grey-blue starlit eyes)
-* **Stat Snapshot:** AC 14 | HP 24 *(Fixed 3d8+CON; Plot Armor: "Vow of the Dark Powers" stabilizes at 1 HP—cannot die before campaign climax)* | Spell DC 13 (`+5 Hit`) | Starry Chalice (Dual-Healing Engine: `1d8+3` bonus heal w/ 2024 `2d8+3` Cure Wounds / `2d4+3` Healing Word) | Starry Archer (`1d8+3` Radiant bonus attack) | 3/LR Free Guiding Bolts | 2024 Wild Shape: Black Cat (`+3 Temp HP`, `Stealth +6`; *Mist Raven locked until Level 8*)
+* **Archetype & Class:** Level 3 ➔ **Level 4 Ready** Druid (Circle of the Stars • 2024 5.5e) | 19-Year-Old Athletic "Percy Jackson" Vibe (messy black hair, stormy grey-blue starlit eyes)
+* **Stat Snapshot:** AC 14 | HP 24 *(Level 3 baseline; ready for Level 4 bump! Plot Armor: "Vow of the Dark Powers" stabilizes at 1 HP—cannot die before campaign climax)* | Spell DC 13 (`+5 Hit`) | Starry Chalice (Dual-Healing Engine: `1d8+3` bonus heal w/ 2024 `2d8+3` Cure Wounds / `2d4+3` Healing Word) | Starry Archer (`1d8+3` Radiant bonus attack) | 3/LR Free Guiding Bolts | 2024 Wild Shape: Black Cat (`+3 Temp HP`, `Stealth +6`; *Mist Raven locked until Level 8*)
 * **Psychological Dossier (The "Reiner Braun" Split — *Caelum* vs. *The Scion*):**
   * 🧭 **Core Philosophy:** Genuinely **Neutral Good**, empathetic, self-deprecating, and fiercely protective. He WAS planted as a Scion from Day 1 and deep down *knows* it—yet because he desperately wants to be human and good, he **psychologically drowns himself inside the "Caelum / Cael" persona and his fabricated coastal backstory** (like Reiner's *Soldier vs. Warrior* split in *AoT*), so his warmth passes normal Insight checks (`DC 10–19`) 100% genuinely!
   * 🎯 **Secret Cosmic Mission & Amber Temple Fracture:** Planted by the Dark Powers to shepherd foreign champions to slay Strahd and channel the Barovian Root Anchor for the Pact of Vecna. Never briefed on **Derek's** human name/disguise, so Derek acts as his "Zeke Yeager" trigger (involuntarily freezing his buried Scion core in terror in Session 2!). Stepping into the **Amber Temple (Act IV)** shatters his dissociation wall permanently, leading into his tearful Session 20 breakdown as he turns the key against his own breaking heart.
-  * ⚡ **Session 2 Table Canon (The Croissant Bust & Derek Suspicion):** During the Barovia Church Long Rest, **Yvaine** heard him in the kitchen and the party baited the Black Cat with a *Prestidigitation*-scented croissant (`Yvaine: 3x ➔ 2x`). Mid-bite, Cael slipped up and spoke aloud: ***"Fuck, this is good!"*** Bolting in panic, he was caught by Yvaine & Jacomir and shifted into human form while Yvaine roasted him as a pervert for letting them pet him and rub his belly! After interrogation, he joined as their Druid healer. The next morning after Madam Eva's reading, **Cael visibly froze up in silent terror when Derek appeared**—leading the party to gang up on him! He swore he doesn't know who Derek is and only felt something deeply ominous, proving he's just a frightened castaway wanting to go home—while leaving lingering suspicion.
+  * ⚡ **Session 2–3 Table Canon (Croissant Bust, Derek Suspicion & Windmill Redemption):** Busted as a talking cat via croissant in S2 (*"Fuck, this is good!"*) and interrogated after freezing in terror around Derek at Tser Pool. In **Session 3 at Old Bonegrinder**, Cael earned massive trust back—keeping watch in **Black Cat form**, casting *Guidance* to fuel Jacomir & Piper's `30+` Shark Tank pitch, creatively casting ***Entangle*** to catch **Yvaine, Hannah, and Johnny** mid-fall out of the 2nd-floor window, and trying to *Entangle* Morgantha in the doorway to help free paralyzed Jacomir!
   * 🤫 **The Name Secret:** Introduces himself only as **Cael**. Only those he loves as true family ever learn his full name is **Caelum Jude**.
 
 ---
@@ -98,12 +98,12 @@
 ## 🛡️ SECTION 2: THE VILLAGE OF BAROVIA & TSER POOL (ACT I ALLIES)
 
 ### 🌹 Ireena Kolyana (The Twice-Bitten Noblewoman & Tatyana Reborn)
-* **Status:** `🟢 TRAVELING WITH PARTY (Left Barovia Village After Kolyan's Burial — Saved Yvaine's Life With Nat 20 Medicine vs. Doru!)`
-* **Role:** Key Escort Ally & Target of Strahd's Obsession (Tser Pool ➔ Old Bonegrinder ➔ Vallaki / Krezk)
+* **Status:** `🟢 TRAVELING WITH PARTY (Outside Vallaki Gates • S2 Nat 20 Med Saved Yvaine • S3 Lara Croft Windmill Climb, Solo Floor 4 Loot & Escorted Hannah & Johnny to Safety!)`
+* **Role:** Key Escort Ally & Target of Strahd's Obsession (Arrived Outside Vallaki Gates — Act II Opener!)
 * **Stat Block Snapshot:** AC 15 (Breastplate) | HP 28 *(Upgraded for Party Survival!)* | Speed 30 ft | Silvered Rapier (`+5 hit`, `1d8+2` piercing) | *Parry Reaction (+2 AC)* | *Help Action*.
 * **Psychological Dossier:**
-  * 🧭 **Core Philosophy:** **Defiant Self-Sovereignty**. Refuses to be a passive victim or bargaining chip. Proved her steel in Session 2 by dashing straight into Doru's claws and rolling a **Nat 20 Medicine check** to rescue dying Yvaine (2 Death Failures)!
-  * ⚡ **Immediate Situation:** Buried her father Kolyan in Session 2, faced down Strahd and Volenta at the grave, and is now traveling west past Tser Pool toward Vallaki—completely unaware that Strahd privately asked **King Jacomir** to convince her to join him!
+  * 🧭 **Core Philosophy:** **Defiant Self-Sovereignty**. Refuses to be a passive victim or bargaining chip. Proved her steel in Session 2 with a **Nat 20 Medicine check** to rescue dying Yvaine, and again in Session 3 by scaling Old Bonegrinder's outer wall with Yvaine like Lara Croft, climbing solo to loot Floor 4 (`O4`), sliding down the rope right under Morgantha's Ethereal gaze, and sprinting **Hannah** and **Johnny** safely away from the mill!
+  * ⚡ **Immediate Situation:** Reunited with the party outside the **wolf-piked gates of Vallaki** alongside rescued children **Hannah** and **Johnny** and camped Barovian refugees—still completely unaware that Strahd privately asked **King Jacomir** to convince her to join him!
   * 🗣️ **Voice & Cue:** Fierce, clear-voiced, sleepless resolve. *"Count Strahd may own the dirt of this valley, but he does not own my soul. Give me a blade and tell me where to stand."*
 
 ---
@@ -167,22 +167,40 @@
 * **Voice & Cue:** Gruff suspicion until Kolyan's name drops: *"Keepers of what? I'm just an old grape-farmer... wait—you carry Kolyan Indirovich's own writing? Lower your voices and step behind the barrels."*
 
 ### 🔨 Petru, Stanimir & Damia (Tser Pool Vistani Camp — Area G)
-* **Status:** `🟡 READY FOR SESSION 3 BAZAAR (Bypassed in S2 — Active Morning Trade & Oakenshire Rumor!)`
+* **Status:** `🟢 MET IN SESSION 3 (Tser Pool Morning Bazaar — Petru Honored King Jacomir With 100 GP Handaxe Barter, 20 Oakenshire GP Exchange & 90 GP Edge-Guard Discount!)`
 * **Role:** Vistani Silver Forgemaster (`Petru`), Caravan Elder (`Stanimir`), & Storyteller (`Damia`) at Tser Pool
-* **Session 3 Role:** Petru offers fair silvering (`5 GP`), Cold-Iron Caltrops (`15 GP`, `+1d4 vs. Fey/Hags`), Incendiary Bullets (`10 GP`), Healing Potions (`5 GP`), and Mist-Ward Camp Kit (`25 GP`); Damia can gift Piper the **🩸 Vistani Bloodwell Vial (`+1`)** for warming the camp kids; Stanimir's scouts report spotting **lost green-cloaked Oakenshire travelers** trudging past Old Bonegrinder toward Vallaki!
+* **Session 3 Canon:** **Piper** entertained the campfire crowd with storytelling for a hefty tip. **Petru** recognized **King Jacomir's** royal standing—happily buying his **2x Handaxes for `50 GP` each (`100 GP`)**, exchanging **20 Oakenshire gold coins** into Barovian gold, and discounting the **`Honed Counterbalance Edge-Guard` (`+1 Dmg • Magical`)** to **`90 GP`** out of royal respect! The party also purchased a **Mist-Ward Traveler's Camp Kit** (Piper) and **+10x Silvered Bullets** (Yvaine).
+
+### 🩺 Varga & Arga (Tser Pool Vistani Twins — Ranged Guard & Infirmary Medical Specialist)
+* **Status:** `🟢 MET IN SESSION 3 (Tser Pool Camp — Yvaine Owes Arga a Favor/Debt If the Healing Potion Works!)`
+* **Role:** Short, stout Vistani ranged-weapon camp guard (`Varga`) & his short, stout, fiercely proud, famously hairy twin sister (`Arga`), renowned camp medical specialist.
+* **Session 3 Canon:** When **Yvaine** tried luring Varga away with a fake cat-in-distress story and then faked sudden body pain, suspicious Varga marched her straight to **Arga's infirmary**. Arga made Yvaine drink a **Potion of Healing** and pitched her potions; when Yvaine claimed none of it worked, an offended Arga made her drink a **Potion of False Vitality**, then handed her a **Potion of Greater/Superior Healing**, declaring: ***"If we meet again and it works, you owe me!"***
+
+### 🎭 The Alternate-Reality "Campaign 1" Cameo Party (Ugly Eflein, Ugly Sylvar, 80yo Father Flubs & Gorgeous Varnick)
+* **Status:** `🟢 MET IN SESSION 3 (Tser Pool Guest Tent — Varnick Paid Yvaine 15 GP & Declined Recruitment Out of Loyalty!)`
+* **Role:** Hilarious alternate-reality mirror of the Campaign 1 Stormwreck Isle party staying in a Tser Pool guest tent:
+  * **Ugly "Eflein"** *(long-nosed, sharp-chinned wizard asleep)*
+  * **Ugly "Sylvar"** *(not a catboy—tiny curly-haired guy whose curls form cat ears)*
+  * **80-Year-Old Geriatric "Father Flubs"** *(toothless, ancient, on the literal verge of death—Yvaine lingered staring at him!)*
+  * **Gorgeous, Hyper-Capable "Varnick"** *(tall, stunning, deeply competent woman carrying her entire disappointing party!)*
+* **Session 3 Canon:** Caught red-handed after failing 2 Sleight of Hand checks on Varnick's bag, **Yvaine** pretended to wake up yawning and bluffed that she was a **"sleeping aide"** Varnick's teammates had ordered! Disappointed in her party, Varnick paid Yvaine **15 GP** (including a tip for massage advice) and later turned down Yvaine's recruitment pitch out of stubborn loyalty to her weak companions.
 
 ### 🥧 Morgantha ('Granny'), Bella Sunbane & Offalia Wormwiggle (Old Bonegrinder Night Hag Coven)
-* **Status:** `🟢 Morgantha: MET IN S1 (Wary of Piper • Gifted Uneaten Pastry to Jacomir)` • `⚪ Bella & Offalia: SESSION 3 OPTION A STAGGERED COVEN`
+* **Status:** `🔴 ACTIVE RECURRING NEMESIS (ALL 3 ALIVE! Humiliated in S3 Heist Escape • KILLED the 2 Oakenshire Soldiers • Hunts ONLY Morning & Afternoon; Must Guard Mill Every Night!)`
 * **Role:** Night Hag Coven operating out of **Old Bonegrinder (`Areas O1–O4`)**, baking bone-flour Dream Pastries.
-* **Session 3 Option A Staggered Setup:** **Bella Sunbane (`68 HP`, Floor 1)** and **Offalia Wormwiggle (`68 HP`, Floor 2)** hold the mill on Rounds 1–2 (**NO Coven Spells yet!**) while **Morgantha (`112 HP`)** pushes her pie cart up the ridge (arrives end of Round 2 / start of Round 3!). Dropping 1 daughter, keeping them `>30 ft` apart, or smashing the Floor 4 Toad Chest breaks Coven spellcasting; below `35 HP`, Morgantha slips into the Border Ethereal Plane.
-* **Oakenshire Connection:** Preyed on starving **Oakenshire refugees** wandering out of the Mists—taking **8-year-old Bram** from his mother **Hannah** as Dream Pastry payment and stashing a fallen Oakenshire guard's **bronze cloak-clasp** & **Hag's Debt Ledger** on Floor 4 (`O4`)!
+* **Session 3 Table Canon & Major Nemesis Rules:**
+  * **Shark Tank & Ethereal Ambush:** Bella & Offalia were completely hooked by **Jacomir & Piper's `30+` Persuasion** pitch to franchise their Dream Pastry shop while **Yvaine & Ireena** freed **Hannah** and **Johnny** upstairs! Returning early, **Morgantha** spotted Ireena sliding down the rope, smiled, shifted into the **Border Ethereal Plane**, blocked the oak front door invisibly, and paralyzed **King Jacomir** with ***Hold Person***! Only **Piper's *Chaos Bolt* door-breach**, **Yvaine's shot-to-free + *Smokescreen***, and **Piper's *Bend Fate* + *Web*** restraining Morgantha let Jacomir tank a claw hit, crash through the window, and escape with the party!
+  * **🔥 CANONICAL GUILT (Personal Vendetta for Jacomir):** **Count Strahd did NOT capture the two Oakenshire Royal Soldiers**—**Morgantha and her Coven KILLED them!** Knowing his soldiers died at the hags' hands makes Morgantha a deeply personal nemesis for King Jacomir and the party.
+  * **⏰ CANONICAL HUNTING SCHEDULE (Night Watch Law):** Morgantha did NOT chase them into dusk because **every night she MUST remain behind in Old Bonegrinder to guard the windmill**. Consequently, **Morgantha ONLY leaves the mill to hunt the party during the MORNING and AFTERNOON!**
 
-### 🍃 Bram of Oakenshire & The Scattered Oakenshire Survivors (King Jacomir's Subjects)
-* **Status:** `⚪ CAGED IN OLD BONEGRINDER (Area O3 — Session 3 Rescue Target!)`
-* **Role:** 8-year-old subject of **King Jacomir Yulle**, wearing a torn **emerald-and-gold Oak-Leaf tunic**.
-* **Campaign-Wide Oakenshire Survivors Map (Revealed in Session 3):**
-  * **Vallaki Refugees (`Session 4 — Act II Opener`):** Bram's mother **Hannah** (seamstress) and ~20 Oakenshire townsfolk limped into **Vallaki's poor quarter/stockyard**, harassed by Baron Vargas for *"spreading foreign gloom."*
-  * **Missing Royal Vanguard (`Act II–IV & Strahd's Leverage`):** **Captain Alaric** and six Oakenshire Royal Guards left Vallaki looking for King Jacomir—heading west toward **Argynvostholt / Krezk**, while **two green-cloaked guards were dragged up the Ravenloft road by Strahd's black riders** (proving Strahd's Session 2 Black Sealed Letter promise holds lethal leverage!).
+### 🍃 Johnny of Oakenshire (Age 11), Hannah & The Scattered Oakenshire Survivors (King Jacomir's Subjects)
+* **Status:** `🟢 RESCUED IN SESSION 3 (With Party & Ireena Outside Vallaki Gates!)`
+* **Rescued Windmill Captives:**
+  * **Johnny of Oakenshire (Age 11):** Young subject of **King Jacomir Yulle** rescued from the Floor 3 iron cages (`O3`) with a **mangled, twisted, and fractured left arm** *(in need of proper healing/splinting!)*. Overjoyed to see his King alive and safe, Johnny told Jacomir that **some people from Oakenshire traveled to Vallaki**!
+  * **Hannah:** Broken, traumatized, tortured girl rescued alongside Johnny from Old Bonegrinder's Floor 3 cages (`O3`) amid bones and crates of children's skin—now sheltered safely with Ireena and the party outside Vallaki's gates.
+* **Campaign-Wide Oakenshire Survivors Map (Post-Session 3 Canon):**
+  * **Vallaki Refugees (`Session 4 — Act II Opener`):** Groups of **Oakenshire townsfolk** traveled west toward **Vallaki** (some trapped inside under Baron Vargas's harsh rule, while Barovian refugees camp outside the closed wolf-piked gates being refused passage).
+  * **Fallen & Missing Royal Vanguard:** **Two Oakenshire royal soldiers were KILLED by Morgantha and her Night Hag Coven** *(NOT captured by Strahd!)*. Any remaining Oakenshire scouts/vanguard heading west remain unaccounted for in Barovia.
 
 ### ☀️ Baron Vargas Vallakovich & Lady Fiona Wachter (Vallaki Rivals)
 * **Baron Vargas:** Paranoid, tyrannical mayor of Vallaki who arrests anyone who frowns and forces weekly rainy festivals (*"ALL WILL BE WELL!"*), protected by his demon-armed enforcer **Izek Strazni**.

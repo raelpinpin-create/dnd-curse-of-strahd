@@ -1,7 +1,7 @@
 # 🧙‍♂️ Master Party Character Sheets — Curse of Strahd
 
-> **Status:** Live Campaign Roster — **Post-Session 2 (Long Rested)** State Synced from Firebase for **ALL 3 HEROES** (**Piper**, **Jacomir**, & **Yvaine**)!  
-> **Starting Level:** **Level 3** (Subclasses Unlocked • Starting *In Media Res* inside the Mist-Merged Phantom Black Coach!)  
+> **Status:** Live Campaign Roster — **Post-Session 3 (Act I Complete — Outside Vallaki Gates!)** Firebase Checkpoints (`04:12:45 PM`) Synced for **ALL 3 HEROES** (**Piper**, **Jacomir**, & **Yvaine**)! **🎉 LEVEL 4 MILESTONE EARNED** *(awaiting players' Level 4 ASI/Feat & spell selections before upgrading stats from Level 3 ➔ Level 4!)*  
+> **Starting Level:** **Level 3** *(Level 4 Milestone Unlocked at End of Session 3!)*  
 > **Live GitHub Pages Portal:** `https://raelpinpin-create.github.io/dnd-curse-of-strahd/`  
 > **Trilogy Destiny Note:** By the end of *Curse of Strahd* (Sessions 15–20 at the Amber Temple & Castle Ravenloft), the survivors of this party will be tempted/bound by the **Dark Powers & Vecna's Monoliths**—ultimately becoming the formidable Level 10+ rival champions whom **Eflein** and **Sylvar Link** must confront in **Campaign 3**!
 
@@ -13,23 +13,24 @@
 * **Race & Class:** **Level 3 Fierna Tiefling Wild Magic Sorcerer**
 * **Background & Alignment:** **Entertainer** • **Chaotic Neutral** *(Height: 5'4" • Age: 24)*
 * **Interactive HTML Sheet:** [`PIPER_PLAYER_SHEET.html`](file:///D:/Dungeons%20and%20Dragons%20Campaigns/CURSE%20OF%20STRAHD/PIPER_PLAYER_SHEET.html)
-* **Vitals:** **HP:** `17 / 17` *(3d6 + CON — Fixed Average)* | **AC:** `13` *(Base 12 + Black Robe +1; `16` with Mage Armor)* | **Init:** `+2` | **Speed:** `30 ft` | **PB:** `+2`
+* **Vitals *(Post-Session 3 Firebase `04:12:45 PM` — Level 4 Ready!)*:** **HP:** `10 / 17` *(3d6 + CON — Fixed Average)* | **AC:** `16` *(Mage Armor ON + Black Robe `+1`; `13` unbuffed)* | **Init:** `+2` | **Speed:** `30 ft` | **PB:** `+2`
 * **Spellcasting (Charisma):** **Spell Save DC:** `14` | **Spell Attack Bonus:** `+6`
 * **Ability Scores (5.5e Statgen):** `STR 11 (+0) | DEX 15 (+2) | CON 13 (+1) | INT 12 (+1) | WIS 11 (+0) | CHA 18 (+4) ★`
 * **Saving Throws *(With Black Robe `+1` Equipped)*:** **CON ★ `+4`** *(base +3)*, **CHA ★ `+7`** *(base +6)*, DEX `+3` *(+2)*, INT `+2` *(+1)*, WIS `+1` *(+0)*, STR `+1` *(+0)*
 * **Proficient Skills:** **Performance (CHA) ★ `+6`**, **Acrobatics (DEX) ★ `+4`**, **Arcana (INT) ★ `+3`** *(Advantage while wearing Green Robe)*, **Nature (INT) ★ `+3`**, **Insight (WIS) ★ `+2`**, **Survival (WIS) ★ `+2`** *(Plus Deception/Intimidation/Persuasion `+4`)*
 * **Class & Lineage Resources:**
-  - ✨ **Sorcery Points (`Font of Magic`):** `3 / 3` *(Long Rest)* — **Metamagic:** *Subtle Spell (1 SP)*, *Twinned Spell (1–2 SP)*, *Bend Fate ("Is That Your Card?!" — 2 SP for ±1d4 to a roll)*
-  - 🃏 **Tides of Chaos ("Pick-a-Card, Any Card!"):** `1 / 1 Ready` *(Gain Advantage on 1 Attack/Check/Save; once spent, her next 1st+ level spell automatically triggers a d100 Wild Magic Surge and recharges Tides of Chaos!)* • **Last Surge (S1):** `d100 = 87` (*Aerial Stage Wire — Fly*)
-  - 💖 **Legacy of Phlegethos (Fierna Lineage):** Knows *Friends* cantrip + **1/Long Rest Free 2nd-Level *Charm Person*** (`1 / 1 Ready` — restored after Tser Pool Long Rest)
+  - ✨ **Sorcery Points (`Font of Magic`):** `1 / 3` *(Spent 2 SP on Bend Fate vs. Morgantha's Web save!)* — **Metamagic:** *Subtle Spell (1 SP)*, *Twinned Spell (1–2 SP)*, *Bend Fate ("Is That Your Card?!" — 2 SP for ±1d4 to a roll)*
+  - 🃏 **Tides of Chaos ("Pick-a-Card, Any Card!"):** `1 / 1 Ready` *(Gain Advantage on 1 Attack/Check/Save; once spent, her next 1st+ level spell automatically triggers a d100 Wild Magic Surge and recharges Tides of Chaos!)* • **Last Surge (S3):** `d100 = 15` (*Regenerative Encore*)
+  - 💖 **Legacy of Phlegethos (Fierna Lineage):** Knows *Friends* cantrip + **1/Long Rest Free 2nd-Level *Charm Person*** (`1 / 1 Ready`)
   - 🔥 **Hellish Resistance & Darkvision:** **Resistance to Fire Damage** • **Darkvision 60 ft**
   - 🌲 **Barovian Lore & Wilderness Acumen (Native Boon):** Proficient in **Nature (+3 ★)** and **Survival (+2 ★)**. As the sole Barovian native in the party, Piper automatically identifies safe vs. dream-inducing/lethal berries & mushrooms, distinguishes normal wolf prints from dire wolf/werewolf tracks, and locates clean well-water untainted by cemetery runoff.
-  - 🤝 **Help Tokens:** `2 / 2` *(Post-Long Rest)*
-* **Spell Slots & Known Spells *(Post-Session 2 Long Rest)*:**
-  - **1st-Level Slots (`4 / 4`):** *Chaos Bolt* (`+6 hit`, `2d8+1d6` elemental + Chaos Leap on matching d8s; `+1d4+1 Fire` if wearing Red Robe), *Mage Armor* (`16 AC` w/ Black Robe), *Charm Person* (`DC 14 WIS`)
-  - **2nd-Level Slots (`2 / 2`):** *Web* (`DC 14 DEX` Restrained), *Misty Step* (`30ft Bonus Action teleport`), *Charm Person (Fierna 2nd-Lvl)*
+  - 🤝 **Help Tokens:** `1 / 2` *(Used 1 Help Token to fuel the `30+` Shark Tank Persuasion check!)*
+* **Spell Slots & Known Spells *(Post-Session 3 — Before Vallaki Rest)*:**
+  - **1st-Level Slots (`2 / 4`):** *Chaos Bolt* (`+6 hit`, `2d8+1d6` elemental + Chaos Leap on matching d8s; `+1d4+1 Fire` if wearing Red Robe), *Mage Armor* (`16 AC` w/ Black Robe — **ACTIVE**), *Charm Person* (`DC 14 WIS`)
+  - **2nd-Level Slots (`0 / 2`):** *Web* (`DC 14 DEX` Restrained — **Restrained Morgantha via Bend Fate!**), *Misty Step* (`30ft Bonus Action teleport`), *Charm Person (Fierna 2nd-Lvl)*
   - **Cantrips (At-Will):** *Fire Bolt* (`+6 hit`, `1d10` Fire; `+1d4+1 Fire` if wearing Red Robe), *Friends*, *Prestidigitation*, *Minor Illusion* (`DC 14`), *Mage Hand*
-* **Equipment & Inventory (`15 GP, 0 SP` — Synced Post-S2 Firebase `02:01 AM`):**
+* **Equipment & Inventory (`0 GP, 0 SP` — Synced Post-S3 Firebase `04:12:45 PM`):**
+  - ⛺ ***Mist-Ward Traveler's Camp Kit (Bought S3 at Tser Pool Bazaar):*** Iron-and-wolfbane warded perimeter camp gear protecting the party during Barovian rests.
   - 🏹 ***Father Donovich's Crossbow (EQUIPPED Ranged — Claimed S2 at Barovia Church):*** 2H Light Crossbow (`80/320 ft`, `1d8` Piercing, Slow) + **`10x Silvered Crossbow Bolts`** *(bypasses Vampire Spawn/Werewolf/Hag resistance!)*.
   - ⬛ ***Kolyan's Black Robe of Warding (EQUIPPED Body — Claimed S1 at Indirovich Manor):*** Grants **`+1 AC`** and **`+1` to ALL Saving Throws** while worn.
   - 🟥 ***Kolyan's Red Robe of Embers (Claimed S1):*** Adds **`+1d4 + 1` Fire damage** to any damaging spell while worn.
@@ -52,16 +53,16 @@
 * **Species & Class:** **Level 3 Human Battle Master Fighter (5.5e / 2024 Rules)**
 * **Background & Alignment:** **Noble (Former King of Oakenshire)** • **Lawful Neutral** *(Height: 5'11" • Age: 32)*
 * **Interactive HTML Sheet:** [`JACOMIR_PLAYER_SHEET.html`](file:///D:/Dungeons%20and%20Dragons%20Campaigns/CURSE%20OF%20STRAHD/JACOMIR_PLAYER_SHEET.html)
-* **Vitals *(Post-Session 2 Long Rest)*:** **HP:** `31 / 31` *(3d10 + CON — Fixed Average)* | **AC:** `17` *(Chain Mail 16 + Defense Fighting Style +1)* | **Init:** `+0` | **Speed:** `30 ft` | **PB:** `+2` | **Passive Perception:** `13`
+* **Vitals *(Post-Session 3 Firebase `04:12:45 PM` — Level 4 Ready!)*:** **HP:** `31 / 31` *(3d10 + CON — Fixed Average)* | **AC:** `17` *(Chain Mail 16 + Defense Fighting Style +1)* | **Init:** `+0` | **Speed:** `30 ft` | **PB:** `+2` | **Passive Perception:** `13`
 * **Ability Scores (Noble Background +2 STR / +1 CON):** `STR 17 (+3) ★ | DEX 10 (+0) | CON 16 (+3) ★ | INT 10 (+0) | WIS 12 (+1) | CHA 12 (+1)`
 * **Saving Throws:** **STR ★ `+5`**, **CON ★ `+5`**, WIS `+1`, CHA `+1`, DEX `+0`, INT `+0`
 * **Proficient Skills:** **Athletics (STR) ★ `+5`**, **Insight (WIS) ★ `+3`**, **Perception (WIS) ★ `+3`** *(Human: Skillful)*, **Survival (WIS) ★ `+3`** *(Skilled)*, **Persuasion (CHA) ★ `+3`** *(Noble)*, **Intimidation (CHA) ★ `+3`** *(Skilled)*, **History (INT) ★ `+2`** *(Noble)* • **Tool Proficiency:** *Dragonchess Set* *(Tied Count Strahd in a legendary 5-round stalemate `16 vs. 16` in Session 2!)*
-* **Weapons & 5.5e Weapon Masteries:**
-  - 🗡️ **Ancestral Greatsword:** `+5 to hit`, `2d6 + 3` Slashing *(Savage Attacker: rolls 2d6 twice 1/turn and uses higher total)* • **Graze Mastery:** Deals **3 Slashing damage** (STR mod) even on a missed attack roll!
+* **Weapons, Installed Attachments & 5.5e Weapon Masteries:**
+  - 🗡️ **Ancestral Greatsword *(✨ INSTALLED: `Honed Counterbalance Edge-Guard` — Bought S3 from Petru for 90 GP!)*:** `+5 to hit`, **`2d6 + 4` MAGICAL Slashing** *(+1 Dmg & Magical bypasses nonmagical resistance! Savage Attacker: rolls 2d6 twice 1/turn and uses higher total)* • **Graze Mastery:** Deals **4 Magical Slashing damage** (STR +1 mod) even on a missed attack roll!
   - ⚔️ **Ismark's Silvered Longsword *(Spared by Ismark in S1)*:** `+5 to hit`, `1d8 + 3` (1H) or `1d10 + 3` (2H) **Silvered Slashing** *(bypasses nonmagical resistances/immunities of Undead, Vampire Spawn, Werewolves, & Night Hags!)* • **Sap Mastery:** Target hit has **Disadvantage on its next attack roll** before the start of your next turn!
-  - 🪓 **2x Handaxes (Melee or Thrown 20/60 ft):** `+5 to hit`, `1d6 + 3` Slashing • **Vex Mastery:** Hitting grants **Advantage** on the next attack roll against that target before the end of your next turn!
+  - *(Sold `2x Handaxes` to Petru in Session 3 for `50 GP` each = `100 GP` + exchanged `20` Oakenshire gold coins!)*
 * **Battle Master Combat Superiority (`Maneuver Save DC 13`):**
-  - ⚔️ **Superiority Dice:** `4 / 4 (d8s)` *(Post-Session 2 Long Rest)*
+  - ⚔️ **Superiority Dice:** `4 / 4 (d8s)` *(Post-Session 3 Firebase)*
   - 🛡️ **Parry (Reaction):** When damaged by a melee attack, expend 1 Superiority Die to reduce damage by `1d8 + 3` (STR).
   - ⚔️ **Riposte (Reaction):** When a creature misses you with a melee attack, expend 1 Superiority Die to make an immediate melee weapon attack (`+5 hit`, adds `+1d8` to damage on hit).
   - 👹 **Menacing Attack (On Hit):** Expend 1 Superiority Die on a weapon hit to add `+1d8` damage and force a **DC 13 WIS Save** or the target is **Frightened** of you until the end of your next turn.
@@ -72,8 +73,9 @@
   - 🌟 **Heroic Inspiration (`Human: Resourceful`):** `1 / 1 Ready` — Regained on every Long Rest; reroll any die immediately after rolling it.
   - 🩸 **Origin Feats:** **Savage Attacker** *(Human Versatile)* & **Skilled** *(Noble Background)*.
   - 🤝 **Help Tokens:** `2 / 2`
-* **Equipment, Session 1–2 Loot & Royal Regalia (`0 GP, 0 SP`):**
-  - ✉️ ***Strahd's Black Sealed Letter / Invitation (Gifted S2 After Legendary Dragonchess Stalemate!):*** Handed privately to King Jacomir inside Strahd's Silence bubble after Jacomir declined to co-rule Barovia. Holds Strahd's secret favor: *convince Ireena to join Strahd willingly, and Strahd will help Jacomir locate his missing people of Oakenshire* (confirmed by Madam Eva to be somewhere in Barovia!).
+* **Equipment, Session 1–3 Loot & Royal Regalia (`5 GP, 0 SP` — Synced Post-S3 Firebase `04:12:45 PM`):**
+  - ✨ ***Honed Counterbalance Edge-Guard (INSTALLED on Ancestral Greatsword — Bought S3 from Petru for 90 GP w/ Royal Discount!):*** Grants **`+1` damage** and makes the Ancestral Greatsword count as **Magical** (bypasses nonmagical resistances!).
+  - ✉️ ***Strahd's Black Sealed Letter / Invitation (Gifted S2 After Legendary Dragonchess Stalemate!):*** Handed privately to King Jacomir inside Strahd's Silence bubble after Jacomir declined to co-rule Barovia. Holds Strahd's secret favor: *convince Ireena to join Strahd willingly, and Strahd will help Jacomir locate his missing people of Oakenshire* (confirmed by Madam Eva and rescued 11-year-old **Johnny of Oakenshire** to be traveling toward Vallaki!).
   - ⚗️ ***Alchemical Catalyst (Found S2 — Unidentified!):*** Mysterious glowing Barovian alchemical reagent found by Jacomir (function unknown to him yet; unlocks Greater Healing Potions & alchemical weapon coatings in the Crafting Workbench!).
   - 🍎 ***1x Apple*** *(Heals `1d4 + 1 HP`)*
   - 📖 ***Burgomaster Kolyan's Wizard Diary (Davian Martikov & Keepers of the Feather Lead):*** Found by looting Indirovich Manor in Session 1. Reveals that late Burgomaster Kolyan Indirovich was a wizard who knew **Davian Martikov** and the **Keepers of the Feather**, naming them as trusted allies who can help against Strahd!
@@ -81,8 +83,8 @@
   - 💧 ***1x Flask of Morninglord Spring Water (Holy Water — Claimed S1):*** Consecrated spring water blessed by the Morninglord; splashes `20 ft` for `2d6 Radiant` vs Undead/Fiends and **halts Vampire Regeneration for 1 round**!
   - 🥧 ***1x Dirty Dream Pastry (Morgantha's Pie — Uneaten):*** Given to King Jacomir by Morgantha in Session 1 after she resisted Piper's *Charm Person*. Stored **uneaten** (Action to eat: `1d6 Temp HP`, removes 1 Exhaustion, triggers 8-hr dream trance; DC 13 CON Save at dawn).
   - 🪵 ***Wooden Smoking Pipe*** *(Claimed S1 keepsake)*
-  - 🗡️ *Ancestral Greatsword*, 🪓 *2x Handaxes*, ⛓️ *Chain Mail (AC 16 + 1 Defense = 17)*
-  - 💍 *Signet Ring bearing the Lost Crest of Oakenshire*, 🧥 *Tattered Royal Traveling Cloak with Fur Mantle*, ♟️ *Dragonchess Gaming Set* *(Dropped/stripped excess starting pack clutter: scroll case, fine garments, explorer's pack, torches, rations, waterskin/rope)*.
+  - 🗡️ *Ancestral Greatsword (w/ Honed Edge-Guard)*, ⛓️ *Chain Mail (AC 16 + 1 Defense = 17)*
+  - 💍 *Signet Ring bearing the Lost Crest of Oakenshire*, 🧥 *Tattered Royal Traveling Cloak with Fur Mantle*, ♟️ *Dragonchess Gaming Set* *(Dropped/stripped excess starting pack clutter; sold `2x Handaxes` in S3!)*.
 * **Origin Lore & Roleplay Traits:** Former King of **Oakenshire** whose realm and vanguard were swallowed overnight by the creeping Mists. At the peak of his victory—delivering a speech to his prosperous people in his throneroom—his ears began to ring, a piercing migraine struck his temple, cold fog rolled across the marble floor, and figures in the crowd stared at him with an unblinking, **grim look... before slowly, unnervingly smiling**. Jacomir blinked and snapped awake inside the runaway black carriage across from Yvaine. He carries himself as an anointed sovereign who will bleed for his companions as his royal vanguard, sworn to tear Barovia apart stone by stone to free Oakenshire. *(Secret Destiny: Jacomir's sacred oath to bring his people home is the bait; when Strahd falls, the Scion Companion channels the Root Anchor into Jacomir, binding him as the vanguard general for Vecna's multiversal horde).*
 
 ---
@@ -114,15 +116,18 @@
   - 🛡️ **Protection from Evil and Good:** Subclass Magic. 1 Action, Touch, Conc 10 mins. Disadvantage on monster attacks, immunity to charm/fright/possession.
   - 🌫️ **Smokescreen:** *(Fog Cloud)* 1 Action, 120 ft, Conc 1 hr. 20-ft-radius sphere of heavy obscuration.
   - 🩸 **Amulet of the Whispering Grave (`Speak with Dead` • `1 / 1` Ready Post-LR — Used on Doru in S2!):** Casts ***Speak with Dead*** (`3rd-level Necromancy`, 1 Action, 10 ft, 10 min, ask up to 5 questions of a corpse with a mouth) once per Long Rest without spending a spell slot!
-* **Weapons, Firearms Arsenal & Reload Engine *(Post-Session 2 Long Rest)*:**
-  - 🎯 **"Lament" (Heavy Long Rifle / Musket):** `+8 to hit`, `1d12 + 4` Piercing | Range 80/240 ft (5 ft point-blank w/ Gunner) | Two-Handed. Live Chamber: **`10 / 10`** • Reserve Clips: **`2 / 2`** (1 Bonus Action reload).
+* **Weapons, Firearms Arsenal & Reload Engine *(Post-Session 3 Firebase `04:12:45 PM` — Level 4 Ready!)*:**
+  - 🎯 **"Lament" (Heavy Long Rifle / Musket):** `+8 to hit`, `1d12 + 4` Piercing | Range 80/240 ft (5 ft point-blank w/ Gunner) | Two-Handed. Live Chamber: **`10 / 10` (`🪙 10x SILVERED ROUNDS LOADED!`)** • Reserve Clips: **`2 / 2`** (1 Bonus Action reload).
   - 💥 **Twin Revolvers ("Mercy & Less" — ACTIVE STANCE):** Main-Hand `+8 to hit`, `1d6 + 4` Piercing (Action) | Off-Hand `+8 to hit`, `1d6` Piercing (Bonus Action) | Range 5/90 ft. Live Cylinders: **Mercy `6 / 6`**, **Less `6 / 6`** • Twin Speedloaders: **`2 / 2`** (1 Bonus Action reloads BOTH).
   - 🗡️ **Solmere Royal Trench Knife / Stiletto:** Backup Melee. Finesse, Light. `+6 to hit` (DEX + PB), `1d4 + 4` Piercing. Concealed boot blade, unlimited melee strikes.
   - ☕ **Short Rest Restock (Chamber Top-Off):** Yvaine hand-feeds loose powder and slugs during a short rest, fully replenishing her active firearm chambers (`10/10` for Lament, `6/6 & 6/6` for Mercy & Less). Spent emergency reserve clips and speedloaders only recharge on a **Long Rest**!
-* **Equipment, Session 1–2 Loot & Relics (`17 GP, 5 SP` — Synced Post-S2 Firebase):**
+* **Equipment, Session 1–3 Loot & Relics (`22 GP, 5 SP` — Synced Post-S3 Firebase `04:12:45 PM`):**
+  - ☠️ ***10x Poisoned Bullets (Claimed S3):*** Venom-etched firearm rounds (Old Bonegrinder / Tser Pool haul).
+  - 🧪 ***1x Potion of Superior Healing*** & 🧪 ***1x Potion of Healing*** *(Claimed S3 — includes Vistani infirmary specialist **Arga's** challenge: if they meet again and the potion works, Yvaine owes her!)*
+  - 🪙 ***20x Silvered Bullets (10x Loaded in Lament + 20x in Bag — S2 & S3!):*** Silvered firearm rounds that bypass nonmagical resistance/immunity of Vampire Spawn, Werewolves & Night Hags!
   - 🎗️ ***Specialty Cartridge Rig (Claimed S2):*** Tactical ammunition rig for specialty/silvered rounds (unlocks firearm specialty ammo loading).
-  - 🪙 ***10x Silvered Bullets (Claimed S2 — Unloaded in Bag):*** Silvered firearm rounds that bypass nonmagical resistance/immunity of Vampire Spawn, Werewolves & Night Hags!
   - 🌿 ***2x Barovian Medicinal Herbs*** & 🍎 ***3x Apples*** (`1d4 + 1 HP` each) *(Claimed S2)*.
+  - *(Note — Unsplit S3 Windmill Floor 2 Loot: Worn-down staff fitted with **`Warding Grip Wrap`** attachment & **rope** — awaiting party loot split at Session 4 opening!)*
   - 🩸 ***Amulet of the Whispering Grave*** *(Appraised Red Amulet — `Speak with Dead` 1/Long Rest)*
   - 🗝️ ***Lockpicks*** *(Permanent Thieves' Tools access for picking locks & disarming traps)*
   - 🍷 ***Bottle of Expensive Barovian Wine*** *(High resale value trade treasure — `15–30 GP`)*

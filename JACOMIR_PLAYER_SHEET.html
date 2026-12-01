@@ -1386,10 +1386,10 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="cos_firebase_config.js"></script>
-<script src="cos_rpg_engine.js?v=20261125v11"></script>
+<script src="cos_rpg_engine.js?v=20261201v12"></script>
 <script>
     // ==========================================
-    // 👑 JACOMIR YULLE MASTER STATE VARIABLES (POST-SESSION 2 LONG REST)
+    // 👑 JACOMIR YULLE MASTER STATE VARIABLES (POST-SESSION 3 — OUTSIDE VALLAKI GATES)
     // ==========================================
     let characterLevel = 3;
     let curHP = 31;
@@ -3257,7 +3257,7 @@
     // ==========================================
     // 💰 GOLD PURSE & CURRENCY LEDGER (10 SP = 1 GP)
     // ==========================================
-    const DEFAULT_START_GP = 0;
+    const DEFAULT_START_GP = 5;
     const DEFAULT_START_SP = 0;
 
     function getStoredGold(key, defaultVal) {
@@ -3463,7 +3463,6 @@
         "Dirty Dream Pastry",
         "Wooden Smoking Pipe",
         "Ancestral Greatsword",
-        "2x Handaxes",
         "Chain Mail Armor",
         "Signet Ring of Oakenshire",
         "Tattered Royal Traveling Cloak",
@@ -4264,8 +4263,8 @@
             heroId: 'jacomir',
             heroName: 'Jacomir',
             heroEmoji: '👑',
-            baselineTimestamp: 1795595400000,
-            baselineLabel: 'Post-Session 2 Baseline',
+            baselineTimestamp: 1796115600000,
+            baselineLabel: 'Post-Session 3 Baseline',
             defaultNotes: defaultPlayerNotes,
             getItems: getStoredItems,
             saveItems: saveStoredItems,
@@ -4357,6 +4356,32 @@
                 mainHand: "ancestral greatsword",
                 _grip: '2h'
             },
+            defaultWeaponMods: {
+                greatsword: {
+                    slots: {
+                        guard: {
+                            modKey: 'serrated_bloodgroove_edge',
+                            modName: 'Honed Counterbalance Edge-Guard',
+                            raw: 'Honed Counterbalance Edge-Guard',
+                            badgeLabel: 'Honed Edge-Guard (+1 Dmg • Magical)',
+                            slotType: 'guard',
+                            atkBonus: 0,
+                            dmgBonus: 1,
+                            acBonus: 0,
+                            saveBonus: 0,
+                            initBonus: 0,
+                            spellAtkBonus: 0,
+                            spellDcBonus: 0,
+                            magCapDelta: 0,
+                            isMagical: true,
+                            isSilvered: false,
+                            silenced: false,
+                            mistSight: false,
+                            stealthDisadv: false
+                        }
+                    }
+                }
+            },
             weaponsGridSelector: '#weapons-grid-jacomir',
             nativeWeaponTags: ['greatsword', 'silvered_longsword', 'handaxe'],
             proficiencies: {
@@ -4365,9 +4390,8 @@
                 label: 'Battle Master Fighter (All Armor, Shields, Simple & Martial Weapons)'
             },
             presets: [
-                { label: 'Royal Cleave (Greatsword 2H)', slots: { body: 'chain mail', mainHand: 'ancestral greatsword', _grip: '2h' } },
-                { label: 'Undead Hunter (Silver LS 2H)', slots: { body: 'chain mail', mainHand: 'silvered longsword', _grip: '2h' } },
-                { label: 'Dual Vanguard (Silver LS 1H + Axe)', slots: { body: 'chain mail', mainHand: 'silvered longsword', offHand: 'handaxe', _grip: '1h' } }
+                { label: 'Royal Cleave (Greatsword 2H)', slots: { body: 'chain mail armor', cape: 'tattered royal traveling cloak', ring1: 'signet ring of oakenshire', mainHand: 'ancestral greatsword', _grip: '2h' } },
+                { label: 'Undead Hunter (Silver LS 2H)', slots: { body: 'chain mail armor', cape: 'tattered royal traveling cloak', ring1: 'signet ring of oakenshire', mainHand: "ismark's silvered longsword", _grip: '2h' } }
             ],
             onEquipmentChange: (bonuses) => {
                 window.__jacomirGearCache = bonuses;

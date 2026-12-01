@@ -1866,39 +1866,39 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="cos_firebase_config.js"></script>
-<script src="cos_rpg_engine.js?v=20261125v11"></script>
+<script src="cos_rpg_engine.js?v=20261201v12"></script>
 <script>
     // ==========================================
-    // 🎩 PIPER MASTER STATE VARIABLES (POST-SESSION 2 LONG REST)
+    // 🎩 PIPER MASTER STATE VARIABLES (POST-SESSION 3 — OUTSIDE VALLAKI GATES)
     // ==========================================
     let characterLevel = 3;
-    let curHP = 17;
+    let curHP = 10;
     let maxHP = 17;
     let tempHP = 0;
     let baseAC = 12;
-    let isMageArmorActive = false;
+    let isMageArmorActive = true;
     let isSurgeACActive = false;
     let activeRobe = localStorage.getItem('cos_robe_piper_v2') || 'black'; // 'black' (+1 AC & Saves) | 'red' (+1d4+1 Fire on spells) | 'green' (Adv on Arcana) | 'none'
-    let helpTokens = 2;
+    let helpTokens = 1;
     const maxHelpTokens = 2;
     let shortRestsRemaining = 2;
     const maxShortRests = 2;
     let rollMode = 'norm';
 
-    // Sorcerer & Fierna Lineage Resources (Post-Session 2 Long Rest)
-    let curSP = 3;
+    // Sorcerer & Fierna Lineage Resources (Post-Session 3)
+    let curSP = 1;
     let maxSP = 3;
     let tidesOfChaosReady = true;  // true = Ready to grant Adv; false = Primed for Auto-Surge on next leveled spell!
     let tidesAdvActive = false;    // true after clicking Use Tides (+Advantage) until consumed by an attack/roll
     let activeWildSpellContext = null; // Persistent Wild Magic / Tides companion tray inside #floating-roll-hud
     let preserveWildTrayDepth = 0; // Guard counter so Attack -> Hit -> Damage -> Crit keeps #piper-wild-hud-tray intact
-    let fiernaCharmReady = true;   // Legacy of Phlegethos: 1/1 Ready (Restored after Tser Pool Long Rest)
-    let lastWildSurgeText = "d100=87 (Aerial Stage Wire (Fly))";
+    let fiernaCharmReady = true;   // Legacy of Phlegethos: 1/1 Ready
+    let lastWildSurgeText = "d100=15 (Regenerative Encore)";
 
-    // Multi-Tier Spell Slots (Level 1 to 3 — Post-Session 2 Long Rest: 4/4 L1, 2/2 L2)
+    // Multi-Tier Spell Slots (Level 1 to 3 — Post-Session 3: 2/4 L1, 0/2 L2)
     let spellSlots = {
-        1: { current: 4, max: 4, reqLevel: 1 },
-        2: { current: 2, max: 2, reqLevel: 3 },
+        1: { current: 2, max: 4, reqLevel: 1 },
+        2: { current: 0, max: 2, reqLevel: 3 },
         3: { current: 0, max: 0, reqLevel: 5 }
     };
 
@@ -4664,7 +4664,7 @@
     // ==========================================
     // 💰 GOLD PURSE & CURRENCY LEDGER (10 SP = 1 GP)
     // ==========================================
-    const DEFAULT_START_GP = 15;
+    const DEFAULT_START_GP = 0;
     const DEFAULT_START_SP = 0;
 
     function getStoredGold(key, defaultVal) {
@@ -4861,6 +4861,7 @@
     // 🎒 INVENTORY, BAROVIAN LOOT VAULT & ⚗️ CRAFTING ENGINE
     // ==========================================
     const defaultItems = [
+        "Mist-Ward Traveler's Camp Kit",
         "2x Apple",
         "Father Donovich's Crossbow",
         "3x Barovian Medicinal Herbs",
@@ -5519,7 +5520,7 @@
         {
             id: 'note_1795427415719',
             title: "Doctor Vanwriten",
-            text: "Infamous Monster hunter that Doru met"
+            text: "Infamous Monster hunter that Doru met. Revenge for his son."
         },
         {
             id: 's1_keepers',
@@ -5922,16 +5923,16 @@
         if (window.COS_RPG) COS_RPG.openCraftModal();
     }
 
-    // Pre-populate Session 1 Last Surge display quietly (without popping HUD on load)
+    // Pre-populate Session 3 Last Surge display quietly (without popping HUD on load)
     function initLastSurgeDisplay() {
-        const entry = getSurgeEntryByD100(87);
+        const entry = getSurgeEntryByD100(15);
         if (!entry) return;
         const h = document.getElementById('surge-box-header');
         const t = document.getElementById('surge-box-roll-tag');
         const e = document.getElementById('surge-box-effect');
         const f = document.getElementById('surge-box-flavor');
-        if (h) h.innerHTML = `💥 LAST SURGE (S1): ${entry.title}`;
-        if (t) t.innerHTML = `🎲 d100 = 87 (Table ${entry.range})`;
+        if (h) h.innerHTML = `💥 LAST SURGE (S3): ${entry.title}`;
+        if (t) t.innerHTML = `🎲 d100 = 15 (Table ${entry.range})`;
         if (e) e.innerHTML = `<strong>Official Effect:</strong> ${entry.effect}`;
         if (f) f.innerHTML = `🎩 <em>"All Part of the Act!": ${entry.flavor}</em>`;
     }
@@ -5956,8 +5957,8 @@
             heroId: 'piper',
             heroName: 'Piper',
             heroEmoji: '🎩',
-            baselineTimestamp: 1795595400000,
-            baselineLabel: 'Post-Session 2 Baseline',
+            baselineTimestamp: 1796115600000,
+            baselineLabel: 'Post-Session 3 Baseline',
             defaultNotes: defaultPlayerNotes,
             proficiencies: {
                 armor: ['robe'],

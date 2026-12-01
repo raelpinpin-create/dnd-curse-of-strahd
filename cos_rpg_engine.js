@@ -5305,7 +5305,14 @@
         if (!adapter) return store;
         try {
             const raw = localStorage.getItem(getAmmoStorageKey());
-            if (!raw) return store;
+            if (!raw) {
+                if (adapter.defaultWeaponAmmo && typeof adapter.defaultWeaponAmmo === 'object') {
+                    Object.entries(adapter.defaultWeaponAmmo).forEach(([wid, wst]) => {
+                        store.weapons[wid] = normalizeWeaponAmmoEntry(wst);
+                    });
+                }
+                return store;
+            }
             const parsed = JSON.parse(raw);
             if (parsed && typeof parsed === 'object' && parsed.weapons && typeof parsed.weapons === 'object') {
                 Object.entries(parsed.weapons).forEach(([wid, wst]) => {
@@ -5632,6 +5639,8 @@
                 if (parsed && typeof parsed === 'object' && parsed.mods && typeof parsed.mods === 'object') {
                     store.mods = parsed.mods;
                 }
+            } else if (adapter.defaultWeaponMods && typeof adapter.defaultWeaponMods === 'object') {
+                store.mods = JSON.parse(JSON.stringify(adapter.defaultWeaponMods));
             }
         } catch (e) {}
         return store;
