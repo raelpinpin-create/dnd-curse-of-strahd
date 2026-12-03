@@ -74,20 +74,20 @@
 ---
 
 ### 💀 The Three Brides of Strahd (Volenta, Anastrasya, & Ludmilla) & Court Spawn
-1. **🎭 Volenta Popofsky (The Porcelain Sadist — `🟢 MET IN S2: Laughing Rooftop Cameo at Burial!`):**
-   * *Role:* Youngest Bride; feral assassin and psychological terrorizer in the Village of Barovia.
+1. **🎭 Volenta Popofsky (The Porcelain Sadist — `🟢 MET IN S2: Laughing Rooftop Cameo ➔ Reloaded Arc D Feast Mastermind!`):**
+   * *Role:* Youngest Bride; feral assassin, psychological terrorizer, and **Reloaded's canonical mastermind of St. Andral's Feast (`Arc D`, Session 5)**!
    * *Appearance:* Wears a cracked white porcelain skull-mask over her face and jagged bone-fetishes woven into her lace dress.
-   * *Session 2 Cameo:* Perched laughing atop the Barovia Church roof during Kolyan's burial before Strahd himself arrived and dismissed her—still untouched and lurking for future ambushes!
+   * *Session 2 & Act II Arc:* Perched laughing atop the Barovia Church roof during Kolyan's burial before Strahd dismissed her—now secretly blackmailing Vallaki coffin maker **Henrik van der Voort (`N6`)**, linking a Castle Ravenloft teleportation brazier into his shop, and smuggling vampire spawn into Vallaki to slaughter St. Andral's Church!
    * *Voice Cue:* High, playful, unhinged giggling that snaps into vicious snarls. *"If I peel Ireena's pretty face off, do you think the Count will look at me again?"*
-2. **🌹 Anastrasya Karelova (The Vallakian Aristocrat — Act II Antagonist):**
-   * *Role:* Noble-born vampire socialite orchestrating the **Feast of St. Andral** in Vallaki.
+2. **🌹 Anastrasya Karelova (The Vallakian Aristocrat — Act III Castle Ravenloft Court & Heist Antagonist):**
+   * *Role:* Noble-born vampire socialite commanding Castle Ravenloft's court etiquette and defenses during **Arc O (Dinner)** & **Arc P (Ravenloft Heist)**.
    * *Appearance:* Stunningly dressed in crimson velvet gowns with a fan of black raven feathers; charming and condescending until blood is spilled.
-   * *Philosophy & Motive:* Views herself as a queen among peasants; secretly engineered the theft of St. Andral's Bones to burn Vallaki's church to the ground.
+   * *Philosophy & Motive:* Views herself as a queen among peasants; schemes jealously against Ireena and tests outsiders with lethal social poise.
    * *Voice Cue:* Haughty, melodic laugh. *"Vallaki thinks wooden walls keep out the night. How adorably provincial."*
-3. **🔮 Ludmilla Vilisevic (The Cold Arcanist — Act III/IV Antagonist):**
-   * *Role:* Eldest Bride and master of arcane experiments at Yester Hill and Tsolenka Pass.
+3. **🔮 Ludmilla Vilisevic (The Cold Arcanist — Act III–IV Mountain & Amber Temple Antagonist):**
+   * *Role:* Eldest Bride and master of arcane experiments; studies **Piper's** uncanny pocket watch at **Arc O Dinner** and commands Strahd's defenses at **Tsolenka Pass / Mount Ghakis (`Arc R`)**.
    * *Appearance:* Tall, dark-skinned woman with silver-streaked hair and gold spectacles, carrying an obsidian spellbook.
-   * *Philosophy & Motive:* Accepts that Strahd feels no true love for anyone; channels her immortality into cold arcane mastery and studying the Amber Temple's Dark Powers.
+   * *Philosophy & Motive:* Accepts that Strahd feels no true love for anyone; channels her immortality into cold arcane mastery and studying the Amber Temple's Vestiges.
    * *Voice Cue:* Calm, clinical, scholarly precision. *"Love is a mortal chemical delusion. Power is arithmetic."*
 4. **🩸 James & Orin ("Oryn") — Strahd's Handsome Vampire Spawn Bodyguards (`🟢 MET IN S2 Cemetery`):**
    * *Appearance:* Two strikingly handsome male Vampire Spawn (`CR 5`, `82 HP`, `AC 15`) summoned by Count Strahd during Kolyan's burial to guard/watch Piper, Yvaine, Ireena, and Ismark outside the Silence bubble while Strahd spoke privately with King Jacomir: **James** *(long flowing silver hair)* and **Orin ("Oryn")** *(red spiky hair)*.
