@@ -27,7 +27,7 @@
 
 > *The black pine corridor finally breaks open—and the sour wind blowing off Old Bonegrinder's ridge gives way to woodsmoke, wet mud, and the iron tang of old blood.*
 >
-> *Ahead, stretching fifteen feet high across the valley floor like a jaw of sharpened teeth, rises the wooden palisade of **Vallaki**. Fire-hardened logs stand lashed together with rusted iron bands. Flanking the closed, iron-studded gates are a dozen tall pikes—each crowned with the severed, grinning head of a wolf, rainwater dripping in thin dark threads from bared fangs. Nailed beneath a flickering hooded lantern hangs a soaked parchment poster painted in garish, peeling yellow sunbeams: **"COME ONE, COME ALL — TO THE FESTIVAL OF THE BLAZING SUN! ALL WILL BE WELL!"***
+> *Ahead, stretching fifteen feet high across the valley floor like a jaw of sharpened teeth, rises the wooden palisade of **Vallaki**. Fire-hardened logs stand lashed together with rusted iron bands. Flanking the closed, iron-studded gates are a dozen tall pikes—each crowned with the severed, grinning head of a wolf, rainwater dripping in thin dark threads from bared fangs. Nailed beneath a flickering hooded lantern hangs a soaked parchment poster painted in garish, peeling yellow sunbeams:* **"COME ONE, COME ALL — TO THE FESTIVAL OF THE BLAZING SUN! ALL WILL BE WELL!"**
 >
 > *Fifty yards outside the palisade, huddled beneath patched canvas tarps in the trampled mud, crouch a dozen hollow-eyed Barovian refugees shivering around smoky, half-drowned peat fires—turned away from the gates and left to the dark. Above the parapet, two pale town guards grip damp halberds, staring down into the fog with wide, sleepless eyes. High overhead, that same **blue-winged raven** circles your heads once, lets out one crisp, urgent caw toward the gatehouse, and glides smoothly over the wooden wall into town.*
 
@@ -81,7 +81,7 @@ Two exhausted, jittery Vallakian gate guards—**Watchman Lars Kjurls** *(nervou
 
 > *The gate slams shut behind your heels with the heavy thud of a coffin lid—and suddenly you are standing inside the largest surviving town in Barovia.*
 >
-> *Unlike the dead, boarded-up silence of Barovia Village, **Vallaki** breathes—though it breathes like a prisoner trying not to wake the jailer. Narrow cobblestone lanes twist between steep-roofed Tudor houses whose plaster walls are plastered with dozens of soggy, overlapping parchment posters: **The Wolf's Head Jamboree** scratched over by **The Festival of the Burning Straw**, plastered over by fresh garish yellow suns proclaiming **THE FESTIVAL OF THE BLAZING SUN — ATTENDANCE MANDATORY! ALL WILL BE WELL!***
+> *Unlike the dead, boarded-up silence of Barovia Village, **Vallaki** breathes—though it breathes like a prisoner trying not to wake the jailer. Narrow cobblestone lanes twist between steep-roofed Tudor houses whose plaster walls are plastered with dozens of soggy, overlapping parchment posters: **The Wolf's Head Jamboree** scratched over by **The Festival of the Burning Straw**, plastered over by fresh garish yellow suns proclaiming:* **THE FESTIVAL OF THE BLAZING SUN — ATTENDANCE MANDATORY! ALL WILL BE WELL!**
 >
 > *Lanterns sway on rusted iron hooks, casting wet amber circles across shuttered windows. A lone merchant hurrying home with a basket of turnips catches your gaze, freezes, forces his mouth into a brittle, terrifyingly wide grin, murmurs "All will be well, friends," and practically sprints around the corner.*
 >
@@ -207,7 +207,7 @@ Over breakfast, deliver **four crisp, bite-sized beats** (3–4 minutes each—z
 >
 > **Ireena:** *"The **Sacred Bones of St. Andral** are GONE. The church's ward is completely dead—Strahd can walk right through those doors tonight! And that's not the worst of it...*" *(She pulls trembling little **Yeska** forward by the shoulder.)*
 >
-> **Yeska:** *(Voice shaking so badly he can barely force the words out)* *"I—I swear I saw her perched on the churchyard wall at first light when I ran for water! Laughing like glass breaking! A—a pale lady in torn black lace... wearing a **cracked white porcelain skull-mask**! She blew me a kiss and said... **'Tell the little strays from Barovia Village that Volenta saved them a front-row seat for the Feast!'***"
+> **Yeska:** *(Voice shaking so badly he can barely force the words out)* *"I—I swear I saw her perched on the churchyard wall at first light when I ran for water! Laughing like glass breaking! A—a pale lady in torn black lace... wearing a **cracked white porcelain skull-mask**! She blew me a kiss and said..."* **"'Tell the little strays from Barovia Village that Volenta saved them a front-row seat for the Feast!'"**
 >
 > *Outside the leaded windows, the town square bells clang three slow, ominous times through the gray mist.*
 >
@@ -256,7 +256,7 @@ Over breakfast, deliver **four crisp, bite-sized beats** (3–4 minutes each—z
 
 ### 📜 Prop 3 — Frayed Green Oak-Leaf Scrap (Pressed Into Jacomir's Hand by Marta of Oakenshire)
 > *Your Majesty — if this really is you and not a trick of the fog, thank the heavens above. Twelve of us plus Johnny's mother Elara are sheltering in the old hay-loft behind **Arasek Stockyard**. The watchman with the burned red arm dragged Miller Rowan and Old Thomas into the square stocks yesterday just for crying over the men we lost to the hag. Stay away from the main square during noon patrol—come after dusk or send word through the raven-woman at the Inn.*
-> *— **Your Loyal Subjects of Oakenshire***
+> *—* **Your Loyal Subjects of Oakenshire**
 
 ---
 
