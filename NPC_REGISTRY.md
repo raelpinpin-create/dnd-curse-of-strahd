@@ -200,14 +200,17 @@
   * **🔥 CANONICAL GUILT (Personal Vendetta for Jacomir):** **Count Strahd did NOT capture the two Oakenshire Royal Soldiers**—**Morgantha and her Coven KILLED them!** Knowing his soldiers died at the hags' hands makes Morgantha a deeply personal nemesis for King Jacomir and the party.
   * **⏰ CANONICAL HUNTING SCHEDULE (Night Watch Law):** Morgantha did NOT chase them into dusk because **every night she MUST remain behind in Old Bonegrinder to guard the windmill**. Consequently, **Morgantha ONLY leaves the mill to hunt the party during the MORNING and AFTERNOON!**
 
-### 🍃 Johnny of Oakenshire (Age 11), Hannah & The Scattered Oakenshire Survivors (King Jacomir's Subjects)
-* **Status:** `🟢 RESCUED IN SESSION 3 (With Party & Ireena Outside Vallaki Gates!)`
-* **Rescued Windmill Captives:**
-  * **Johnny of Oakenshire (Age 11):** Young subject of **King Jacomir Yulle** rescued from the Floor 3 iron cages (`O3`) with a **mangled, twisted, and fractured left arm** *(in need of proper healing/splinting!)*. Overjoyed to see his King alive and safe, Johnny told Jacomir that **some people from Oakenshire traveled to Vallaki**!
-  * **Hannah:** Broken, traumatized, tortured girl rescued alongside Johnny from Old Bonegrinder's Floor 3 cages (`O3`) amid bones and crates of children's skin—now sheltered safely with Ireena and the party outside Vallaki's gates.
+### 🍃 Johnny of Oakenshire (Age 11 — Active Squire & Scout NPC!), Hannah & The Scattered Oakenshire Survivors
+* **Status:** `🟢 ACTIVE RECURRING ALLY NPC (Joined Party's Circle in S3 • King Jacomir's Young Squire & Vallaki Street Scout!)`
+* **Johnny of Oakenshire (Age 11 — The Brave Young Squire):**
+  * **Appearance & Voice:** Scrappy, soot-smudged 11-year-old boy in an oversized green Oakenshire tunic, standing straight-backed like a miniature royal foot-soldier despite his **mangled, twisted, fractured left arm** (kept in a splint/sling while healing). Earnest, fiercely stubborn, refuses to cry in front of his King, speaks with crisp mini-soldier grit (*"I've still got my right arm, Your Majesty—point me at the alleys!"*).
+  * **The Origin of His Broken Arm (Protecting Hannah):** Johnny didn't break his arm by accident—when he witnessed **Morgantha's** hags snatching **Hannah**, the 11-year-old threw himself straight between the hag and the terrified girl to fight them off, getting his **left arm brutally mangled** before both kids were thrown into Old Bonegrinder's Floor 3 cages! Because he couldn't stop the hags alone, Johnny carries a **fierce, unshakable sense of responsibility to protect Hannah** at all costs.
+  * **Bond with King Jacomir & Session 4+ Role:** **King Jacomir** took a strong personal liking to Johnny's raw courage. Rather than sitting passively on the sidelines, Johnny actively helps Jacomir and the party in **Vallaki (Session 4+)**—slipping unnoticed through alleys as an 11-year-old street scout to help **locate the Oakenshire refugees**, **investigate Vallaki's rumors**, and **track down what happened to the remaining missing Oakenshire soldiers**—all while furiously keeping watch over **Hannah**!
+* **Hannah (Johnny's Protected Ward):**
+  * Broken, traumatized, tortured Barovian girl rescued alongside Johnny from Old Bonegrinder's Floor 3 cages (`O3`). Speaks in quiet whispers, flinches at sudden shadows, and feels safest only beside **Johnny** (her fierce 11-year-old shield) and **Ireena**.
 * **Campaign-Wide Oakenshire Survivors Map (Post-Session 3 Canon):**
-  * **Vallaki Refugees (`Session 4 — Act II Opener`):** Groups of **Oakenshire townsfolk** traveled west toward **Vallaki** (some trapped inside under Baron Vargas's harsh rule, while Barovian refugees camp outside the closed wolf-piked gates being refused passage).
-  * **Fallen & Missing Royal Vanguard:** **Two Oakenshire royal soldiers were KILLED by Morgantha and her Night Hag Coven** *(NOT captured by Strahd!)*. Any remaining Oakenshire scouts/vanguard heading west remain unaccounted for in Barovia.
+  * **Vallaki Refugees (`Session 4 — Act II Opener`):** Roughly 15–20 **Oakenshire townsfolk** (including Johnny's mother **Elara**) traveled west into **Vallaki**, hiding in a hay-loft behind **Arasek Stockyard** after Baron Vargas's watchmen threw two elders into the square stocks.
+  * **Fallen & Missing Royal Soldiers:** **Two Oakenshire royal soldiers were KILLED by Morgantha and her Night Hag Coven** *(NOT captured by Strahd!)*. Any surviving Oakenshire soldiers who marched west out of Vallaki remain missing in Barovia—giving **King Jacomir and Johnny** an active investigation trail through Act II & Act III!
 
 ### ☀️ Baron Vargas Vallakovich & Lady Fiona Wachter (Vallaki Rivals)
 * **Baron Vargas:** Paranoid, tyrannical mayor of Vallaki who arrests anyone who frowns and forces weekly rainy festivals (*"ALL WILL BE WELL!"*), protected by his demon-armed enforcer **Izek Strazni**.

@@ -10541,7 +10541,54 @@ const NPC_DATA = {
         lootLinks: [{ key: "silvered_rapier", note: "Heirloom Silvered Rapier" }],
         loreDrawers: [
             { title: "🌹 Origins: Foundling of the Svalich Woods & Tatyana's Soul", body: "<p>Burgomaster Kolyan Indirovich discovered five-year-old Ireena wandering alone at the misty edge of the Svalich Woods beside a dead wolf's tracks and raised her as his own daughter—never knowing she is both <strong>Izek Strazni's lost biological sister</strong> and the current vessel of <strong>Tatyana's eternally reincarnating soul</strong>.</p><p>Weeks before the campaign opened, Count Strahd visited Indirovich Manor disguised as a charming traveler, charmed Ireena past the threshold, and drank from her throat twice. One third bite will seal her into a full Vampire Consort inside Castle Ravenloft.</p>" },
-            { title: "📖 Narrative Destiny: Escape Routes & Sergei's Pool", body: "<ul><li><strong>Village & Tser Pool:</strong> Desperately needs Kolyan's dawn burial completed at St. Andral's/Barovia Chapel before marching west toward Vallaki's walled sanctuary.</li><li><strong>Krezk's Blessed Pool (<code>Area S4</code>):</strong> Touching the sunlit waters of the Shrine of the White Sun awakens <strong>Sergei von Zarovich's spirit</strong>—offering Ireena peaceful eternity away from Strahd's grasp (which infuriates Strahd into storming Barovia!).</li></ul>" }
+            { title: "📖 Narrative Destiny: Reloaded Shrine of the White Sun (NO Pond Deletion!)", body: "<ul><li><strong>Vallaki Sanctuary (<code>Area N1</code>):</strong> Shelters at St. Andral's Church on Day Zero alongside rescued children <strong>Hannah &amp; Johnny</strong>—rushing to the Blue Water Inn on Day 1 morning the instant St. Andral's Bones vanish!</li><li><strong>Krezk's Shrine of the White Sun (<code>Area S4</code> — Reloaded):</strong> Unlike the vanilla book, Sergei's spirit does <strong>NOT</strong> delete Ireena into the pond; instead he strengthens her resolve against Strahd and hints at awakening Sergei's blade!</li></ul>" }
+        ]
+    },
+
+    johnny_oakenshire: {
+        encounterMeta: "Act I–II • Rescued in Session 3 (Old Bonegrinder O3) — Active Young Squire & Vallaki Street Scout for King Jacomir!",
+        biomeKey: "vallaki",
+        loreKey: "lore_vallaki",
+        name: "🍃 Johnny of Oakenshire (Age 11)",
+        region: "🌲 Village of Barovia & Tser Pool (Act I)",
+        role: "Brave Oakenshire Squire & Vallaki Street Scout • King Jacomir's Ward & Hannah's Protector",
+        alignment: "Lawful Good",
+        status: "🟢 Active Squire Ally (Met S3 — Protecting Hannah & Scouting Vallaki!)",
+        hpKey: "johnny_oakenshire", ac: 12, maxHp: 9, speed: "30 ft", init: "+2",
+        statsStrip: "STR 9 (-1) | DEX 14 (+2) | CON 12 (+1) | INT 11 (+0) | WIS 13 (+1) | CHA 13 (+1)",
+        senses: "Passive Perception 13 • Stealth +4, Perception +3, Investigation +2, Survival +3",
+        saves: "DEX (+4), WIS (+3)",
+        voice: "Scrappy, earnest, miniature royal foot-soldier grit. 'I've still got my right arm, Your Majesty—point me at the alleys! Nothing touches Hannah again.'",
+        look: "11-year-old boy with soot-streaked cheeks and sharp hazel eyes wearing a torn emerald-and-gold Oakenshire tunic, standing straight-backed like a little soldier with his mangled, healing left arm strapped neatly in a linen church sling.",
+        philosophy: "<strong>Little Knight's Vow.</strong> A soldier doesn't run when someone smaller gets grabbed. Refuses to cry in front of King Jacomir or leave traumatized Hannah unguarded.",
+        problem: "His left arm was brutally mangled when he threw himself between Morgantha's hags and Hannah to stop her kidnapping; desperate to keep Hannah safe while helping King Jacomir locate the trapped Oakenshire refugees and surviving Royal Soldiers!",
+        involves: "King Jacomir Yulle (who took a strong personal liking to him!), Hannah (his protected ward), Marta & the ~15 Oakenshire refugees behind Arasek Stockyard, missing Oakenshire Royal Soldiers, and Morgantha's Coven.",
+        approach: "Non-combatant street scout and brave young squire—slips unnoticed through Vallaki's alleys to gather rumors, mark refugee doors in chalk, track leads on missing Oakenshire soldiers, and stand watch over Hannah with an iron poker or oak stick if danger nears.",
+        morals: "<strong>Absolute Red Line:</strong> Will NEVER abandon Hannah or betray King Jacomir—even if facing a monster ten times his size.",
+        secrets: "Johnny blames himself bitterly for not being strong enough to stop the hags from snatching Hannah—which is why he pushes himself twice as hard to prove himself worthy of being King Jacomir's squire.",
+        traits: [
+            { name: "Unnoticed Street Scout", text: "Advantage on Dexterity (Stealth) and Charisma (Investigation/Gossip) checks in Vallaki crowds—nobody suspects an 11-year-old boy in a sling." },
+            { name: "Brave Heart (Oakenshire Grit)", text: "Advantage on saving throws against being Frightened whenever standing beside King Jacomir or shielding Hannah." },
+            { name: "Healing Left Arm (Sling)", text: "Cannot wield two-handed items until fully healed; fights/helps strictly one-handed with his good right arm." }
+        ],
+        actions: [
+            "🪵 One-Handed Oak Cudgel / Poker: +2 hit, reach 5 ft, 1d4 bludgeoning (purely defensive!).",
+            "👁️ Squire's Help Action: Calls out openings or alley exits within 30 ft to grant an ally Advantage on an Investigation, Perception, or Survival check."
+        ],
+        attacks: [
+            {
+                name: "🪵 Stubborn Oak Branch / Fireplace Poker",
+                desc: "Melee Weapon Attack: +2 to hit, 5 ft. Hit: 1d4 bludgeoning damage (last-resort defense protecting Hannah!).",
+                hitBtn: { label: "🎲 Poker (+2)", func: "rollAttack('Johnny Oakenshire Poker', 2, '1d4', '0', 'bludgeoning')" },
+                dmgBtn: { label: "💥 Hit (1d4)", func: "rollDamage('Johnny Oakenshire Poker', '1d4', '0', 4, 'bludgeoning')" }
+            }
+        ],
+        rp: "Fiercely brave, soldier-esque, deeply devoted to King Jacomir, quietly gentle and hyper-protective around traumatized Hannah.",
+        offerings: "Active Vallaki alley scout, Oakenshire refugee liaison, and investigative partner tracking leads on surviving Oakenshire Royal Soldiers!",
+        loot: "Frayed Oak-Leaf Tunic, Linen Church Arm Sling, Chalk Stub (for alley signals), Wooden Whistle.",
+        loreDrawers: [
+            { title: "🛡️ Origin of His Mangled Left Arm (Defending Hannah)", body: "<p>When Morgantha's hags snatched traumatized young <strong>Hannah</strong> in the dark, 11-year-old Johnny didn't freeze or run—he grabbed a fallen oak branch and charged the hag straight on. The night hag violently twisted and fractured his left arm before tossing both kids into Floor 3 of Old Bonegrinder. Rescued by King Jacomir and the party in Session 3, Johnny feels fiercely responsible for keeping Hannah safe from everything Barovia throws at them.</p>" },
+            { title: "⚔️ Session 4+ Squire Arc: Finding the Missing Oakenshire Soldiers", body: "<ul><li><strong>Jacomir's Personal Bond:</strong> King Jacomir took a real liking to Johnny's miniature-soldier courage.</li><li><strong>Vallaki Street Intel:</strong> While Hannah shelters safely beside Ireena, Johnny slips through Vallaki's alleys to connect Jacomir to the ~15 Oakenshire refugees behind Arasek Stockyard and sniff out rumors of the <strong>surviving Oakenshire Royal Soldiers</strong> who marched west out of town!</li></ul>" }
         ]
     },
 
@@ -19064,6 +19111,15 @@ const DM_NPC_DEFAULT_BAGS = {
             { raw: "Traveler's Pack & Fur-Trimmed Cloak", qty: 1, note: 'Road essentials' }
         ]
     },
+    johnny_oakenshire: {
+        gp: 0,
+        sp: 2,
+        items: [
+            { raw: 'Frayed Emerald Oak-Leaf Tunic', qty: 1, note: 'Oakenshire crest' },
+            { raw: 'Linen Church Arm Sling', qty: 1, note: 'Supports mangled left arm (defending Hannah!)' },
+            { raw: 'Chalk Stub & Wooden Scout Whistle', qty: 1, note: 'Vallaki alley signals for King Jacomir' }
+        ]
+    },
     ismark: {
         gp: 10,
         sp: 0,
@@ -25509,8 +25565,8 @@ function applyDirectoryLocationFilter(barId, dataAttr, locTag, btnEl, renderFn) 
 
 const NPC_LOCATION_MAP = {
     village: ['derek', 'cael', 'ireena', 'ismark', 'donavich', 'doru_npc', 'parriwimple', 'mad_mary'],
-    tser_mill: ['madam_eva', 'morgantha_npc', 'muriel'],
-    vallaki: ['muriel', 'martikov', 'davian', 'father_lucian', 'vargas', 'victor', 'izek_npc', 'fiona', 'blinsky', 'van_richten', 'arrigal', 'kasimir', 'henrik', 'milivoj', 'yeska', 'ernst_larnak', 'vasili', 'lydia_vallakovich', 'stella_wachter', 'wachter_brothers', 'szoldar_yevgeni', 'luvash_arabelle', 'bluto', 'anastrasya_npc'],
+    tser_mill: ['madam_eva', 'morgantha_npc', 'muriel', 'johnny_oakenshire'],
+    vallaki: ['johnny_oakenshire', 'muriel', 'martikov', 'davian', 'father_lucian', 'vargas', 'victor', 'izek_npc', 'fiona', 'blinsky', 'van_richten', 'arrigal', 'kasimir', 'henrik', 'milivoj', 'yeska', 'ernst_larnak', 'vasili', 'lydia_vallakovich', 'stella_wachter', 'wachter_brothers', 'szoldar_yevgeni', 'luvash_arabelle', 'bluto', 'volenta_npc'],
     argyn_krezk: ['davian', 'ezmerelda', 'horngaard_npc', 'sir_godfrey', 'dmitri_krezkov', 'abbot_npc', 'vasili'],
     berez_baratok: ['muriel', 'ezmerelda', 'van_richten', 'kiril_npc', 'zuleika', 'baba_lysaga_npc'],
     pass_temple: ['kasimir', 'ludmilla_npc', 'neferon_npc', 'exethanter_npc'],
