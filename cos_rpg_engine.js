@@ -2493,8 +2493,8 @@
             category: 'food',
             slots: [],
             quickBelt: true,
-            useAction: { type: 'dreamPastry', label: 'Dream Pie (+1d6 Temp)' },
-            summary: '+1d6 Temp HP • DC 13 CON Save @ Dawn'
+            useAction: { type: 'dreamPastry', label: 'Eat Pastry' },
+            summary: 'Warm spiced minced-meat hand pie (Ask DM when eaten)'
         },
         // --- EXPLORATION EVERYDAY / HIGH-ROLL / NAT 20 FOOD, MATERIALS & RELICS ---
         {
@@ -3085,10 +3085,10 @@
         pass_without_trace:     { name: 'Pass without Trace', level: 2, actionCost: 'action', range: 'Self (30-ft aura)', conc: true, kind: 'buff', summary: 'All allies within 30 ft gain +10 Stealth & leave no tracks (1 hr, Conc)!' },
         scorching_ray:          { name: 'Scorching Ray', level: 2, actionCost: 'action', range: '120 ft', conc: false, kind: 'dmg', atkRoll: true, dice: '6d6', dmgType: 'Fire', summary: '3 rays (2d6 Fire each, total 6d6 Fire) — make separate Spell Attack rolls!' },
         shatter:                { name: 'Shatter', level: 2, actionCost: 'action', range: '60 ft (10-ft rad)', conc: false, kind: 'dmg', dice: '3d8', dmgType: 'Thunder', save: 'CON Save (half)', summary: '10-ft sphere: 3d8 Thunder damage (CON Save half; Disadv for stone/metal constructs).' },
-        moonbeam:               { name: 'Moonbeam', level: 2, actionCost: 'action', range: '120 ft (5-ft cyl)', conc: true, kind: 'dmg', dice: '2d10', dmgType: 'Radiant', save: 'CON Save (half)', summary: '5-ft beam (1 min, Conc): 2d10 Radiant; Shapechangers/Werewolves save at Disadv & revert form!' },
+        moonbeam:               { name: 'Moonbeam', level: 2, actionCost: 'action', range: '120 ft (5-ft cyl)', conc: true, kind: 'dmg', dice: '2d10', dmgType: 'Radiant', save: 'CON Save (half)', summary: '5-ft beam (1 min, Conc): 2d10 Radiant; Shapechangers save at Disadv & revert form!' },
         darkness:               { name: 'Darkness', level: 2, actionCost: 'action', range: '60 ft (15-ft rad)', conc: true, kind: 'utility', summary: '15-ft sphere of magical darkness blocking Darkvision (10 min, Conc).' },
         aid:                    { name: 'Aid', level: 2, actionCost: 'action', range: '30 ft', conc: false, kind: 'buff', summary: 'Up to 3 allies gain +5 Current & Maximum HP for 8 hours!' },
-        see_invisibility:       { name: 'See Invisibility', level: 2, actionCost: 'action', range: 'Self', conc: false, kind: 'utility', summary: '1 hour: See invisible creatures/objects AND into the Ethereal Plane (spots Night Hags!).' },
+        see_invisibility:       { name: 'See Invisibility', level: 2, actionCost: 'action', range: 'Self', conc: false, kind: 'utility', summary: '1 hour: See invisible creatures/objects AND into the Ethereal Plane.' },
         // Level 3 (11)
         fireball:               { name: 'Fireball', level: 3, actionCost: 'action', range: '150 ft (20-ft rad)', conc: false, kind: 'dmg', dice: '8d6', dmgType: 'Fire', save: 'DEX Save (half)', summary: '20-ft explosion: 8d6 Fire damage (DEX Save for half)!' },
         revivify:               { name: 'Revivify', level: 3, actionCost: 'action', range: 'Touch', conc: false, kind: 'utility', summary: 'Touch a creature dead <= 1 minute: returns to life with 1 HP (no diamond needed on scroll)!' },
@@ -3256,7 +3256,7 @@
             tierHint: 'Rare Bog-Witch Formula (Found Only)',
             name: 'Witch-Iron Oil Vial',
             badge: '+1 Hit / +1 Dmg (Full Mag / Blade)',
-            desc: 'Boil Powdered Silver Dust, Alchemical Catalyst, and Wolfbane Root over witch-peat fire. Coats an entire firearm magazine/cylinder or a melee blade (+1 Hit & +1 Magical Damage; bypasses nonmagical immunity). Learned only from the Carved Bog-Witch Runestone in Berez.',
+            desc: 'Boil Powdered Silver Dust, Alchemical Catalyst, and Wolfbane Root over witch-peat fire. Coats an entire firearm magazine/cylinder or a melee blade (+1 Hit & +1 Magical Damage; bypasses nonmagical immunity).',
             ingredients: [
                 { keyword: 'silver dust', label: 'Powdered Silver Dust', qty: 1 },
                 { keyword: 'alchemical catalyst', label: 'Alchemical Catalyst', qty: 1 },
@@ -3367,9 +3367,9 @@
             tierHint: 'Legendary Revival (Found Only)',
             name: 'Elixir of Health',
             badge: '50% HP Revive • Heartstone Ritual',
-            desc: 'Distill EITHER Strahd\'s Shard of the Heart of Sorrow (K20) OR Morgantha\'s Night Hag Heartstone into a legendary draught that revives within 1 minute of death (50% Max HP, severed limbs knit, -2 penalty until Long Rest). Sacrifices the Heartstone permanently.',
+            desc: 'Distill a shattered Heartstone relic into a legendary draught that revives within 1 minute of death (50% Max HP, severed limbs knit, -2 penalty until Long Rest). Sacrifices the relic permanently.',
             ingredients: [
-                { keyword: ['shard of the heart of sorrow', 'sorrow-crystal core', 'sorrow shard', 'heart of sorrow', 'hag heartstone', 'night hag heartstone'], label: 'Heart of Sorrow Shard OR Night Hag Heartstone', qty: 1 },
+                { keyword: ['shard of the heart of sorrow', 'sorrow-crystal core', 'sorrow shard', 'heart of sorrow', 'hag heartstone', 'night hag heartstone'], label: 'Heartstone Relic Core', qty: 1 },
                 { keyword: 'alchemical catalyst', label: 'Alchemical Catalyst', qty: 2 },
                 { keyword: 'moonpetal', label: 'Svalich Moonpetal Blossom', qty: 1 },
                 { keyword: 'spring water', label: 'Pure Spring Water', qty: 1 }
@@ -3481,55 +3481,55 @@
             match: ['silvered greatsword'],
             name: "Silvered Greatsword",
             category: "UNCOMMON SILVERED MARTIAL WEAPON • Heavy • Two-Handed",
-            origin: "Vistani Silver Forge (Tser Pool G — 150 GP / +100 GP Plating) / Barovian Vaults",
+            origin: "Barovian Silversmith",
             desc: "A massive two-handed steel greatsword whose beveled edges have been alchemically bonded with pure Barovian silver.",
-            effect: "• <strong>Damage:</strong> <code>2d6 + STR</code> <strong>Silvered Slashing</strong> (Two-Handed, Heavy).<br>• <strong>Silvered Bane:</strong> Bypasses the nonmagical B/P/S damage resistances and immunities of <strong>Werewolves, Vampire Spawn, Wights, and Night Hags</strong>.<br>• <strong>5.5e Graze Mastery:</strong> If your attack roll misses a creature, you still deal damage equal to your <strong>STR modifier</strong>!"
+            effect: "• <strong>Damage:</strong> <code>2d6 + STR</code> <strong>Silvered Slashing</strong> (Two-Handed, Heavy).<br>• <strong>Silvered Edge:</strong> Bypasses nonmagical B/P/S damage resistances and immunities of <strong>creatures vulnerable to silvered weapons</strong>.<br>• <strong>5.5e Graze Mastery:</strong> If your attack roll misses a creature, you still deal damage equal to your <strong>STR modifier</strong>!"
         },
         {
             match: ['silvered rapier'],
             name: "Silvered Rapier",
             category: "UNCOMMON SILVERED MARTIAL WEAPON • Finesse • Vex",
-            origin: "Amber Temple Treasury (X40), Vistani Forge (125 GP) or Ezmerelda (+1 Variant)",
+            origin: "Barovian Silversmith",
             desc: "A balanced duelist's thrusting blade laminated in bright mirror-silver down the fuller.",
-            effect: "• <strong>Damage:</strong> <code>1d8 + DEX/STR</code> <strong>Silvered Piercing</strong> (Finesse).<br>• <strong>Silvered Bane:</strong> Bypasses the nonmagical B/P/S damage resistances and immunities of Werewolves, Vampire Spawn, and Night Hags.<br>• <strong>5.5e Vex Mastery:</strong> Hitting grants you <strong>Advantage on your next attack roll</strong> against that creature before the end of your next turn!"
+            effect: "• <strong>Damage:</strong> <code>1d8 + DEX/STR</code> <strong>Silvered Piercing</strong> (Finesse).<br>• <strong>Silvered Edge:</strong> Bypasses nonmagical B/P/S damage resistances and immunities of creatures vulnerable to silvered weapons.<br>• <strong>5.5e Vex Mastery:</strong> Hitting grants you <strong>Advantage on your next attack roll</strong> against that creature before the end of your next turn!"
         },
         {
             match: ['silvered shortsword'],
             name: "Silvered Shortsword",
             category: "UNCOMMON SILVERED MARTIAL WEAPON • Finesse • Light • Vex",
-            origin: "Ismark's Cellar Armory (E4), Rictavio's Wagon (N5) or Vistani Forge (110 GP)",
+            origin: "Barovian Armory / Silversmith",
             desc: "A quick, close-quarters silver-plated short blade ideal for off-hand pairing or agile strikes.",
-            effect: "• <strong>Damage:</strong> <code>1d6 + DEX/STR</code> <strong>Silvered Piercing</strong> (Finesse, Light).<br>• <strong>Silvered Bane:</strong> Bypasses Werewolf, Vampire Spawn &amp; Night Hag nonmagical resistances.<br>• <strong>5.5e Vex Mastery:</strong> Hitting grants <strong>Advantage on your next attack</strong> against that target before the end of your next turn!"
+            effect: "• <strong>Damage:</strong> <code>1d6 + DEX/STR</code> <strong>Silvered Piercing</strong> (Finesse, Light).<br>• <strong>Silvered Edge:</strong> Bypasses nonmagical resistances and immunities of creatures vulnerable to silvered weapons.<br>• <strong>5.5e Vex Mastery:</strong> Hitting grants <strong>Advantage on your next attack</strong> against that target before the end of your next turn!"
         },
         {
             match: ['silvered handaxe'],
             name: "Silvered Handaxe",
             category: "UNCOMMON SILVERED MARTIAL WEAPON • Light • Thrown • Vex",
-            origin: "Tser Pool Vistani Forge (G — 105 GP) or Arasek Stockyard (N5)",
-            desc: "A keen, silver-edged boarding hatchet balanced cleanly for dual-wielding or hurled strikes at fleeing wolves.",
-            effect: "• <strong>Damage:</strong> <code>1d6 + STR</code> <strong>Silvered Slashing</strong> (Light, Thrown <code>20/60 ft</code>).<br>• <strong>Silvered Bane &amp; Vex Mastery:</strong> Bypasses Werewolf/Vampire/Hag nonmagical resistances and grants <strong>Advantage on your next attack</strong> after hitting!"
+            origin: "Barovian Silversmith",
+            desc: "A keen, silver-edged boarding hatchet balanced cleanly for dual-wielding or hurled strikes.",
+            effect: "• <strong>Damage:</strong> <code>1d6 + STR</code> <strong>Silvered Slashing</strong> (Light, Thrown <code>20/60 ft</code>).<br>• <strong>Silvered Edge &amp; Vex Mastery:</strong> Bypasses nonmagical resistances of silver-vulnerable creatures and grants <strong>Advantage on your next attack</strong> after hitting!"
         },
         {
             match: ['silvered mace'],
             name: "Silvered Mace of the Morninglord",
             category: "UNCOMMON SILVERED SIMPLE WEAPON • Sap Mastery",
-            origin: "Barovia Church (E5) or Vistani Silver Forge (105 GP)",
-            desc: "A flanged war-mace crowned with sun-stamped silver flanges for crushing undead ribs.",
-            effect: "• <strong>Damage:</strong> <code>1d6 + STR</code> <strong>Silvered Bludgeoning</strong> (Simple, 1H).<br>• <strong>Silvered Bane &amp; Sap Mastery:</strong> Bypasses Werewolf/Undead nonmagical resistances and imposes <strong>Disadvantage on the target's next attack roll</strong>!"
+            origin: "Barovian Silversmith",
+            desc: "A flanged war-mace crowned with sun-stamped silver flanges.",
+            effect: "• <strong>Damage:</strong> <code>1d6 + STR</code> <strong>Silvered Bludgeoning</strong> (Simple, 1H).<br>• <strong>Silvered Edge &amp; Sap Mastery:</strong> Bypasses nonmagical resistances of silver-vulnerable creatures and imposes <strong>Disadvantage on the target's next attack roll</strong>!"
         },
         {
             match: ['silver-capped quarterstaff', 'silvered quarterstaff'],
             name: "Silver-Capped Quarterstaff",
             category: "UNCOMMON SILVERED SIMPLE WEAPON • Versatile • Topple",
-            origin: "Vistani Forge (102 GP) or Barovian Scholar Stash",
+            origin: "Barovian Silversmith",
             desc: "An ironwood mage's staff bound at both ferrules with heavy bands of stamped silver.",
-            effect: "• <strong>Damage:</strong> <code>1d6</code> (1H) / <code>1d8</code> (2H) <strong>Silvered Bludgeoning</strong>.<br>• <strong>Silvered Bane &amp; Topple Mastery:</strong> Bypasses nonmagical resistances and forces targets hit to pass a <strong>CON Save or fall Prone</strong>!"
+            effect: "• <strong>Damage:</strong> <code>1d6</code> (1H) / <code>1d8</code> (2H) <strong>Silvered Bludgeoning</strong>.<br>• <strong>Silvered Edge &amp; Topple Mastery:</strong> Bypasses nonmagical resistances of silver-vulnerable creatures and forces targets hit to pass a <strong>CON Save or fall Prone</strong>!"
         },
         {
             match: ['father donovich\'s crossbow', 'donovich\'s crossbow', 'old crossbow'],
             name: "Father Donovich's Crossbow",
             category: "SIMPLE RANGED WEAPON • Two-Handed • Loading • Slow",
-            origin: "Father Donovich's Rectory Quarters — Barovia Church (E5)",
+            origin: "Church of the Village of Barovia",
             desc: "An old, oil-darkened ashwood light crossbow etched with a faded Morninglord sunburst along the stock, kept behind the priest's vestry door.",
             effect: "• <strong>Damage &amp; Range:</strong> <code>1d8 + DEX</code> Piercing (<code>80/320 ft</code>, Two-Handed, Ammunition: <strong>Crossbow Bolts</strong>).<br>• <strong>5.5e Slow Mastery:</strong> Hitting a creature reduces its Speed by <strong>10 ft</strong> until the start of your next turn.<br>• <strong>Loading Bolts:</strong> Fires standard bolts by default; click <strong>[Load]</strong> on the weapon card (or on <em>Silvered / Specialty Crossbow Bolts</em> in Backpack) to load special bolts."
         },
@@ -3537,23 +3537,31 @@
             match: ['heavy crossbow'],
             name: "Heavy Crossbow",
             category: "MARTIAL RANGED WEAPON • Heavy • Two-Handed • Push",
-            origin: "Ismark's Armory (E4), Arasek Stockyard (N5 — 50 GP) & Vallaki Guard",
+            origin: "Barovian Armory",
             desc: "A steel-prodded arbalest cranked by stirrup and windlass for punching through heavy armor.",
             effect: "• <strong>Damage &amp; Range:</strong> <code>1d10 + DEX</code> Piercing (<code>100/400 ft</code>, Heavy, Two-Handed, Ammunition: <strong>Crossbow Bolts</strong>).<br>• <strong>5.5e Push Mastery:</strong> On a hit, you can push a Large or smaller target up to <strong>10 ft</strong> straight away from you!"
+        },
+        {
+            match: ['jeweled hand crossbow', 'rictavio\'s hand crossbow'],
+            name: "Jeweled Hand Crossbow",
+            category: "UNIQUE RANGED WEAPON • 1-Handed • Light • Vex",
+            origin: "Fine Collector's Sidearm",
+            desc: "A compact, silver-inlaid repeating wrist crossbow of exquisite craftsmanship.",
+            effect: "• <strong>Damage:</strong> <code>1d6 + DEX</code> Piercing (<code>30/120 ft</code>, <strong>1-Handed Light</strong> — can be fired off-hand alongside a 1H sword or gun).<br>• <strong>5.5e Vex Mastery:</strong> Hitting gives Advantage on your next attack."
         },
         {
             match: ['hand crossbow'],
             name: "Hand Crossbow",
             category: "MARTIAL RANGED WEAPON • Light • One-Handed • Vex",
-            origin: "Arasek Stockyard (N5 — 75 GP), Tser Pool Vistani (G) & Wereraven Caches",
-            desc: "A compact, walnut-stocked one-handed crossbow favored by scouts, assassins, and Keepers of the Feather.",
+            origin: "Barovian Armory",
+            desc: "A compact, walnut-stocked one-handed crossbow favored by scouts and skirmishers.",
             effect: "• <strong>Damage &amp; Range:</strong> <code>1d6 + DEX</code> Piercing (<code>30/120 ft</code>, Light, 1H, Ammunition: <strong>Crossbow Bolts</strong>).<br>• <strong>5.5e Vex Mastery:</strong> Hitting grants <strong>Advantage on your next attack roll</strong> against that creature before the end of your next turn!"
         },
         {
             match: ['light crossbow', 'crossbow'],
             name: "Light Crossbow",
             category: "SIMPLE RANGED WEAPON • Two-Handed • Loading • Slow",
-            origin: "Bildrath's Mercantile (E1 — 25 GP+), Ismark's Armory (E4) & Arasek Stockyard (N5)",
+            origin: "Barovian Outfitter",
             desc: "A reliable wooden crossbow with a latched iron trigger and horn-tipped prod.",
             effect: "• <strong>Damage &amp; Range:</strong> <code>1d8 + DEX</code> Piercing (<code>80/320 ft</code>, Two-Handed, Ammunition: <strong>Crossbow Bolts</strong>).<br>• <strong>5.5e Slow Mastery:</strong> Hitting a creature reduces its Speed by <strong>10 ft</strong> until the start of your next turn."
         },
@@ -3561,7 +3569,7 @@
             match: ['longbow'],
             name: "Longbow",
             category: "MARTIAL RANGED WEAPON • Heavy • Two-Handed • Slow",
-            origin: "Ismark's Armory (E4 — 50 GP), Arasek Stockyard (N5) & Vallaki Armory",
+            origin: "Barovian Armory",
             desc: "A tall six-foot yew warbow strung with waxed linen for long-range sentry work.",
             effect: "• <strong>Damage &amp; Range:</strong> <code>1d8 + DEX</code> Piercing (<code>150/600 ft</code>, Heavy, Two-Handed, Ammunition: <strong>Arrows</strong>).<br>• <strong>5.5e Slow Mastery:</strong> Hitting a creature reduces its Speed by <strong>10 ft</strong> until the start of your next turn."
         },
@@ -3569,7 +3577,7 @@
             match: ['shortbow', /\bbow\b/],
             name: "Shortbow",
             category: "SIMPLE RANGED WEAPON • Two-Handed • Vex",
-            origin: "Bildrath's Mercantile (E1 — 25 GP+), Tser Pool Vistani (G) & Arasek Stockyard (N5)",
+            origin: "Barovian Outfitter",
             desc: "A curved hunting bow suited for quick skirmishes through dense Svalich timber.",
             effect: "• <strong>Damage &amp; Range:</strong> <code>1d6 + DEX</code> Piercing (<code>80/320 ft</code>, Two-Handed, Ammunition: <strong>Arrows</strong>).<br>• <strong>5.5e Vex Mastery:</strong> Hitting grants <strong>Advantage on your next attack roll</strong> against that creature before the end of your next turn!"
         },
@@ -3577,7 +3585,7 @@
             match: ['crossbow bolts'],
             name: "Crossbow Bolts (Standard)",
             category: "STANDARD AMMUNITION • Crossbows",
-            origin: "Bildrath's Mercantile (E1 — 1 GP / 20), Arasek Stockyard (N5) & Guard Quivers",
+            origin: "Standard Munitions",
             desc: "Iron-tipped quarrels fletched with stiff goose feathers for Light, Heavy, and Hand Crossbows.",
             effect: "• <strong>Standard Ammo:</strong> Fired automatically whenever a Crossbow is set to <strong>Standard</strong> mode (no Load step required — use <strong>[Load]</strong> only for Silvered or Specialty Bolts)."
         },
@@ -3585,47 +3593,39 @@
             match: [/\barrows\b/],
             name: "Arrows (Standard)",
             category: "STANDARD AMMUNITION • Bows",
-            origin: "Bildrath's Mercantile (E1 — 1 GP / 20), Arasek Stockyard (N5) & Hunter Quivers",
+            origin: "Standard Munitions",
             desc: "Ashwood shafts with steel bodkin heads for Shortbows and Longbows.",
             effect: "• <strong>Standard Ammo:</strong> Fired automatically whenever a Bow is set to <strong>Standard</strong> mode (note: Bows fire <strong>Arrows</strong>, while Crossbows fire <strong>Crossbow Bolts</strong>)."
         },
         {
             match: ['silvered firearm', 'silvered bullets'],
             name: "Silvered Bullets",
-            category: "UNCOMMON SILVERED AMMUNITION • Vistani Forge / Ismark (E4)",
-            origin: "Ismark's Cellar Armory (E4), Tser Pool Vistani (G) & Arasek Stockyard (N5)",
+            category: "UNCOMMON SILVERED AMMUNITION • Firearms",
+            origin: "Barovian Silversmith",
             desc: "Heavy spherical rounds cast from melted silver Barovian coins.",
-            effect: "• <strong>Load Into Firearm / Sling (Bonus Action in Combat):</strong> Shots fired bypass Werewolf immunity and Vampire Spawn/Night Hag nonmagical resistance."
+            effect: "• <strong>Load Into Firearm / Sling (Bonus Action in Combat):</strong> Shots fired bypass nonmagical damage resistances and immunities of creatures vulnerable to silvered weapons."
         },
         {
             match: ['silvered arrows'],
             name: "Silvered Arrows",
-            category: "UNCOMMON SILVERED AMMUNITION • Vistani Forge (G) / Dusk Elves (N9a)",
-            origin: "Tser Pool Vistani Caravan (G) & Vallaki Dusk Elf Camp (N9a)",
+            category: "UNCOMMON SILVERED AMMUNITION • Bows",
+            origin: "Barovian Silversmith",
             desc: "Goose-fletched hunting arrows fitted with razor-edged broadheads of beaten silver.",
-            effect: "• <strong>Load Into Bow Quiver (Bonus Action):</strong> Hits bypass Werewolf, Vampire Spawn &amp; Hag nonmagical damage resistance."
+            effect: "• <strong>Load Into Bow Quiver (Bonus Action):</strong> Hits bypass nonmagical damage resistances and immunities of creatures vulnerable to silvered weapons."
         },
         {
             match: ['silvered bolts', 'silvered crossbow bolts', 'rictavio\'s silvered'],
             name: "Silvered Bolts",
-            category: "UNCOMMON SILVERED AMMUNITION • Vistani Forge (G) / Rictavio (N5)",
-            origin: "Tser Pool Vistani Forge (G), Arasek Stockyard (N5) & Rictavio's Wagon (N5)",
+            category: "UNCOMMON SILVERED AMMUNITION • Crossbows",
+            origin: "Barovian Silversmith",
             desc: "Crisp-fletched crossbow bolts plated cleanly in hammered sterling silver.",
-            effect: "• <strong>Load Into Crossbow (Bonus Action):</strong> Shots bypass Werewolf, Vampire Spawn &amp; Night Hag nonmagical damage resistances."
-        },
-        {
-            match: ['hand crossbow'],
-            name: "Rictavio's Jeweled Hand Crossbow",
-            category: "UNIQUE RANGED WEAPON • 1-Handed • Light • Vex",
-            origin: "Rictavio's Carnival Wagon Secret Box (Vallaki Area N5)",
-            desc: "A compact, silver-inlaid repeating wrist crossbow worth 250 GP to Barovian collectors.",
-            effect: "• <strong>Damage:</strong> <code>1d6 + DEX</code> Piercing (<code>30/120 ft</code>, <strong>1-Handed Light</strong> — can be fired off-hand alongside a 1H sword or gun).<br>• <strong>5.5e Vex Mastery:</strong> Hitting gives Advantage on your next attack."
+            effect: "• <strong>Load Into Crossbow (Bonus Action):</strong> Shots bypass nonmagical damage resistances and immunities of creatures vulnerable to silvered weapons."
         },
         {
             match: ['sunburst rounds', 'ezmerelda', 'sunburst cartridges', 'sunburst bullets', 'dawn-powder'],
             name: "Sunburst Rounds",
             category: "RARE RADIANT AMMUNITION • Firearms",
-            origin: "Ezmerelda's Wagon (V1) or Abbey Barracks (S19)",
+            origin: "Consecrated Munitions",
             desc: "Brass paper cartridges packed with silver filings and consecrated sunburst quartz.",
             effect: "• <strong>Load Into Specific Firearm (Bonus Action in Combat / Free Pre-Combat):</strong> Grants <strong>+1 Attack &amp; +1 Damage</strong>, deals an extra <strong>+1d6 Radiant</strong> on hit, counts as <strong>Silvered</strong>, and <strong>halts Vampire Regeneration for 1 round</strong>."
         },
@@ -3633,7 +3633,7 @@
             match: ['sunburst arrows', 'morninglord sunburst arrows'],
             name: "Sunburst Arrows",
             category: "RARE RADIANT AMMUNITION • Bows",
-            origin: "Shrine of the White Sun (S4) / Ezmerelda (V1)",
+            origin: "Consecrated Munitions",
             desc: "Ashwood arrows tipped with sun-forged bronze and silvered broadheads.",
             effect: "• <strong>Load Into Bow Quiver (Bonus Action):</strong> Grants <strong>+1 Attack &amp; +1 Damage</strong>, deals an extra <strong>+1d6 Radiant</strong> on hit, counts as <strong>Silvered</strong>, and <strong>halts Vampire Regeneration for 1 round</strong>."
         },
@@ -3641,7 +3641,7 @@
             match: ['sunburst bolts', 'sunburst crossbow bolts', 'morninglord sunburst bolts'],
             name: "Sunburst Bolts",
             category: "RARE RADIANT AMMUNITION • Crossbows",
-            origin: "St. Andral Sanctuary (N1) / Van Richten Stockpile (N5)",
+            origin: "Consecrated Munitions",
             desc: "Heavy oak bolts winged in white swan vanes and blessed sunburst iron.",
             effect: "• <strong>Load Into Crossbow (Bonus Action):</strong> Grants <strong>+1 Attack &amp; +1 Damage</strong>, deals an extra <strong>+1d6 Radiant</strong> on hit, counts as <strong>Silvered</strong>, and <strong>halts Vampire Regeneration for 1 round</strong>."
         },
@@ -3672,8 +3672,8 @@
         {
             match: ['incendiary rounds', 'incendiary bullets', 'brimstone bullets', 'fire bullets'],
             name: "Incendiary Rounds",
-            category: "ALCHEMICAL FIRE AMMUNITION • Bought or Coated via Vial",
-            origin: "Arasek Stockyard (N5), Petru Forge (G), or Coated with Incendiary Oil Vial",
+            category: "ALCHEMICAL FIRE AMMUNITION • Firearms",
+            origin: "Alchemical Munitions",
             desc: "Hollow-point firearm slugs sealed with yellow brimstone paste that sparks on impact.",
             effect: "• <strong>Load Into Individual Firearm (Bonus Action):</strong> Adds <strong>+1d4 Fire damage</strong> on hit, ignites flammable objects, and disrupts regeneration stopped by flame."
         },
@@ -3681,7 +3681,7 @@
             match: ['fire arrows', 'pitch-tipped fire arrows', 'incendiary arrows'],
             name: "Fire Arrows",
             category: "ALCHEMICAL FIRE AMMUNITION • Bows",
-            origin: "Arasek Stockyard (N5), Tser Pool Caravan (G), or Coated via Incendiary Oil Vial",
+            origin: "Alchemical Munitions",
             desc: "Barbed broadheads wrapped in oil-soaked pitchcloth.",
             effect: "• <strong>Load Into Bow Quiver (Bonus Action):</strong> Adds <strong>+1d4 Fire damage</strong> on hit and ignites flammable webs, thatch, or blight tendrils."
         },
@@ -3689,7 +3689,7 @@
             match: ['fire bolts', 'fire crossbow bolts', 'brimstone fire crossbow bolts', 'incendiary bolts'],
             name: "Fire Bolts",
             category: "ALCHEMICAL FIRE AMMUNITION • Crossbows",
-            origin: "Arasek Stockyard (N5), Vallaki Armory, or Coated via Incendiary Oil Vial",
+            origin: "Alchemical Munitions",
             desc: "Short steel quarrels collared with striker flint and pine-pitch rings.",
             effect: "• <strong>Load Into Crossbow (Bonus Action):</strong> Adds <strong>+1d4 Fire damage</strong> on hit."
         },
@@ -3697,7 +3697,7 @@
             match: ['poisoned bullets', 'pale tincture poisoned bullets', 'poison bullets'],
             name: "Poisoned Bullets",
             category: "TOXIC AMMUNITION • Firearms",
-            origin: "Old Bonegrinder (O3), Wachterhaus Cellar, or Arrigal (N9)",
+            origin: "Alchemical Munitions",
             desc: "Wax-capped bullets housing a bitter toxic serum inside a hollow tip.",
             effect: "• <strong>Load Into Firearm (Bonus Action):</strong> Deals an extra <strong>+1d6 Poison damage</strong> on hit; struck creatures must pass a <strong>DC 12 CON Save or become Poisoned</strong> until the end of their next turn."
         },
@@ -3705,7 +3705,7 @@
             match: ['poisoned arrows', 'venom arrows', 'poison arrows', 'nightshade venom arrows'],
             name: "Poisoned Arrows",
             category: "TOXIC AMMUNITION • Bows",
-            origin: "Svalich Woods Scouts / Old Bonegrinder (O3) / Vistani Camp (N9)",
+            origin: "Alchemical Munitions",
             desc: "Dark green-fletched arrows grooved along the tip to hold belladonna serum.",
             effect: "• <strong>Load Into Bow Quiver (Bonus Action):</strong> Deals an extra <strong>+1d6 Poison damage</strong> on hit; target must pass a <strong>DC 12 CON Save or become Poisoned</strong> until the end of its next turn."
         },
@@ -3713,15 +3713,15 @@
             match: ['poisoned bolts', 'venom-dipped', 'venom bolts', 'poison bolts'],
             name: "Poisoned Bolts",
             category: "TOXIC AMMUNITION • Crossbows",
-            origin: "Vallaki Vistani Camp (Arrigal — Area N9)",
-            desc: "Blackened iron bolts steeped in serpentine gall by Vistani assassins.",
+            origin: "Alchemical Munitions",
+            desc: "Blackened iron bolts steeped in bitter serpentine gall.",
             effect: "• <strong>Load Into Crossbow (Bonus Action):</strong> Deals an extra <strong>+1d6 Poison damage</strong> on hit; target must pass a <strong>DC 12 CON Save or become Poisoned</strong> until the end of its next turn."
         },
         {
             match: ['necrotic bullets', 'grave-salt necrotic bullets'],
             name: "Necrotic Bullets",
             category: "SHADOW AMMUNITION • Firearms",
-            origin: "Ruins of Berez (U3) / Amber Temple Vaults (X40)",
+            origin: "Occult Munitions",
             desc: "Charcoal-gray rounds packed with chilled grave salt and ground crypt bone.",
             effect: "• <strong>Load Into Firearm (Bonus Action):</strong> Deals an extra <strong>+1d6 Necrotic damage</strong> on hit, and the target <strong>cannot regain Hit Points</strong> until the start of your next turn."
         },
@@ -3729,7 +3729,7 @@
             match: ['necrotic arrows', 'shadow-bone necrotic arrows'],
             name: "Necrotic Arrows",
             category: "SHADOW AMMUNITION • Bows",
-            origin: "Dusk Elf Sanctuary / Amber Temple Vaults (X40)",
+            origin: "Occult Munitions",
             desc: "Blackened bone-tipped arrows humming with icy Shadowfell stillness.",
             effect: "• <strong>Load Into Bow Quiver (Bonus Action):</strong> Deals an extra <strong>+1d6 Necrotic damage</strong> on hit, and the target <strong>cannot regain Hit Points</strong> until the start of your next turn."
         },
@@ -3737,8 +3737,8 @@
             match: ['necrotic bolts', 'necrotic crossbow bolts', 'grave-salt necrotic bolts'],
             name: "Necrotic Bolts",
             category: "SHADOW AMMUNITION • Crossbows",
-            origin: "Amber Temple Treasury (X40) / Ravenloft Crypts",
-            desc: "Cold iron quarrels dusted in grave-salt and preserved lich-ash.",
+            origin: "Occult Munitions",
+            desc: "Cold iron quarrels dusted in grave-salt and crypt ash.",
             effect: "• <strong>Load Into Crossbow (Bonus Action):</strong> Deals an extra <strong>+1d6 Necrotic damage</strong> on hit, and the target <strong>cannot regain Hit Points</strong> until the start of your next turn."
         },
         {
@@ -3767,49 +3767,49 @@
         },
         {
             match: ['hag heartstone', 'night hag heartstone'],
-            name: "Morgantha's Cracked Night Hag Heartstone",
-            category: "RARE WONDROUS GEM • Old Bonegrinder Boss Drop",
-            origin: "Old Bonegrinder Windmill (Morgantha — Session 3)",
-            desc: "A lustrous jet-black stone veined with deep internal fractures, braided onto blacksinew cord.",
-            effect: "• <strong>Purifying Touch (1/Day Action):</strong> Cure any 1 disease, poison, or hag nightmare curse.<br>• <strong>Soul-Tether Ward:</strong> Grants <strong>Advantage on Death Saving Throws</strong> while carried."
+            name: "Cracked Dark Heartstone",
+            category: "RARE WONDROUS GEM • Dark Relic",
+            origin: "Dark Relic Salvage",
+            desc: "A lustrous jet-black stone veined with deep internal fractures, braided onto dark sinew cord.",
+            effect: "• <strong>Purifying Touch (1/Day Action):</strong> Cure any 1 disease, poison, or nightmare curse.<br>• <strong>Soul-Tether Ward:</strong> Grants <strong>Advantage on Death Saving Throws</strong> while carried."
         },
         {
             match: ['specialty bullet sling', 'bullet sling', 'specialty cartridge rig', 'cartridge rig', 'munitions sling', 'ammo rig', 'cartridge case', 'munitions belt'],
             name: "Partitioned Bullet Sling & Pouch",
-            category: "FIREARM STORAGE GEAR • 15 GP (Any Shop)",
-            origin: "Bildrath's (E1), Tser Pool Outfitters (G), Arasek Stockyard (N5), or Krezk Supply (S3)",
+            category: "FIREARM STORAGE GEAR • 15 GP",
+            origin: "Barovian Outfitter",
             desc: "A rugged oiled-leather cross-body bullet sling fitted with five numbered waterproof brass compartments for storing multiple specialty bullet types safely separated.",
             effect: "• <strong>Unlocks Firearm Specialty Load:</strong> Carrying this sling in your Backpack lets you safely carry multiple specialty bullet types (<em>Silvered, Incendiary, Poisoned, Sunburst, Necrotic</em>) and unlocks the <strong>Load</strong> button on your firearms.<br>• <em>(Standard brass clips &amp; speedloaders still use your starting Gunslinger Bandolier).</em>"
         },
         {
             match: ['rictavio\'s silvered bolts', 'rictavio\'s silvered crossbow bolts'],
-            name: "Rictavio's Silvered Bolts",
-            category: "UNCOMMON SILVERED AMMUNITION • Area N5",
-            origin: "Rictavio's Carnival Wagon Secret Chest (Vallaki Area N5)",
+            name: "Silvered Hunter Bolts",
+            category: "UNCOMMON SILVERED AMMUNITION • Crossbows",
+            origin: "Monster-Hunter Stock",
             desc: "Needle-pointed crossbow bolts sheathed cleanly in pure sterling silver.",
-            effect: "• <strong>Load Into Crossbow (Bonus Action):</strong> Shots fired bypass Werewolf, Vampire Spawn &amp; Night Hag nonmagical damage resistances."
+            effect: "• <strong>Load Into Crossbow (Bonus Action):</strong> Shots fired bypass nonmagical damage resistances and immunities of creatures vulnerable to silvered weapons."
         },
         {
             match: ['silvered bolts', 'silvered crossbow bolts', 'silver bolts'],
             name: "Silvered Bolts",
-            category: "UNCOMMON SILVERED AMMUNITION • Vistani Forge (G) / Arasek (N5)",
-            origin: "Tser Pool Vistani Silver Forge (G) & Arasek Stockyard (Vallaki N5)",
+            category: "UNCOMMON SILVERED AMMUNITION • Crossbows",
+            origin: "Barovian Silversmith",
             desc: "Crisp-fletched crossbow bolts plated cleanly in hammered Barovian silver.",
-            effect: "• <strong>Load Into Crossbow (Bonus Action):</strong> Shots bypass Werewolf, Vampire Spawn &amp; Night Hag nonmagical damage resistances."
+            effect: "• <strong>Load Into Crossbow (Bonus Action):</strong> Shots bypass nonmagical damage resistances and immunities of creatures vulnerable to silvered weapons."
         },
         {
             match: ['cloak of protection'],
             name: "Cloak of Protection",
             category: "UNCOMMON WONDROUS CLOAK • Attunement Required",
-            origin: "Barovian Vaults / Death House Reliquary (M34)",
+            origin: "Barovian Reliquary",
             desc: "A heavy, silver-hemmed charcoal wool mantle stitched with abjuration threads.",
             effect: "• <strong>Protective Ward:</strong> Grants <strong>+1 bonus to Armor Class</strong> and <strong>+1 bonus to ALL Saving Throws</strong> while attuned."
         },
         {
             match: ['gold statuette of saint markovia', 'gold statuette'],
             name: "Gold Statuette of Saint Markovia",
-            category: "UNCOMMON HOLY RELIC • Abbey of St. Markovia (S13)",
-            origin: "Abbey of Saint Markovia Altar Reliquary (Krezk Area S13)",
+            category: "UNCOMMON HOLY RELIC • Sacred Effigy",
+            origin: "Ancient Sacred Reliquary",
             desc: "A fist-sized solid gold effigy of the sainted priestess Markovia (250 GP • No Attunement).",
             effect: "• <strong>Saint's Blessing:</strong> Any Good-aligned creature carrying this statuette gains a <strong>+1 bonus to ALL Saving Throws</strong>!"
         },
@@ -3890,7 +3890,7 @@
             match: ['potion of false vitality', 'false vitality'],
             name: "Potion of False Vitality",
             category: "TEMP HP CONSUMABLE • Common/Uncommon (6 GP)",
-            origin: "Tser Pool Vistani Apothecary (G) / Vallaki Arasek Stockyard (N5)",
+            origin: "Barovian Apothecary",
             desc: "A chill cobalt-silver vial swirling with ghostly frost-motes reminiscent of the False Life spell.",
             effect: "• <strong>Bonus Action (Self) / Action (Ally):</strong> Grants <strong>1d6 + 4 Temporary Hit Points (Avg 7.5)</strong> lasting <strong>1 hour</strong>.<br>• <strong>Standard 5e Rule:</strong> Does not restore actual HP and <strong>does not stack</strong> with existing Temporary HP (keeps whichever pool is higher).",
             useViaRpg: true,
@@ -3901,7 +3901,7 @@
             match: ['vistani stag-blood tonic', 'stag-blood tonic', 'stag blood tonic'],
             name: "Vistani Stag-Blood Tonic",
             category: "TEMP HP CONSUMABLE • Uncommon (18 GP)",
-            origin: "Vistani Encampments (G / N9) / Ezmerelda's Wagon (V1)",
+            origin: "Vistani Apothecary",
             desc: "A hot, spiced crimson-amber cordial brewed from mountain pine resin, wild heart-root, and winter stag vigor.",
             effect: "• <strong>Bonus Action (Self) / Action (Ally):</strong> Grants <strong>2d6 + 4 Temporary Hit Points (Avg 11)</strong> for <strong>1 hour</strong> (5e non-stacking — keeps the higher pool) AND <strong>Advantage on your next Strength or Constitution Saving Throw</strong> within the hour.<br>• Does not restore missing HP.",
             useViaRpg: true,
@@ -3912,7 +3912,7 @@
             match: ["morninglord's overflow elixir", 'morninglord overflow elixir', 'overflow elixir'],
             name: "Morninglord's Overflow Elixir",
             category: "OVERHEAL CONSUMABLE • Uncommon (12 GP)",
-            origin: "Church of the Morninglord (E5) / St. Andral's (N1) / Blue Water Inn (N2q)",
+            origin: "Sacred Barovian Elixir",
             desc: "A warm rose-gold draught flecked with liquid dawn-amber that seals wounds and wraps surplus vitality into a shimmering ward.",
             effect: "• <strong>Bonus Action (Self) / Action (Ally):</strong> Restores <strong>2d6 + 2 Hit Points (Avg 9 HP)</strong>.<br>• <strong>Overheal Ward (1 Hour):</strong> Any healing beyond your Max HP converts into <strong>Temporary Hit Points</strong> lasting <strong>1 hour</strong> (5e non-stacking — replaces lower Temp HP, never stacks).",
             useViaRpg: true,
@@ -3923,8 +3923,8 @@
             match: ['sun-spun aegis draught', 'sun spun aegis draught', 'aegis draught'],
             name: "Sun-Spun Aegis Draught",
             category: "OVERHEAL CONSUMABLE • Rare (38 GP)",
-            origin: "Abbey of St. Markovia (S13) / Argynvostholt (Q28) / Amber Temple (X)",
-            desc: "An iridescent golden-crimson phial infused with consecrated dawn-salts, bottled for sieges against Barovia's apex predators.",
+            origin: "Rare Consecrated Elixir",
+            desc: "An iridescent golden-crimson phial infused with consecrated dawn-salts.",
             effect: "• <strong>Bonus Action (Self) / Action (Ally):</strong> Restores <strong>4d4 + 4 Hit Points (Avg 14 HP)</strong>.<br>• <strong>Overheal Aegis (1 Hour):</strong> Any healing beyond your Max HP converts into <strong>Temporary Hit Points</strong> lasting <strong>1 hour</strong> (5e non-stacking — keeps whichever Temp HP pool is higher).",
             useViaRpg: true,
             useBtnClass: "btn-act-heal",
@@ -3933,33 +3933,33 @@
         {
             match: ['carved bog-witch runestone', 'bog-witch runestone'],
             name: "Carved Bog-Witch Runestone",
-            category: "RARE RECIPE SLAB • Code: WITCH-IRON",
-            origin: "Ruins of Berez Marsh Altar (U) or Hut Strongbox (U3)",
+            category: "RARE RECIPE SLAB • Field Alchemy",
+            origin: "Ancient Carved Runestone",
             desc: "A thumb-sized river slate scratched with spiral witch-knots describing how alembic salt, silver dust, and wolfbane bind magic into oil.",
             effect: "• <strong>Study in Backpack:</strong> Unlocks the <strong>Witch-Iron Oil Vial</strong> recipe permanently on your Crafting Workbench (<code>1x Powdered Silver Dust + 1x Alchemical Catalyst + 1x Wolfbane Root</code>)."
         },
         {
             match: ['charred brimstone ignition slate', 'ignition slate'],
             name: "Charred Brimstone Ignition Slate",
-            category: "RECIPE FORMULA • Code: INCENDIARY-VIAL",
-            origin: "Arasek Stockyard / Petru Forge / Blinsky Bench (180 GP Investment)",
+            category: "RECIPE FORMULA • Alchemical Plate",
+            origin: "Workshop Formula Slate",
             desc: "Soot-smudged tin-and-slate workshop plate etched with ratios for suspended liquid-fire oil.",
             effect: "• <strong>Study in Backpack:</strong> Unlocks the <strong>Incendiary Oil Vial</strong> recipe permanently on your Crafting Workbench (<code>1x Brimstone Sulfur + 1x Pine Pitch &amp; Lamp Oil</code>)."
         },
         {
             match: ['silver-suspend foundry ledger', 'foundry ledger'],
-            name: "Petru's Silver-Suspend Foundry Ledger",
-            category: "RECIPE FORMULA • Code: SILVER-COAT",
-            origin: "Tser Pool Vistani Forge (G) / Rictavio's Ledger (N5) (200 GP Investment)",
+            name: "Silver-Suspend Foundry Ledger",
+            category: "RECIPE FORMULA • Smithing Ledger",
+            origin: "Foundry Notebook",
             desc: "Copper-clasp smithing notebook detailing silver filing suspension in clear pine oil.",
             effect: "• <strong>Study in Backpack:</strong> Unlocks the <strong>Liquid Silver Vial</strong> recipe permanently on your Crafting Workbench (<code>1x Powdered Silver Dust + 1x Pine Pitch &amp; Lamp Oil</code>)."
         },
         {
             match: ['amber temple heartstone wall-rubbing', 'heartstone wall-rubbing'],
-            name: "Amber Temple Heartstone Wall-Rubbing",
-            category: "LEGENDARY RECIPE TRANSCRIPT • Code: HEART-ELIXIR",
-            origin: "Amber Temple Library Soot Mural (X30) / Exethanter (X27) / Abbot (S13)",
-            desc: "Charcoal-on-parchment rubbing capturing Khazan-era transmutation sigils for shattering a living crystal Heartstone.",
+            name: "Ancient Heartstone Wall-Rubbing",
+            category: "RARE RECIPE TRANSCRIPT • Arcane Rubbing",
+            origin: "Ancient Charcoal Rubbing",
+            desc: "Charcoal-on-parchment rubbing capturing ancient transmutation sigils for distilling a living crystal Heartstone.",
             effect: "• <strong>Study in Backpack:</strong> Unlocks the <strong>Elixir of Health</strong> recipe permanently on your Crafting Workbench."
         },
         {
@@ -4256,7 +4256,7 @@
             name: "Silver-Runed Hilt Counterweight",
             category: "UNCOMMON WEAPON ATTACHMENT • Hilt / Pommel Slot",
             desc: "Stamped sterling-silver pommel collar balanced cleanly for swords, axes, maces, and spears.",
-            effect: "• <strong>Hilt Slot (Melee):</strong> Grants <strong>+1 to Attack rolls</strong> and makes the weapon count as <strong>Silvered</strong> (bypassing Werewolf, Vampire Spawn &amp; Hag nonmagical resistances)."
+            effect: "• <strong>Hilt Slot (Melee):</strong> Grants <strong>+1 to Attack rolls</strong> and makes the weapon count as <strong>Silvered</strong> (bypassing nonmagical resistances of silver-vulnerable creatures)."
         },
         {
             match: ['sunstone pommel', 'pommel gem'],
@@ -4508,7 +4508,7 @@
         {
             match: ['luckstone charm', 'trinket of the forgotten sun'],
             name: "Heirloom Luckstone Charm",
-            category: "UNCOMMON MAGIC RELIC • Nat 20 Attic Find (No Attunement)",
+            category: "UNCOMMON MAGIC RELIC • No Attunement",
             desc: "A smooth, sun-warmed river agate wrapped in tarnished silver wire—tucked inside a forgotten attic wall cavity since before Strahd's curse fell.",
             effect: "• <strong>Flicker of Dawn (1/Long Rest — No Attunement):</strong> Add <strong>+1d4</strong> to a failed Ability Check or Saving Throw before the DM declares the final outcome!",
             useViaRpg: true,
@@ -4518,7 +4518,7 @@
         {
             match: ['mist-compass', 'compass of the old fanes'],
             name: "Mist-Compass of the Old Fanes",
-            category: "UNCOMMON MAGIC RELIC • Nat 20 Forest Find (No Attunement)",
+            category: "UNCOMMON MAGIC RELIC • No Attunement",
             desc: "An antique copper-and-horn compass whose needle glows faintly pale green, refusing to spin inside Barovia's disorienting fog banks.",
             effect: "• <strong>True Bearing:</strong> Always points true north through Barovian Mists and grants <strong>Advantage on Wisdom (Survival)</strong> checks to navigate, forage, or track quarry!",
             useViaRpg: true,
@@ -4528,8 +4528,8 @@
         {
             match: ['ambrosia cordial', 'barovian ambrosia'],
             name: "Lost Pre-Curse Barovian Ambrosia Cordial",
-            category: "RARE CONSUMABLE • Nat 20 Tavern Cellar Find (75 GP)",
-            desc: "A tiny wax-sealed crystal bottle of golden spiced honey-brandy brewed before 351 BC—still shimmering like trapped afternoon sunlight.",
+            category: "RARE CONSUMABLE • Pre-Curse Vintage (75 GP)",
+            desc: "A tiny wax-sealed crystal bottle of golden spiced honey-brandy brewed long ago—still shimmering like trapped afternoon sunlight.",
             effect: "• <strong>Drink (Bonus Action):</strong> Restores <strong>2d6 + 4 HP</strong>; any healing exceeding Max HP converts into <strong>Temporary HP for 2 hours</strong> (non-stacking) AND <strong>cures 1 level of Exhaustion</strong>!",
             useViaRpg: true,
             useBtnLabel: "🍷 Drink Ambrosia (2d6+4 ➔ Temp)",
@@ -4538,7 +4538,7 @@
         {
             match: ['gambler\'s bones', 'vistani luck'],
             name: "Loaded Ivory Gambler's Bones of Vistani Luck",
-            category: "UNCOMMON MAGIC RELIC • Nat 20 Tavern Find (No Attunement)",
+            category: "UNCOMMON MAGIC RELIC • No Attunement",
             desc: "A pair of carved pale-ivory dice etched with tiny crescent moons that always clatter warmly in the palm.",
             effect: "• <strong>Twist of Fate (1/Long Rest):</strong> Whenever you roll a <strong>Natural 1</strong> on an Ability Check, re-roll the d20 and keep the new roll!",
             useViaRpg: true,
@@ -4548,7 +4548,7 @@
         {
             match: ['dawn-touched silver thurible', 'silver thurible charm'],
             name: "Dawn-Touched Silver Thurible Charm",
-            category: "UNCOMMON MAGIC AMULET • Nat 20 Church/Crypt Find",
+            category: "UNCOMMON MAGIC AMULET • Sacred Relic",
             desc: "A miniature silver incense pendant bearing an unbroken Morninglord sunburst that chimes like faint temple bells when undead approach.",
             effect: "• <strong>Warmth of Dawn (1/Long Rest, 10 min):</strong> Sheds 15-ft bright warm light granting allies inside <strong>Advantage on saves vs Fear &amp; Charm</strong>.<br>• <strong>Undead Chime:</strong> Emits a quiet silver chime whenever an Undead creature enters within 30 ft.",
             useViaRpg: true,
@@ -4558,8 +4558,8 @@
         {
             match: ['eyeglass of arcane appraisal', 'arcane appraisal'],
             name: "Eyeglass of Arcane Appraisal",
-            category: "UNCOMMON MAGIC HEAD/POCKET RELIC • Nat 20 Study Find",
-            desc: "A folding brass monocle fitted with a lavender-tinted crystal lens ground by an old Vallakian scholar.",
+            category: "UNCOMMON MAGIC RELIC • Arcane Lens",
+            desc: "A folding brass monocle fitted with a lavender-tinted crystal lens ground by an old Barovian scholar.",
             effect: "• <strong>Scholar's Lens (1/Long Rest):</strong> Peer through the crystal for 1 Action to cast <strong><em>Identify</em></strong> or <strong><em>Detect Magic</em></strong> without a spell slot or material components!",
             useViaRpg: true,
             useBtnLabel: "🔮 Cast Identify / Detect Magic",
@@ -4568,7 +4568,7 @@
         {
             match: ['fallen hunter\'s +1 silvered dagger', '+1 silvered dagger'],
             name: "Fallen Hunter's +1 Silvered Side-Blade",
-            category: "RARE MAGIC SILVERED WEAPON • Nat 20 Corpse/Hunter Find",
+            category: "RARE MAGIC SILVERED WEAPON • Side-Blade",
             desc: "A razor-balanced silvered trench-dagger stamped with a faded monster-hunter's wolf-and-stake sigil.",
             effect: "• <strong>+1 Magic &amp; Silvered Dagger (Finesse, Light, Thrown 20/60 ft):</strong> Grants <strong>+1 to Attack and Damage rolls</strong> (<code>1d4 + STR/DEX + 1</code> Magic Silvered Piercing; <strong>5.5e Nick Mastery</strong>). Bypasses BOTH nonmagical AND silver immunities!"
         },
@@ -4624,7 +4624,7 @@
             name: "Cold-Iron Caltrops",
             category: "CRAFTED ANTI-FEY HAZARD • Tactical Trap (15 GP)",
             desc: "A leather pouch of twenty jagged cold-iron spikes hammered specifically to punish Barovian hags and prowling fey.",
-            effect: "• <strong>1 Action (10-ft square):</strong> Creatures entering must pass a <code>DC 15 DEX Save</code> or stop moving and take <strong>1d4 Cold-Iron Piercing</strong> damage (<strong>+1d4 bonus damage vs Fey &amp; Night Hags!</strong>) with Speed -10 ft until healed.",
+            effect: "• <strong>1 Action (10-ft square):</strong> Creatures entering must pass a <code>DC 15 DEX Save</code> or stop moving and take <strong>1d4 Cold-Iron Piercing</strong> damage (<strong>+1d4 bonus damage vs Fey &amp; Fiends!</strong>) with Speed -10 ft until healed.",
             useViaRpg: true,
             useBtnLabel: "⛓️ Scatter Caltrops (10-ft sq)",
             useBtnClass: "btn-act-dmg"
@@ -5067,7 +5067,7 @@
             haltsRegen: false,
             blocksHealing: false,
             saveNote: null,
-            note: 'Bypasses Werewolf immunity and Vampire Spawn, Wight & Night Hag nonmagical resistances.',
+            note: 'Bypasses nonmagical resistances and immunities of creatures vulnerable to silvered weapons.',
             packNames: {
                 firearm: 'Silvered Bullets',
                 bow: 'Silvered Arrows',
@@ -7680,7 +7680,7 @@
             ? `Silvered ${st.dmgType}`
             : st.dmgType;
         const notes = [];
-        if (isSilv || String(effDmgType).toLowerCase().includes('silver')) notes.push('Bypasses Werewolf, Vampire & Hag resistance');
+        if (isSilv || String(effDmgType).toLowerCase().includes('silver')) notes.push('Silvered (bypasses silver-vulnerable resistances)');
         if (wCombat.isMagical) notes.push('Counts as Magical');
         if (aDef && aDef.haltsRegen) notes.push('Halts Vampire Regeneration for 1 round');
         if (aDef && aDef.blocksHealing) notes.push('Target cannot regain HP until start of your next turn');
@@ -8946,22 +8946,7 @@
             }
         } else if (act.type === 'dreamPastry') {
             spendTurnAction('bonus');
-            const runPastryDigital = () => {
-                const d6 = Math.floor(Math.random() * 6) + 1;
-                adapter.healHP(d6, true);
-                adapter.log(`🥧 <strong>Ate Morgantha's Dream Pastry:</strong> Gained <span style="color:#38bdf8; font-size:1.08rem; font-weight:800;">+${d6} Temp HP</span> &amp; cured 1 Exhaustion! <small style="color:#f87171;">(⚠️ 8-hr blissful dream trance — DC 13 CON Save at dawn!)</small>`);
-            };
-            if (isManualDiceMode()) {
-                logManualHeal({
-                    label: `🥧 Ate Morgantha's Dream Pastry (Consumed)`,
-                    diceParts: [{ expr: '1d6', type: 'Temp HP' }],
-                    healMode: 'temp',
-                    notes: 'Cures 1 Exhaustion! ⚠️ 8-hr blissful dream trance — DC 13 CON Save at dawn!',
-                    onDigitalRoll: runPastryDigital
-                });
-            } else {
-                runPastryDigital();
-            }
+            adapter.log(`🥧 <strong>Ate ${esc(itemDisplayName)}:</strong> Consumed from Backpack — rich spices and unexpected warmth settle over you. <small style="color:#fde68a;">(Ask the DM for the pastry's effects!)</small>`);
         } else if (act.type === 'alchemistsFire') {
             spendTurnAction('action');
             const runAlchDigital = () => {

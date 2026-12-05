@@ -1109,7 +1109,7 @@
                                 </div>
                                 <span class="pill-badge">SAP · SILVER</span>
                             </div>
-                            <div class="action-desc" id="desc-wpn-sls"><strong>+5 to Hit</strong>, <strong>1d8+3 (1H)</strong> or <strong>1d10+3 (2H) Silvered Slashing</strong>. Bypasses vampire/werewolf resistance! <em>Sap:</em> target has <strong>Disadvantage</strong> on next attack.</div>
+                            <div class="action-desc" id="desc-wpn-sls"><strong>+5 to Hit</strong>, <strong>1d8+3 (1H)</strong> or <strong>1d10+3 (2H) Silvered Slashing</strong>. Bypasses silver-vulnerable resistances. <em>Sap:</em> target has <strong>Disadvantage</strong> on next attack.</div>
                             <div id="jacomir-mods-silvered_longsword"></div>
                             <div class="action-btn-row">
                                 <button id="btn-atk-sls" type="button" class="btn-roll-action" onclick="rollWeaponAttack('Ismark\'s Silvered Longsword (Sap • Bypasses Undead Resist)', 5, 'silvered_longsword')">Attack</button>
@@ -1386,7 +1386,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="cos_firebase_config.js"></script>
-<script src="cos_rpg_engine.js?v=20261201v12"></script>
+<script src="cos_rpg_engine.js?v=20261205v1"></script>
 <script>
     // ==========================================
     // 👑 JACOMIR YULLE MASTER STATE VARIABLES (POST-SESSION 3 — OUTSIDE VALLAKI GATES)
@@ -2253,7 +2253,7 @@
             wikiUrl: "https://5e.tools/items.html#longsword_xphb",
             attackMod: "+5 to Hit (STR +3, PB +2)",
             damage: "1d8 + 3 (1H) or 1d10 + 3 (2H) Silvered Slashing • Sap: Disadvantage on Enemy's Next Attack!",
-            fullRules: "• <strong>Silvered Blade (Bypasses Resistance):</strong> Deals <strong>Silvered Slashing damage</strong>, completely bypassing nonmagical bludgeoning, piercing, and slashing resistances and immunities of <strong>Vampire Spawn, Werewolves, Wights, and Night Hags</strong>.<br>• <strong>Versatile:</strong> Wield one-handed for <strong>1d8 + 3</strong> or two-handed for <strong>1d10 + 3</strong> (both auto-roll twice via <em>Savage Attacker</em>!).<br>• <strong>5.5e Weapon Mastery — Sap:</strong> If you hit a creature with this Longsword, that creature has <strong>Disadvantage on its next attack roll</strong> before the start of your next turn!",
+            fullRules: "• <strong>Silvered Blade (Bypasses Resistance):</strong> Deals <strong>Silvered Slashing damage</strong>, completely bypassing nonmagical bludgeoning, piercing, and slashing resistances and immunities of <strong>creatures vulnerable to silvered weapons</strong>.<br>• <strong>Versatile:</strong> Wield one-handed for <strong>1d8 + 3</strong> or two-handed for <strong>1d10 + 3</strong> (both auto-roll twice via <em>Savage Attacker</em>!).<br>• <strong>5.5e Weapon Mastery — Sap:</strong> If you hit a creature with this Longsword, that creature has <strong>Disadvantage on its next attack roll</strong> before the start of your next turn!",
             flavor: "Spared from the Indirovich Manor armory by Ismark Kolyanovich—moon-bright Barovian silver bonded cleanly over tempered steel to cut through the immortal hide of Strahd's undead.",
             modalButtons: [
                 { label: "⚔️ Silver Attack (+5)", class: "btn-roll-action", onClick: () => { closeSpellModal(); rollWeaponAttack("Ismark's Silvered Longsword (+5 • Sap)", 5, 'silvered_longsword'); } },
@@ -3471,11 +3471,11 @@
 
     const worldLootVault = {
         "black sealed letter": {
-            name: "Strahd's Black Sealed Letter (Private Invitation)",
-            category: "PRIVATE ROYAL COMPACT • Gifted by Count Strahd (Session 2)",
-            origin: "Handed to King Jacomir Inside Strahd's Silence Bubble After the 16–16 Dragonchess Stalemate",
-            desc: "A heavy obsidian-black parchment sealed in deep crimson wax bearing the Ravenloft crest—handed personally to King Jacomir by Count Strahd after Jacomir tied the Darklord at Dragonchess and respectfully declined to co-rule Barovia.",
-            effect: "• <strong>Strahd's Secret Favor:</strong> Strahd asked Jacomir to <em>convince Ireena to join him willingly</em> as her only true safety in Barovia.<br>• <strong>The Sovereign's Bait:</strong> If Jacomir accepts the favor and uses this letter to summon/visit Strahd again, the Count promised to <strong>help Jacomir find his missing people of Oakenshire</strong> (whom Madam Eva confirmed are somewhere in Barovia!)."
+            name: "Strahd's Black Sealed Letter",
+            category: "PRIVATE SEALED LETTER • Crimson Wax Seal",
+            origin: "Count Strahd von Zarovich",
+            desc: "A heavy obsidian-black parchment sealed in deep crimson wax bearing the Ravenloft crest—handed personally to King Jacomir by Count Strahd after their Dragonchess stalemate.",
+            effect: "• <strong>Strahd's Offer:</strong> Strahd asked Jacomir to convince Ireena to join him willingly, offering his aid in locating the missing people of Oakenshire if Jacomir chooses to reach out."
         },
         "apple": {
             name: "Barovian Orchard Apple",
@@ -3502,9 +3502,9 @@
         "silvered longsword": {
             name: "Ismark's Silvered Longsword",
             category: "SILVERED MARTIAL WEAPON • Versatile (1d8 / 1d10) • Sap Mastery",
-            origin: "Spared by Ismark Kolyanovich — Indirovich Manor Armory (Session 1)",
+            origin: "Indirovich Manor Armory",
             desc: "Ismark Kolyanovich's spare family blade from the Indirovich Manor armory—a finely balanced Barovian steel longsword plated cleanly in pure silver.",
-            effect: "• <strong>Bypasses Undead & Lycanthrope Resistance:</strong> Cuts cleanly through nonmagical damage resistance/immunity of <strong>Vampire Spawn, Werewolves, Wights, and Night Hags</strong>!<br>• <strong>Attack &amp; Damage:</strong> <strong>+5 to Hit</strong>, <strong>1d8 + 3 (1H)</strong> or <strong>1d10 + 3 (2H)</strong> Silvered Slashing (rolls twice via <em>Savage Attacker</em>).<br>• <strong>5.5e Weapon Mastery — Sap:</strong> On hit, the target has <strong>Disadvantage on its next attack roll</strong> before the start of your next turn!",
+            effect: "• <strong>Silvered Edge:</strong> Cuts cleanly through nonmagical damage resistance and immunity of <strong>creatures vulnerable to silvered weapons</strong>.<br>• <strong>Attack &amp; Damage:</strong> <strong>+5 to Hit</strong>, <strong>1d8 + 3 (1H)</strong> or <strong>1d10 + 3 (2H)</strong> Silvered Slashing (rolls twice via <em>Savage Attacker</em>).<br>• <strong>5.5e Weapon Mastery — Sap:</strong> On hit, the target has <strong>Disadvantage on its next attack roll</strong> before the start of your next turn!",
             isSilverLongsword: true
         },
         "spring water": {
@@ -3525,10 +3525,10 @@
         },
         "dream pastry": {
             name: "Dirty Dream Pastry",
-            category: "SUSPICIOUS CONSUMABLE • Gifted by 'Granny' Morgantha in Session 1",
-            origin: "Old Bonegrinder Windmill Peddler Cart",
-            desc: "A slightly mud-smudged minced-meat hand pie dusted with sweet spices, handed to King Jacomir by old Morgantha after she shrugged off Piper's enchantment and grew wary of the party.",
-            effect: "• <strong>Currently Uneaten:</strong> Stored safely in Jacomir's pack.<br>• <strong>If Eaten (Action):</strong> Grants <strong>1d6 Temporary HP</strong>, removes 1 level of Exhaustion, and plunges the eater into 8 hours of vivid, blissful dreams of home—followed by a <strong>DC 13 CON Save</strong> at dawn against withdrawal cravings!",
+            category: "BAROVIAN PASTRY • Food Consumable",
+            origin: "Peddler's Cart in the Village of Barovia",
+            desc: "A slightly mud-smudged minced-meat hand pie dusted with sweet spices, smelling faintly of hearth smoke and roasted herbs.",
+            effect: "• <strong>Currently Uneaten:</strong> Stored in Jacomir's pack.<br>• <strong>Consume (1 Action):</strong> Eat the pastry (ask the DM for effects when consumed).",
             isDreamPastry: true
         },
         "pipe": {
@@ -3564,7 +3564,7 @@
             category: "ROYAL RELIC • Noble Regalia",
             origin: "Sovereign Seal of Oakenshire",
             desc: "A heavy gold-and-iron signet ring stamped with the ancient crest of Oakenshire—proof of Jacomir's bloodline and sworn duty to his vanished subjects.",
-            effect: "• Marks Jacomir Yulle as the rightful sovereign of Oakenshire.<br>• Can press royal wax seals and resonates with any surviving relics or citizens of Oakenshire trapped inside the Mists."
+            effect: "• Marks Jacomir Yulle as the rightful sovereign of Oakenshire and can press royal wax seals."
         },
         "cloak": {
             name: "Tattered Royal Traveling Cloak",
@@ -3657,11 +3657,8 @@
     }
 
     function eatDreamPastry(index) {
-        const d6 = Math.floor(Math.random() * 6) + 1;
         stepItemQty(index, -1);
-        tempHP = Math.max(tempHP, d6);
-        updateHPUI();
-        logRoll(`🥧 <strong>Ate Morgantha's Dirty Dream Pastry:</strong> Gained <span style="color:#38bdf8; font-size:1.08rem; font-weight:800;">+${d6} Temp HP</span> &amp; removed 1 Exhaustion! <small style="color:#f87171;">(⚠️ Blissful 8-hr dream trance — roll DC 13 CON Save at dawn!)</small>`);
+        logRoll(`🥧 <strong>Ate Dirty Dream Pastry:</strong> Consumed from pack — rich spices and unexpected warmth settle over you. <small style="color:#fde68a;">(Ask the DM for the pastry's effects!)</small>`);
     }
 
     function parseItemInfo(itemStr) {
@@ -3760,7 +3757,7 @@
         } else if (match && match.isHolyWater) {
             btns.push(`<button type="button" class="btn-act btn-act-heal" style="background:linear-gradient(135deg,#0369a1,#0284c7); color:#fff;" onclick="throwHolyWaterFlask(${index}); closeItemModal();">💧 Splash / Throw (2d6 Radiant)</button>`);
         } else if (match && match.isDreamPastry) {
-            btns.push(`<button type="button" class="btn-act btn-act-pre" style="color:#fde68a; border-color:#f59e0b;" onclick="eatDreamPastry(${index}); closeItemModal();">🥧 Eat Pastry (+1d6 Temp HP)</button>`);
+            btns.push(`<button type="button" class="btn-act btn-act-pre" style="color:#fde68a; border-color:#f59e0b;" onclick="eatDreamPastry(${index}); closeItemModal();">🥧 Eat Pastry</button>`);
         } else if (match && match.useViaRpg) {
             const btnCls = match.useBtnClass || 'btn-act-temp';
             const btnLbl = match.useBtnLabel || `🧪 Drink 1`;
@@ -4446,7 +4443,7 @@
                 const slsFlat = fmtFlat(3 + (slsMods.dmgBonus || 0));
                 const slsAtkStr = fmtFlat(5 + (slsMods.atkBonus || 0)) || '+0';
                 const descSls = document.getElementById('desc-wpn-sls');
-                if (descSls) descSls.innerHTML = `<strong>${slsAtkStr} to Hit</strong>, <strong>${slsIs2H ? `1d10${slsFlat}${slsEx} (2H)` : `1d8${slsFlat}${slsEx} (1H)`} Silvered Slashing</strong>. Bypasses vampire/werewolf resistance! <em>Sap:</em> target has <strong>Disadvantage</strong> on next attack.`;
+                if (descSls) descSls.innerHTML = `<strong>${slsAtkStr} to Hit</strong>, <strong>${slsIs2H ? `1d10${slsFlat}${slsEx} (2H)` : `1d8${slsFlat}${slsEx} (1H)`} Silvered Slashing</strong>. Bypasses silver-vulnerable resistances. <em>Sap:</em> target has <strong>Disadvantage</strong> on next attack.`;
                 const btnAtkSls = document.getElementById('btn-atk-sls');
                 const btnDmgSls2h = document.getElementById('btn-dmg-sls-2h');
                 const btnDmgSls1h = document.getElementById('btn-dmg-sls-1h');

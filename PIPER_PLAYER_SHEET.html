@@ -1517,7 +1517,7 @@
                                 </div>
                                 <span class="pill-badge pill-crimson">SILVERED</span>
                             </div>
-                            <div class="action-desc" id="desc-wpn-kolyan"><strong>+4 to Hit</strong>, <strong>1d4 + 2 Silvered Piercing</strong>. Bypasses nonmagical resistance/immunity of Vampire Spawn, Werewolves &amp; Night Hags!</div>
+                            <div class="action-desc" id="desc-wpn-kolyan"><strong>+4 to Hit</strong>, <strong>1d4 + 2 Silvered Piercing</strong>. Bypasses nonmagical resistances of silver-vulnerable creatures.</div>
                             <div id="piper-mods-kolyan_dagger"></div>
                             <div class="action-btn-row">
                                 <button id="btn-atk-kolyan" type="button" class="btn-roll-action" onclick="rollWeaponAttack('Kolyan\'s Silvered Heirloom Dagger', 2, 'kolyan_dagger')">Attack</button>
@@ -1866,7 +1866,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="cos_firebase_config.js"></script>
-<script src="cos_rpg_engine.js?v=20261201v12"></script>
+<script src="cos_rpg_engine.js?v=20261205v1"></script>
 <script>
     // ==========================================
     // 🎩 PIPER MASTER STATE VARIABLES (POST-SESSION 3 — OUTSIDE VALLAKI GATES)
@@ -3009,7 +3009,7 @@
             wikiUrl: "https://5e.tools/items.html#dagger_phb",
             attackMod: "Silvered Heirloom Dagger: +4 to Hit (DEX +2, PB +2) | Staff: +2 to Hit (STR +0, PB +2)",
             damage: "Silvered Dagger: 1d4 + 2 Silvered Piercing | Staff: 1d6 (1H) / 1d8 (2H) Bludgeoning",
-            fullRules: "• <strong>🗡️ Kolyan's Silvered Heirloom Dagger (Session 1 Family Relic):</strong> A breathtaking curved <strong>Silvered Dagger</strong> with <strong>three deep red gemstones</strong> set into the filigree hilt (worth a high sum to collectors!). Finesse, Light, Thrown (20/60 ft), <code>+4 to hit</code>, <code>1d4 + 2</code> Piercing — <strong>bypasses nonmagical B/P/S resistances &amp; immunities of Vampire Spawn, Werewolves, and Night Hags!</strong><br>• <strong>🪄 Quarterstaff (Arcane Focus &amp; Stage Prop):</strong> Versatile simple melee weapon (<code>1d6</code> 1H / <code>1d8</code> 2H bludgeoning). Doubles as Piper's arcane spellcasting focus!<br>• <strong>🗡️ 2x Backup Stage Daggers:</strong> Standard steel throwing daggers (<code>+4 to hit, 1d4+2 piercing</code>).",
+            fullRules: "• <strong>🗡️ Kolyan's Silvered Heirloom Dagger:</strong> A breathtaking curved <strong>Silvered Dagger</strong> with <strong>three deep red gemstones</strong> set into the filigree hilt (worth a high sum to collectors!). Finesse, Light, Thrown (20/60 ft), <code>+4 to hit</code>, <code>1d4 + 2</code> Piercing — <strong>bypasses nonmagical resistances and immunities of creatures vulnerable to silvered weapons.</strong><br>• <strong>🪄 Quarterstaff (Arcane Focus &amp; Stage Prop):</strong> Versatile simple melee weapon (<code>1d6</code> 1H / <code>1d8</code> 2H bludgeoning). Doubles as Piper's arcane spellcasting focus!<br>• <strong>🗡️ 2x Backup Stage Daggers:</strong> Standard steel throwing daggers (<code>+4 to hit, 1d4+2 piercing</code>).",
             flavor: "Curved silver flashes crimson in the candlelight—an heirloom of House Indirovich now tucked inside Piper's velvet cloak.",
             modalButtons: [
                 { label: "🗡️ Silver Dagger Atk (+4)", class: "btn-roll-action", onClick: () => { closeSpellModal(); rollWeaponAttack("Kolyan's Silvered Heirloom Dagger", 2); } },
@@ -3027,8 +3027,8 @@
             duration: "Instantaneous",
             wikiUrl: "https://5e.tools/items.html#dagger_xphb",
             attackMod: "+4 to Hit (DEX +2, PB +2)",
-            damage: "1d4 + 2 Silvered Piercing (Bypasses Vampire/Werewolf/Hag Resist!)",
-            fullRules: "• <strong>Silvered Heirloom (Curved Blade • 3 Red Gems):</strong> A breathtaking curved <strong>Silvered Dagger</strong> with three blood-red gemstones set into the filigree handle (worth a high price to collectors!).<br>• <strong>Silvered Property:</strong> Bypasses nonmagical B/P/S resistances &amp; immunities of <strong>Vampire Spawn, Werewolves, Wights, and Night Hags</strong>.<br>• <strong>5.5e Weapon Mastery — Nick:</strong> When making the extra attack of the Light property, you can make it as part of the Attack action instead of a Bonus Action.",
+            damage: "1d4 + 2 Silvered Piercing",
+            fullRules: "• <strong>Silvered Heirloom (Curved Blade • 3 Red Gems):</strong> A breathtaking curved <strong>Silvered Dagger</strong> with three blood-red gemstones set into the filigree handle (worth a high price to collectors!).<br>• <strong>Silvered Property:</strong> Bypasses nonmagical B/P/S resistances &amp; immunities of <strong>creatures vulnerable to silvered weapons</strong>.<br>• <strong>5.5e Weapon Mastery — Nick:</strong> When making the extra attack of the Light property, you can make it as part of the Attack action instead of a Bonus Action.",
             flavor: "Curved silver flashes crimson in the candlelight—an heirloom of House Indirovich now carried by Piper.",
             modalButtons: [
                 { label: "🗡️ Silver Dagger Atk (+4)", class: "btn-roll-action", onClick: () => { closeSpellModal(); rollWeaponAttack("Kolyan's Silvered Heirloom Dagger", 2); } },
@@ -3167,7 +3167,7 @@
             wikiUrl: "https://5e.tools/races.html#tiefling%20(fierna)_mtf",
             attackMod: "🔥 Hellish Resistance (Fire Resistance) • 👁️ Darkvision (60 ft)",
             damage: "🎩 By Popular Demand (Free Inn Lodging & Food via Performances)",
-            fullRules: "<div style='margin-bottom:8px; padding:7px 10px; background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.3); border-radius:6px;'><div style='color:#fde68a; font-weight:800; font-size:0.82rem;'>« Travelling Stage Magician • Prophesied Child of the Pocket Watch »</div><div style='color:#94a3b8; font-size:0.74rem; margin-top:2px;'>Level 3 Fierna Tiefling Wild Magic Sorcerer • Entertainer Background • 5'4\" (Age 24)</div></div><strong>🛡️ Passive Abilities &amp; Racial/Background Traits:</strong><br>• 🔥 <strong>Hellish Resistance (Fierna Tiefling):</strong> You have <strong>Resistance to Fire Damage</strong> (you take half damage from all fire sources, including self-centered Wild Magic Fireballs!).<br>• 👁️ <strong>Darkvision (60 ft):</strong> Accustomed to twilight and the dark mists, you see in dim light within 60 feet as if it were bright light, and in darkness as if it were dim light.<br>• 🎩 <strong>By Popular Demand (Entertainer):</strong> You can always find a place to perform in any tavern or inn (such as <em>Blood on the Vine</em> or the <em>Blue Water Inn</em>), receiving free modest or comfortable lodging and food each night.<br>• 🗣️ <strong>Languages:</strong> Common, Infernal, Elvish.<br><br><strong>🕰️ Origin Story &amp; The Missing Locket:</strong><br>Growing up in a cold, overcrowded elvish orphanage, Piper was shunned for her purple-tinted horns and Fierna blood. Her only comfort came from an old retired performer named <strong>Barnaby</strong>, who taught her sleight-of-hand card tricks and false-bottom props. Before he passed, Barnaby gave her a <strong>brass pocket watch</strong> containing a blurred portrait of a tiefling couple and whispered: <em>'Only you can find them, O prophesied one.'</em><br><br>Leaving at 18, she billed herself as <strong>'Piper the Incomparable'</strong>, hoping her parents would see her posters in taverns. Determined to prove she wasn't an infernal weapon of mass destruction, she swore one rule: <strong>never do real magic</strong>.<br><br><strong>🌫️ Awakening in the Svalich Woods &amp; The Prophesied Conduit:</strong><br>Haunted by a terrifyingly real dream of the Svalich Woods where a tiefling couple with purple-tinted horns fought off a shadowy horror, Piper followed the vision into Barovia. Dropping her parents' watch in the dark fog, she snapped her fingers for her fake thumb-fire trick—and her suppressed Wild Magic violently awakened into a blast of spectral hellfire. Piper currently thinks nothing of how or why her powers abruptly awakened, assuming it was pure fear and panic. In truth, she was <strong>handpicked as one of the prophesied chosen by the Dark Powers themselves</strong>, selected for her innate genius in wielding reality-bending chaotic magic to eventually serve as their living anchor. Now she refuses to admit she casts real magic: whenever a card trick erupts into lightning or fire, she flashes a sweat-drenched smile and insists it's a stage prop!<br><br><strong>🎭 Personality, Ideals, Bonds &amp; Flaws:</strong><br>• <strong>Ideals:</strong> <em>Wonder</em> (laughter in the dark), <em>Innocence</em> (harmless tricks over infernal blood), <em>Independence</em>, &amp; <em>Connection</em>.<br>• <strong>Flaws:</strong> <em>Pathological Denial</em> (never admits losing control of a spell), <em>Rejection Panic</em>, &amp; <em>Compulsive Misdirection</em> (nervously palms mugs/cards).",
+            fullRules: "<div style='margin-bottom:8px; padding:7px 10px; background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.3); border-radius:6px;'><div style='color:#fde68a; font-weight:800; font-size:0.82rem;'>« Travelling Stage Magician • Prophesied Child of the Pocket Watch »</div><div style='color:#94a3b8; font-size:0.74rem; margin-top:2px;'>Level 3 Fierna Tiefling Wild Magic Sorcerer • Entertainer Background • 5'4\" (Age 24)</div></div><strong>🛡️ Passive Abilities &amp; Racial/Background Traits:</strong><br>• 🔥 <strong>Hellish Resistance (Fierna Tiefling):</strong> You have <strong>Resistance to Fire Damage</strong> (you take half damage from all fire sources, including self-centered Wild Magic Fireballs!).<br>• 👁️ <strong>Darkvision (60 ft):</strong> Accustomed to twilight and the dark mists, you see in dim light within 60 feet as if it were bright light, and in darkness as if it were dim light.<br>• 🎩 <strong>By Popular Demand (Entertainer):</strong> You can always find a place to perform in any tavern or inn (such as <em>Blood on the Vine</em>), receiving free modest or comfortable lodging and food each night.<br>• 🗣️ <strong>Languages:</strong> Common, Infernal, Elvish.<br><br><strong>🕰️ Origin Story &amp; The Missing Locket:</strong><br>Growing up in a cold, overcrowded elvish orphanage, Piper was shunned for her purple-tinted horns and Fierna blood. Her only comfort came from an old retired performer named <strong>Barnaby</strong>, who taught her sleight-of-hand card tricks and false-bottom props. Before he passed, Barnaby gave her a <strong>brass pocket watch</strong> containing a blurred portrait of a tiefling couple and whispered: <em>'Only you can find them, O prophesied one.'</em><br><br>Leaving at 18, she billed herself as <strong>'Piper the Incomparable'</strong>, hoping her parents would see her posters in taverns. Determined to prove she wasn't an infernal weapon of mass destruction, she swore one rule: <strong>never do real magic</strong>.<br><br><strong>🌫️ Awakening in the Svalich Woods &amp; The Prophesied Conduit:</strong><br>Haunted by a terrifyingly real dream of the Svalich Woods where a tiefling couple with purple-tinted horns fought off a shadowy horror, Piper followed the vision into Barovia. Dropping her parents' watch in the dark fog, she snapped her fingers for her fake thumb-fire trick—and her suppressed Wild Magic violently awakened into a blast of spectral hellfire. Piper currently thinks nothing of how or why her powers abruptly awakened, assuming it was pure fear and panic. In truth, she was <strong>handpicked as one of the prophesied chosen by the Dark Powers themselves</strong>, selected for her innate genius in wielding reality-bending chaotic magic to eventually serve as their living anchor. Now she refuses to admit she casts real magic: whenever a card trick erupts into lightning or fire, she flashes a sweat-drenched smile and insists it's a stage prop!<br><br><strong>🎭 Personality, Ideals, Bonds &amp; Flaws:</strong><br>• <strong>Ideals:</strong> <em>Wonder</em> (laughter in the dark), <em>Innocence</em> (harmless tricks over infernal blood), <em>Independence</em>, &amp; <em>Connection</em>.<br>• <strong>Flaws:</strong> <em>Pathological Denial</em> (never admits losing control of a spell), <em>Rejection Panic</em>, &amp; <em>Compulsive Misdirection</em> (nervously palms mugs/cards).",
             flavor: "\"Ladies, gentlemen, and creatures of the fog—please remain in your seats, that explosion was 100% scripted!\"",
             modalButtons: [
                 { label: "🔥 Log Fire Resistance (Half Dmg)", class: "btn-roll-action btn-roll-dmg", onClick: () => { closeSpellModal(); castUtility('🔥 <strong>Hellish Resistance (Fierna Tiefling Passive):</strong> Piper is <strong>Resistant to Fire Damage</strong> (takes half damage from all fire attacks &amp; Wild Surge Fireballs)!'); } },
@@ -4285,7 +4285,7 @@
                             </div>
                             <div style="background:#090e1a; border:1px solid #1e293b; border-radius:5px; padding:7px 9px;">
                                 <div style="font-weight:700; color:#fde68a;">🎩 By Popular Demand (Entertainer)</div>
-                                <div style="color:#cbd5e1; font-size:0.71rem; margin-top:2px;">Can perform nightly in any tavern or inn (e.g., <em>Blood on the Vine</em>, <em>Blue Water Inn</em>) for free lodging &amp; food.</div>
+                                <div style="color:#cbd5e1; font-size:0.71rem; margin-top:2px;">Can perform nightly in any tavern or inn (e.g., <em>Blood on the Vine</em>) for free lodging &amp; food.</div>
                             </div>
                             <div style="background:#090e1a; border:1px solid #1e293b; border-radius:5px; padding:7px 9px;">
                                 <div style="font-weight:700; color:#c4b5fd;">🗣️ Languages &amp; Tool Proficiencies</div>
@@ -4900,44 +4900,44 @@
         "holy barovian book": {
             name: "Holy Barovian Book",
             category: "SACRED HYMNAL & LORE TEXT • Story Valuable (5 GP)",
-            origin: "Church of the Village of Barovia (Area E5 — Session 2 Salvage)",
+            origin: "Church of the Village of Barovia",
             desc: "A cracked, smoke-scented leather hymnal stitched with tarnished gold thread, its margins annotated in spidery ink by generations of Barovian priests.",
             effect: "• <strong>Trade Value (5 GP):</strong> Worth roughly <strong>5 GP</strong> to priests or scholars.<br>• <strong>Lore Context:</strong> Contains traditional Barovian hymns, burial rites, and forgotten litanies of the Morninglord."
         },
         "barovian holy chalice": {
             name: "Barovian Holy Chalice",
             category: "TRADE VALUABLE & SACRED VESSEL • Art Object (5 GP)",
-            origin: "Church of the Village of Barovia (Area E5 — Session 2 Salvage)",
+            origin: "Church of the Village of Barovia",
             desc: "A tarnished silvered-pewter ritual chalice engraved with the rising sunburst of the Morninglord, recovered from the dust-choked nave of Father Donavich's broken church.",
             effect: "• <strong>Trade Value (5 GP):</strong> Worth roughly <strong>5 GP</strong> to merchants, collectors, or faithful Barovians.<br>• <strong>Ceremonial Use:</strong> May hold consecrated spring water or temple offerings."
         },
         "spring water": {
             name: "Flask of Morninglord Spring Water",
-            category: "ANTI-UNDEAD • Consecrated Holy Water (Session 2)",
-            origin: "Church of the Village of Barovia (Session 2 Loot)",
+            category: "ANTI-UNDEAD • Consecrated Holy Water",
+            origin: "Church of the Village of Barovia",
             desc: "A stoppered glass flask of pure spring water consecrated in the name of the Morninglord.",
             effect: "• <strong>Action (Splash / Throw up to 20 ft):</strong> Deals <strong>2d6 Radiant Damage</strong> to Undead and Fiends and <strong>halts Vampire Regeneration</strong> for 1 round!"
         },
         "blank tarokka": {
-            name: "The Blank Tarokka Card (Stage 1 Charcoal Bleed)",
-            category: "LIVING OMEN RELIC • Madam Eva's Dread (S1 ➔ S2)",
-            origin: "Blood on the Vine Tavern (S1) ➔ Touched by Madam Eva at Tser Pool (S2)",
-            desc: "A heavy velvet-backed Tarokka card whose ink faded to blank parchment in Piper's hand. When Madam Eva touched it at Tser Pool, the ancient seer recoiled in fear—warning that a power above her, and perhaps even above Strahd, walks behind Piper.",
-            effect: "• <strong>Stage 1 Charcoal Drawing (Unlocked S2):</strong> Dark charcoal ink bled across the bottom third of the parchment, showing <strong>Dead Pine Trees and Mortal Palms rising from the Blackwater</strong>.<br>• <strong>Living Omen:</strong> Two-thirds of the card remain stark white, waiting to bleed higher as Piper draws closer to what woke the fire in her blood."
+            name: "The Blank Tarokka Card",
+            category: "STRANGE TAROKKA CARD • Personal Keepsake",
+            origin: "Blood on the Vine Tavern",
+            desc: "A heavy velvet-backed Tarokka card whose ink faded to blank parchment in Piper's hand. When Madam Eva touched it at Tser Pool, the ancient seer recoiled in dread.",
+            effect: "• <strong>Current Image:</strong> Dark charcoal ink covers the bottom third of the parchment, showing <strong>Dead Pine Trees and Mortal Palms rising from black water</strong>. The upper two-thirds remain stark white."
         },
         "tarokka": {
-            name: "The Blank Tarokka Card (Stage 1 Charcoal Bleed)",
-            category: "LIVING OMEN RELIC • Madam Eva's Dread (S1 ➔ S2)",
-            origin: "Blood on the Vine Tavern (S1) ➔ Touched by Madam Eva at Tser Pool (S2)",
-            desc: "A heavy velvet-backed Tarokka card whose ink faded to blank parchment in Piper's hand. When Madam Eva touched it at Tser Pool, the ancient seer recoiled in fear—warning that a power above her, and perhaps even above Strahd, walks behind Piper.",
-            effect: "• <strong>Stage 1 Charcoal Drawing (Unlocked S2):</strong> Dark charcoal ink bled across the bottom third of the parchment, showing <strong>Dead Pine Trees and Mortal Palms rising from the Blackwater</strong>."
+            name: "The Blank Tarokka Card",
+            category: "STRANGE TAROKKA CARD • Personal Keepsake",
+            origin: "Blood on the Vine Tavern",
+            desc: "A heavy velvet-backed Tarokka card whose ink faded to blank parchment in Piper's hand. When Madam Eva touched it at Tser Pool, the ancient seer recoiled in dread.",
+            effect: "• <strong>Current Image:</strong> Dark charcoal ink covers the bottom third of the parchment, showing <strong>Dead Pine Trees and Mortal Palms rising from black water</strong>. The upper two-thirds remain stark white."
         },
         "heirloom dagger": {
             name: "Kolyan's Silvered Heirloom Dagger",
             category: "SILVERED HEIRLOOM WEAPON • High Value (150–250 GP)",
-            origin: "House Indirovich Vault (Session 1 Claimed by Piper)",
-            desc: "An exquisite curved silvered blade forged generations ago for House Indirovich. Its silver filigree hilt is inlaid with three gleaming blood-red gemstones—both a priceless family treasure and a lethal vampire-slaying sidearm.",
-            effect: "• <strong>Silvered Attack (Melee or Thrown 20/60 ft):</strong> <strong>+4 to Hit</strong>, <strong>1d4 + 2 Silvered Piercing</strong> (Finesse, Light).<br>• <strong>Silvered Edge:</strong> Bypasses nonmagical B/P/S damage resistances and immunities of <strong>Vampire Spawn, Werewolves, and Night Hags</strong>!<br>• <strong>High Value:</strong> Could fetch a fortune from nobles or collectors (<strong>150–250 GP</strong>)."
+            origin: "House Indirovich Vault",
+            desc: "An exquisite curved silvered blade forged generations ago for House Indirovich. Its silver filigree hilt is inlaid with three gleaming blood-red gemstones.",
+            effect: "• <strong>Silvered Attack (Melee or Thrown 20/60 ft):</strong> <strong>+4 to Hit</strong>, <strong>1d4 + 2 Silvered Piercing</strong> (Finesse, Light).<br>• <strong>Silvered Edge:</strong> Bypasses nonmagical B/P/S damage resistances and immunities of <strong>creatures vulnerable to silvered weapons</strong>.<br>• <strong>High Value:</strong> Could fetch a fortune from nobles or collectors (<strong>150–250 GP</strong>)."
         },
         "black robe": {
             name: "Kolyan's Black Robe of Warding",
@@ -5032,18 +5032,18 @@
             effect: "• <strong>Melee or Thrown (20/60 ft):</strong> +4 to Hit, 1d4 + 2 Piercing damage."
         },
         "holy water": {
-            name: "Flask of St. Andral's Holy Water",
+            name: "Flask of Morninglord Holy Water",
             category: "ANTI-UNDEAD • Uncommon Consumable",
-            origin: "Father Donavich / St. Andral's Church",
+            origin: "Church of the Village of Barovia",
             desc: "A crystal vial of water blessed in the name of the Morninglord.",
             effect: "• <strong>Action (Splash / Throw 20 ft):</strong> Deals <strong>2d6 Radiant Damage</strong> to Undead and Fiends, and <strong>halts Vampire Regeneration</strong> for 1 round!"
         },
         "dream pastry": {
-            name: "Morgantha's Dream Pastry",
-            category: "CURSED CONSUMABLE • Old Bonegrinder",
-            origin: "Peddled by 'Granny' Morgantha",
-            desc: "A warm, savory minced-meat hand pie dusted with fragrant spices.",
-            effect: "• <strong>Action to Eat:</strong> Grants <strong>1d6 Temporary HP</strong>, cures 1 level of Exhaustion, and plunges the eater into 8 hours of blissful dreams—followed by a <strong>DC 13 CON Save</strong> next dawn!"
+            name: "Dream Pastry",
+            category: "BAROVIAN PASTRY • Food Consumable",
+            origin: "Peddler's Cart in the Village of Barovia",
+            desc: "A warm, savory minced-meat hand pie dusted with sweet spices, smelling faintly of hearth smoke and roasted herbs.",
+            effect: "• <strong>Consume (1 Action):</strong> Eat the pastry (ask the DM for effects when consumed)."
         }
     };
 
@@ -6123,7 +6123,7 @@
                 const kHitStr = fmtFlat(2 + pb + (kMods.atkBonus || 0)) || '+0';
                 const kDmgStr = `1d4${fmtFlat(2 + (kMods.dmgBonus || 0))}${kEx}`;
                 const descKol = document.getElementById('desc-wpn-kolyan');
-                if (descKol) descKol.innerHTML = `<strong>${kHitStr} to Hit</strong>, <strong>${kDmgStr} Silvered Piercing</strong>. Bypasses nonmagical resistance/immunity of Vampire Spawn, Werewolves &amp; Night Hags!`;
+                if (descKol) descKol.innerHTML = `<strong>${kHitStr} to Hit</strong>, <strong>${kDmgStr} Silvered Piercing</strong>. Bypasses nonmagical resistances of silver-vulnerable creatures.`;
                 const btnAtkKol = document.getElementById('btn-atk-kolyan');
                 const btnDmgKol = document.getElementById('btn-dmg-kolyan');
                 if (btnAtkKol) btnAtkKol.textContent = 'Attack';

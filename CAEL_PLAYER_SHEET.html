@@ -1262,7 +1262,7 @@
                                 </div>
                                 <span class="pill-badge pill-gold">SILVERED</span>
                             </div>
-                            <div class="action-desc" id="desc-wpn-dagger"><strong>+4 to Hit</strong>, <strong>1d4 + 2 Silvered Piercing</strong>. Bypasses nonmagical Vampire/Werewolf resistances!</div>
+                            <div class="action-desc" id="desc-wpn-dagger"><strong>+4 to Hit</strong>, <strong>1d4 + 2 Silvered Piercing</strong>. Bypasses nonmagical resistances of silver-vulnerable creatures.</div>
                             <div id="cael-mods-dagger"></div>
                             <div class="action-btn-row">
                                 <button id="btn-atk-dagger" type="button" class="btn-roll-action" data-rpg-turn-slot="action" onclick="rollCaelWeaponAttack('Silvered Hunting Dagger', 2, 'dagger')">Attack</button>
@@ -1457,7 +1457,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="cos_firebase_config.js"></script>
-<script src="cos_rpg_engine.js?v=20261201v12"></script>
+<script src="cos_rpg_engine.js?v=20261205v1"></script>
 <script>
     // ==========================================
     // 🌟 CAELUM JUDE ("CAEL") MASTER STATE VARIABLES (POST-SESSION 3)
@@ -2282,9 +2282,9 @@
             duration: "Concentration, up to 1 minute",
             wikiUrl: "https://5e.tools/spells.html#moonbeam_xphb",
             attackMod: "DC 13 Constitution Saving Throw (Shapechangers Disadvantage!)",
-            damage: "2d10 Radiant (Half on Save) • Reveals Werewolves & Vampire Mist!",
+            damage: "2d10 Radiant (Half on Save) • Forces Shapechangers to Revert!",
             desc: "120ft • 5ft cylinder. DC 13 CON or 2d10 Radiant; Shapechangers save at Disadv & revert!",
-            fullRules: "A silvery beam of pale light shines down in a <strong>5-foot-radius, 40-foot-high cylinder</strong> centered on a point within range. When the cylinder appears—and when a creature enters it or ends its turn there (2024 5.5e)—it must make a <strong>DC 13 Constitution saving throw</strong>, taking <strong>2d10 Radiant damage</strong> on a failed save, or half as much on a success.<br><br>🐺 <strong>Barovian Shapechanger Bane:</strong> A shapechanger (Werewolves, Night Hags, Vampires in mist/bat form) makes its saving throw with <strong>Disadvantage</strong>. If it fails, it also instantly reverts to its original form and can't assume a different form until it leaves the spell's light. Use a Magic action on later turns to move the beam up to 60 feet.",
+            fullRules: "A silvery beam of pale light shines down in a <strong>5-foot-radius, 40-foot-high cylinder</strong> centered on a point within range. When the cylinder appears—and when a creature enters it or ends its turn there (2024 5.5e)—it must make a <strong>DC 13 Constitution saving throw</strong>, taking <strong>2d10 Radiant damage</strong> on a failed save, or half as much on a success.<br><br>🐺 <strong>Shapechanger Bane:</strong> A shapechanger makes its saving throw with <strong>Disadvantage</strong>. If it fails, it also instantly reverts to its original form and can't assume a different form until it leaves the spell's light. Use a Magic action on later turns to move the beam up to 60 feet.",
             upcastNotes: "Damage increases by 1d10 for each slot level above 2nd (3d10 at 3rd lvl).",
             flavor: "A pillar of impossible, cold silver moonlight pierces Barovia's choked storm-clouds.",
             hasLevelSelect: true,
@@ -2511,8 +2511,8 @@
             duration: "Instantaneous",
             wikiUrl: "https://5e.tools/items.html#dagger_xphb",
             attackMod: "+4 to Hit",
-            damage: "1d4 + 2 Silvered Piercing (Bypasses Vampire/Werewolf Resist!)",
-            fullRules: "• <strong>Finesse &amp; Light:</strong> Uses Dexterity (+2).<br>• <strong>Silvered Edge:</strong> Bypasses nonmagical B/P/S resistances and immunities of Werewolves, Vampire Spawn, and Night Hags.",
+            damage: "1d4 + 2 Silvered Piercing",
+            fullRules: "• <strong>Finesse &amp; Light:</strong> Uses Dexterity (+2).<br>• <strong>Silvered Edge:</strong> Bypasses nonmagical B/P/S resistances and immunities of creatures vulnerable to silvered weapons.",
             flavor: "A clean silvered belt-knife Cael keeps tucked beside his healer's pouch.",
             modalButtons: [
                 { label: "Dagger Atk (+4)", class: "btn-roll-action", onClick: () => { closeSpellModal(); rollCaelWeaponAttack('Silvered Hunting Dagger', 2, 'dagger'); } },
@@ -3551,17 +3551,17 @@
     const worldLootVault = {
         "shortbow": {
             name: "Shortbow",
-            category: "SIMPLE RANGED WEAPON • Gifted by King Jacomir (Session 3)",
-            origin: "Gifted to Cael by King Jacomir Yulle at Tser Pool / Session 3",
+            category: "SIMPLE RANGED WEAPON • Two-Handed • Vex",
+            origin: "Gifted to Cael by King Jacomir Yulle",
             desc: "A supple, lightweight wooden shortbow strung cleanly for rapid field shots through Barovia's fog.",
-            effect: "• <strong>Ranged Attack (80/320 ft):</strong> <strong>+4 to Hit</strong> (DEX +2, PB +2), <strong>1d6 + 2 Piercing</strong> (Two-Handed, Ammunition).<br>• <strong>5.5e Vex Mastery:</strong> Hitting grants <strong>Advantage</strong> on your next attack roll against that target.<br>• Pairs cleanly with <strong>10x Silvered Arrows</strong>!"
+            effect: "• <strong>Ranged Attack (80/320 ft):</strong> <strong>+4 to Hit</strong> (DEX +2, PB +2), <strong>1d6 + 2 Piercing</strong> (Two-Handed, Ammunition).<br>• <strong>5.5e Vex Mastery:</strong> Hitting grants <strong>Advantage</strong> on your next attack roll against that target.<br>• Pairs cleanly with <strong>Silvered Arrows</strong>!"
         },
         "silvered arrow": {
             name: "Silvered Arrows",
-            category: "SPECIALTY AMMUNITION • Anti-Monster Arrows (Session 3)",
-            origin: "Gifted to Cael by King Jacomir Yulle (Session 3)",
-            desc: "Ten fletched bow arrows tipped with gleaming silver broadheads forged for Barovia's night terrors.",
-            effect: "• <strong>Silvered Edge:</strong> Bypasses nonmagical B/P/S damage resistances and immunities of <strong>Vampire Spawn, Werewolves, and Night Hags</strong>!<br>• Load directly into Cael's <strong>Shortbow</strong> via the Weapon Ammo Loader."
+            category: "SPECIALTY AMMUNITION • Silvered Arrows",
+            origin: "Gifted to Cael by King Jacomir Yulle",
+            desc: "Fletched bow arrows tipped with gleaming silver broadheads.",
+            effect: "• <strong>Silvered Edge:</strong> Bypasses nonmagical B/P/S damage resistances and immunities of <strong>creatures vulnerable to silvered weapons</strong>.<br>• Load directly into Cael's <strong>Shortbow</strong> via the Weapon Ammo Loader."
         },
         "star chart": {
             name: "Starlit Bone Star Chart",
@@ -3589,7 +3589,7 @@
             category: "SILVERED WEAPON • Finesse, Light, Thrown (20/60 ft)",
             origin: "Barovian Emergency Sidearm",
             desc: "A slender silvered belt knife kept tucked behind Cael's herbalism pouch.",
-            effect: "• <strong>Attack:</strong> +4 to Hit, <strong>1d4 + 2 Silvered Piercing</strong>.<br>• Bypasses nonmagical resistances of Vampire Spawn, Werewolves &amp; Night Hags."
+            effect: "• <strong>Attack:</strong> +4 to Hit, <strong>1d4 + 2 Silvered Piercing</strong>.<br>• Bypasses nonmagical resistances of creatures vulnerable to silvered weapons."
         },
         "healer's kit": {
             name: "Healer's Kit",
@@ -4328,7 +4328,7 @@
                 const dMods = getCaelWpnMods('dagger');
                 const dEx = (dMods.extras || []).map(e => `+${e.dice}`).join('');
                 const dDesc = document.getElementById('desc-wpn-dagger');
-                if (dDesc) dDesc.innerHTML = `<strong>+${2 + getProfBonus() + (dMods.atkBonus || 0)} to Hit</strong>, <strong>1d4+${2 + (dMods.dmgBonus || 0)}${dEx} Silvered Piercing</strong>. Bypasses nonmagical Vampire/Werewolf resistances!`;
+                if (dDesc) dDesc.innerHTML = `<strong>+${2 + getProfBonus() + (dMods.atkBonus || 0)} to Hit</strong>, <strong>1d4+${2 + (dMods.dmgBonus || 0)}${dEx} Silvered Piercing</strong>. Bypasses nonmagical resistances of silver-vulnerable creatures.`;
 
                 updateShillelaghUI();
                 updateDynamicSpellUI();

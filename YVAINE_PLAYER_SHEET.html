@@ -1712,7 +1712,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="cos_firebase_config.js"></script>
-<script src="cos_rpg_engine.js?v=20261201v12"></script>
+<script src="cos_rpg_engine.js?v=20261205v1"></script>
 <script>
     // ==========================================
     // 🧙‍♂️ CHARACTER BASELINE STATE (LEVEL 3 RANGER — POST-SESSION 3)
@@ -2048,7 +2048,7 @@
         const isSilv = Boolean((aDef && aDef.isSilvered) || wMods.isSilvered);
         const dmgLabel = isSilv ? 'Silvered Piercing Damage' : 'Piercing Damage';
         const notes = [];
-        if (isSilv) notes.push('Bypasses Werewolf, Vampire & Hag resistance');
+        if (isSilv) notes.push('Silvered (bypasses silver-vulnerable resistances)');
         if (wMods.isMagical) notes.push('Counts as Magical');
         if (wMods.mistSight) notes.push('Mist-Piercing Sight (120ft)');
         if (aDef && aDef.haltsRegen) notes.push('Halts Vampire Regeneration for 1 round');
@@ -2357,7 +2357,7 @@
         const dmgType = info ? info.dmgType : 'Piercing';
         const flat = mb + (isOffhand ? 0 : 4);
         const notes = [];
-        if (info && info.isSilvered) notes.push('Bypasses Werewolf, Vampire & Hag resistance');
+        if (info && info.isSilvered) notes.push('Silvered (bypasses silver-vulnerable resistances)');
         if (info && Array.isArray(info.saveNotes)) info.saveNotes.forEach(sn => notes.push(sn));
         if (window.COS_RPG && COS_RPG.isManualDiceMode && COS_RPG.isManualDiceMode()) {
             const parts = [{ expr: '1d4', type: dmgType }];
@@ -2454,7 +2454,7 @@
             if (tEl) tEl.innerText = daggerInfo.name;
             if (sEl) sEl.innerText = `${daggerInfo.source === 'LEG SHEATH' ? 'Leg Sheath Quick-Draw' : 'Equipped Off-Hand'} • Finesse • Light • Nick${daggerInfo.isSilvered ? ' • Silvered' : ''}`;
             if (bEl) bEl.innerText = daggerInfo.source;
-            if (dEl) dEl.innerHTML = `<strong>+${daggerInfo.atkBonus} to Hit</strong>, <strong>${offFormula} ${daggerInfo.dmgType}</strong> (Off-Hand BA / Nick) or <strong>${mainFormula}</strong> (Action).${daggerInfo.isSilvered ? ' Bypasses Vampire/Werewolf resistance!' : ' Quick-drawn on the fly in place of Less!'}`;
+            if (dEl) dEl.innerHTML = `<strong>+${daggerInfo.atkBonus} to Hit</strong>, <strong>${offFormula} ${daggerInfo.dmgType}</strong> (Off-Hand BA / Nick) or <strong>${mainFormula}</strong> (Action).${daggerInfo.isSilvered ? ' Bypasses silver-vulnerable resistances.' : ' Quick-drawn on the fly in place of Less!'}`;
             if (aBtn) aBtn.innerText = 'Attack';
             if (oBtn) oBtn.innerText = 'Off-Hand Damage';
             if (mBtn) mBtn.innerText = 'Full Damage';
@@ -3704,16 +3704,16 @@
         },
         "expensive wine": {
             name: "Bottle of Vintage Barovian Wine",
-            category: "VALUABLE TRADE TREASURE • High Resale Price",
-            origin: "Session 1 Salvage",
-            desc: "A dusty, wax-sealed bottle of rare pre-crisis vintage wine—remarkably preserved and far finer than the thin tavern swill poured across the village.",
-            effect: "• <strong>High Resale Value:</strong> Can be <strong>sold for a strong gold price</strong> (suggested <strong>15–30 GP</strong>) to Vallaki merchants, nobles (Baron Vargas / Lady Wachter), or the Blue Water Inn—or offered as a high-status diplomatic gift!"
+            category: "VINTAGE WINE • Fine Bottle",
+            origin: "Barovian Cellar Salvage",
+            desc: "A dusty, wax-sealed bottle of old vintage wine—remarkably preserved and far finer than the thin swill poured in ordinary village taverns.",
+            effect: "• <strong>Fine Vintage:</strong> Unopened and carefully sealed—clearly older and rarer than common tavern wine."
         },
         "croissant": {
             name: "Fresh Croissants",
             category: "FOOD CONSUMABLE • Heals 1d4 HP",
-            origin: "Session 1 Provisions",
-            desc: "Flaky, buttered golden crescents wrapped in clean parchment—safe, wholesome rations with none of Morgantha's dark bone-flour taint.",
+            origin: "Travel Provisions",
+            desc: "Flaky, buttered golden crescents wrapped in clean parchment—simple, wholesome travel rations.",
             effect: "• <strong>Consume (Bonus Action / Action):</strong> Restores <strong>1d4 Hit Points</strong> (caps at Max HP — food never grants Temporary HP).",
             healFormula: { dice: 1, sides: 4, bonus: 0, verb: "Ate" }
         },
@@ -3826,7 +3826,7 @@
             category: "ROYAL HEIRLOOM • Precious Gemstone (50 GP)",
             origin: "Worn by Queen Genevieve of Solmere on the night she was murdered",
             desc: "A dark green chalcedony stone flecked with vivid red jasper spots resembling drops of dried blood, chipped on one edge from a traitor's dagger.",
-            effect: "• Yvaine's most precious keepsake from her mother.<br>• Serves as a tactile focus during investigation checks; resonates with secret divination and bloodlines.",
+            effect: "• Yvaine's most precious keepsake from her mother, Queen Genevieve.",
             wikiUrl: "https://5e.tools/items.html#gemstones_xphb"
         },
         "watch": {
@@ -4685,7 +4685,7 @@
             duration: "Concentration, up to 10 minutes",
             attackMod: "Disadvantage on Monster Attacks • Immunity to Charmed/Frightened/Possessed",
             damage: "Protective Ward",
-            upcastNotes: "Provides vital protection against Barovia's apex threats: Vampire Spawn, Strahd's Dire Wolves, Night Hags, and Ghouls.",
+            upcastNotes: "Protects against Aberrations, Celestials, Elementals, Fey, Fiends, and Undead.",
             fullRules: "Until the spell ends, one willing creature you touch is protected against Aberrations, Celestials, Elementals, Fey, Fiends, and Undead. The protection grants several benefits: Creatures of those types have Disadvantage on attack rolls against the target. The target also can't be charmed, frightened, or possessed by them. If the target is already charmed, frightened, or possessed by such a creature, the target has Advantage on any new saving throw against the relevant effect.",
             flavor: "Yvaine crushes a silver-ash sigil against her coat lapel, creating a shimmering barrier that deflects claws, fangs, and vampiric gazes.",
             wikiUrl: "https://5e.tools/spells.html#protection%20from%20evil%20and%20good_xphb",
