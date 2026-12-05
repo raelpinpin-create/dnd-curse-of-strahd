@@ -1,10 +1,10 @@
 # 🏰 SESSION 4: THE WALLED POWDERKEG (GATES OF VALLAKI, ST. ANDRAL & THE BLUE WATER INN)
 
 > **Campaign:** Curse of Strahd: Reloaded — Director's Cut (Campaign 2 of 3)
-> **Session Type:** Act II Opener • Atmospheric Arrival, Urban Intrigue, Faction Unlock & Investigation Hook (Level 4!)
-> **Target Pacing:** 4.0 to 4.5 Hours (Face-to-Face Tabletop Standard)
-> **Primary Themes:** Forced Happiness Over Terror, Sanctuary Fractured, Secret Resistance, Personal Backstory Convergence
-> **Authoritative Alignment:** DragnaCarta's **Curse of Strahd: Reloaded** (Day Zero Short Entry ➔ Arc D St. Andral's Feast Launch + Arcs E/F/H/J Seeds) + Live Table Canon (Sessions 1–3)
+> **Session Type:** Act II Opener • Pure Atmospheric Roleplay, Living Urban Hub, Faction Unlock & Investigation Hook (Level 4!)
+> **Target Pacing:** 4.0 to 4.5 Hours (Face-to-Face Tabletop Standard — Pure Roleplay & Atmosphere)
+> **Primary Themes:** Painted Smiles Over Terror, Warm Sanctuary vs. Hidden Spies, Little Knight's Devotion, Personal Backstory Convergence
+> **Authoritative Alignment:** DragnaCarta's **Curse of Strahd: Reloaded** (Day Zero Short Entry ➔ Living Blue Water Inn ➔ Arc D St. Andral's Feast Launch) + Live Table Canon (Sessions 1–3)
 
 ---
 
@@ -13,257 +13,291 @@
 | Phase | Runtime | Scene & Objective |
 | :--- | :--- | :--- |
 | **Pre-Session Housekeeping** | **0:00 – 0:15** *(15 mins)* | Lock in **Level 4** ASIs/Feats/Spells for Piper, Jacomir, Yvaine, and Cael; divide carried Old Bonegrinder Floor 2 & Floor 4 loot (*Warding Grip Wrap* staff, rope, *Elixir of Youth*, *Pale Tincture Vial*, *Herbalist Treatise*, and coin from Ireena's bag). |
-| **Act I: The Wolf-Piked Gates & Refugee Camp** | **0:15 – 1:05** *(50 mins)* | Resume at dusk outside Vallaki's gates guided by **Muriel's** blue-winged raven. Navigate the refused Barovian refugees, tend **11-year-old Johnny's** fractured left arm & comfort **Hannah**, pick up the first solid lead on **Oakenshire survivors**, and get past the Baron's terrified gate guards (**"ALL WILL BE WELL!"**). |
-| **Act II: Twilight Streets & St. Andral's Church (Day Zero)** | **1:05 – 1:55** *(50 mins)* | Step inside Vallaki's rain-soaked, festival-plastered streets and escort **Ireena** (and optionally **Hannah & Johnny**) to **St. Andral's Church (Area N1)**. Meet **Father Lucian Petrovich** finishing evening prayers, anxious altar boy **Yeska**, and sullen gravedigger **Milivoj** (*Marionette decoy!*). |
-| **Act III: The Blue Water Inn & The Keepers of the Feather** | **1:55 – 3:20** *(85 mins)* | Follow Muriel's raven to **The Blue Water Inn (Area N2)**. Present **Burgomaster Kolyan's Wizard Diary** to unlock **Urwin, Danika & Muriel (Keepers of the Feather)**! Meet **Rictavio** *(spotting **Piper's Brass Pocket Watch** & **Yvaine's** hunter gear!)*, pay off **Arik's Letter** via **Soulless Shells** lore, mingle with the Wachter twins & wolf hunters, and take a **Long Rest** (with a brief **Morgantha** dawn-dread dream beat!). |
-| **Act IV: Day 1 Morning — Quest Board & The Stolen Bones Cliffhanger** | **3:20 – 4:15** *(55 mins)* | Sunrise activates **Morgantha's Morning/Afternoon Hunting Window**. Over breakfast, Vallaki's **Reloaded Quest Web** opens cleanly: **Ernst Larnak** delivers **Lady Wachter's Dinner Invite (Arc F)**, hunters whisper of missing **Arabelle (Arc E)**, Urwin mentions missing wine (**Arc J** seed), and an Oakenshire lead arrives—right before **Ireena** bursts in pale as chalk with news that **St. Andral's Bones are stolen** and a **cracked white porcelain mask** was seen near the churchyard! |
+| **Act I: The Wolf-Piked Gates & Refugee Camp** | **0:15 – 1:05** *(50 mins)* | Resume at dusk outside Vallaki's palisade guided by **Muriel's** blue-winged raven. Hear **11-year-old Johnny's** brave confession of how his left arm was mangled defending **Hannah**, gather unspoiled gate rumors from the camped refugees (**Old Pavel**), and negotiate past the Baron's terrified watchmen (**"ALL WILL BE WELL!"**). |
+| **Act II: Twilight Streets & St. Andral's Church (Day Zero)** | **1:05 – 1:55** *(50 mins)* | Breathe in Vallaki's rain-soaked, festival-plastered dusk lanes and escort **Ireena, Johnny & Hannah** to **St. Andral's Church (Area N1)**. Meet **Father Lucian Petrovich**, trembling **Yeska**, and sullen **Milivoj**. Father Lucian splints Johnny's arm, shelters Hannah beside Ireena (*seeding **St. Andral's Orphanage** for Session 5!*), and Johnny pledges to scout Vallaki's alleys at dawn for King Jacomir. |
+| **Act III: The Blue Water Inn — Choreographed Living Taproom** | **1:55 – 3:30** *(95 mins)* | Step into Barovia's warmest sanctuary (**Area N2**). Present **Kolyan's Wizard Diary** to unlock **Urwin, Danika & rain-damp Muriel Vinshaw (Keepers of the Feather)** and pay off **Yvaine's Arik's Letter** (*Soulless Shells*). Share ONE seamlessly blended hearth-side dinner weaving together **Rictavio** (*rich theatrical entrance, spotting **Piper's Brass Pocket Watch** & clocking **Yvaine's** silvered guns*), noisy **Nikolai & Karl Wachter**, silent spy **Ernst Larnak**, and wolf hunters **Szoldar & Yevgeni** (*Lake Zarovich & Lake Baratok gossip*). Take a **Long Rest** & share a brief **Morgantha** dawn-dread whisper! |
+| **Act IV: Day 1 Morning — Johnny's Recon & The Stolen Bones Cliffhanger** | **3:30 – 4:15** *(45 mins)* | Tight, punchy 3-beat morning finale: gray sunrise activates **Morgantha's daytime window** while **Urwin** quietly mentions his last three barrels of wine (**Arc J** seed); **Johnny** slips back breathless from his dawn scouting with a real lead on both the **~15 Oakenshire refugees** and **surviving Oakenshire Royal Soldiers**; seconds later **Ireena & Yeska** burst through the doors about **St. Andral's stolen Bones** and **Bride Volenta's cracked porcelain mask**—while **Hannah is still back at the church!** |
 
 ---
 
 ## 🎙️ ACT I: THE WOLF-PIKED GATES & THE REFUGEE CAMP (0:15 – 1:05)
 
 ### Atmospheric Transition — Descending to the Walled Town at Dusk
-*(Music: Slow cold rain, distant iron bell tolling once through fog, creak of wet timber. Physical Table Cue: Dim the table lights slightly as night slams down behind them—reminding them Old Bonegrinder's windmill silhouette is finally out of sight behind the pines.)*
+*(Music: Slow cold rain drumming on mud, a lone iron bell tolling once through fog, wet timber creaking in the wind. Physical Table Cue: Dim the table lights slightly as dusk seals off Old Bonegrinder's hill behind them.)*
 
-> *The black pine corridor finally breaks open—and the sour wind blowing off Old Bonegrinder's ridge gives way to woodsmoke, wet mud, and the iron tang of old blood.*
+> *The suffocating pine corridor finally breaks open—and the sour wind drifting off Old Bonegrinder's ridge gives way to wet woodsmoke, trampled mud, and the cold iron smell of old blood.*
 >
-> *Ahead, stretching fifteen feet high across the valley floor like a jaw of sharpened teeth, rises the wooden palisade of **Vallaki**. Fire-hardened logs stand lashed together with rusted iron bands. Flanking the closed, iron-studded gates are a dozen tall pikes—each crowned with the severed, grinning head of a wolf, rainwater dripping in thin dark threads from bared fangs. Nailed beneath a flickering hooded lantern hangs a soaked parchment poster painted in garish, peeling yellow sunbeams:* **"COME ONE, COME ALL — TO THE FESTIVAL OF THE BLAZING SUN! ALL WILL BE WELL!"**
+> *Ahead, stretching fifteen feet high across the valley floor like a jaw of sharpened teeth, rises the wooden palisade of **Vallaki**. Fire-hardened tree trunks stand lashed tight with rusted iron bands. Flanking the closed, iron-studded gates stand a dozen tall pikes—each crowned with the severed, grinning head of a Barovian wolf, eyes glazed white in the drizzle as rainwater drips in dark threads from bared fangs. Nailed beneath a flickering hooded lantern hangs a soaked parchment poster painted in garish, peeling yellow sunbeams:* **"COME ONE, COME ALL — TO THE FESTIVAL OF THE BLAZING SUN! ALL WILL BE WELL!"**
 >
-> *Fifty yards outside the palisade, huddled beneath patched canvas tarps in the trampled mud, crouch a dozen hollow-eyed Barovian refugees shivering around smoky, half-drowned peat fires—turned away from the gates and left to the dark. Above the parapet, two pale town guards grip damp halberds, staring down into the fog with wide, sleepless eyes. High overhead, that same **blue-winged raven** circles your heads once, lets out one crisp, urgent caw toward the gatehouse, and glides smoothly over the wooden wall into town.*
+> *Fifty yards outside the palisade, huddled beneath patched, sagging canvas tarps in the ankle-deep mud, crouch a dozen hollow-eyed Barovian refugees shivering around smoky, half-drowned peat fires—turned away from the gates and left to the dark. Above the wet timber parapet, two pale town guards clutch damp halberds, staring down into the mist with wide, sleepless eyes. High overhead, that same **blue-winged raven** circles your heads once, lets out one crisp, urgent caw toward the gatehouse, and glides smoothly over the sharpened logs into town.*
 
-### Scene 1A — Johnny's Brave Stand, Fractured Arm, Hannah & The Refugee Camp
-- **Immediate Emotional Anchor (King Jacomir's Young Squire):** Despite shivering in the cold drizzle, **11-year-old Johnny of Oakenshire** refuses to slump or cry—standing straight-backed like a miniature royal guard in his torn green tunic, cradling his **mangled, twisted, fractured left arm** tightly against his ribs while keeping his good right hand firmly planted between traumatized **Hannah** and the looming wolf-piked gates.
-- **The Story Behind His Broken Arm (Protecting Hannah):** If King Jacomir (who has taken a strong liking to the kid's grit) or anyone asks how his arm got mangled—or praises him for holding steady—Johnny lifts his chin with stubborn soldier's pride: *"I saw the old hag grab Hannah out in the dark, Your Majesty. Nobody else moved... so I swung an oak branch at her legs. She twisted my arm till it snapped and threw us both in the cage. I couldn't stop her then—so I'm not letting anything touch Hannah again. Not while I've still got my right arm."*
-- **Tending Johnny's Arm (Pre-Gate Moment):** Any healing spell (such as Cael's *Cure Wounds* or *Goodberry*) paired with a **DC 11 Wisdom (Medicine)** check sets and splints Johnny's fractured bone cleanly before infection sets in *(or **Father Lucian** at St. Andral's Church can mend the worst of the break and bind it cleanly in a tough soldier's sling so he can move freely tomorrow!)*.
-- **Checking the Barovian Refugees Outside the Gates:** A **DC 12 Charisma (Persuasion)** or **DC 11 Wisdom (Insight)** check gets a gaunt, mud-spattered woodcutter (**Old Pavel**) to lower his guard and speak in a frightened whisper.
+### Scene 1A — Johnny's Brave Stand, Hannah & The Refugee Camp
+*(Give this quiet, human beat space to breathe before they even walk up to the gate guards!)*
 
-#### 💬 Spoken Dialogue — Old Pavel at the Refugee Camp (Oakenshire Lead & Vallaki Warning)
-##### Branch A — If King Jacomir or anyone asks about other outsiders / people from Oakenshire
-> **Old Pavel:** *(Glancing fearfully up at the parapet guards before pointing one dirt-stained thumb toward the barred gates)* "The folk in the dark green cloaks? Aye—maybe fifteen, twenty of 'em came stumbling off the east road three days back, shouting for some lost king. Lucky bastards reached the gates *before* the Baron locked 'em down tight. The watch let 'em inside, shoved 'em near the Stockyard alleys... then clapped two of their men straight into the wooden stocks in the square for weeping over missing kin. You want to see inside those walls, strangers? Wipe the blood off your boots—and plaster a smile on your faces."
-*(DM Context: Confirms living Oakenshire subjects—including Johnny's mother—are inside Vallaki right now, giving Jacomir a concrete, urgent destination without railroading him into combat at the gate!)*
+> *Beside **King Jacomir's** boot, **11-year-old Johnny of Oakenshire** refuses to slump against a tree or let his teeth chatter. Even soaked to the bone in his frayed emerald-and-gold tunic, the boy stands straight-backed like a miniature royal foot-soldier, pressing his **mangled, swollen, twisted left arm** tight against his ribs while planting his good right hand firmly between traumatized **Hannah** and the looming wolf-piked gates. Hannah presses her face into the fold of Ireena's damp cloak, flinching every time rain snaps a refugee's canvas tarp.*
 
-##### Branch B — If asked why the Baron won't let the refugees inside
-> **Old Pavel:** *(Spitting bitterly into the mud)* "Because Baron Vargas Vallakovich says despair is a plague that invites the Devil over the walls! Half these folk crawled out of Barovia Village starving, and the watchman told us our 'malicious unhappiness' would ruin his damned Festival of the Blazing Sun. Stay past sunset outside the wall, and the wolves come. Smile wrong inside the wall, and Izek Strazni breaks your jaw."
-*(DM Context: Naturally seeds Baron Vargas's tyranny and drops **Izek Strazni's** dreaded name before they ever lay eyes on him.)*
+- **Johnny's Confession (Why His Left Arm Is Mangled):** If King Jacomir (who took a strong personal liking to the boy's grit) or anyone checks Johnny's injured arm or praises him for holding steady, Johnny lifts his soot-smudged chin with fierce, stubborn squire pride:
+> **Johnny of Oakenshire:** *(Voice tight from holding back the pain, eyes gleaming with fierce loyalty)* "I'm fine, Your Majesty—don't fret over me. I saw the old witch grab **Hannah** out in the dark a couple nights back. Nobody else moved... everybody just pulled their shutters tight. So I grabbed a thick oak branch and swung straight at the hag's legs. She didn't even blink—just caught my left arm, twisted it till the bone popped, and threw us both in her cages. *(He tightens his good right hand gently around Hannah's cold wrist.)* I couldn't stop her then. So I'm not letting anything touch Hannah again. Not while I've still got my right arm."
+*(DM Context: Instantly cements Johnny as an unforgettable, brave soldier-hearted ally! Any healing spell plus a **DC 11 Wisdom [Medicine]** check stabilizes the worst of the pain now, though Johnny's fractured bone still needs **Father Lucian's** restorative touch and a proper splint inside Vallaki!)*
 
-##### Branch C — If Piper or Yvaine asks about Morgantha / the old pie-peddler
-> **Old Pavel:** *(Shuddering and pulling his threadbare coat tighter)* "Old Granny? She used to sell warm meat-pies right along this muddy verge every morning and afternoon—never after dark, mind you, always gone before dusk. Two nights back, one of the green-cloaked mothers bought pies when she couldn't sleep... and woke up screaming because her boy vanished before dawn."
-*(DM Context: Reinforces canonical Session 3 lore: **Morgantha only operates mornings and afternoons**—confirming they are safe from her tonight at dusk, but daylight tomorrow will be dangerous!)*
+- **Speaking With the Camped Refugees (Unspoiled Rumor Only!):** A gaunt, mud-splattered woodcutter (**Old Pavel**) sits closest to the road coaxing wet peat embers under a leaky tarp. A **DC 12 Charisma (Persuasion)** or **DC 11 Wisdom (Insight)** check gets him talking in a bitter, wary whisper.
+
+#### 💬 Spoken Dialogue — Old Pavel at the Refugee Camp
+##### Branch A — Asking About Outsiders / People From Oakenshire
+> **Old Pavel:** *(Squinting past the rain toward the barred timber gates, lowering his voice)* "Folk wearing dark green cloaks like the boy's? Aye—saw a huddle of maybe a dozen or two strangers come stumbling off the east road three days back, shouting for some lost king. Lucky bastards slipped through the gates right *before* Baron Vargas slammed Vallaki shut tighter than a coffin lid. Haven't seen a single green cloak walk back out since. Where inside those walls the Baron shoved 'em? Couldn't tell you—nobody out here gets past the pikes anymore."
+*(DM Context: **CRITICAL — DO NOT SPOIL JOHNNY'S SCOUTING!** Old Pavel only confirms Oakenshire folks made it inside the walls three days ago—leaving **where they are hiding** and **what happened to the Oakenshire soldiers** completely open for **Johnny** to genuinely discover on Day 1!)*
+
+##### Branch B — Asking Why the Baron Refuses the Refugees Entry
+> **Old Pavel:** *(Spitting bitterly into the mud)* "Because **Baron Vargas Vallakovich** swears misery is a sickness that invites the Devil over the walls! Half these folks dragged themselves here starving from Barovia Village, and the watchman told us our 'malicious unhappiness' would spoil his grand **Festival of the Blazing Sun**. Stay outside after dark, and the wolves come. Frown once inside those walls, and **Izek Strazni** breaks your jaw."
+*(DM Context: Seeds Baron Vargas's mania and drops **Izek Strazni's** dreaded name before they ever lay eyes on him.)*
+
+##### Branch C — Asking About Morgantha / The Pie-Peddler
+> **Old Pavel:** *(Shuddering and pulling his thin coat tighter)* "Old Granny? Used to push her creaking cart right up to this muddy ditch every morning and afternoon—never once after sunset, mind you, always vanished back up the east road before dusk. Stay behind heavy doors when the gray morning comes, strangers. That old woman has eyes like rusted pins."
+*(DM Context: Reinforces canonical Session 3 lore: **Morgantha only hunts mornings and afternoons**—safe tonight, dangerous come dawn!)*
 
 ### Scene 1B — Clearing the Wolf-Piked Gates (Reloaded Short Entry)
-Two exhausted, jittery Vallakian gate guards—**Watchman Lars Kjurls** *(nervous, decent-hearted guard)* and **Watchman Milos** *(rigid, terrified of Izek)*—peer down over the timber parapet as the party approaches.
+> *Two rainwater-soaked watchmen lean over the sharpened timber parapet as your boots crunch onto the gravel approach. On the left, **Watchman Milos**—gaunt, twitchy, knuckles bone-white around a cocked heavy crossbow—stretches his pale mouth into a stiff, terrifying grin that never touches his sleepless eyes. Beside him, broader-shouldered **Watchman Lars Kjurls** grips a damp halberd with quiet, miserable exhaustion, glancing down at **Johnny's** twisted arm and **Hannah's** terrified face with a flicker of real pity.*
 
-#### 💬 Spoken Dialogue — Watchmen Lars & Milos at the East Gate
-> **Watchman Milos:** *(Leveling a heavy crossbow with trembling knuckles, forcing a stiff, unnatural grin that never reaches his eyes)* "Halt! By decree of Burgomaster Baron Vargas Vallakovich, the Eastern Gate closes at dusk! State your names, your homeland, and your business—and keep your hands away from steel and thunder-irons! Why are you dragging two half-frozen children out of the Svalich dark?"
+#### 💬 Spoken Dialogue — Watchmen Milos & Lars at the East Gate
+> **Watchman Milos:** *(Voice pitched slightly too high, forcing an unnervingly bright smile as rain pours off his steel helmet brim)* "Halt, travelers! By sacred decree of Burgomaster Baron Vargas Vallakovich, the Eastern Gate shuts at dusk! State your names, your homeland, and your business—and keep hands well clear of steel and thunder-irons! Why are you hauling two half-drowned children out of the Svalich dark?"
 
-##### Branch A — Diplomacy / Honesty (Mentioning Ireena Kolyana or Escorting Rescued Children)
-- Mentioning **Ireena Kolyana** (daughter of the late Burgomaster of Barovia Village) or appealing to **Watchman Lars's** quiet humanity (**DC 12 Charisma [Persuasion]**; Advantage if they repeat **"All will be well!"** with a straight face) softens Lars immediately.
-> **Watchman Lars:** *(Lowering his halberd a few inches and murmuring under his breath to Milos)* "Easy, Milos—that's Burgomaster Indirovich's daughter from the eastern village, and the boy's arm is broken clean through. If Father Lucian hears we let children freeze outside the church walls, Baroness Lydia will have our ears... *(raising his voice sharply for the walls)* Hear me, travelers! Say the Baron's words cleanly, swear you carry no allegiance to the Devil, and promise you will attend the **Festival of the Blazing Sun** in three days' time—and the gate opens!"
-*(DM Context: Fast, smooth Reloaded Short Entry! Notice how Lars's mention of **Father Lucian** & **St. Andral's Church** immediately points them toward Act II.)*
+##### Branch A — Diplomacy / Honesty (Invoking Ireena Kolyana or Rescued Children)
+- Naming **Ireena Kolyana** (daughter of Barovia Village's late Burgomaster) or appealing quietly to **Watchman Lars's** decency (**DC 12 Charisma [Persuasion]**; Advantage if anyone repeats **"All will be well!"** with a straight face) breaks the standoff cleanly.
+> **Watchman Lars:** *(Lowering his halberd a notch and muttering sideways to Milos)* "Easy, Milos—that's Burgomaster Indirovich's daughter from the eastern village, and the lad's arm is snapped clean through. If **Father Lucian** hears we left children bleeding in the mud outside church walls, Baroness Lydia will have both our hides... *(raising his voice sharply for the watchtower)* Hear me, strangers! Speak the Baron's oath cleanly, swear no loyalty to the Devil, and pledge you will attend the **Festival of the Blazing Sun** in three days' time—and the wicket opens!"
+*(DM Context: Smooth **Reloaded** Short Entry! Lars organically points them straight toward **Father Lucian** and **St. Andral's Church**.)*
 
-##### Branch B — Bribery or Noble Authority (King Jacomir / Piper Showmanship)
-- A **5 GP** silver/gold palm-grease or **Piper's** dazzling forced-cheer performance (**DC 11 Charisma [Performance / Deception]**) makes Milos blink in confusion and hurriedly unbar the wicket gate just to stop drawing attention.
+##### Branch B — Bribery or Showmanship (Piper's Theatrics / Jacomir's Poise)
+- Slipping **5 GP** into the lowered rope-bucket or **Piper** flashing a dazzling, forced-cheer stage grin (**DC 11 Charisma [Performance / Deception]**) leaves Milos blinking awkwardly and hurriedly unbarring the side gate to avoid causing a scene.
 
-##### Branch C — If Anyone Mentions "Strahd" Aloud by Name
-- Both guards flinch as if struck by lightning and slam their crossbows up (**DC 14 Charisma [Persuasion or Intimidation]** to talk them down without a warning bell!).
-> **Watchman Milos:** *(Hissing in pure panic)* "Quiet, you mad fool!! Never speak *the Devil's name* within earshot of Vallaki's walls! You want us all clapped in donkey-heads on the square?!"
+##### Branch C — If Anyone Speaks "Strahd" Aloud by Name
+- Both watchmen flinch as if struck by lightning and snap their crossbows down (**DC 14 Charisma [Persuasion or Intimidation]** to calm them before Milos pulls the alarm bell!).
+> **Watchman Milos:** *(Hissing in frantic terror)* "Silence, you madman!! Never speak *the Devil's name* within earshot of Vallaki's walls! You want us all clapped in plaster donkey-heads on the square?!"
 
 #### 🕊️ How to Avoid Combat & Alternative Gate Entries
-- **Peaceful Entry (Default):** Repeat *"All will be well!"* + pass **DC 12 Persuasion / Performance** (or invoke Ireena's noble status) ➔ Gate opens smoothly with zero bloodshed.
-- **Muriel's Signal / Keepers Shortcut:** If a sharp-eyed PC (**DC 13 Wisdom [Perception]**) notices the **blue-winged raven** perched right above Lars's shoulder tapping twice on the parapet beam, Lars quietly mutters *"Martikov's birds..."* and unlocks the side postern door without waking the watch sergeant!
-- **Stealth Infiltration:** Scaling the wet 15-ft sharpened palisade fifty yards north in the rain requires **DC 14 Strength (Athletics)** and **DC 13 Dexterity (Stealth)**—risky with two injured children, but completely viable if they want to smuggle refugees too!
+- **Peaceful Entry (Default):** Repeat *"All will be well!"* + pass **DC 12 Persuasion / Performance** (or invoke Ireena's noble status) ➔ Gate opens smoothly with zero combat.
+- **Muriel's Raven Signal:** A **DC 13 Wisdom (Perception)** check catches the **blue-winged raven** perched right above Lars's shoulder tapping twice on the wet watch-beam—prompting Lars to mutter *"Martikov's birds..."* and quietly unlatch the side postern door!
+- **Stealth Climb:** Scaling the wet 15-ft palisade fifty yards north in the drizzle requires **DC 14 Strength (Athletics)** and **DC 13 Dexterity (Stealth)**—risky with injured kids, but fully supported if they prefer shadows.
 
 ---
 
 ## ⛪ ACT II: TWILIGHT STREETS & ST. ANDRAL'S CHURCH — DAY ZERO (1:05 – 1:55)
 
 ### Atmospheric Transition — Stepping Inside the Walled Town of Vallaki
-*(Read aloud as the iron-bound timber gate groans shut behind them. Let the players breathe the stark, unsettling contrast between decaying Barovia Village and paranoid, painted-smile Vallaki!)*
+*(Read aloud slowly as the iron-studded oak gate groans shut behind them. Let them soak in the eerie contrast between dead Barovia Village and paranoid, painted-smile Vallaki!)*
 
-> *The gate slams shut behind your heels with the heavy thud of a coffin lid—and suddenly you are standing inside the largest surviving town in Barovia.*
+> *The timber gate thuds shut behind your heels like a heavy coffin lid—and suddenly you are standing inside the largest living town in Barovia.*
 >
-> *Unlike the dead, boarded-up silence of Barovia Village, **Vallaki** breathes—though it breathes like a prisoner trying not to wake the jailer. Narrow cobblestone lanes twist between steep-roofed Tudor houses whose plaster walls are plastered with dozens of soggy, overlapping parchment posters: **The Wolf's Head Jamboree** scratched over by **The Festival of the Burning Straw**, plastered over by fresh garish yellow suns proclaiming:* **THE FESTIVAL OF THE BLAZING SUN — ATTENDANCE MANDATORY! ALL WILL BE WELL!**
+> *Unlike the shuttered, rotting silence of Barovia Village, **Vallaki** breathes—though it breathes like a prisoner holding its chest still so the jailer won't look over. Narrow cobbled lanes wind between steep-roofed Tudor houses whose damp plaster walls are plastered ten layers thick with soggy, peeling festival posters—**The Wolf's Head Jamboree** pasted over **The Festival of the Burning Straw**, freshly covered by garish painted suns screaming:* **THE FESTIVAL OF THE BLAZING SUN — ATTENDANCE MANDATORY! ALL WILL BE WELL!**
 >
-> *Lanterns sway on rusted iron hooks, casting wet amber circles across shuttered windows. A lone merchant hurrying home with a basket of turnips catches your gaze, freezes, forces his mouth into a brittle, terrifyingly wide grin, murmurs "All will be well, friends," and practically sprints around the corner.*
+> *Iron street lanterns sway on rusted chains, throwing wet amber pools across shuttered windows and slick stone gutters. A lone shopkeeper hurrying home with a covered basket catches sight of your muddy cloaks, freezes mid-step, stretches his lips into a brittle, terrifyingly wide grin, chokes out "All will be well, friends," and nearly sprints down a side alley.*
 >
-> *Overhead, perched on a sagging rain-gutter pointing straight west up the cobbled rise toward a peaked stone bell-tower, sits the **blue-winged raven**—watching closely, waiting until Ireena reaches the church doors before flying east toward the warm yellow glow of a busy tavern sign.*
+> *Above a sagging rain-gutter pointing straight west up the cobbled hill toward a weathered stone bell-tower sits your **blue-winged raven**—watching intently, waiting until **Ireena** reaches the church porch before banking east toward the warm golden spill of a busy tavern sign.*
 
-- **Ireena's Lead:** **Ireena** tightens her cloak around trembling Hannah and looks back at the party: *"Ismark told me **St. Andral's Church** on the western hill is consecrated ground—the one place in this valley where Strahd cannot step foot. Let's get the children's wounds tended and make sure the sanctuary is real... then we find this **Blue Water Inn** from Father's diary and finally sleep behind a real lock."*
-- *(Note for Lead DM: Keep the walk west quiet and eerie—NO forced Izek Strazni ambush in the town square tonight! Let them feel Vallaki's oppressive atmosphere first, saving Izek's terrifying reveal for Sessions 5–7 per Reloaded!)*
+- **Ireena's Direction:** **Ireena** adjusts her damp cloak around trembling Hannah and looks back at the party: *"Ismark swore **St. Andral's Church** on the western rise is hallowed ground—the one roof in this valley where Strahd cannot step foot. Let's get Johnny's arm mended and Hannah someplace warm... then we head straight for **The Blue Water Inn** from Father's diary and finally sleep behind a real lock."*
+- *(Lead DM Pacing Note: Keep the twilight walk tense and eerie—**NO Izek Strazni ambush tonight!** Saving Izek's fiend-arm reveal for Sessions 5–7 keeps tonight's pure-roleplay flow sharp and faithful to Reloaded!)*
 
 ### Scene 2A — St. Andral's Church at Dusk (Area N1 — Reloaded "Day Zero")
-*(Atmospheric Transition as they push open the heavy oak doors of St. Andral's Church)*
+*(Atmospheric Transition + Full Visual Entrances for Father Lucian, Yeska & Milivoj)*
 
-> *On the western edge of town, a weathered stone church with a sagging bell-tower rises above a muddy graveyard. Pushing open the heavy oak doors washes you in the quiet, comforting smell of beeswax tallow, dried lavender, and old stone.*
+> *At the western edge of town, a squat, weathered stone church with a crooked wooden bell-tower rises above a rain-softened graveyard of leaning headstones. Pushing open the heavy iron-bound oak doors washes you in the quiet, deeply human comfort of warm beeswax tallow, dried lavender, and cool old stone.*
 >
-> *Inside, twenty-odd scarred wooden pews face a simple stone altar lit by tall brass candlesticks. Near the front steps, a tired, kind-eyed priest in patched brown vestments—**Father Lucian Petrovich**—is just extinguishing the evening tapers while a skinny ten-year-old altar boy (**Yeska**) sweeps candle wax with nervous, darting glances toward the sacristy door. Leaning by the rear wall with a mud-caked shovel over his shoulder stands a broad-shouldered, sullen teenage gravedigger (**Milivoj**), his jaw clenched tight and dark circles bruising his eyes.*
-
-#### 🕊️ Subtle Investigation Clues (Available Tonight — Zero Railroading!)
-- **DC 14 Wisdom (Insight) on Yeska:** The boy flinches whenever **Milivoj** shifts his shovel—terrified of a secret he's been sworn not to tell.
-- **DC 13 Wisdom (Insight) on Milivoj:** Milivoj's knuckles are raw and freshly scraped from prying stone; a tiny smear of **yellow coffin-varnish** clings to his sleeve, and he slips out the side door the instant armed adventurers walk in *(planted as an organic **Card #4 Marionette decoy** for Session 5!)*.
-- **DC 15 Intelligence (Arcana / Religion) or Piper / Cael Passive Sensitivity:** Standing before the altar, a faint, unsettling draft rises from beneath the flagstones—like a fireplace whose coals went cold two hours ago. *(Father Lucian hasn't noticed yet because the crypt lid looks untouched!)*
-
-#### 💬 Spoken Dialogue — Father Lucian Petrovich (Day Zero Welcome)
-##### Branch A — Introducing Ireena Kolyana & Requesting Sanctuary
-> **Father Lucian:** *(Eyes widening with genuine, weary warmth as he steps down from the altar, clasping Ireena's cold hands)* "By the Morninglord's mercy—**Ireena Kolyana**? Word of your father Kolyan's passing never even reached our walls! May the dawn hold his soul in peace. Come in, child, come out of the wet! You are safe beneath St. Andral's roof—the Saint's holy relics rest beneath this very stone, and no creature of the night may cross our threshold. We have a clean cot in the side vestry; stay as long as you need, and help me teach young Yeska his letters."
-*(DM Context: Exact **Curse of Strahd: Reloaded** "Day Zero" beat! Ireena safely takes shelter here tonight—meaning tomorrow morning she will rush straight to the Blue Water Inn the instant Lucian discovers the theft!)*
-
-##### Branch B — Asking Father Lucian to Heal Johnny's Fractured Arm & Johnny's Squire Oath
-> **Father Lucian:** *(Kneeling gently beside 11-year-old Johnny, examining the mangled bone with sorrowful shock as Johnny bites down hard on his lip without making a sound)* "Sweet Morninglord... he took a night hag's blow to shield this girl? Hold steady, brave lad—breathe slow. *(Warm golden light knits the worst of the jagged break as Father Lucian straps the healing arm cleanly into a neat linen soldier's sling!)* There now—keep that sling tight for a few days so the bone sets true. Both of you—**Johnny** and **Hannah**—stay right beside Lady Ireena by the vestry hearth tonight."
+> *Rows of scarred oak pews face a modest stone altar lit by tall brass candlesticks. At the top step stands a thin, silver-templed priest in neatly patched brown vestments—**Father Lucian Petrovich**—his ink-stained thumbs resting on a heavy brass sunburst medallion worn smooth by forty years of worried prayer as he extinguishes the evening tapers. Deep hollows bruise the skin beneath his kind, sleepless eyes.*
 >
-> **Johnny of Oakenshire:** *(Glancing protectively over his shoulder to make sure Hannah is wrapped in a warm blanket beside Ireena, then snapping a crisp, one-handed royal salute to **King Jacomir**)* "Thank you, Father—and listen, Your Majesty. Once Hannah's tucked safe behind church stone with Lady Ireena, don't leave me sitting on a bench! Nobody notices an eleven-year-old kid slipping through Vallaki's alleys. Give me till dawn—I'll sniff out where our Oakenshire folks are hiding, AND I'll ask around about what happened to the rest of your Royal Soldiers!"
-*(DM Context: Establishes **Johnny of Oakenshire** as King Jacomir's recurring, fiercely loyal young squire & Vallaki street scout! Keeps Hannah safely anchored beside Ireena at St. Andral's Church—which rockets the emotional stakes through the roof when the Bones vanish at dawn!)*
+> *Beside the altar rail, a skinny ten-year-old altar boy in oversized gray wool robes (**Yeska**) sweeps melted wax dust—until a heavy metallic clank rings out from the shadowy vestibule behind you. Leaning against the damp stone pillar stands a broad-shouldered, hollow-cheeked teenage gravedigger (**Milivoj**), his mud-caked spade resting over one shoulder, his jaw clenched so tight a muscle jumps beneath his cheek. At the sound of Milivoj's shovel, little Yeska flinches so hard he fumbles his brass candle-snuffer straight onto the flagstones with a sharp ring—and Milivoj immediately drops his gaze to his muddy boots.*
 
-##### Branch C — If Anyone Mentions Old Bonegrinder or Morgantha
-> **Father Lucian:** *(His gentle face darkens sharply, making the sign of the sunburst over his chest)* "The old woman with the dream pastries? Morninglord protect you for taking those children out of her clutches! Stay behind Vallaki's walls when the sun rises, friends—and never sleep with an unlatched shutter. My sister Baroness Lydia swears Vallaki's walls keep the night out... yet I pray every evening they hold."
+#### 🕊️ Subtle Investigation Clues (Available Tonight — Pure Observation, Zero Railroading!)
+- **DC 14 Wisdom (Insight) on Yeska:** The boy keeps sneaking terrified, guilty glances toward **Milivoj** and then back at the bare stone flagstones behind the altar—holding back a secret he's been sworn not to whisper.
+- **DC 13 Wisdom (Perception / Insight) on Milivoj:** Milivoj's knuckles are raw and freshly scraped from prying heavy stone, and a faint smudge of **pale yellow coffin-varnish** clings to his coat cuff. The instant he sees armed outsiders walking in, he mutters a brusque *"Evening, Father,"* and slips swiftly out the side churchyard door *(organic **Card #4 Marionette decoy** planted cleanly for Session 5!)*.
+- **DC 15 Intelligence (Arcana / Religion) or Piper / Cael Passive Sensitivity:** Stepping near the altar rail, a faint, strangely mundane draft rises from beneath the carved floorstones—like standing beside a hearth whose embers died two hours ago. *(Father Lucian hasn't opened the iron grate since yesterday evening, so he has no idea anything is wrong!)*
 
-##### Branch D — Asking Where to Stay & Who to Trust in Vallaki
-> **Father Lucian:** *(Lowering his voice as Milivoj slips quietly out the rear door)* "Go east down the main lane to **The Blue Water Inn**. Tell **Urwin and Danika Martikov** that Father Lucian sent you—and that you brought Kolyan Indirovich's daughter safely out of the fog. In a town full of forced smiles and whispering spies, the Martikovs' hearth is the one honest fire left in Vallaki."
+#### 💬 Spoken Dialogue — Father Lucian Petrovich, Johnny & The Orphanage Plan
+##### Branch A — Introducing Ireena Kolyana & Seeking Day Zero Sanctuary
+> **Father Lucian:** *(Eyes widening with genuine, weary warmth as he descends the stone steps, clasping Ireena's cold hands in both of his ink-stained palms)* "By the Morninglord's grace—**Ireena Kolyana**? Word of your father Kolyan's passing never even reached our walls! May the dawn hold his spirit in warmth. Come inside, child, come out of the wet! You are safe beneath St. Andral's roof—the Saint's sacred relics rest beneath this very altar stone, and no creature of the night may cross our threshold. We have a clean cot and a crackling brazier in the side vestry; stay as long as you need, and help me teach young Yeska his letters."
+*(DM Context: Exact **Curse of Strahd: Reloaded** "Day Zero" beat! Anchoring Ireena here tonight guarantees tomorrow morning's explosive cliffhanger!)*
+
+##### Branch B — Healing Johnny's Arm, Hannah's Future Orphanage Plan & Johnny's Squire Oath
+> **Father Lucian:** *(Kneeling gently beside 11-year-old Johnny, his kind face tightening in sorrow as he examines the swollen, twisted arm—while Johnny bites down hard on his lip without letting out a single whimper)* "Sweet Morninglord... you took a night hag's fury to shield this girl? Hold steady, brave lad—breathe slow." *(Warm silver-gold light pulses through Lucian's hands, knitting the jagged fracture cleanly before he binds Johnny's healing arm snugly into a crisp linen soldier's sling.)* "Keep that sling tight for a few days so the bone sets straight, son. And for poor **Hannah**—let her sleep right here beside Lady Ireena by the vestry fire tonight where it's quiet. Once she's had a warm night's rest and feels steadier tomorrow or the next day, we can walk her right next door to **St. Andral's Orphanage**—Headmistress **Claudia Belasco** and the other children will give her a safe bed and a steady roof."
+>
+> **Johnny of Oakenshire:** *(Glancing back over his shoulder until he sees Hannah curled safely under a thick wool blanket beside Ireena, then turning to **King Jacomir** and snapping a crisp, one-handed royal salute)* "Thank you, Father—and listen, Your Majesty. Once Hannah's tucked safe behind church stone with Lady Ireena, don't ask me to sit still on a pew! Nobody looks twice at an eleven-year-old kid slipping through Vallaki's alleys. Give me till dawn—I'll sniff out where our Oakenshire folks ended up behind these walls, AND I'll ask around the stables about what happened to the rest of your Royal Soldiers!"
+*(DM Context: **10/10 SETUP!** Plants **St. Andral's Orphanage** organically for Session 5 [connecting directly to Milivoj's orphan siblings!], gives Johnny a real earned scouting mission, AND leaves Hannah safely sleeping in St. Andral's Church—raising the emotional stakes sky-high when the Bones vanish at dawn!)*
+
+##### Branch C — Asking Father Lucian Where to Rest & Who to Trust in Vallaki
+> **Father Lucian:** *(Lowering his voice gently as the side door clicks shut behind departing Milivoj)* "Walk two blocks east down the main lane to **The Blue Water Inn**. Tell **Urwin and Danika Martikov** that Father Lucian sent you—and that you brought Kolyan Indirovich's daughter safely out of the mist. In a town choked with painted grins and nervous informers, the Martikovs' hearth is the one honest fire left burning."
 
 ---
 
-## 🦅 ACT III: THE BLUE WATER INN & THE KEEPERS OF THE FEATHER (1:55 – 3:20)
+## 🦅 ACT III: THE BLUE WATER INN — CHOREOGRAPHED LIVING TAPROOM (1:55 – 3:30)
 
-### Atmospheric Transition — Stepping Into Vallaki's Heart (Area N2)
-*(Music: Warm crackling hearthfire, low wooden murmur of conversation, clink of stoneware mugs, distant rainfall drumming against timber eaves. Let the players exhale—this is the FIRST truly warm, living sanctuary they've stepped into since entering Barovia!)*
+*(95 Minutes of Rich Pure Roleplay! Rather than running isolated booths, play the Inn as ONE flowing, interconnected evening: **1. Warm Arrival Panorama ➔ 2. Rain-Damp Kitchen Reveal ➔ 3. One Blended Hearth-Side Dinner!**)*
 
-> *Two blocks east along the mist-veiled cobblestones, warm amber light spills out across the wet flagstones from behind leaded-glass windows. Swinging gently on rusted iron chains above the heavy oak doorway hangs a painted wooden signboard showing a rushing blue river—and perched right on top of the sign, ruffling rain off jet-black feathers with unmistakable **blue-tipped wings**, sits your raven guide. As you reach the handle, the bird tilts its head once, gives a soft, satisfied croak, and hops up onto the attic eaves.*
+### Beat 1 — Atmospheric Transition: Stepping Into Vallaki's Warm Heart (Area N2)
+*(Music: Warm roaring hearthfire, soft wood-table laughter, stoneware mugs clinking, heavy drizzle drumming outside leaded glass. Let the players exhale—this is the FIRST truly living sanctuary they've stepped into since entering Barovia!)*
+
+> *Two blocks east down the glistening cobblestones, warm honey-gold light spills across the wet flagstones from behind diamond-paned windows. Above the heavy timber door swings a weathered painted signboard showing a rushing blue river. Perched right on top of the iron bracket sits your **blue-winged raven**—cocking its head once as your hand touches the iron latch, giving a low satisfied croak, and fluttering smoothly upward through a half-open attic shutter beneath the eaves.*
 >
-> *Pushing inside hits you like a hug after three days in a graveyard. The **Blue Water Inn** smells of sizzling spiced wolf-steak, roasted root vegetables, damp wool, and tart Barovian grape wine. A broad stone hearth roars along the west wall. Behind a scarred walnut bar stands a burly, warm-eyed bear of a man with dark hair and an apron dusted in flour (**Urwin Martikov**), while his sharp-eyed, smiling wife (**Danika**) carries steaming bowls between tables as two restless young boys (**Brom & Bray**) dart around the wooden rafters.*
+> *Pushing open the oak door hits you like a warm coat after three days in a graveyard. **The Blue Water Inn** smells of sizzling spiced wolf-steak, roasted turnips, cedar smoke, damp wool, and tart Barovian grape wine. A massive river-stone hearth roars along the west wall, painting the timber rafters in flickering orange warmth.*
 >
-> *Across the room, three tables catch the amber firelight. In a quiet corner near the hearth, a brightly dressed half-elf in a violet velvet coat, plumed hat, and brass spectacles (**Rictavio**) nurses a goblet of wine while tapping a painted wooden cane against his boot. Beside the front window, two well-dressed, flushed young noblemen (**Nikolai & Karl Wachter**) sprawl over half-empty tankards, loudly mocking Baron Vargas's posters whenever the tavern door is shut. Near the door, two grim, wolf-fur-cloaked hunters with crossbows slung across their backs (**Szoldar & Yevgeni**) play quiet knucklebones beside a rack of wet pelts.*
-
-### Scene 3A — Presenting Burgomaster Kolyan's Wizard Diary (Unlocking the Keepers of the Feather!)
-- **The Trigger:** Both **King Jacomir** (who carries Kolyan's Diary) and **Yvaine** (who literally wrote down *"Diary of Kolyan: find Martikov — Keepers of the Feather"*!) have the exact golden key! Even if they ask casually for rooms first, **Urwin** greets them warmly—until the moment **Kolyan Indirovich**, **Davian Martikov**, or **Keepers of the Feather** is spoken!
-- **Wait for the Raven Drop:** The instant they mention **Kolyan's Wizard Diary** or **the blue-winged raven**, Urwin's cheerful innkeeper mask snaps into razor-sharp focus. He murmurs to Danika to watch the taproom and ushers the entire party into the **warm, spice-scented back kitchen**—where a **short, dusky-skinned young woman with jet-black hair, dark sharp eyes, and mud-flecked boots** leans casually against the iron stove, tossing a silver coin between her knuckles: **Muriel Vinshaw!**
-
-#### 💬 Spoken Dialogue — The Back-Kitchen Council (Urwin, Danika & Muriel Vinshaw!)
-##### Branch A — Showing Kolyan's Wizard Diary / Naming Davian Martikov & Keepers of the Feather
-> **Urwin Martikov:** *(Closing the heavy kitchen door cleanly, exhaling a long, stunned breath as he flips open Kolyan's worn leather journal)* "Kolyan's own hand... Morninglord rest the stubborn old wizard. *(He looks up at Jacomir, Yvaine, Piper, and Cael with genuine, fierce gratitude)* Look around the stove, friends—say hello to your feather-winged escort."
+> *Behind a scarred walnut bar stands a broad-shouldered, flour-dusted bear of a man with dark curls and deep laugh lines (**Urwin Martikov**), drying stoneware mugs while his sharp-eyed, warmly smiling wife (**Danika**) glides cleanly between tables with steaming bowls—barely blinking at the mud and dried blood on your cloaks. High along the wooden balcony railing, two dark-haired young boys (**Brom & Bray**) perch like restless crows, giggling and leaning over the banister.*
 >
-> **Muriel Vinshaw:** *(Grinning sharply and flicking a tiny blue-tipped raven feather onto the cutting board)* "You're welcome, by the way! I flapped my wings half off trying to warn you away from Granny's mill—and you walked straight inside and pitched the hags a *franchise deal*?! *(She laughs once, bright and disbelief-ridden)* Gods above, Urwin wasn't lying—outsiders really are completely insane. Still... you pulled two kids out of Morgantha's cages alive and got Ireena behind Vallaki's walls. That makes you friends of the **Keepers of the Feather**."
-*(DM Context: Huge table payoff! Rewards their Session 1 Manor loot, Yvaine's note-taking, AND their legendary Session 3 Shark Tank improv! Urwin insists their **rooms and hot wolf-steak stew are completely on the house** for as long as they stay in Vallaki.)*
+> *Across the glowing taproom, four very different pockets of Vallaki share the firelight:*
+>
+> *Nearest the roaring hearth—back pressed casually flat against the warm stone chimney so his eyes command every door and window—sits a flamboyant half-elf in a **patchwork violet velvet coat trimmed in frayed gold thread**, scuffed riding boots, brass spectacles, and a wide-brimmed hat crowned with a faded crimson feather (**Rictavio**). A gleaming silver-headed cane leans against his knee as he holds two enthralled boys—Brom and Bray—spellbound, rolling a single bright silver coin lazily across his knuckles before flicking it cleanly into thin air.*
+>
+> *Beside the shuttered front window sprawl two flushed, richly dressed young noblemen (**Nikolai & Karl Wachter**) in damp velvet doublets, sloshing cheap purple wine over half-empty tankards and mocking Baron Vargas's rain-soaked festival posters in loud, reckless bursts whenever the taproom door stays shut.*
+>
+> *Near the entryway, beneath a wall rack of wet gray pelts, sit two weathered, wolf-fur-cloaked hunters with heavy crossbows propped between their knees (**Szoldar Szoldarovich & Yevgeni Krushkin**), quietly tossing carved bone dice over dark stoneware mugs.*
+>
+> *And tucked half in shadow at the farthest corner table—alone, silent, hands folded motionless beside a single untouched goblet of red wine—sits a slender, gray-cloaked man with slick oiled hair and cold, unblinking eyes (**Ernst Larnak**), watching the doorway the instant you step inside.*
 
-##### Branch B — Asking About Davian Martikov & Why the Keepers Are Secret
-> **Urwin Martikov:** *(A flicker of old family pain crossing his broad face)* "My father **Davian** runs our family's vineyard west of town—**The Wizard of Wines**—and leads our wider flock across the valley. He and I... haven't spoken since a bad mistake I made years ago. We wear no banners and boast no blades because **Count Strahd** has spies in every shadow—rats, bats, wolves, and hungry nobles alike. So we watch from the rooftops, carry messages where roads are dead, and shelter the rare souls brave enough to push back against the dark."
-*(DM Context: Naturally plants Urwin's estrangement from Davian and sets up **Arc J: The Wizard of Wines** without rushing them out of Vallaki yet! Note: Urwin does **not** bluntly blurt out "we're magical wereravens!" unless pushed with **DC 15 Persuasion/Insight**—he lets them suspect via Muriel's feather and saves the full shapeshift reveal for a dramatic crisis or Winery trip!)*
+### Beat 2 — The Kitchen Council: Kolyan's Diary, Rain-Damp Muriel & Arik's Letter Payoff
+- **Triggering the Keepers:** When the party approaches the walnut bar, **Urwin** greets them with genuine hearth-warm hospitality—until the moment **King Jacomir** or **Yvaine** produces **Burgomaster Kolyan's Wizard Diary** or speaks the names **Kolyan Indirovich**, **Davian Martikov**, or **Keepers of the Feather**!
+- **The Shift:** Urwin's jovial tavernkeeper smile freezes into sharp, quiet intensity. With a single subtle nod to Danika (*"Watch the front, love"*), he swings open the heavy cedar door behind the bar and ushers the party into a warm, spice-scented back kitchen filled with hanging dried garlic, copper pots, and bubbling beet stew.
+- **Muriel Vinshaw's Visual Entrance:**
+> *Beside the iron cooking stove stands a **short, dusky-skinned young woman** in rain-darkened scout leathers and mud-splattered boots, vigorously towel-drying dripping jet-black hair as steam curls off her shoulders. Tucked carelessly behind her left ear—still damp from the Vallaki drizzle—sits a single unmistakable **blue-tipped raven feather**. Looking up with dark, razor-sharp eyes, she breaks into a crooked, disbelieving grin.*
 
-##### Branch C — Asking About Morgantha Hunting Them Tomorrow
-> **Muriel Vinshaw:** *(Her grin fades immediately into hard scout focus)* "Smart that you ran at dusk. Every night, Morgantha locks herself inside Old Bonegrinder to guard her millstone and hearth—nobody knows why she won't leave it unguarded after sunset, only that she *never* breaks that rule. Come sunrise, though? She'll be watching the roads and alleys like a vulture. Stick to crowded lanes or travel together during daylight until you're ready to go back up that hill and finish all three of 'em."
-*(DM Context: Cleanly confirms Morgantha's canonical schedule and silently seeds **Session 8's Arc H: The Lost Soul** rematch at Old Bonegrinder!)*
+#### 💬 Spoken Dialogue — The Back-Kitchen Council (Urwin, Danika & Muriel Vinshaw)
+##### Branch A — Showing Kolyan's Wizard Diary & Muriel's Reveal
+> **Urwin Martikov:** *(Closing the kitchen door cleanly and exhaling a long, reverent breath as he traces Kolyan's neat inked script)* "Old Kolyan's own hand... Morninglord rest that stubborn scholar. *(He looks up across Jacomir, Piper, Yvaine, and Cael with fierce, quiet gratitude.)* Friends—meet your blue-winged road guide."
+>
+> **Muriel Vinshaw:** *(Tossing her towel onto a flour sack and flicking the blue-tipped feather between her fingers)* "You're welcome, by the way! I nearly snapped my wings trying to wave you away from Granny's mill—and you walked right inside and pitched two Night Hags a *business franchise*?! *(She laughs bright and sharp.)* Gods above, Urwin—outsiders really are completely unhinged. Still... you pulled two kids out of Morgantha's cages alive and got Ireena behind Vallaki's walls. That makes you friends of the **Keepers of the Feather**. Rooms upstairs and hot wolf-steak stew are on the house for as long as you stay."
+*(DM Context: Massive payoff for Session 1's Manor loot, Yvaine's diary note, and Session 3's Shark Tank heist! Urwin does NOT blurt out "we're magical wereravens!" unless pushed with **DC 15 Persuasion/Insight**—he lets Muriel's dripping wet hair and blue-tipped feather speak loudly enough while keeping full shapeshift secrecy earned for later!)*
 
-##### Branch D — Yvaine's Session 1 Detective Payoff: Asking About Arik's Letter (Blood on the Vine Tavern)
-> **Danika Martikov:** *(Pausing as she ladles beet soup, her warm eyes turning deeply sad when Yvaine describes Arik's old letter and portrait)* "Oh... poor Arik Lorensk. Listen closely, hunter, because no one in Barovia likes speaking this truth aloud: **nine out of every ten souls born in this valley have no soul at all.** The Mists recycle the same handful of true souls over and over—and fill the empty cribs with hollow, drab shells that never cry, never laugh, and barely remember yesterday. Years ago, Arik's wife and daughter *had* souls—and they vanished into the border fog trying to flee the village. Whatever spark Arik once held drained right out of him when they left. He still stands behind that bar wiping the same stained glass... completely forgetting the love letter he wrote them before they walked out the door."
-*(DM Context: **CHILLS!** Pays off Yvaine's meticulous Session 1 clue organically while teaching the entire table one of the darkest canonical lore truths of Barovia!)*
+##### Branch B — Asking About Davian Martikov & Why Keepers Stay Hidden
+> **Urwin Martikov:** *(A quiet flicker of old regret passing across his broad face)* "My father **Davian** runs our family's vineyard west of town—**The Wizard of Wines**—and guides our wider network across the valley. He and I... haven't spoken since a foolish mistake I made years back. We carry no banners because **Count Strahd** listens through rats, bats, wolves, and half the frightened nobles in this valley. So we watch from the rooftops, carry whispers where roads die, and shelter the rare souls crazy enough to fight back."
 
-### Scene 3B — Taproom Mingling: Rictavio (Piper & Yvaine Spotlights!), Wachters & Wolf Hunters
-*(Before heading upstairs to rest, give each player a juicy, voluntary 5-minute spotlight in the warm taproom!)*
+##### Branch C — Asking Muriel About Morgantha Hunting Them Tomorrow
+> **Muriel Vinshaw:** *(Her grin drops instantly into hard field-scout focus)* "Smart that you bolted at dusk. Every night, Morgantha locks herself inside Old Bonegrinder to guard her hearth and millstones—none of our scouts know *why* she won't leave it unguarded after dark, only that she never breaks that law. Come gray sunrise tomorrow, though? She'll be watching the roads and quiet alleys like a vulture. Stick to crowded streets or move together in daylight until you're ready to march back up that ridge and finish all three of 'em."
 
-#### 🎩 Piper & 🔫 Yvaine Spotlight — Meeting "Rictavio" (Undercover Dr. Rudolph van Richten!)
-As the party returns from the kitchen, the flamboyant half-elf in the violet velvet coat (**Rictavio**) tips his plumed hat with theatrical flourish and slides over to their table.
-##### For Piper (*Carnival Kinship & Barnaby's Pocket Watch Hook!*)
-> **Rictavio:** *(Eyes twinkling behind brass spectacles as he deftly spins a copper coin across his knuckles—then flicks it cleanly into thin air)* "Aha! A fellow practitioner of the grand theatrical arts! I recognize the cut of a magician's sleight-of-hand cuff anywhere, my dear—Rictavio, master of curiosities and marvels, at your service! Wait..." *(His theatrical smile pauses for half a heartbeat as **Barnaby's Brass Pocket Watch** catches the firelight at Piper's coat)* "Forgive an old showman's sharp eye... is that a **Daggerford brass stage-watch**? Stopped at eleven forty-seven? Curious... years ago, before the fog swallowed my wagon, I saw an elderly retired sleight-of-hand peddler carrying that *exact* twin timepiece—only his hands didn't tick backward. Tell me, my dear... if you ever walk down toward **Gadof Blinsky's Toyshop** near the market, keep your eyes open. That mad toymaker collects the strangest commissions from travelers."
-*(DM Context: **MASSIVE PIPER HOOK!** Plants the first tremor about **Old Barnaby** AND puts **Gadof Blinsky's Toyshop (N7)** straight onto Piper's radar—where Barnaby's impossible **purple-horned clockwork marionette** awaits in Session 5!)*
+##### Branch D — Yvaine's Session 1 Detective Payoff: Asking About Arik's Letter
+> **Danika Martikov:** *(Slipping in from the taproom with an empty tray, pausing mid-step with sudden, deep sorrow when Yvaine mentions Arik Lorensk and the old letter from Blood on the Vine)* "Oh... poor Arik. Listen close, hunter, because nobody in Barovia likes speaking this curse aloud: **nine out of every ten folk born inside these mists have no soul at all.** Because no spirit can escape Barovia when it dies, the Mists keep recycling the same handful of true souls—and fill the rest of the cribs with hollow, drab shells that never laugh, never weep, and barely hold yesterday in their heads. Years ago, Arik's wife and daughter *had* souls... and they vanished into the border fog trying to run. Whatever spark Arik once held bled right out of him the morning they left. He still stands behind that bar wiping the same stained glass—completely forgetting the love letter he wrote them before they walked out the door."
+*(DM Context: **CHILLS!** Pays off Yvaine's Session 1 detective clue naturally while delivering Barovia's iconic **Soulless Shells** lore!)*
 
-##### For Yvaine (*Monster Slayer Kinship & Khazan's Tower Breadcrumb!*)
-- Rictavio's gaze sweeps down over Yvaine's twin revolvers, long rifle, and silvered cartridge rig (**DC 14 Wisdom [Insight]** catches his flashy bard demeanor slipping for one razor-sharp second into the cold, clinical eyes of a veteran predator-hunter!).
-> **Rictavio:** *(Lowering his voice playfully so only Yvaine catches the subtext)* "And what fine, silver-bright stage props *you* carry, young lady! Tell me—have you ever hunted things that don't stay dead when you shoot them? If you're passing through Vallaki, keep your powder dry and your ears open regarding the **Vistani camp south of town**—and steer clear of the **old wizard's stone tower out on Lake Baratok** unless you know how to dance past a dead man's locks. Not every monster in Barovia wears fangs; some wear noble velvet, and some lock children in cages."
-*(DM Context: Directly pings Yvaine's **Words from Doru's Soul** note about **Dr. Van Richten in Khazan's Tower** without blowing Rictavio's disguise early!)*
+### Beat 3 — One Blended Taproom Dinner (Weaving All 4 Groups Together Seamlessly!)
+*(Play this as ONE flowing 30-to-40 minute dinner scene around a warm hearth-side table! Let players jump in freely while the room reacts organically around them.)*
 
-#### 🍷 Optional Taproom Chatter — Wachter Brothers & Wolf Hunters
-- **Nikolai & Karl Wachter (Drunk Noble Twins):** Slur loudly about how *"Mother says Baron Vargas's little sunshine parades won't stop the sky from falling—if you want real wine and real sense, visit **Wachterhaus**!"* *(Seeds **Arc F** & Tarokka #1!)*
-- **Szoldar & Yevgeni (Grim Wolf Hunters):** Offer themselves as wilderness guides (**5 GP/day**—standard book rate, no custom shop bloat) and mutter over knucklebones that **"old drunk Bluto Krogarov"** has been acting crazy down by **Lake Zarovich**, swearing he found *"a lucky charm that'll make the fish bite again."* *(Seeds **Arc E: The Missing Vistana**!)*
+#### Step 1 — Piper & Rictavio: The Showman Spark & Barnaby's Pocket Watch
+> *As Danika sets steaming bowls of peppered wolf-steak stew and warm crusty rye bread across your hearth-side table, little **Brom** lets out a delighted gasp three paces away—**Rictavio** has just pulled a bright copper coin straight out of the boy's ear, tossed it spinning into the amber rafters, and vanished it behind a flourish of violet velvet cuffs.*
+>
+> *Catching **Piper's** sharp magician's gaze watching his fingers, the half-elf ringmaster's eyes twinkle behind gleaming brass spectacles. Sweeping off his crimson-plumed hat in an exaggerated bow, he strolls smoothly over to the edge of your table—carrying two tall stoneware mugs of spiced wine as a peace offering. Up close (**DC 14 Wisdom [Perception or Insight]**), two details clash sharply with his clownish carnival flair: **faint, pale silver scars crisscross his weathered knuckles**, and even while grinning widely, his eyes take in every blade, spell component, and exit in a single cold, practiced sweep.*
 
-### Scene 3C — First Real Long Rest (Locking in Level 4!) & A Brief Dawn-Dread Dream
-- **Rest & Level 4:** Warm feather beds, barred oak shutters, hot soup, and safe **Long Rest** (everyone refreshes HP, spell slots, Superiority Dice, Sorcery Points, Help Tokens, and locks in **Level 4** upgrades!).
-- **Brief 20-Second Nightmare Whisper (Before Dawn):** Right before sunrise, **King Jacomir** and **Piper** share a flickering half-second dream: *the smell of burnt bone-flour... three yellow cat-eyes peering over a brick oven... and a raspy grandmother's chuckle as the first gray streak of dawn touches Old Bonegrinder's sails: "Good morning, Your Majesty... Granny's done guarding the mill."* *(Wakes them sharply as sunrise hits—reminding them **Morgantha's daytime hunting window is now OPEN**!)*
+> **Rictavio:** *(Booming theatrical warmth, sliding comfortably onto an empty bench beside the hearth)* "Aha!! Caught red-handed by a fellow practitioner of the grand theatrical arts! I know the quick eyes of a true stage sleight-of-hand artist anywhere, my dear—**Rictavio**, collector of curiosities, ringmaster of marvels, at your humble service! Please, accept an old showman's wine to wash the Svalich mud off your boots..."
+>
+> *(Mid-pour, firelight glints sharply off **Barnaby's tarnished Brass Pocket Watch** hanging at Piper's coat. For one razor-thin heartbeat—barely half a second—Rictavio's jovial smile stops completely. His gloved hand pauses two inches above the cup.)*
+>
+> **Rictavio:** *(Recovering smoothly, though his voice drops half an octave into quiet curiosity)* "Forgive an old traveler's impertinence, miss... is that a **Daggerford brass stage-watch**? Stopped cleanly at eleven forty-seven? How terribly curious. Years ago—long before the fog swallowed my carnival wagon—I shared a campfire outside Daggerford with a retired old magician carrying that *exact* twin timepiece... except his hands certainly didn't tick backward. *(He taps his silver-headed cane lightly against the floorboard.)* If you find yourself strolling past **Gadof Blinsky's Toyshop** near the market tomorrow, my dear, peek inside his window. That eccentric little toymaker holds onto the strangest traveler commissions for years."
+*(DM Context: **PURE PIPER CHILLS!** Natural, unhurried, woven straight out of shared magician banter—dropping the first mystery tremor about **Old Barnaby** and putting **Blinsky's Toyshop (N7)** cleanly on Piper's map for Session 5!)*
+
+#### Step 2 — The Wachter Twins Crash In ➔ Silent Spy Ernst Larnak Takes Notes!
+- Hearing Rictavio compliment *"fine, worldly newcomers,"* the two flushed young noblemen by the front window—**Nikolai & Karl Wachter**—scrape their chairs back and swagger loudly over with sloshing mugs!
+> **Nikolai Wachter:** *(Waving a half-empty tankard toward King Jacomir's fur-trimmed mantle and Oakenshire signet ring, slurring with reckless aristocratic amusement)* "Hold on, Rictavio—don't hog the only interesting company to walk into Vallaki all month! Look at that cloak, Karl—actual foreign steel, not another turnip-faced peasant weeping in the Baron's stocks! Tell us, good sir—did the gate watch make you swear *'All Will Be Well'* while wolf heads dripped down your collar?"
+>
+> **Karl Wachter:** *(Chuckling bitterly and lowering his voice just a fraction)* "Wait till you see Baron Vargas's little burning-sun parade in three days. Mad old bastard thinks wet straw keeps the night away. If you folks actually have spines—and want a real glass of wine instead of watered swill—our mother **Lady Fiona Wachter** is the only noble in Vallaki with two working eyes left in her head!"
+>
+> **Rictavio:** *(Smoothly stepping between them with a jovial, theatrical wave of his plumed hat to cool the room before any watchman listens outside)* "Now, now, young masters—politics sour good stew faster than rain! Leave these road-weary travelers to their supper before Danika chases us all upstairs with a soup ladle!"
+- **Crucial Observation Beat (DC 13 Wisdom [Perception] — Zero Forced Letter!):** While Nikolai and Karl laugh and stumble back toward the window—and Jacomir, Piper, or Yvaine respond however they wish—look across the room toward the dark corner:
+> *At the far shadow-draped table, the silent, gray-cloaked man (**Ernst Larnak**) has NOT touched a single drop of his red wine. His cold eyes linger for one long moment on **King Jacomir's** royal signet ring, **Piper's** purple horns, and **Yvaine's** long rifle—then he slips a folded scrap of parchment neatly into his sleeve, stands without scraping his chair, and vanishes cleanly out the tavern door into the cold Vallaki rain.*
+*(DM Context: **EARNED POLITICAL BUILDUP!** No sudden unearned letter at 7 AM! Now **Ernst Larnak** is actively reporting them to **Lady Fiona Wachter**—so when Lady Fiona sends her formal wax-sealed Dinner Invitation in **Session 5 or 6** after they shake Vallaki, it lands like a masterclass thriller!)*
+
+#### Step 3 — Wolf Hunters & Rictavio Pass the Baton to Yvaine!
+- As the taproom quiets down toward midnight, grizzled wolf hunters **Szoldar & Yevgeni** scrape their bone dice back into a leather pouch by the door, muttering gruffly over the last of their ale—loud enough for sharp-eared **Yvaine** (or anyone listening) to catch naturally:
+> **Szoldar:** *(Shaking rainwater from his gray wolf-fur hood, glancing grimly at the party's weapons)* "Need guides past the palisade, outsiders? Five gold a day—best trackers in Vallaki. Just steer clear of **Lake Zarovich** north of town till the storm clears. Old drunk **Bluto Krogarov** has been muttering crazy at the pier all week, swearing he found some 'lucky charm' to make the fish bite—and word is the **Vistani camp south of town** is already hunting the woods over something gone missing."
+>
+> **Yevgeni:** *(Grunting darkly as he slings his crossbow)* "And don't go wandering west past **Lake Baratok** either. Saw lightning flickering around that creepy old dead wizard's stone tower out on the spit two nights back. Place swallows spells whole—nobody sane walks within a hundred paces of it."
+- **Yvaine's Silent Hunter-to-Hunter Moment With Rictavio:** The instant Yevgeni mentions *"that old dead wizard's stone tower out on Lake Baratok,"* **Rictavio** pauses imperceptibly behind his brass spectacles—then sets down his goblet, rises with a polite tip of his plumed hat, and pauses just one second beside **Yvaine's** chair on his way toward the stairs:
+> **Rictavio:** *(Drop of theatrical flair—just for one low, razor-sharp second only Yvaine hears, eyes flicking briefly to her silvered cartridge rig and twin revolvers)* "Fine craftsmanship on those irons, young lady—and silvered, if my old eyes don't fail me. Keep your powder dry inside these walls. Not every monster in Vallaki wears fangs; some wear noble velvet, and some lock children behind wooden bars. Sleep lightly."
+*(DM Context: **PURE GOLD!** Seeds **Arc E [Bluto & Arabelle]**, **Lake Baratok / Khazan's Tower [Yvaine's Doru clue!]**, AND establishes silent **Monster Slayer respect** between Yvaine and disguised Van Richten—all inside ONE natural tavern evening with zero clunky info-dumping!)*
+
+### Beat 4 — First Real Long Rest (Locking in Level 4!) & A Brief Dawn-Dread Dream
+- **Warm Sanctuary:** Upstairs in Urwin's clean timber guest rooms—thick wool quilts, barred oak shutters, quiet rain tapping on shingles—the entire party completes a full **Long Rest** (refreshing all HP, Spell Slots, Sorcery Points, Superiority Dice, Help Tokens, and locking in **Level 4** builds!).
+- **20-Second Pre-Dawn Whisper (Morgantha Reminder):** Right before gray morning breaks, **King Jacomir** and **Piper** share a razor-thin half-second dream: *the sweet, sickening smell of burnt bone-flour... three yellow cat-eyes glowing over a brick hearth... and a raspy grandmother's chuckle as gray light touches Old Bonegrinder's creaking sails: "Good morning, Your Majesty... Granny's done guarding the mill."* *(Both jolt awake just as dawn bells begin tolling across Vallaki—reminding them **Morgantha's daytime hunting window is now OPEN**!)*
 
 ---
 
-## 🚨 ACT IV: DAY 1 MORNING — QUEST BOARD & THE STOLEN BONES CLIFFHANGER (3:20 – 4:15)
+## 🚨 ACT IV: DAY 1 MORNING — JOHNNY'S RECON & THE STOLEN BONES CLIFFHANGER (3:30 – 4:15)
 
-### Atmospheric Transition — Gray Barovian Sunrise Over Vallaki
-> *Morning in Vallaki arrives not with sunlight, but with the damp gray glare of thick storm-clouds pressing down over wet slate roofs. Down in the Blue Water Inn's taproom, Danika slides platters of hot griddle-bread, smoked trout, and steaming spiced cider across your table while town bells begin clanging loudly in the square—announcing **Three Days Until the Festival of the Blazing Sun!** Outside the leaded glass, the overcast Barovian daylight settles across the alleys... and a cold prickle climbs the back of your necks knowing **Morgantha** is no longer chained to her windmill.*
+*(Tight, crisp, and deeply emotional—just THREE clean beats driving straight into Session 5!)*
 
-### Scene 4A — The Vallaki Quest Board Opens Organically (Reloaded Act II Hub!)
-Over breakfast, deliver **four crisp, bite-sized beats** (3–4 minutes each—zero lore dumps!) so the players feel Vallaki alive around them and have total agency over how to tackle Act II:
+### Beat 1 — Gray Sunrise & Urwin's Quiet Wine Confession (3:30 – 3:45)
+> *Morning in Vallaki arrives not with true sunlight, but with the damp gray glare of thick storm-clouds pressing down over wet slate roofs. Down in the Blue Water Inn's taproom, **Danika** slides platters of hot griddle-bread, smoked trout, and steaming spiced cider across your table while distant iron bells clang loudly in the Town Square—announcing **Three Days Until the Festival of the Blazing Sun!** Outside the leaded windows, overcast Barovian daylight settles across the alleys... and a cold prickle climbs the back of your necks knowing **Morgantha** is no longer chained to her windmill.*
 
-1. **📜 Beat 1 — Lady Fiona Wachter's Wax-Sealed Invitation (Arc F & Tarokka #1 Hook!):** A sharp-featured, gray-cloaked man with oiled hair (**Ernst Larnak**) glides silently to the party's table, places a **heavy black-and-crimson wax-sealed envelope** beside King Jacomir's mug, bows stiffly (*"With the compliments of Lady Fiona Wachter. She awaits your answer before evening"*), and slips back out into the fog! *(Hand them **Prop 2** below!)*
-2. **🍃 Beat 2 — Johnny's First Squire Report & The Missing Oakenshire Soldiers (King Jacomir's Heartbeat!):** The kitchen side door creaks open—and in slips **Johnny of Oakenshire** (left arm in his crisp church sling, cheeks red from running through the morning drizzle!) escorting a tearful, mud-streaked woman in a frayed green shawl (**Marta of Oakenshire**)! Beaming with fierce young-soldier pride, Johnny salutes **King Jacomir**: *"Left Hannah safe inside the church with Lady Ireena, Your Majesty—and I found our people!"* Together, Johnny and Marta report that **roughly fifteen Oakenshire townsfolk** are huddled in a damp hay-loft behind **Arasek Stockyard** (two elders dragged to the square stocks by **Izek Strazni** for weeping)—AND Johnny picked up a hot lead on **the other Oakenshire Royal Soldiers**: *"Two of our guards fell to Morgantha on the road, Your Majesty... but a stablehand swore **four or five green-cloaked Oakenshire soldiers** marched out Vallaki's west gate two days ago hunting for you toward the ruined fortress in the pines!"* *(Hand them **Prop 3** below—making Johnny Jacomir's active investigation partner for Vallaki & tracking the missing soldiers!)*
-3. **🐟 Beat 3 — Missing Vistana Rumor (Arc E Hook):** As **Szoldar & Yevgeni** lace their boots by the door, they shake their heads: *"Whole Vistani camp south of town is in an uproar this morning—Luvash's little seven-year-old daughter **Arabelle** slipped into Vallaki yesterday and never came back! If they think a Vallakian took her, there'll be blood before dusk."*
-4. **🍷 Beat 4 — Urwin's Quiet Worry (Arc J Act III Seed):** Pouring the last dregs of *Purple Grapemash No. 3* from a near-empty cask, **Urwin** sighs softly: *"Whenever you finish sorting Vallaki's storms, friends... we're down to our last three barrels of wine. My father's wagons from **The Wizard of Wines** are four days overdue, and Muriel's scouts haven't returned from the vineyard. No rush today—just keep it in mind."*
+- **Urwin's Gentle Act III Seed (Zero Rush!):** Tilting a wooden wine cask behind the bar and watching only a thin crimson trickle fill the last pitcher, **Urwin Martikov** lets out a quiet, heavy sigh as he sets fresh cider on their table:
+> **Urwin Martikov:** *(Rubbing flour off his knuckles, voice warm yet genuinely worried)* "Eat up while it's hot, friends—no rush today at all. Just... whenever Vallaki's storms let you catch your breath, remember we're down to our last three barrels of wine. My father's wagons from **The Wizard of Wines** are four days overdue, and Muriel's western scouts haven't flown back. In a valley this bleak, when the wine runs dry, people start breaking fast."
 
-### 🎭 Scene 4B — Hard-Hitting Cliffhanger: The Stolen Bones & The Porcelain Mask! (4:05 – 4:15)
-*(Music: Sudden drop of tavern warmth into sharp violin dread. Physical Table Cue: Slam your flat palm once against the table as the oak tavern doors burst open!)*
+### Beat 2 — Johnny's Earned Solo Squire Entrance: Oakenshire Refugees & Missing Soldiers! (3:45 – 4:02)
+*(Physical Table Cue: Light, rapid triple-knock from the back kitchen door! NO random unintroduced NPCs—this spotlight belongs 100% to **Johnny of Oakenshire**!)*
 
-> *Before anyone can even break the wax on Lady Wachter's letter, the heavy oak doors of the Blue Water Inn bang violently open against the timber wall.*
+> *The cedar kitchen door clicks softly open—and slipping past **Muriel** with mud splattered clear up to his knees, cheeks flushed red from running through the morning mist, is **11-year-old Johnny of Oakenshire**! His healing left arm sits strapped snug in Father Lucian's clean linen sling, and tucked proudly in his belt is a stub of white chalk. Catching sight of **King Jacomir**, the boy straightens his shoulders, snaps a crisp one-handed royal salute, and hurries straight to the table—whispering breathlessly like a seasoned scout.*
+
+#### 💬 Spoken Dialogue — Johnny's First Squire Recon Report
+> **Johnny of Oakenshire:** *(Eager, hushed, pressing a crumpled green wool scrap marked in white chalk right beside King Jacomir's hand)* "Your Majesty! Left **Hannah** sleeping warm by the church brazier with Lady Ireena before first light—and I did what I promised! Nobody even looked twice at a kid running through the back lanes!"
 >
-> *Every mug in the taproom freezes halfway to a lip.*
+> **Johnny:** *(Lowering his voice fiercely, ticking points off on his right fingers)* "First—**I found our Oakenshire people!** There's about fifteen of 'em huddled quiet inside a damp old hay-loft behind **Arasek Stockyard** on the south side of town. They're scared stiff because that huge red-armed watchman—**Izek**—dragged two of our older men straight into the wooden stocks in the square yesterday just for crying over the men we lost to the hag! They told me to tell you *don't walk through the square at noon patrol*—come behind the Stockyard after dusk!"
 >
-> *Standing on the rain-slicked threshold—breathless, mud-splattered to the knees, her silvered rapier half-drawn and her face as pale as bleached bone—is **Ireena Kolyana**. Behind her, peering anxiously down the misty lane, stands young **Yeska** clutching his vestment sleeves so hard his knuckles are white.*
+> **Johnny:** *(Leaning even closer, eyes burning bright with news)* "And second, Your Majesty—I listened by the Stockyard stables while the grooms watered horses. We already know **Morgantha killed two of your Royal Guards** on the east road... **but a stablehand swore four or five MORE green-cloaked Oakenshire soldiers made it into Vallaki alive—and marched straight back out the WEST gate two days ago hunting for you**, heading toward some **ruined stone fortress up in the pines**! Your soldiers are still out there, Your Majesty!"
+*(DM Context: **PURE PAYOFF!** Completely honors Johnny's bravery, makes his scouting genuinely matter, hands King Jacomir **Prop 2** organically, plants **Argynvostholt** subtly on the horizon for Act III, and anchors Johnny right inside the Inn for the gut-punch cliffhanger two minutes later!)*
+
+### 🎭 Beat 3 — Hard-Hitting Cliffhanger: The Stolen Bones & The Porcelain Mask! (4:02 – 4:15)
+*(Music: Sudden knife-drop of warm tavern ambience into tense, scraping violin strings. Physical Table Cue: Slam your flat palm sharply ONCE against the table as the heavy oak inn doors burst open!)*
+
+> *Before King Jacomir can even unfold the chalk-marked Oak-Leaf scrap in his fingers, the heavy oak front doors of the Blue Water Inn bang violently open against the timber wall.*
 >
-> *Ireena strides straight to your table, dropping her voice to a furious, trembling whisper that cuts straight through the hearth-crackle:*
+> *Every stoneware mug in the taproom freezes halfway to a lip.*
 >
-> **Ireena:** *"Drop your forks and grab your steel. **Father Lucian needs you at St. Andral's Church RIGHT NOW.** When he went down to light the morning prayer lamps beneath the altar, the iron grate was pried wide open..."*
+> *Standing on the rain-slicked threshold—chest heaving, boots coated in churchyard mud, her silvered rapier half-drawn and her face as pale as bleached bone—is **Ireena Kolyana**. Clinging behind her cloak, eyes wide with raw terror and knuckles white around his gray sleeves, stands young **Yeska**.*
 >
-> *Her eyes lock onto Jacomir, Piper, and Yvaine—pure dread burning beneath her resolve.*
+> *Ireena strides straight to your table, dropping her voice to a furious, trembling whisper that cuts cleanly through the hearth-crackle:*
 >
-> **Ireena:** *"The **Sacred Bones of St. Andral** are GONE. The church's ward is completely dead—Strahd can walk right through those doors tonight! And that's not the worst of it...*" *(She pulls trembling little **Yeska** forward by the shoulder.)*
+> **Ireena:** "Drop your forks and grab your steel. **Father Lucian needs you at St. Andral's Church RIGHT NOW.** When he went down at dawn to light the prayer lamps beneath the altar, the iron grate was pried wide open..."
 >
-> **Yeska:** *(Voice shaking so badly he can barely force the words out)* *"I—I swear I saw her perched on the churchyard wall at first light when I ran for water! Laughing like glass breaking! A—a pale lady in torn black lace... wearing a **cracked white porcelain skull-mask**! She blew me a kiss and said..."* **"'Tell the little strays from Barovia Village that Volenta saved them a front-row seat for the Feast!'"**
+> *Her eyes lock onto Jacomir, Piper, and Yvaine—cold dread burning beneath her fierce resolve.*
 >
-> *Beside the kitchen door, **Johnny of Oakenshire** goes dead pale—his good right hand instantly snatching up a heavy iron fireplace poker as his voice cracks with fierce, desperate panic:*
+> **Ireena:** "The **Sacred Bones of St. Andral** are GONE. The church's hallowed ward is completely dead—Strahd can walk right through those doors tonight! And that's not the worst of it..." *(She pulls trembling little Yeska gently forward by the shoulder.)*
 >
-> **Johnny:** *"Your Majesty—**HANNAH IS STILL BACK AT THE CHURCH!**"*
+> **Yeska:** *(Voice shaking so hard he can barely force the words out)* "I—I swear I saw her perched on the churchyard wall at first light when I ran for well-water! Laughing like glass breaking! A—a pale lady in torn black lace... wearing a **cracked white porcelain skull-mask**! She blew me a kiss and said: **'Tell the little strays from Barovia Village that Volenta saved them a front-row seat for the Feast!'**"
+>
+> *Beside the table, 11-year-old Johnny of Oakenshire goes dead pale. Without a second's hesitation, his good right hand lunges toward the stone hearth and snatches up a heavy black iron fireplace poker—his voice cracking with fierce, desperate panic:*
+>
+> **Johnny:** "Your Majesty—**HANNAH IS STILL BACK AT THE CHURCH!**"
 >
 > *Outside the leaded windows, the town square bells clang three slow, ominous times through the gray mist.*
 >
-> ***End of Session 4 — Session 5 Launches Straight Into Reloaded Arc D: St. Andral's Feast!***
+> **End of Session 4 — Session 5 Launches Straight Into Reloaded Arc D: St. Andral's Feast (With Hannah, Ireena & St. Andral's Orphanage on the Line!)**
 
 ---
 
 ## 🚨 DYNAMIC TICKING CLOCKS & ENVIRONMENTAL SHIFTS (DM TRACKER)
 
 ### ⏳ Clock 1 — Reloaded's 6-Day Vallaki Timeline (Starts Morning of Day 1!)
-- **Day 0 (Tonight):** Party arrives at dusk, settles Ireena at St. Andral's, rests at Blue Water Inn.
-- **Day 1 Morning (Session 4 Cliffhanger):** St. Andral's Bones discovered missing (**Arc D** starts!); Wachter Invitation delivered (**Arc F**); Arabelle reported missing (**Arc E**).
+- **Day 0 (Tonight):** Party arrives at dusk, settles Ireena & Hannah at St. Andral's, unlocks Keepers & blends with the Blue Water Inn cast, completes Long Rest.
+- **Day 1 Morning (Session 4 Cliffhanger):** St. Andral's Bones discovered missing (**Arc D** starts!); Johnny reports Oakenshire refugees & missing Royal Soldiers; Ernst Larnak has reported the newcomers to Lady Fiona Wachter *(setting up her earned Dinner Invitation in Session 5/6!)*.
 - **Day 3 Morning:** **The Festival of the Blazing Sun** (**Arc G** coup & Izek crisis!).
 - **Day 5 Night:** **St. Andral's Feast Deadline!** If the Bones are not returned to St. Andral's altar before midnight on Day 5, **Bride Volenta Popofsky** unleashes her teleported vampire spawn across the church!
 - **Day 6 Night:** First Full Moon in Barovia (Act II concludes ➔ Act III begins!).
 
 ### ☀️ Clock 2 — Morgantha's Daytime Hunting Window (Session 3 Table Canon!)
-- **Nighttime (Dusk to Dawn):** **SAFE from Morgantha!** She must stay inside **Old Bonegrinder** every night to guard the windmill.
-- **Daytime (Morning & Afternoon):** **HUNTED!** Whenever the party lingers openly on unguarded Vallaki outskirts or roads during daylight, trigger eerie omens (the scent of warm burnt pastry in cold rain, a croaking black cat staring from a roof, or a lone Dream Pastry left neatly on their saddlebag) building dread straight toward **Session 8's Arc H: The Lost Soul** payback raid!
+- **Nighttime (Dusk to Dawn):** **SAFE from Morgantha!** She must remain inside **Old Bonegrinder** every night to guard the windmill.
+- **Daytime (Morning & Afternoon):** **HUNTED!** Whenever the party lingers openly on unguarded Vallaki outskirts or quiet alleys under Barovian daylight, drop eerie omens (the whiff of warm burnt pastry in cold rain, a croaking black cat staring from a roof ridge, or a lone Dream Pastry left neatly on a fence post) building dread straight toward **Session 8's Arc H: The Lost Soul** payback raid!
 
 ---
 
-## 📜 IN-WORLD PROPS & VERBATIM WRITTEN LETTERS
+## 📜 IN-WORLD PROPS & VERBATIM WRITTEN NOTES
 
 ### 📜 Prop 1 — Baron Vargas's Soaked Festival Broadsheet (Posted on Vallaki's Gates & Walls)
-> ***BY DECREE OF BARON VARGAS VALLAKOVICH, BURGOMASTER OF VALLAKI:***
+> **BY DECREE OF BARON VARGAS VALLAKOVICH, BURGOMASTER OF VALLAKI:**
 >
-> ***COME ONE! COME ALL!***
+> **COME ONE! COME ALL!**
 > *Three Days Hence at High Noon in the Town Square, Rejoice at the Grand*
-> ***FESTIVAL OF THE BLAZING SUN!***
+> **FESTIVAL OF THE BLAZING SUN!**
 >
 > *Attendance is **MANDATORY** for all citizens, guests, and children over the age of six. Bring joyous hearts, bright banners, and loud voices to banish the Shadow from our blessed walls! Malicious unhappiness, frowning, whispering sedition, or speaking the Devil's name shall be rewarded with swift civic correction in the Square Stocks.*
 >
-> ***REMEMBER: ALL WILL BE WELL!***
+> **REMEMBER: ALL WILL BE WELL!**
 
-### 📜 Prop 2 — Lady Fiona Wachter's Wax-Sealed Dinner Invitation (Delivered by Ernst Larnak, Day 1 Morning)
-> *To the Most Formidable Guests of the Blue Water Inn,*
->
-> *Word travels swiftly behind wooden walls when true royalty and capable hunters arrive from out of the east. Pray forgive the unseemly hysteria of our Burgomaster's gatekeepers—not every house in Vallaki believes wooden posters and painted smiles can hold back the dark.*
->
-> *I would be deeply honored if you would join me for warm spiced wine and roast pheasant at **Wachterhaus** at your earliest convenience. I believe we share several pressing concerns regarding the future of this town—and certain old histories that should not be left to rot in foolish hands.*
->
-> *With warmest regard,*
-> ***Lady Fiona Wachter***
-> *Mistress of Wachterhaus*
-
-### 📜 Prop 3 — Frayed Green Oak-Leaf Scrap (Pressed Into Jacomir's Hand by Marta of Oakenshire)
-> *Your Majesty — if this really is you and not a trick of the fog, thank the heavens above. Twelve of us plus Johnny's mother Elara are sheltering in the old hay-loft behind **Arasek Stockyard**. The watchman with the burned red arm dragged Miller Rowan and Old Thomas into the square stocks yesterday just for crying over the men we lost to the hag. Stay away from the main square during noon patrol—come after dusk or send word through the raven-woman at the Inn.*
+### 📜 Prop 2 — Chalk-Marked Green Oak-Leaf Scrap (Brought Back by Johnny From Arasek Stockyard)
+> *Your Majesty — the boy says you're truly alive and wearing the signet! Fifteen of us from Oakenshire are huddled quiet in the hay-loft behind **Arasek Stockyard**. The watchman with the burned red arm dragged Miller Rowan and Old Thomas into the square stocks yesterday just for weeping over the men the hag took. Stay clear of the main square during noon patrol—follow Johnny back behind the Stockyard once you can breathe!*
 > *—* **Your Loyal Subjects of Oakenshire**
+
+*(DM Continuity Note: Lady Fiona Wachter's formal wax-sealed Dinner Invitation is intentionally held until Session 5/6—earned AFTER Ernst Larnak reports tonight's tavern observations and the party shakes Vallaki during St. Andral's Feast!)*
 
 ---
 
@@ -271,46 +305,44 @@ Over breakfast, deliver **four crisp, bite-sized beats** (3–4 minutes each—z
 
 *(All live combat stats, spellbooks, and inventory bags live strictly on **DM_SCREEN.html** — zero stat clutter here!)*
 
+### 🍃 Johnny of Oakenshire (Age 11 — Active Young Squire & Vallaki Scout!) & Hannah
+- **Appearance & Voice:** Scrappy, soot-smudged 11-year-old boy in an oversized green Oakenshire tunic, standing straight-backed like a miniature royal guard despite his **mangled, splinted left arm** tucked in Father Lucian's crisp linen sling. Earnest, stubborn, soldier-esque cadence (*"I've still got my right arm, Your Majesty—point me at the alleys!"*).
+- **Core Philosophy & Scar Origin:** *A soldier doesn't run when someone smaller gets grabbed.* Johnny's left arm was mangled because he swung an oak branch at Morgantha's hag trying to stop **Hannah's** kidnapping—leaving him fiercely devoted to **protecting Hannah** and eager to serve **King Jacomir** (who took a strong liking to him!).
+- **Session 4+ Role:** Acts as Jacomir's active young squire & street-level investigator in Vallaki—slipping unnoticed through alleys to track **Oakenshire refugees**, dig up Vallaki gossip, and trace **the surviving Oakenshire Royal Soldiers**!
+- **Hannah (Johnny's Ward):** Traumatized, quiet Barovian girl rescued beside Johnny from Floor 3 of Old Bonegrinder; sleeps safely at St. Andral's Church tonight before transitioning next door to **St. Andral's Orphanage** in Session 5!
+
 ### ✝️ Father Lucian Petrovich (St. Andral's Church — Area N1)
-- **Appearance & Voice:** Thin, silver-templed priest in patched brown wool with ink-stained fingers and gentle, sleepless eyes. Warm, steady baritone that cracks only when his flock is endangered.
+- **Appearance & Voice:** Thin, silver-templed priest in patched brown wool with ink-stained thumbs, worn brass sunburst medallion, and gentle, sleepless eyes. Warm, steady baritone that cracks only when his flock is threatened.
 - **Core Philosophy:** *Faith is not magic armor; it is refusing to stop sheltering the broken even when the sky never clears.*
-- **Immediate Dilemma:** Unknowingly presiding over a desecrated church on Day Zero; terrified that telling his sister **Baroness Lydia** or Baron Vargas about the stolen bones will cause town-wide panic and executions.
-- **Moral Red Lines:** Will never turn away an injured child or Ireena; refuses to sacrifice Milivoj to Izek's gallows if the boy can be saved.
+- **Immediate Dilemma:** Unknowingly presiding over a desecrated church on Day Zero; terrified that telling his sister **Baroness Lydia** or Baron Vargas about the stolen bones will ignite town-wide panic and executions.
 
 ### 🕯️ Yeska (Altar Boy) & Milivoj (Gravedigger — Area N1)
-- **Yeska:** Wide-eyed ten-year-old orphan who clings to Father Lucian; terrified because Milivoj swore him to silence about where the saint's bones were hidden—and now haunted after glimpsing **Volenta's** cracked porcelain mask at dawn!
-- **Milivoj:** Broad-shouldered, proud, exhausted teen gravedigger carrying the weight of starving younger siblings at the orphanage. Stole the bones for **Henrik van der Voort's** silver thinking it was harmless superstition—now sick with guilt (*Prime Card #4 Marionette decoy!*).
+- **Yeska:** Wide-eyed ten-year-old orphan in oversized gray vestments; fumbles his brass candle-snuffer when Milivoj shifts behind him—terrified by the secret Milivoj swore him to keep, and haunted after glimpsing **Volenta's** cracked porcelain mask at dawn!
+- **Milivoj:** Broad-shouldered, proud, exhausted teen gravedigger with raw scraped knuckles and yellow coffin-varnish on his sleeve; stole the bones for **Henrik van der Voort's** silver to feed his starving siblings at **St. Andral's Orphanage** (*Prime Card #4 Marionette decoy!*).
 
-### 🦅 Urwin & Danika Martikov (Blue Water Inn — Area N2)
-- **Appearance & Voice:** Urwin is a broad-shouldered, flour-dusted bear of a cook with warm hazel eyes; Danika is quick-smiling, sharp-witted, and fiercely protective of her sons **Brom & Bray**. Hearth-warm, observant, understated humor.
+### 🦅 Urwin, Danika, Brom & Bray Martikov (Blue Water Inn — Area N2)
+- **Appearance & Voice:** Urwin is a broad-shouldered, flour-dusted bear of a cook with warm hazel eyes; Danika is quick-smiling, sharp-witted, and fiercely protective of her crow-like balcony sons **Brom & Bray**. Hearth-warm, observant, grounded humor.
 - **Core Philosophy:** *Hope survives in Barovia through hot soup, quiet intelligence, and knowing when to strike from the shadows.*
-- **Immediate Dilemma:** Estranged from his patriarch father **Davian** at the Wizard of Wines while wine wagons have gone mysteriously silent—yet fiercely loyal to late Burgomaster **Kolyan Indirovich's** memory.
+- **Immediate Dilemma:** Estranged from his patriarch father **Davian** at the Wizard of Wines while wine wagons have gone silent—yet deeply moved to honor late Burgomaster **Kolyan Indirovich's** memory.
 
 ### 🪶 Muriel Vinshaw (Keepers of the Feather Scout — Blue Water Inn Kitchen)
-- **Appearance & Voice:** Short, dusky-skinned young woman with jet-black hair, sharp dark eyes, and rain-speckled scout leathers. Crisp, irreverent, quick-grinning banter.
+- **Appearance & Voice:** Short, dusky-skinned young woman in rain-soaked scout leathers, shaking drizzle out of jet-black hair with a single **blue-tipped raven feather** tucked behind her ear. Crisp, irreverent, quick-grinning banter.
 - **Core Philosophy:** *Laugh at the dark, count the exits, and never let the Devil think nobody's watching.*
-- **Immediate Dilemma:** Tracking both Morgantha's daytime patrols and the missing winery scouts—genuinely impressed by the party's insane Old Bonegrinder extraction!
 
 ### 🎭 Rictavio / Undercover Dr. Rudolph van Richten (Blue Water Inn — Area N2)
-- **Appearance & Voice:** Flamboyant half-elf ringmaster in violet velvet, plumed cap, and brass spectacles—hiding an aging, scarred Van Helsing physician underneath. Booming theatrical cadence that drops to razor-sharp clinical stillness whenever true monsters or Piper's watch come up.
+- **Appearance & Voice:** Flamboyant half-elf ringmaster in patchwork violet velvet trimmed in frayed gold, wide plumed hat, brass spectacles, and silver-headed cane—hiding **old pale silver scars across his knuckles** and the predator-alert posture of an aging Van Helsing sitting with his back flat to the stone chimney. Booming theatrical cadence that drops to razor-sharp clinical stillness for one heartbeat when spotting **Piper's watch** or **Yvaine's silvered firearms**.
 - **Core Philosophy:** *Monsters do not lose to reckless heroes; monsters lose to preparation, silver, and ruthless patience.*
-- **Immediate Dilemma:** Studying Vallaki and hiding his armored saber-toothed tiger at Arasek Stockyard while keeping everyone at arm's length due to his Vistani curse (*everyone he loves dies beneath monster claws*).
 
-### 🍃 Johnny of Oakenshire (Age 11 — Active Young Squire & Vallaki Scout!) & Hannah
-- **Appearance & Voice:** Scrappy, soot-smudged 11-year-old boy in an oversized green Oakenshire tunic, standing straight-backed like a miniature royal guard despite his **mangled, splinted left arm** tucked in a crisp linen sling. Earnest, stubborn, soldier-esque cadence (*"I've still got my right arm, Your Majesty—point me at the alleys!"*).
-- **Core Philosophy & Scar Origin:** *A soldier doesn't run when someone smaller gets grabbed.* Johnny's left arm was mangled because he threw himself between Morgantha's hags and **Hannah** trying to stop her kidnapping—leaving him fiercely devoted to **protecting Hannah** and eager to serve **King Jacomir** (who took a strong liking to him!).
-- **Session 4+ Role:** Acts as Jacomir's active young squire & street-level investigator in Vallaki—slipping unnoticed through alleys to track **Oakenshire refugees**, dig up Vallaki gossip, and trace **the surviving Oakenshire Royal Soldiers**!
-- **Hannah (Johnny's Ward):** Traumatized, quiet Barovian girl rescued beside Johnny from Floor 3 of Old Bonegrinder; clings to Johnny's sleeve and feels safe only beside him and Ireena.
-
-### 🕵️ Ernst Larnak (Lady Wachter's Fixer) & Marta of Oakenshire
-- **Ernst Larnak:** Oily-haired, gray-cloaked noble spy with quiet footsteps and transactional eyes; delivers Lady Fiona's invitation cleanly and watches who flinches.
-- **Marta of Oakenshire:** Frayed emerald wool shawl, hollow cheeks, stubborn devotion to King Jacomir; works with Johnny to guide the King toward the trapped Oakenshire refugees behind Arasek Stockyard and share rumors of the missing Royal Soldiers!
+### 🍷 Nikolai & Karl Wachter, Ernst Larnak, & Wolf Hunters Szoldar & Yevgeni (Taproom Cast)
+- **Nikolai & Karl Wachter:** Wine-flushed, reckless young nobles mocking Baron Vargas's posters and bragging about their mother **Lady Fiona Wachter**—accidentally putting the party straight onto Ernst's radar!
+- **Ernst Larnak:** Slender, gray-cloaked noble spy with oiled hair nursing one untouched wine goblet in the dark corner; clocks King Jacomir's signet, Piper's horns, and Yvaine's rifle before vanishing into the rain to brief Lady Fiona for Session 5/6!
+- **Szoldar & Yevgeni:** Weathered, wolf-pelt-cloaked hunters tossing bone dice near the door; drop organic Vallaki road-gossip about **Bluto Krogarov** at Lake Zarovich, restless Vistani south of town, and the **antimagic wizard's tower on Lake Baratok**!
 
 ---
 
 ## 🍻 PERSONAL PC SPOTLIGHTS (SESSION 4 CHECKLIST)
 
-- **👑 King Jacomir Yulle:** Bonding deeply with brave 11-year-old **Johnny of Oakenshire** (hearing how the boy got his left arm mangled defending **Hannah**!), receiving Johnny's first squire reconnaissance report locating **fifteen Oakenshire refugees** behind Arasek Stockyard AND tracking leads on the **missing Oakenshire Royal Soldiers**—all while **Strahd's Black Sealed Letter** sits heavy in his coat pocket!
-- **🎩 Piper ("Piper the Incomparable"):** Bonding showman-to-showman with **Rictavio**—only to feel an icy chill down her spine when Rictavio recognizes **Barnaby's Brass Pocket Watch** (*stopped at 11:47*) and drops the first eerie pointer toward **Gadof Blinsky's Toyshop**!
-- **🔫 Eclipsa Rosaline Yvaine the First:** Getting a direct, chilling payoff to her Session 1 **Arik's Letter** detective clue (Barovia's **Soulless Shells** truth!), unlocking the Keepers via **Kolyan's Diary**, and locking eyes with **Rictavio** as he subtly drops the **Khazan's Tower / Lake Baratok** breadcrumb matching **Doru's** *Speak with Dead*!
-- **🐾 Caelum Jude ("Cael"):** Finally resting safely in warm human company after his heroic Old Bonegrinder *Entangle* catch, gently sketching the children by the hearth—yet quietly staring at the **Festival of the Blazing Sun** banner with a fleeting shadow behind his eyes as Vallaki's powderkeg begins to hiss.
+- **👑 King Jacomir Yulle:** Hearing how brave 11-year-old **Johnny** got his left arm mangled defending **Hannah**, forging a real sovereign-and-squire bond, receiving Johnny's earned dawn recon locating the **~15 Oakenshire refugees** behind Arasek Stockyard AND **4–5 surviving Oakenshire Royal Soldiers** heading west—all while **Strahd's Black Sealed Letter** sits heavy in his coat pocket!
+- **🎩 Piper ("Piper the Incomparable"):** Catching **Rictavio's** sleight-of-hand coin vanish for Brom & Bray, sparking genuine showman kinship—and feeling an icy chill when Rictavio freezes for half a second at **Barnaby's Brass Pocket Watch** (*stopped at 11:47*) and casually points her toward **Gadof Blinsky's Toyshop**!
+- **🔫 Eclipsa Rosaline Yvaine the First:** Getting a chilling payoff to her Session 1 **Arik's Letter** mystery via Danika's **Soulless Shells** truth, unlocking the Keepers via **Kolyan's Diary**, catching wolf-hunter gossip about **Lake Baratok's wizard tower**, and sharing a silent hunter-to-hunter heartbeat with **Rictavio**!
+- **🐾 Caelum Jude ("Cael"):** Resting safely in warm human company beside a crackling hearth after his heroic Old Bonegrinder *Entangle* catch, quietly sketching Brom, Bray, and sleeping Hannah—yet pausing with a fleeting shadow behind his eyes as Vallaki's powderkeg begins to hiss.
