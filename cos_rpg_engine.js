@@ -9256,8 +9256,14 @@
                 getWeaponModsStorageKey(),
                 getWeaponCoatingStorageKey(),
                 getAwakenedWeaponsStorageKey(),
+                getSpellPrepStorageKey(),
                 getLocalUpdatedAtKey()
             ].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+            try {
+                if (adapter.spellPrep && Array.isArray(adapter.spellPrep.defaultPrepared) && typeof adapter.spellPrep.setPreparedIds === 'function') {
+                    adapter.spellPrep.setPreparedIds([...adapter.spellPrep.defaultPrepared], { silent: true });
+                }
+            } catch (e) {}
 
             try { if (typeof window.resetGoldPurse === 'function') window.resetGoldPurse(); } catch (e) {}
             try { if (typeof window.clearGoldHistory === 'function') window.clearGoldHistory(); } catch (e) {}
@@ -9357,10 +9363,14 @@
                 else if (s) sheetStr = s;
                 return { then: () => ({ catch: () => {} }), catch: () => {} };
             };
-            if (typeof window.__origExportSheetState === 'function') window.__origExportSheetState();
-            else if (typeof window.exportSheetState === 'function') window.exportSheetState();
-            if (typeof window.__origExportPlayerNotes === 'function') window.__origExportPlayerNotes();
-            else if (typeof window.exportPlayerNotes === 'function') window.exportPlayerNotes();
+            const retSheet = (typeof window.__origExportSheetState === 'function')
+                ? window.__origExportSheetState()
+                : (typeof window.exportSheetState === 'function' ? window.exportSheetState() : null);
+            if (!sheetStr && typeof retSheet === 'string' && retSheet.trim()) sheetStr = retSheet.trim();
+            const retNotes = (typeof window.__origExportPlayerNotes === 'function')
+                ? window.__origExportPlayerNotes()
+                : (typeof window.exportPlayerNotes === 'function' ? window.exportPlayerNotes() : null);
+            if (!notesStr && typeof retNotes === 'string' && retNotes.trim()) notesStr = retNotes.trim();
         } catch (e) {} finally {
             navigator.clipboard.writeText = origWrite;
             if (origLog) window.logRoll = origLog;
@@ -9374,7 +9384,7 @@
         if (!sheetExportStr) return '';
         const parts = sheetExportStr.split('|').map(s => s.trim());
         const keep = parts.filter(p =>
-            /^(Sorcery Points|Tides of Chaos|Fierna Charm|Slots|Last Surge|Help|Superiority Dice|Second Wind|Action Surge|Heroic Inspiration|Stance|Lament|Revolvers|Spell Slots|Favored Enemy|Hunter's Sense|Whispering Grave|Active):/i.test(p)
+            /^(Sorcery Points|Tides of Chaos|Fierna Charm|Slots|Last Surge|Help|Superiority Dice|Second Wind|Action Surge|Heroic Inspiration|Stance|Lament|Revolvers|Spell Slots|Favored Enemy|Hunter's Sense|Whispering Grave|Active|Prepared|Starry Form|Wild Shape|Star Map Bolts|Vow):/i.test(p)
         );
         return keep.join(' • ');
     }
@@ -9436,6 +9446,8 @@
             weaponMods: getWeaponModsStore().mods,
             weaponCoatings: getWeaponCoatingStore().coatings,
             awakenedWeapons: getAwakenedWeaponsMap(),
+            preparedSpells: getPreparedSpellSnapshotNames(),
+            spellPrepMeta: adapter && adapter.spellPrep ? loadSpellPrepMeta() : null,
             dmOverrideActive: isDmOverrideActive(),
             concentration: hudState.conc || null,
             conditions: Array.isArray(hudState.statuses) ? [...hudState.statuses] : [],
@@ -10793,6 +10805,14 @@
                     };
                 adapter.restoreSheetState(statePayload);
             }
+            if (adapter.spellPrep && cp.spellPrepMeta && typeof cp.spellPrepMeta === 'object') {
+                saveSpellPrepMeta({
+                    swapsUsedThisRest: Number(cp.spellPrepMeta.swapsUsedThisRest || 0),
+                    restWindowOpen: Boolean(cp.spellPrepMeta.restWindowOpen),
+                    dmUnlocked: Boolean(cp.spellPrepMeta.dmUnlocked)
+                });
+                updateSpellPrepTriggerBadges();
+            }
 
             // 7. Refresh all UI panels (never overwrite synced_checkpoint, and never echo-write on remote sync!)
             lastAppliedPresetId = null;
@@ -10846,7 +10866,12 @@
             localStorage.removeItem(getWeaponModsStorageKey());
             localStorage.removeItem(getWeaponCoatingStorageKey());
             localStorage.removeItem(getAwakenedWeaponsStorageKey());
+            localStorage.removeItem(getSpellPrepStorageKey());
             localStorage.removeItem(getHudStorageKey());
+            if (adapter.spellPrep && Array.isArray(adapter.spellPrep.defaultPrepared) && typeof adapter.spellPrep.setPreparedIds === 'function') {
+                adapter.spellPrep.setPreparedIds([...adapter.spellPrep.defaultPrepared], { silent: true });
+                updateSpellPrepTriggerBadges();
+            }
             hudState = {
                 conc: null,
                 statuses: [],
@@ -11706,8 +11731,30 @@
                         </div>
                     </div>
                 </dialog>
+
+                <!-- 📖 LONG REST SPELL PREPARATION MODAL (5.5e Prepared Casters) -->
+                <dialog class="rpg-dialog rpg-spell-prep-dialog" id="rpg-spell-prep-modal" closedby="any" aria-labelledby="rpg-spell-prep-title">
+                    <div class="rpg-modal-shell">
+                        <div class="rpg-modal-head">
+                            <h2 id="rpg-spell-prep-title">📖 Prepare Daily Spells</h2>
+                            <button type="button" class="rpg-modal-close" onclick="COS_RPG.closeModal('rpg-spell-prep-modal')" aria-label="Close Spell Preparation">✕</button>
+                        </div>
+                        <div class="rpg-modal-body rpg-sp-body" id="rpg-spell-prep-body"></div>
+                        <div class="rpg-modal-foot rpg-sp-foot" id="rpg-spell-prep-foot"></div>
+                    </div>
+                </dialog>
             `;
             document.body.appendChild(wrap);
+
+            // Reset dialog returnValue & discard uncommitted draft when Spell Prep dialog closes
+            const prepDlg = document.getElementById('rpg-spell-prep-modal');
+            if (prepDlg) {
+                prepDlg.addEventListener('close', () => {
+                    prepDlg.returnValue = '';
+                    spellPrepUi.fromLongRest = false;
+                    spellPrepUi.notice = null;
+                });
+            }
 
             // Wire Enter key on Backpack Add input
             const addInp = document.getElementById('rpg-bp-add-input');
@@ -16400,6 +16447,15 @@
                         `Refill all <strong>Ammo Reserves</strong>, <strong>Whispering Grave</strong>, <strong>Inspiration</strong> &amp; <strong>Help (2/2)</strong>`
                     ]));
 
+        if (adapter.spellPrep) {
+            const spCfg = adapter.spellPrep;
+            if (spCfg.mode === 'swap_one') {
+                longBullets.push(`Opens <strong>📖 Prepare Daily Spells</strong> — swap up to <strong>1 prepared spell</strong> (5.5e ${esc(spCfg.classLabel || 'Ranger')})`);
+            } else {
+                longBullets.push(`Opens <strong>📖 Prepare Daily Spells</strong> — swap <strong>any or all ${spCfg.maxPrepared || 7} prepared spells</strong> (5.5e ${esc(spCfg.classLabel || 'Druid')})`);
+            }
+        }
+
         body.innerHTML = `
             <div class="rpg-rest-grid">
                 <div class="rpg-rest-card">
@@ -16410,11 +16466,661 @@
                 <div class="rpg-rest-card" style="border-color: rgba(63, 185, 128, 0.32);">
                     <h3><span>⛺ Long Rest</span><span class="pill-badge" style="color:#86efac; border-color:rgba(63,185,128,0.4);">8 Hours</span></h3>
                     <ul>${longBullets.map(b => `<li>${b}</li>`).join('')}</ul>
-                    <button type="button" class="btn-act btn-act-heal" style="width:100%; min-block-size:34px;" onclick="COS_RPG.closeModal('rpg-rest-modal'); COS_RPG.rechargeItemCharges('long'); if(typeof longRest==='function'){longRest();}">⛺ Take Long Rest</button>
+                    <button type="button" class="btn-act btn-act-heal" style="width:100%; min-block-size:34px;" onclick="COS_RPG.executeLongRest()">⛺ Take Long Rest</button>
                 </div>
             </div>
         `;
         if (!m.open) m.showModal();
+    }
+
+    // =========================================================================
+    // 📖 5.5e LONG REST SPELL PREPARATION ENGINE (BG3-Style Daily Spell Picker)
+    // =========================================================================
+    const spellPrepUi = {
+        draftIds: [],
+        baselineIds: [],
+        search: '',
+        levelFilter: 'all',
+        tagFilter: 'all',
+        fromLongRest: false,
+        notice: null
+    };
+
+    function getSpellPrepStorageKey() {
+        return `cos_spell_prep_${adapter ? adapter.heroId : 'hero'}_v1`;
+    }
+
+    function loadSpellPrepMeta() {
+        const fallback = { swapsUsedThisRest: 0, restWindowOpen: false, dmUnlocked: false };
+        if (!adapter || !adapter.spellPrep) return fallback;
+        try {
+            const raw = localStorage.getItem(getSpellPrepStorageKey());
+            if (!raw) return fallback;
+            const parsed = JSON.parse(raw);
+            return {
+                swapsUsedThisRest: Number(parsed?.swapsUsedThisRest || 0),
+                restWindowOpen: Boolean(parsed?.restWindowOpen),
+                dmUnlocked: Boolean(parsed?.dmUnlocked)
+            };
+        } catch (e) {
+            return fallback;
+        }
+    }
+
+    function saveSpellPrepMeta(meta) {
+        if (!adapter || !adapter.spellPrep) return;
+        try {
+            localStorage.setItem(getSpellPrepStorageKey(), JSON.stringify({
+                swapsUsedThisRest: Number(meta?.swapsUsedThisRest || 0),
+                restWindowOpen: Boolean(meta?.restWindowOpen),
+                dmUnlocked: Boolean(meta?.dmUnlocked)
+            }));
+        } catch (e) {}
+    }
+
+    function resolveSpellForHero(spellId) {
+        const comp = window.COS_SPELLS_55E && typeof window.COS_SPELLS_55E.getSpell === 'function'
+            ? window.COS_SPELLS_55E.getSpell(spellId)
+            : null;
+        if (!comp) return null;
+        const ov = (adapter && adapter.spellPrep && adapter.spellPrep.spellOverrides && adapter.spellPrep.spellOverrides[spellId]) || null;
+        return ov ? { ...comp, ...ov, baseName: comp.name } : { ...comp, baseName: comp.name };
+    }
+
+    function getHeroEligibleSpells() {
+        if (!adapter || !adapter.spellPrep || !window.COS_SPELLS_55E) return [];
+        const cfg = adapter.spellPrep;
+        const classList = window.COS_SPELLS_55E.getClassSpells(cfg.className, cfg.maxSpellLevel || 1);
+        const byId = new Map();
+        classList.forEach(sp => byId.set(sp.id, resolveSpellForHero(sp.id)));
+        (cfg.alwaysPrepared || []).forEach(id => {
+            if (!byId.has(id)) {
+                const resolved = resolveSpellForHero(id);
+                if (resolved) byId.set(id, resolved);
+            }
+        });
+        return [...byId.values()].sort((a, b) => (a.level - b.level) || a.name.localeCompare(b.name));
+    }
+
+    function getCurrentPreparedIds() {
+        if (!adapter || !adapter.spellPrep) return [];
+        if (typeof adapter.spellPrep.getPreparedIds === 'function') {
+            const list = adapter.spellPrep.getPreparedIds();
+            if (Array.isArray(list)) return [...list];
+        }
+        return Array.isArray(adapter.spellPrep.defaultPrepared) ? [...adapter.spellPrep.defaultPrepared] : [];
+    }
+
+    function getPreparedSpellSnapshotNames() {
+        if (!adapter || !adapter.spellPrep) return null;
+        const ids = getCurrentPreparedIds();
+        return ids.map(id => {
+            const sp = resolveSpellForHero(id);
+            return sp ? sp.name : id;
+        });
+    }
+
+    function getSpellPrepBadgeText() {
+        if (!adapter || !adapter.spellPrep) return '';
+        const cur = getCurrentPreparedIds().length;
+        const max = adapter.spellPrep.maxPrepared || cur;
+        return `${cur}/${max}`;
+    }
+
+    function updateSpellPrepTriggerBadges() {
+        if (!adapter || !adapter.spellPrep) return;
+        const txt = getSpellPrepBadgeText();
+        const meta = loadSpellPrepMeta();
+        document.querySelectorAll('[data-rpg-spell-prep-count]').forEach(el => {
+            el.textContent = txt;
+        });
+        document.querySelectorAll('[data-rpg-spell-prep-btn]').forEach(btn => {
+            btn.classList.toggle('is-prep-ready', Boolean(meta.restWindowOpen));
+        });
+    }
+
+    function computeSpellPrepDiff(baselineIds, draftIds) {
+        const baseSet = new Set(baselineIds);
+        const draftSet = new Set(draftIds);
+        const added = draftIds.filter(id => !baseSet.has(id));
+        const removed = baselineIds.filter(id => !draftSet.has(id));
+        return {
+            added,
+            removed,
+            isDirty: added.length > 0 || removed.length > 0,
+            swapCount: Math.max(added.length, removed.length)
+        };
+    }
+
+    function getAlwaysPreparedLabel(cfg, id) {
+        if (cfg.alwaysPreparedNotes && cfg.alwaysPreparedNotes[id]) return cfg.alwaysPreparedNotes[id];
+        return cfg.alwaysPreparedNote || 'Always Prepared';
+    }
+
+    function isSpellPrepEditable(cfg, meta) {
+        if (meta.dmUnlocked) return true;
+        if (!meta.restWindowOpen) return false;
+        if (cfg.mode === 'swap_one') {
+            return (meta.swapsUsedThisRest || 0) < 1;
+        }
+        return true;
+    }
+
+    function executeLongRest() {
+        closeModal('rpg-rest-modal');
+        rechargeItemCharges('long');
+        if (typeof window.longRest === 'function') {
+            window.longRest();
+        }
+        onLongRestCompleted();
+    }
+
+    function onLongRestCompleted() {
+        if (!adapter || !adapter.spellPrep) return;
+        saveSpellPrepMeta({
+            swapsUsedThisRest: 0,
+            restWindowOpen: true,
+            dmUnlocked: false
+        });
+        updateSpellPrepTriggerBadges();
+        syncHeroStateToFirebase(false);
+        setTimeout(() => {
+            openSpellPrepModal({ fromLongRest: true });
+        }, 85);
+    }
+
+    function openSpellPrepModal(opts = {}) {
+        if (!adapter || !adapter.spellPrep) return;
+        const m = document.getElementById('rpg-spell-prep-modal');
+        if (!m) return;
+        const current = getCurrentPreparedIds();
+        spellPrepUi.baselineIds = [...current];
+        spellPrepUi.draftIds = [...current];
+        spellPrepUi.search = '';
+        spellPrepUi.levelFilter = 'all';
+        spellPrepUi.tagFilter = 'all';
+        spellPrepUi.fromLongRest = Boolean(opts && opts.fromLongRest);
+        spellPrepUi.notice = null;
+        renderSpellPrepModal(true);
+        if (!m.open) m.showModal();
+        const searchInp = document.getElementById('rpg-sp-search');
+        if (searchInp && window.matchMedia && !window.matchMedia('(pointer: coarse)').matches) {
+            setTimeout(() => { try { searchInp.focus(); } catch (e) {} }, 20);
+        }
+    }
+
+    function buildSpellPrepListHtml(cfg, meta, editable, maxPrep, alwaysSet, draftSet, diff, swapsRemainingBase) {
+        const q = String(spellPrepUi.search || '').trim().toLowerCase();
+        const eligible = getHeroEligibleSpells().filter(sp => {
+            if (spellPrepUi.levelFilter !== 'all' && sp.level !== spellPrepUi.levelFilter) return false;
+            if (spellPrepUi.tagFilter !== 'all' && !(Array.isArray(sp.tags) && sp.tags.includes(spellPrepUi.tagFilter))) return false;
+            if (q) {
+                const hay = `${sp.name} ${sp.baseName || ''} ${sp.shortDesc || ''} ${sp.school || ''} ${sp.castingTime || ''} ${(sp.tags || []).join(' ')}`.toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
+            return true;
+        });
+
+        const html = eligible.length === 0
+            ? `<div class="rpg-sp-empty-list">No 5.5e ${esc(cfg.classLabel || '')} spells match your current filter.</div>`
+            : eligible.map(sp => {
+                const isAlways = alwaysSet.has(sp.id);
+                const isPrep = draftSet.has(sp.id);
+                const isBase = spellPrepUi.baselineIds.includes(sp.id);
+                const subName = (sp.baseName && sp.baseName !== sp.name) ? ` <span class="rpg-sp-base-ref">(${esc(sp.baseName)})</span>` : '';
+                const ctShort = /bonus/i.test(sp.castingTime) ? 'Bonus Action' : (/minute/i.test(sp.castingTime) ? sp.castingTime : '1 Action');
+
+                let actionBtnHtml = '';
+                if (isAlways) {
+                    actionBtnHtml = `<span class="rpg-sp-row-lock">🔒 Always</span>`;
+                } else if (isPrep) {
+                    actionBtnHtml = editable
+                        ? `<button type="button" class="rpg-sp-toggle-btn is-prepared" onclick="COS_RPG.spellPrepToggle('${esc(sp.id)}')">✓ Prepared</button>`
+                        : `<span class="rpg-sp-row-lock is-prep-static">✓ Prepared</span>`;
+                } else {
+                    const canAddNow = editable && spellPrepUi.draftIds.length < maxPrep && (
+                        meta.dmUnlocked ||
+                        cfg.mode !== 'swap_one' ||
+                        isBase ||
+                        (diff.added.length < swapsRemainingBase)
+                    );
+                    actionBtnHtml = editable
+                        ? `<button type="button" class="rpg-sp-toggle-btn ${canAddNow ? 'is-addable' : 'is-blocked'}" onclick="COS_RPG.spellPrepToggle('${esc(sp.id)}')">+ Prepare</button>`
+                        : `<button type="button" class="rpg-sp-toggle-btn is-blocked" onclick="COS_RPG.spellPrepToggle('${esc(sp.id)}')" title="Take a Long Rest or enable DM Unlock to prepare">🔒 Locked</button>`;
+                }
+
+                return `
+                    <div class="rpg-sp-row ${isPrep ? 'is-prepared' : ''} ${isAlways ? 'is-always' : ''}">
+                        <div class="rpg-sp-row-main">
+                            <div class="rpg-sp-row-head">
+                                <span class="rpg-sp-row-title">${esc(sp.icon)} ${esc(sp.name)}${subName}</span>
+                                <div class="rpg-sp-row-badges">
+                                    <span class="rpg-sp-mini-tag is-lvl-${sp.level}">L${sp.level}</span>
+                                    <span class="rpg-sp-mini-tag">${esc(ctShort)}</span>
+                                    ${sp.conc ? `<span class="rpg-sp-mini-tag is-conc">Conc</span>` : ''}
+                                    ${sp.ritual ? `<span class="rpg-sp-mini-tag is-ritual">Ritual</span>` : ''}
+                                </div>
+                            </div>
+                            <div class="rpg-sp-row-desc">${esc(sp.shortDesc)}</div>
+                        </div>
+                        <div class="rpg-sp-row-actions">
+                            <button type="button" class="rpg-sp-info-btn" onclick="COS_RPG.spellPrepInspect('${esc(sp.id)}')" aria-label="View full rules for ${esc(sp.name)}" title="Full 5.5e Rules">ℹ️</button>
+                            ${actionBtnHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+        return { html, count: eligible.length };
+    }
+
+    function renderSpellPrepModal(rebuildShell = false) {
+        if (!adapter || !adapter.spellPrep) return;
+        const body = document.getElementById('rpg-spell-prep-body');
+        const foot = document.getElementById('rpg-spell-prep-foot');
+        const titleEl = document.getElementById('rpg-spell-prep-title');
+        if (!body || !foot) return;
+
+        const cfg = adapter.spellPrep;
+        const meta = loadSpellPrepMeta();
+        const editable = isSpellPrepEditable(cfg, meta);
+        const maxPrep = Number(cfg.maxPrepared || 5);
+        const maxLvl = Number(cfg.maxSpellLevel || 1);
+        const alwaysList = Array.isArray(cfg.alwaysPrepared) ? cfg.alwaysPrepared : [];
+        const alwaysSet = new Set(alwaysList);
+        const diff = computeSpellPrepDiff(spellPrepUi.baselineIds, spellPrepUi.draftIds);
+        const draftSet = new Set(spellPrepUi.draftIds);
+        const swapsRemainingBase = cfg.mode === 'swap_one' ? Math.max(0, 1 - (meta.swapsUsedThisRest || 0)) : Infinity;
+
+        if (titleEl) {
+            titleEl.textContent = spellPrepUi.fromLongRest
+                ? `⛺ Long Rest — Prepare ${cfg.classLabel || 'Daily'} Spells`
+                : `📖 Prepare ${cfg.classLabel || 'Daily'} Spells`;
+        }
+
+        // Preserve focus & cursor if user is typing in search box
+        const prevSearchEl = document.getElementById('rpg-sp-search');
+        const hadSearchFocus = prevSearchEl && document.activeElement === prevSearchEl;
+        const selStart = hadSearchFocus ? prevSearchEl.selectionStart : null;
+        const selEnd = hadSearchFocus ? prevSearchEl.selectionEnd : null;
+
+        // Status pills
+        let modeBadgeHtml = '';
+        if (meta.dmUnlocked) {
+            modeBadgeHtml = `<span class="rpg-sp-pill is-gold">🔓 DM Unlock Active (Free Prep)</span>`;
+        } else if (editable) {
+            modeBadgeHtml = cfg.mode === 'swap_one'
+                ? `<span class="rpg-sp-pill is-emerald">⛺ Long Rest Prep · ${Math.max(0, swapsRemainingBase - diff.swapCount)}/1 Swap Left</span>`
+                : `<span class="rpg-sp-pill is-emerald">⛺ Long Rest Prep · Swap Any or All</span>`;
+        } else {
+            modeBadgeHtml = cfg.mode === 'swap_one' && (meta.swapsUsedThisRest || 0) >= 1
+                ? `<span class="rpg-sp-pill is-locked">🔒 1/1 Long Rest Swap Used</span>`
+                : `<span class="rpg-sp-pill is-locked">🔒 View Mode (Take Long Rest to Swap)</span>`;
+        }
+
+        const capCls = spellPrepUi.draftIds.length === maxPrep
+            ? 'is-emerald'
+            : (spellPrepUi.draftIds.length < maxPrep ? 'is-gold' : 'is-crimson');
+
+        // Default friendly helper message if no warning notice is active
+        let noticeText = spellPrepUi.notice && spellPrepUi.notice.text ? spellPrepUi.notice.text : '';
+        let noticeKind = spellPrepUi.notice && spellPrepUi.notice.kind ? spellPrepUi.notice.kind : 'info';
+        if (!noticeText) {
+            if (meta.dmUnlocked) {
+                noticeText = `DM Unlock enabled — freely add or swap any ${cfg.classLabel || 'class'} spells up to ${maxPrep}/${maxPrep} prepared.`;
+                noticeKind = 'gold';
+            } else if (!editable) {
+                noticeText = `Prepared spells change on a Long Rest. Browse & inspect any 5.5e ${cfg.classLabel || 'class'} spell below, or toggle 🔓 DM Unlock for a table override.`;
+                noticeKind = 'info';
+            } else if (cfg.mode === 'swap_one') {
+                if (diff.removed.length === 1 && diff.added.length === 0) {
+                    const remSp = resolveSpellForHero(diff.removed[0]);
+                    noticeText = `Swapping out ${remSp ? remSp.name : diff.removed[0]} — now pick 1 replacement spell from the list below!`;
+                    noticeKind = 'emerald';
+                } else if (diff.added.length === 1 && diff.removed.length === 1) {
+                    noticeText = `1/1 Long Rest swap staged! Click 💾 Save Prepared Spells below to lock it in (or adjust before saving).`;
+                    noticeKind = 'emerald';
+                } else {
+                    noticeText = `5.5e Ranger: You may replace 1 prepared spell after a Long Rest. Click ✕ on a spell below to unprepare it, then pick your replacement.`;
+                    noticeKind = 'info';
+                }
+            } else {
+                noticeText = `5.5e ${cfg.classLabel || 'Druid'}: Swap any or all of your ${maxPrep} prepared spells after a Long Rest. Click ✕ to unprepare or + Prepare to add.`;
+                noticeKind = 'info';
+            }
+        }
+
+        // Section 1: Always Prepared + Currently Prepared Tray
+        const alwaysChipsHtml = alwaysList.map(id => {
+            const sp = resolveSpellForHero(id);
+            if (!sp) return '';
+            const note = getAlwaysPreparedLabel(cfg, id);
+            return `
+                <button type="button" class="rpg-sp-chip is-always" onclick="COS_RPG.spellPrepInspect('${esc(id)}')" title="Always Prepared (${esc(note)}) — click to inspect rules">
+                    <span>🔒 ${esc(sp.icon)} ${esc(sp.name)}</span>
+                    <span class="rpg-sp-chip-meta">${esc(note)}</span>
+                </button>
+            `;
+        }).join('');
+
+        const preparedChipsHtml = spellPrepUi.draftIds.map(id => {
+            const sp = resolveSpellForHero(id);
+            if (!sp) return '';
+            const isNew = !spellPrepUi.baselineIds.includes(id);
+            return `
+                <span class="rpg-sp-chip ${isNew ? 'is-new' : 'is-active'}">
+                    <button type="button" class="rpg-sp-chip-name" onclick="COS_RPG.spellPrepInspect('${esc(id)}')" title="Inspect ${esc(sp.name)} rules">
+                        ${esc(sp.icon)} ${esc(sp.name)} <span class="rpg-sp-chip-lvl">L${sp.level}</span>${isNew ? ' <span class="rpg-sp-chip-new">NEW</span>' : ''}
+                    </button>
+                    ${editable ? `<button type="button" class="rpg-sp-chip-x" onclick="COS_RPG.spellPrepToggle('${esc(id)}')" aria-label="Unprepare ${esc(sp.name)}" title="Unprepare ${esc(sp.name)}">✕</button>` : ''}
+                </span>
+            `;
+        }).join('');
+
+        const emptySlotsCount = Math.max(0, maxPrep - spellPrepUi.draftIds.length);
+        const emptySlotsHtml = editable && emptySlotsCount > 0
+            ? Array.from({ length: emptySlotsCount }, () => `<span class="rpg-sp-chip is-empty">+ Empty Slot</span>`).join('')
+            : '';
+
+        const removedChipsHtml = diff.removed.length > 0
+            ? `<div class="rpg-sp-removed-row"><span class="rpg-sp-removed-lbl">Swapping out:</span> ${diff.removed.map(id => {
+                const sp = resolveSpellForHero(id);
+                return `<button type="button" class="rpg-sp-undo-chip" onclick="COS_RPG.spellPrepToggle('${esc(id)}')" title="Click to put back">↩️ ${esc(sp ? sp.name : id)}</button>`;
+            }).join('')}</div>`
+            : '';
+
+        // Section 2: Filters
+        const lvlButtonsHtml = maxLvl > 1 ? `
+            <div class="rpg-sp-pill-group" role="group" aria-label="Filter by spell level">
+                <button type="button" class="rpg-sp-filter-btn ${spellPrepUi.levelFilter === 'all' ? 'is-active' : ''}" aria-pressed="${spellPrepUi.levelFilter === 'all'}" onclick="COS_RPG.spellPrepSetLevel('all')">All Lvls</button>
+                ${Array.from({ length: maxLvl }, (_, i) => i + 1).map(l => `
+                    <button type="button" class="rpg-sp-filter-btn ${spellPrepUi.levelFilter === l ? 'is-active' : ''}" aria-pressed="${spellPrepUi.levelFilter === l}" onclick="COS_RPG.spellPrepSetLevel(${l})">${l === 1 ? '1st Lvl' : (l === 2 ? '2nd Lvl' : `${l}th Lvl`)}</button>
+                `).join('')}
+            </div>
+        ` : '';
+
+        const tagDefs = [
+            { id: 'all', lbl: 'All' },
+            { id: 'heal', lbl: '💚 Heal' },
+            { id: 'damage', lbl: '⚔️ Damage' },
+            { id: 'control', lbl: '🕸️ Control' },
+            { id: 'utility', lbl: '🌿 Utility' },
+            { id: 'ritual', lbl: '🔄 Ritual' }
+        ];
+        const tagButtonsHtml = `
+            <div class="rpg-sp-pill-group" role="group" aria-label="Filter by spell role">
+                ${tagDefs.map(t => `
+                    <button type="button" class="rpg-sp-filter-btn ${spellPrepUi.tagFilter === t.id ? 'is-active' : ''}" aria-pressed="${spellPrepUi.tagFilter === t.id}" onclick="COS_RPG.spellPrepSetTag('${t.id}')">${t.lbl}</button>
+                `).join('')}
+            </div>
+        `;
+
+        // Section 3: Filtered Available Spells
+        const listResult = buildSpellPrepListHtml(cfg, meta, editable, maxPrep, alwaysSet, draftSet, diff, swapsRemainingBase);
+        const listRowsHtml = listResult.html;
+
+        body.innerHTML = `
+            <div class="rpg-sp-status-bar">
+                <div class="rpg-sp-status-left">
+                    ${modeBadgeHtml}
+                    <span class="rpg-sp-pill ${capCls}">Prepared: ${spellPrepUi.draftIds.length} / ${maxPrep}</span>
+                </div>
+                <button type="button" class="rpg-sp-dm-btn ${meta.dmUnlocked ? 'is-on' : ''}" aria-pressed="${meta.dmUnlocked}" onclick="COS_RPG.spellPrepToggleDmUnlock()" title="Allow swapping spells outside normal Long Rest limits (table override)">
+                    ${meta.dmUnlocked ? '🔓 DM Unlock: ON' : '🔒 DM Unlock'}
+                </button>
+            </div>
+
+            <div class="rpg-sp-notice is-${noticeKind}" role="status" aria-live="polite">${esc(noticeText)}</div>
+
+            <div class="rpg-sp-tray">
+                <div class="rpg-sp-tray-head">
+                    <span>Your Active Spellbook</span>
+                    <span class="rpg-sp-tray-sub">Click any chip for full 5.5e rules</span>
+                </div>
+                <div class="rpg-sp-chip-grid">
+                    ${alwaysChipsHtml}
+                    ${preparedChipsHtml}
+                    ${emptySlotsHtml}
+                </div>
+                ${removedChipsHtml}
+            </div>
+
+            <div class="rpg-sp-filters">
+                <div class="rpg-sp-search-row">
+                    <input type="search" id="rpg-sp-search" class="rpg-sp-search-input" value="${esc(spellPrepUi.search)}" placeholder="Search 5.5e ${esc(cfg.classLabel || '')} spells (e.g. heal, fire, ritual, stealth)..." oninput="COS_RPG.spellPrepSetSearch(this.value)" aria-label="Search spells">
+                    <button type="button" id="rpg-sp-search-clear" class="rpg-mini-btn" style="display:${spellPrepUi.search ? 'inline-flex' : 'none'};" onclick="COS_RPG.spellPrepSetSearch('', true)">Clear</button>
+                </div>
+                <div class="rpg-sp-filter-strips">
+                    ${lvlButtonsHtml}
+                    ${tagButtonsHtml}
+                </div>
+            </div>
+
+            <div class="rpg-sp-list" id="rpg-sp-list">
+                ${listRowsHtml}
+            </div>
+        `;
+
+        // Restore search focus & caret if typing
+        if (hadSearchFocus) {
+            const newInp = document.getElementById('rpg-sp-search');
+            if (newInp) {
+                newInp.focus();
+                if (typeof selStart === 'number' && typeof selEnd === 'number') {
+                    try { newInp.setSelectionRange(selStart, selEnd); } catch (e) {}
+                }
+            }
+        }
+
+        // Footer summary + action buttons
+        let footSummaryHtml = '';
+        if (diff.isDirty) {
+            const remNames = diff.removed.map(id => resolveSpellForHero(id)?.name || id);
+            const addNames = diff.added.map(id => resolveSpellForHero(id)?.name || id);
+            const bits = [];
+            if (remNames.length) bits.push(`<span style="color:#fca5a5;">− ${esc(remNames.join(', '))}</span>`);
+            if (addNames.length) bits.push(`<span style="color:#86efac;">+ ${esc(addNames.join(', '))}</span>`);
+            if (emptySlotsCount > 0) bits.push(`<span style="color:#fde68a;">(${emptySlotsCount} empty slot${emptySlotsCount > 1 ? 's' : ''} left)</span>`);
+            footSummaryHtml = bits.join(' · ');
+        } else if (spellPrepUi.fromLongRest) {
+            footSummaryHtml = `<span>Ready for the new day — keep your current loadout or swap spells above.</span>`;
+        } else {
+            footSummaryHtml = `<span id="rpg-sp-match-count">Showing ${listResult.count} of ${getHeroEligibleSpells().length} eligible 5.5e ${esc(cfg.classLabel || '')} spells.</span>`;
+        }
+
+        const canSave = diff.isDirty && spellPrepUi.draftIds.length <= maxPrep;
+        foot.innerHTML = `
+            <div class="rpg-sp-foot-summary">${footSummaryHtml}</div>
+            <div class="rpg-sp-foot-btns">
+                ${diff.isDirty ? `<button type="button" class="rpg-mini-btn" onclick="COS_RPG.spellPrepRevert()">↩️ Revert</button>` : ''}
+                ${(!diff.isDirty && spellPrepUi.fromLongRest)
+                    ? `<button type="button" class="btn-act btn-act-heal" onclick="COS_RPG.spellPrepKeepCurrent()">✅ Keep Current Spells</button>`
+                    : `<button type="button" class="rpg-mini-btn" onclick="COS_RPG.closeModal('rpg-spell-prep-modal')">Close</button>`}
+                ${diff.isDirty
+                    ? `<button type="button" class="btn-act btn-act-heal" ${canSave ? '' : 'disabled'} onclick="COS_RPG.spellPrepSave()">💾 Save Prepared Spells</button>`
+                    : ''}
+            </div>
+        `;
+    }
+
+    function spellPrepToggle(spellId) {
+        if (!adapter || !adapter.spellPrep) return;
+        const cfg = adapter.spellPrep;
+        const meta = loadSpellPrepMeta();
+        const alwaysSet = new Set(cfg.alwaysPrepared || []);
+        if (alwaysSet.has(spellId)) return;
+
+        if (!isSpellPrepEditable(cfg, meta)) {
+            spellPrepUi.notice = {
+                kind: 'gold',
+                text: (cfg.mode === 'swap_one' && (meta.swapsUsedThisRest || 0) >= 1)
+                    ? '5.5e Ranger allows 1 spell swap per Long Rest — click 🔓 DM Unlock above if your DM approves another swap.'
+                    : 'Spells lock outside a Long Rest — take a Long Rest or click 🔓 DM Unlock above to edit now.'
+            };
+            renderSpellPrepModal();
+            return;
+        }
+
+        const idx = spellPrepUi.draftIds.indexOf(spellId);
+        const maxPrep = Number(cfg.maxPrepared || 5);
+        const diff = computeSpellPrepDiff(spellPrepUi.baselineIds, spellPrepUi.draftIds);
+        const swapsRemainingBase = cfg.mode === 'swap_one' ? Math.max(0, 1 - (meta.swapsUsedThisRest || 0)) : Infinity;
+
+        if (idx !== -1) {
+            // Removing a prepared spell
+            const isBaseline = spellPrepUi.baselineIds.includes(spellId);
+            if (!meta.dmUnlocked && cfg.mode === 'swap_one' && isBaseline && diff.removed.length >= swapsRemainingBase) {
+                spellPrepUi.notice = {
+                    kind: 'gold',
+                    text: '5.5e Ranger can only swap out 1 prepared spell per Long Rest — put the first spell back, or enable 🔓 DM Unlock.'
+                };
+                renderSpellPrepModal();
+                return;
+            }
+            spellPrepUi.draftIds.splice(idx, 1);
+            spellPrepUi.notice = null;
+            renderSpellPrepModal();
+            return;
+        }
+
+        // Adding a spell
+        if (spellPrepUi.draftIds.length >= maxPrep) {
+            spellPrepUi.notice = {
+                kind: 'gold',
+                text: `Already at ${maxPrep}/${maxPrep} prepared spells — click ✕ on a prepared spell in Your Active Spellbook first to make room!`
+            };
+            renderSpellPrepModal();
+            return;
+        }
+        const isRestoringBaseline = spellPrepUi.baselineIds.includes(spellId);
+        if (!meta.dmUnlocked && cfg.mode === 'swap_one' && !isRestoringBaseline && diff.added.length >= swapsRemainingBase) {
+            spellPrepUi.notice = {
+                kind: 'gold',
+                text: '5.5e Ranger can only prepare 1 replacement spell per Long Rest — enable 🔓 DM Unlock for extra swaps.'
+            };
+            renderSpellPrepModal();
+            return;
+        }
+
+        spellPrepUi.draftIds.push(spellId);
+        spellPrepUi.notice = null;
+        renderSpellPrepModal();
+    }
+
+    function spellPrepSetLevel(lvl) {
+        spellPrepUi.levelFilter = lvl;
+        renderSpellPrepModal();
+    }
+
+    function spellPrepSetTag(tag) {
+        spellPrepUi.tagFilter = tag;
+        renderSpellPrepModal();
+    }
+
+    function spellPrepSetSearch(val, syncInput = false) {
+        spellPrepUi.search = String(val || '');
+        const listEl = document.getElementById('rpg-sp-list');
+        const clearBtn = document.getElementById('rpg-sp-search-clear');
+        const inpEl = document.getElementById('rpg-sp-search');
+        if (syncInput && inpEl) {
+            inpEl.value = spellPrepUi.search;
+            inpEl.focus();
+        }
+        if (clearBtn) clearBtn.style.display = spellPrepUi.search ? 'inline-flex' : 'none';
+        if (!listEl || !adapter || !adapter.spellPrep) {
+            renderSpellPrepModal();
+            return;
+        }
+        const cfg = adapter.spellPrep;
+        const meta = loadSpellPrepMeta();
+        const editable = isSpellPrepEditable(cfg, meta);
+        const maxPrep = Number(cfg.maxPrepared || 5);
+        const alwaysSet = new Set(cfg.alwaysPrepared || []);
+        const draftSet = new Set(spellPrepUi.draftIds);
+        const diff = computeSpellPrepDiff(spellPrepUi.baselineIds, spellPrepUi.draftIds);
+        const swapsRemainingBase = cfg.mode === 'swap_one' ? Math.max(0, 1 - (meta.swapsUsedThisRest || 0)) : Infinity;
+        const res = buildSpellPrepListHtml(cfg, meta, editable, maxPrep, alwaysSet, draftSet, diff, swapsRemainingBase);
+        listEl.innerHTML = res.html;
+        const cntEl = document.getElementById('rpg-sp-match-count');
+        if (cntEl) cntEl.textContent = `Showing ${res.count} of ${getHeroEligibleSpells().length} eligible 5.5e ${cfg.classLabel || ''} spells.`;
+    }
+
+    function spellPrepToggleDmUnlock() {
+        const meta = loadSpellPrepMeta();
+        meta.dmUnlocked = !meta.dmUnlocked;
+        saveSpellPrepMeta(meta);
+        spellPrepUi.notice = null;
+        renderSpellPrepModal();
+    }
+
+    function spellPrepRevert() {
+        spellPrepUi.draftIds = [...spellPrepUi.baselineIds];
+        spellPrepUi.notice = { kind: 'info', text: 'Reverted unsaved changes back to your current spellbook.' };
+        renderSpellPrepModal();
+    }
+
+    function spellPrepKeepCurrent() {
+        const meta = loadSpellPrepMeta();
+        // For full prep casters, keeping current closes the rest window cleanly;
+        // for swap_one (Ranger), if 0 swaps were used they can still re-open during camp if they change their mind before leaving, or keep restWindowOpen false? Keep false + DM Unlock 1 click away so badge doesn't stay pulsing!
+        meta.restWindowOpen = false;
+        saveSpellPrepMeta(meta);
+        updateSpellPrepTriggerBadges();
+        closeModal('rpg-spell-prep-modal');
+    }
+
+    function spellPrepSave() {
+        if (!adapter || !adapter.spellPrep) return;
+        const cfg = adapter.spellPrep;
+        const meta = loadSpellPrepMeta();
+        const diff = computeSpellPrepDiff(spellPrepUi.baselineIds, spellPrepUi.draftIds);
+        if (!diff.isDirty) {
+            spellPrepKeepCurrent();
+            return;
+        }
+
+        const nextIds = [...spellPrepUi.draftIds];
+        if (typeof cfg.setPreparedIds === 'function') {
+            cfg.setPreparedIds(nextIds);
+        }
+
+        if (!meta.dmUnlocked) {
+            if (cfg.mode === 'swap_one') {
+                meta.swapsUsedThisRest = (meta.swapsUsedThisRest || 0) + diff.swapCount;
+                if (meta.swapsUsedThisRest >= 1) meta.restWindowOpen = false;
+            } else {
+                meta.restWindowOpen = false;
+            }
+        }
+        saveSpellPrepMeta(meta);
+        updateSpellPrepTriggerBadges();
+
+        const remNames = diff.removed.map(id => {
+            const sp = resolveSpellForHero(id);
+            return sp ? `${sp.icon} ${sp.name}` : id;
+        });
+        const addNames = diff.added.map(id => {
+            const sp = resolveSpellForHero(id);
+            return sp ? `${sp.icon} ${sp.name}` : id;
+        });
+        const parts = [];
+        if (remNames.length) parts.push(`<span style="color:#fca5a5;">➖ Out: ${esc(remNames.join(', '))}</span>`);
+        if (addNames.length) parts.push(`<span style="color:#86efac;">➕ In: ${esc(addNames.join(', '))}</span>`);
+        const reasonTag = meta.dmUnlocked ? 'DM Unlock' : (spellPrepUi.fromLongRest ? 'Long Rest' : 'Daily Prep');
+        if (typeof adapter.log === 'function') {
+            adapter.log(`📖 <strong>Prepared Spells Updated (${reasonTag} • ${nextIds.length}/${cfg.maxPrepared}):</strong> ${parts.join(' · ')}`);
+        }
+
+        closeModal('rpg-spell-prep-modal');
+        syncCombatActionLocks();
+        syncHeroStateToFirebase(true);
+    }
+
+    function spellPrepInspect(spellId) {
+        if (!adapter || !adapter.spellPrep) return;
+        if (typeof adapter.spellPrep.openSpellInfo === 'function') {
+            adapter.spellPrep.openSpellInfo(spellId);
+        }
     }
 
     function mountVideoGameHudWidgets() {
@@ -17974,6 +18680,7 @@
         startLiveSheetWatcher();
         initFirebaseSync();
         applyEquipmentToSheet(true);
+        updateSpellPrepTriggerBadges();
         syncDiceModeUI();
         checkUrlClaimParam();
         if (autoUpgradedBaseline && adapter && typeof adapter.log === 'function') {
@@ -18180,6 +18887,20 @@
         openDirectWhisper,
         openRulesModal,
         openRestModal,
+        executeLongRest,
+        onLongRestCompleted,
+        openSpellPrepModal,
+        spellPrepToggle,
+        spellPrepSetLevel,
+        spellPrepSetTag,
+        spellPrepSetSearch,
+        spellPrepToggleDmUnlock,
+        spellPrepRevert,
+        spellPrepKeepCurrent,
+        spellPrepSave,
+        spellPrepInspect,
+        getSpellPrepBadgeText,
+        updateSpellPrepTriggerBadges,
         isCombatActive,
         syncCombatModeLayout,
         syncCombatActionLocks,

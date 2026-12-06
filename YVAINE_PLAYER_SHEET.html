@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="cos_rpg_engine.css?v=20261125v6">
+    <link rel="stylesheet" href="cos_rpg_engine.css?v=20261207v1">
     <link rel="stylesheet" href="cos_sheet_theme.css?v=20261125v3">
     <style>
         @layer legacy {
@@ -1471,8 +1471,9 @@
                 <div class="panel">
                     <div class="panel-title">
                         <span>Occult Rigs &amp; Prepared Spells</span>
-                        <div style="display:flex; align-items:center; gap:8px;">
+                        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                             <span style="font-size:0.68rem; color:var(--text-muted);">Spell DC 12 · Attack +4</span>
+                            <button type="button" class="btn-act btn-act-pre" data-rpg-spell-prep-btn onclick="COS_RPG.openSpellPrepModal()" style="font-size:0.68rem; color:var(--accent-blue); border-color:rgba(56,189,248,0.45);">📖 Prepare (<span data-rpg-spell-prep-count>5/5</span>)</button>
                             <button class="btn-act btn-act-pre" onclick="refillSpellSlots()" style="font-size:0.68rem; color:var(--accent-gold); border-color:var(--border-gold);">⛺ Refill Slots</button>
                         </div>
                     </div>
@@ -1495,141 +1496,9 @@
                         </div>
                     </div>
 
-                    <!-- SPELL CARDS IN 2-COLUMN GRID -->
-                    <div class="action-grid-2col">
-
-                        <!-- Phosphor Grenade -->
-                        <div class="action-card" data-turn-kind="bonus">
-                            <div class="action-header">
-                                <div>
-                                    <div onclick="openSpellDetailsModal('spell_phosphor_grenade')" style="cursor:pointer; color:var(--text-light);" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-light)'">
-                                        💣 Phosphor Grenade <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
-                                    </div>
-                                    <div style="font-size:0.66rem; font-weight:600; color:var(--text-dim);">1st Level • Bonus Action on Ranged Hit • DC 12 DEX</div>
-                                </div>
-                                <span class="pill-badge pill-crimson">1d10 DMG</span>
-                            </div>
-                            <div class="action-desc">
-                                Occult shrapnel canister flung immediately on hit! Target and creatures in a <strong>5-ft cube</strong> take <strong>1d10 Piercing &amp; Fire</strong> (DC 12 DEX save for half).
-                            </div>
-                            <div class="action-btn-row">
-                                <button class="btn-roll-action btn-roll-dmg" onclick="castPhosphorGrenade()">💣 Throw Grenade (1d10)</button>
-                            </div>
-                        </div>
-
-                        <!-- Hunter's Mark (Tracer Round) -->
-                        <div class="action-card" data-turn-kind="bonus">
-                            <div class="action-header">
-                                <div>
-                                    <div onclick="openSpellDetailsModal('spell_runic_tracer')" style="cursor:pointer; color:var(--text-light);" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-light)'">
-                                        🎯 Hunter's Mark (Tracer Round) <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
-                                    </div>
-                                    <div style="font-size:0.66rem; font-weight:600; color:var(--text-dim);">1st Level • Bonus Action • 90 ft • Conc 1 hr</div>
-                                </div>
-                                <span id="card-tracer-tag" onclick="toggleTracerBuffManual()" title="Click to toggle Hunter's Mark (+1d6) manually" style="cursor:pointer;" class="pill-badge">INACTIVE</span>
-                            </div>
-                            <div class="action-desc">
-                                <strong>+1d6 Piercing/Force</strong> on every weapon hit vs marked quarry. Adv on Perception &amp; Survival. <em>Shift tracer to new enemy as BA when target dies!</em>
-                            </div>
-                            <div class="action-btn-row">
-                                <button class="btn-roll-action btn-roll-accent" onclick="castTracerRoundFree()">🎯 Cast Hunter's Mark</button>
-                            </div>
-                        </div>
-
-                        <!-- Longstrider -->
-                        <div class="action-card" data-turn-kind="action">
-                            <div class="action-header">
-                                <div>
-                                    <div onclick="openSpellDetailsModal('spell_longstrider')" style="cursor:pointer; color:var(--text-light);" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-light)'">
-                                        ⚡ Longstrider <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
-                                    </div>
-                                    <div style="font-size:0.66rem; font-weight:600; color:var(--text-dim);">1st Level • 1 Action • Touch • 1 Hour (No Conc)</div>
-                                </div>
-                                <span class="pill-badge pill-blue">+10 FT SPEED</span>
-                            </div>
-                            <div class="action-desc">
-                                Slam an adrenaline stim into thigh and pop gaiter valves! Walking speed increases by <strong>+10 ft (40 ft total)</strong> for 1 hour.
-                            </div>
-                            <div class="action-btn-row">
-                                <button class="btn-roll-action" onclick="castLongstriderStim()">⚡ Cast Longstrider</button>
-                            </div>
-                        </div>
-
-                        <!-- Protection from Evil and Good -->
-                        <div class="action-card" data-turn-kind="action">
-                            <div class="action-header">
-                                <div>
-                                    <div onclick="openSpellDetailsModal('spell_protection_evil_good')" style="cursor:pointer; color:var(--text-light);" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-light)'">
-                                        🛡️ Protection from Evil &amp; Good <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
-                                    </div>
-                                    <div style="font-size:0.66rem; font-weight:600; color:var(--text-dim);">Subclass Magic • 1 Action • Touch • Conc 10 mins</div>
-                                </div>
-                                <span class="pill-badge pill-purple">WARD</span>
-                            </div>
-                            <div class="action-desc">
-                                Monsters suffer <strong>disadvantage on attack rolls</strong> vs target; target cannot be charmed, frightened, or possessed!
-                            </div>
-                            <div class="action-btn-row">
-                                <button class="btn-roll-action" onclick="castProtectionEvilGood()">🛡️ Cast Protection</button>
-                            </div>
-                        </div>
-
-                        <!-- Smokescreen -->
-                        <div class="action-card" data-turn-kind="action">
-                            <div class="action-header">
-                                <div>
-                                    <div onclick="openSpellDetailsModal('spell_smokescreen')" style="cursor:pointer; color:var(--text-light);" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-light)'">
-                                        🌫️ Smokescreen <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
-                                    </div>
-                                    <div style="font-size:0.66rem; font-weight:600; color:var(--text-dim);">1st Level (Fog Cloud) • 1 Action • 120 ft • Conc 1 hr</div>
-                                </div>
-                                <span class="pill-badge">20-FT SPHERE</span>
-                            </div>
-                            <div class="action-desc">
-                                Crack a pressurized sulfur canister from bandolier! Creates a 20-ft-radius sphere of heavy obscuration. <em>Skulker Combo:</em> Your <strong>10 ft Blindsight</strong> sees right through the smoke!
-                            </div>
-                            <div class="action-btn-row">
-                                <button class="btn-roll-action" onclick="castSmokescreen()">🌫️ Cast Smokescreen</button>
-                            </div>
-                        </div>
-
-                        <!-- Jump (5.5e Level 4 Spell) -->
-                        <div class="action-card" data-turn-kind="bonus">
-                            <div class="action-header">
-                                <div>
-                                    <div onclick="openSpellDetailsModal('spell_jump')" style="cursor:pointer; color:var(--text-light);" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-light)'">
-                                        🦘 Jump (5.5e) <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
-                                    </div>
-                                    <div style="font-size:0.66rem; font-weight:600; color:var(--text-dim);">1st Level • Bonus Action • Touch • 1 Min (No Conc)</div>
-                                </div>
-                                <span class="pill-badge pill-blue">30-FT LEAP</span>
-                            </div>
-                            <div class="action-desc">
-                                Once on each of your turns for 1 min, spend just <strong>10 ft of movement</strong> to leap up to <strong>30 ft</strong> in any direction! No Concentration required.
-                            </div>
-                            <div class="action-btn-row">
-                                <button type="button" class="btn-roll-action" data-rpg-turn-slot="bonus" onclick="castJumpSpell()">🦘 Cast Jump (BA)</button>
-                            </div>
-                        </div>
-
-                        <!-- Cure Wounds (5.5e Level 4 Spell) -->
-                        <div class="action-card" data-turn-kind="action">
-                            <div class="action-header">
-                                <div>
-                                    <div onclick="openSpellDetailsModal('spell_cure_wounds')" style="cursor:pointer; color:var(--text-light);" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-light)'">
-                                        💚 Cure Wounds (5.5e) <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
-                                    </div>
-                                    <div style="font-size:0.66rem; font-weight:600; color:var(--text-dim);">1st Level • 1 Action • Touch • Instantaneous</div>
-                                </div>
-                                <span class="pill-badge pill-gold">2d8+2 HEAL</span>
-                            </div>
-                            <div class="action-desc">
-                                Emergency field stitch &amp; occult mend! Touch a creature to restore <strong>2d8 + 2 Hit Points</strong> (5.5e buffed; +2d8 per upcast slot level).
-                            </div>
-                            <div class="action-btn-row">
-                                <button type="button" class="btn-roll-action btn-roll-heal" data-rpg-turn-slot="action" onclick="castCureWoundsYvaine()">💚 Cast Cure Wounds (2d8+2)</button>
-                            </div>
-                        </div>
+                    <!-- SPELL CARDS IN 2-COLUMN GRID (Dynamically Rendered via 5.5e Long Rest Prep) -->
+                    <div class="action-grid-2col" id="yvaine-spellbook-grid">
+                        <div id="yvaine-dyn-spells" style="display:contents;"></div>
 
                         <!-- Amulet of the Whispering Grave (Speak with Dead 1/LR) -->
                         <div class="action-card" id="card-speak-with-dead" data-turn-kind="action">
@@ -1770,7 +1639,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="cos_firebase_config.js"></script>
-<script src="cos_rpg_engine.js?v=20261206v1"></script>
+<script src="cos_spell_compendium.js?v=20261207v1"></script>
+<script src="cos_rpg_engine.js?v=20261207v1"></script>
 <script>
     // ==========================================
     // 🧙‍♂️ CHARACTER BASELINE STATE (LEVEL 4 RANGER — POST-SESSION 3)
@@ -2736,6 +2606,323 @@
         updateSpellSlotsUI();
         document.getElementById('favored-enemy-pips').innerText = `Hunters Mark: ${favoredEnemyCasts}/${maxFavoredEnemyCasts} Free Casts`;
         logRoll(`🔮 <strong>Spell Slots &amp; Favored Enemy Refilled:</strong> All 3 1st-level slots &amp; 2 free Favored Enemy casts ready!`);
+    }
+
+    // ==========================================
+    // 📖 5.5e RANGER PREPARED SPELLS ENGINE
+    // ==========================================
+    const YVAINE_ALWAYS_PREPARED_SPELLS = ['hunters_mark', 'protection_from_evil_and_good'];
+    const YVAINE_DEFAULT_PREPARED_SPELLS = ['hail_of_thorns', 'longstrider', 'fog_cloud', 'jump', 'cure_wounds'];
+    const YVAINE_PREPARED_STORAGE_KEY = 'cos_yvaine_prepared_spells_v1';
+    const YVAINE_SPELL_OVERRIDES = {
+        hail_of_thorns: {
+            name: 'Phosphor Grenade',
+            icon: '💣',
+            shortDesc: 'Bonus Action on Ranged Hit (No Conc): Occult shrapnel canister deals 1d10 Piercing & Fire in a 5-ft cube (DC 12 DEX save for half).'
+        },
+        fog_cloud: {
+            name: 'Smokescreen',
+            icon: '🌫️',
+            shortDesc: 'Crack a pressurized sulfur canister for a 20-ft-radius sphere of heavy obscuration (Conc 1h). Pairs with your 10 ft Skulker Blindsight!'
+        },
+        hunters_mark: {
+            name: "Hunter's Mark (Tracer Round)",
+            icon: '🎯',
+            shortDesc: '+1d6 Piercing/Force damage on EVERY weapon hit + Adv on Perception & Survival to track (2/LR Free via Favored Enemy).'
+        }
+    };
+    const YVAINE_CANONICAL_TO_DB_KEY = {
+        hail_of_thorns: 'spell_phosphor_grenade',
+        hunters_mark: 'spell_runic_tracer',
+        longstrider: 'spell_longstrider',
+        protection_from_evil_and_good: 'spell_protection_evil_good',
+        fog_cloud: 'spell_smokescreen',
+        jump: 'spell_jump',
+        cure_wounds: 'spell_cure_wounds'
+    };
+
+    function loadYvainePreparedSpellIds() {
+        try {
+            const raw = localStorage.getItem(YVAINE_PREPARED_STORAGE_KEY);
+            if (raw) {
+                const arr = JSON.parse(raw);
+                if (Array.isArray(arr) && arr.length > 0) {
+                    return arr.filter(id => !YVAINE_ALWAYS_PREPARED_SPELLS.includes(id));
+                }
+            }
+        } catch (e) {}
+        return [...YVAINE_DEFAULT_PREPARED_SPELLS];
+    }
+
+    function saveYvainePreparedSpellIds(ids) {
+        try { localStorage.setItem(YVAINE_PREPARED_STORAGE_KEY, JSON.stringify(ids)); } catch (e) {}
+    }
+
+    let preparedSpellIds = loadYvainePreparedSpellIds();
+
+    function isYvaineSpellActive(id) {
+        return YVAINE_ALWAYS_PREPARED_SPELLS.includes(id) || preparedSpellIds.includes(id);
+    }
+
+    function castYvaineCompendiumSpell(spellId, isRitual = false) {
+        const sp = window.COS_SPELLS_55E && typeof window.COS_SPELLS_55E.getSpell === 'function'
+            ? window.COS_SPELLS_55E.getSpell(spellId)
+            : null;
+        if (!sp) return;
+
+        if (!isRitual) {
+            if (curSpellSlots <= 0) {
+                logRoll(`⚠️ <strong style="color:#f87171;">No 1st-Level Spell Slots Remaining!</strong> Cannot cast ${sp.name}.`);
+                return;
+            }
+            curSpellSlots--;
+            updateSpellSlotsUI();
+        }
+
+        if (sp.conc && window.COS_RPG) {
+            COS_RPG.setConcentration(sp.name);
+        }
+
+        const slotTxt = isRitual ? 'Ritual • Free Cast' : `1st-Level Slot Spent • ${curSpellSlots}/${maxSpellSlots} left`;
+        if (sp.rollKind === 'save' && sp.diceCount && sp.diceSides) {
+            const saveNote = `DC 12 ${sp.saveAbility} Save${sp.halfOnSave ? ' (half on save)' : ''}`;
+            if (window.COS_RPG && COS_RPG.isManualDiceMode && COS_RPG.isManualDiceMode()) {
+                COS_RPG.logManualSpell({
+                    icon: sp.icon || '✨',
+                    title: `${sp.name} (${slotTxt})`,
+                    saveText: `Tell DM: ${saveNote}`,
+                    rangeText: sp.range || '',
+                    conc: Boolean(sp.conc),
+                    diceParts: [{ expr: `${sp.diceCount}d${sp.diceSides}`, type: sp.dmgType || 'Damage' }],
+                    dmgType: sp.dmgType || 'Damage',
+                    notes: sp.shortDesc || '',
+                    onDigitalRoll: () => COS_RPG.runManualDigitalFallback(() => {
+                        let sum = 0, rolls = [];
+                        for (let i = 0; i < sp.diceCount; i++) { const r = Math.floor(Math.random() * sp.diceSides) + 1; rolls.push(r); sum += r; }
+                        logRoll(`${sp.icon} <strong>${sp.name} (${slotTxt}):</strong> <strong>${saveNote}</strong> ➔ [${rolls.join('+')}] = <span style="font-size:1.1rem; color:#f97316; font-weight:800;">${sum} ${sp.dmgType || ''}</span>!`);
+                    })
+                });
+                return;
+            }
+            let sum = 0, rolls = [];
+            for (let i = 0; i < sp.diceCount; i++) {
+                const r = Math.floor(Math.random() * sp.diceSides) + 1;
+                rolls.push(r);
+                sum += r;
+            }
+            logRoll(`${sp.icon} <strong>${sp.name} (${slotTxt}${sp.conc ? ' • Conc' : ''}):</strong> <strong>${saveNote}</strong> ➔ [${rolls.join('+')}] = <span style="font-size:1.1rem; color:#f97316; font-weight:800;">${sum} ${sp.dmgType || ''}</span>! <small style="color:var(--text-dim);">${sp.shortDesc}</small>`);
+            return;
+        }
+
+        if (sp.rollKind === 'save') {
+            logRoll(`${sp.icon} <strong>${sp.name} (${slotTxt}${sp.conc ? ' • Conc' : ''}):</strong> Target makes a <strong>DC 12 ${sp.saveAbility} Save</strong>! ${sp.shortDesc}`);
+            return;
+        }
+
+        logRoll(`${sp.icon} <strong>${sp.name} Cast (${slotTxt}${sp.conc ? ' • Conc' : ''}):</strong> ${sp.shortDesc}`);
+    }
+
+    function buildYvaineSpellCardHtml(id) {
+        if (id === 'hail_of_thorns') {
+            return `
+                <div class="action-card" data-turn-kind="bonus">
+                    <div class="action-header">
+                        <div>
+                            <div onclick="openSpellDetailsModal('spell_phosphor_grenade')" style="cursor:pointer; color:var(--text-light);" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-light)'">
+                                💣 Phosphor Grenade <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
+                            </div>
+                            <div style="font-size:0.66rem; font-weight:600; color:var(--text-dim);">1st Level • Bonus Action on Ranged Hit • DC 12 DEX</div>
+                        </div>
+                        <span class="pill-badge pill-crimson">1d10 DMG</span>
+                    </div>
+                    <div class="action-desc">
+                        Occult shrapnel canister flung immediately on hit! Target and creatures in a <strong>5-ft cube</strong> take <strong>1d10 Piercing &amp; Fire</strong> (DC 12 DEX save for half).
+                    </div>
+                    <div class="action-btn-row">
+                        <button type="button" class="btn-roll-action btn-roll-dmg" data-rpg-turn-slot="bonus" onclick="castPhosphorGrenade()">💣 Throw Grenade (1d10)</button>
+                    </div>
+                </div>
+            `;
+        }
+        if (id === 'hunters_mark') {
+            return `
+                <div class="action-card" data-turn-kind="bonus">
+                    <div class="action-header">
+                        <div>
+                            <div onclick="openSpellDetailsModal('spell_runic_tracer')" style="cursor:pointer; color:var(--text-light);" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-light)'">
+                                🎯 Hunter's Mark (Tracer Round) <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
+                            </div>
+                            <div style="font-size:0.66rem; font-weight:600; color:var(--text-dim);">Always Prepared (Favored Enemy) • Bonus Action • 90 ft • Conc 1 hr</div>
+                        </div>
+                        <span id="card-tracer-tag" onclick="toggleTracerBuffManual()" title="Click to toggle Hunter's Mark (+1d6) manually" style="cursor:pointer;" class="pill-badge">INACTIVE</span>
+                    </div>
+                    <div class="action-desc">
+                        <strong>+1d6 Piercing/Force</strong> on every weapon hit vs marked quarry. Adv on Perception &amp; Survival. <em>Shift tracer to new enemy as BA when target dies!</em>
+                    </div>
+                    <div class="action-btn-row">
+                        <button type="button" class="btn-roll-action btn-roll-accent" data-rpg-turn-slot="bonus" onclick="castTracerRoundFree()">🎯 Cast Hunter's Mark</button>
+                    </div>
+                </div>
+            `;
+        }
+        if (id === 'longstrider') {
+            return `
+                <div class="action-card" data-turn-kind="action">
+                    <div class="action-header">
+                        <div>
+                            <div onclick="openSpellDetailsModal('spell_longstrider')" style="cursor:pointer; color:var(--text-light);" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-light)'">
+                                ⚡ Longstrider <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
+                            </div>
+                            <div style="font-size:0.66rem; font-weight:600; color:var(--text-dim);">1st Level • 1 Action • Touch • 1 Hour (No Conc)</div>
+                        </div>
+                        <span class="pill-badge pill-blue">+10 FT SPEED</span>
+                    </div>
+                    <div class="action-desc">
+                        Slam an adrenaline stim into thigh and pop gaiter valves! Walking speed increases by <strong>+10 ft (40 ft total)</strong> for 1 hour.
+                    </div>
+                    <div class="action-btn-row">
+                        <button type="button" class="btn-roll-action" data-rpg-turn-slot="action" onclick="castLongstriderStim()">⚡ Cast Longstrider</button>
+                    </div>
+                </div>
+            `;
+        }
+        if (id === 'protection_from_evil_and_good') {
+            return `
+                <div class="action-card" data-turn-kind="action">
+                    <div class="action-header">
+                        <div>
+                            <div onclick="openSpellDetailsModal('spell_protection_evil_good')" style="cursor:pointer; color:var(--text-light);" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-light)'">
+                                🛡️ Protection from Evil &amp; Good <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
+                            </div>
+                            <div style="font-size:0.66rem; font-weight:600; color:var(--text-dim);">Always Prepared (Monster Slayer) • 1 Action • Touch • Conc 10 mins</div>
+                        </div>
+                        <span class="pill-badge pill-purple">WARD</span>
+                    </div>
+                    <div class="action-desc">
+                        Monsters suffer <strong>disadvantage on attack rolls</strong> vs target; target cannot be charmed, frightened, or possessed!
+                    </div>
+                    <div class="action-btn-row">
+                        <button type="button" class="btn-roll-action" data-rpg-turn-slot="action" onclick="castProtectionEvilGood()">🛡️ Cast Protection</button>
+                    </div>
+                </div>
+            `;
+        }
+        if (id === 'fog_cloud') {
+            return `
+                <div class="action-card" data-turn-kind="action">
+                    <div class="action-header">
+                        <div>
+                            <div onclick="openSpellDetailsModal('spell_smokescreen')" style="cursor:pointer; color:var(--text-light);" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-light)'">
+                                🌫️ Smokescreen <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
+                            </div>
+                            <div style="font-size:0.66rem; font-weight:600; color:var(--text-dim);">1st Level (Fog Cloud) • 1 Action • 120 ft • Conc 1 hr</div>
+                        </div>
+                        <span class="pill-badge">20-FT SPHERE</span>
+                    </div>
+                    <div class="action-desc">
+                        Crack a pressurized sulfur canister from bandolier! Creates a 20-ft-radius sphere of heavy obscuration. <em>Skulker Combo:</em> Your <strong>10 ft Blindsight</strong> sees right through the smoke!
+                    </div>
+                    <div class="action-btn-row">
+                        <button type="button" class="btn-roll-action" data-rpg-turn-slot="action" onclick="castSmokescreen()">🌫️ Cast Smokescreen</button>
+                    </div>
+                </div>
+            `;
+        }
+        if (id === 'jump') {
+            return `
+                <div class="action-card" data-turn-kind="bonus">
+                    <div class="action-header">
+                        <div>
+                            <div onclick="openSpellDetailsModal('spell_jump')" style="cursor:pointer; color:var(--text-light);" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-light)'">
+                                🦘 Jump (5.5e) <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
+                            </div>
+                            <div style="font-size:0.66rem; font-weight:600; color:var(--text-dim);">1st Level • Bonus Action • Touch • 1 Min (No Conc)</div>
+                        </div>
+                        <span class="pill-badge pill-blue">30-FT LEAP</span>
+                    </div>
+                    <div class="action-desc">
+                        Once on each of your turns for 1 min, spend just <strong>10 ft of movement</strong> to leap up to <strong>30 ft</strong> in any direction! No Concentration required.
+                    </div>
+                    <div class="action-btn-row">
+                        <button type="button" class="btn-roll-action" data-rpg-turn-slot="bonus" onclick="castJumpSpell()">🦘 Cast Jump (BA)</button>
+                    </div>
+                </div>
+            `;
+        }
+        if (id === 'cure_wounds') {
+            return `
+                <div class="action-card" data-turn-kind="action">
+                    <div class="action-header">
+                        <div>
+                            <div onclick="openSpellDetailsModal('spell_cure_wounds')" style="cursor:pointer; color:var(--text-light);" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-light)'">
+                                💚 Cure Wounds (5.5e) <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
+                            </div>
+                            <div style="font-size:0.66rem; font-weight:600; color:var(--text-dim);">1st Level • 1 Action • Touch • Instantaneous</div>
+                        </div>
+                        <span class="pill-badge pill-gold">2d8+2 HEAL</span>
+                    </div>
+                    <div class="action-desc">
+                        Emergency field stitch &amp; occult mend! Touch a creature to restore <strong>2d8 + 2 Hit Points</strong> (5.5e buffed; +2d8 per upcast slot level).
+                    </div>
+                    <div class="action-btn-row">
+                        <button type="button" class="btn-roll-action btn-roll-heal" data-rpg-turn-slot="action" onclick="castCureWoundsYvaine()">💚 Cast Cure Wounds (2d8+2)</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Dynamic 5.5e Level 1 Ranger Spell from Compendium
+        const sp = window.COS_SPELLS_55E && typeof window.COS_SPELLS_55E.getSpell === 'function'
+            ? window.COS_SPELLS_55E.getSpell(id)
+            : null;
+        if (!sp) return '';
+
+        const isBonus = /bonus/i.test(sp.castingTime || '');
+        const turnKind = isBonus ? 'bonus' : 'action';
+        const subBits = ['1st Level', sp.castingTime, sp.range];
+        if (sp.conc) subBits.push('Conc');
+        if (sp.ritual) subBits.push('Ritual');
+        const isDmg = sp.rollKind === 'save' && sp.diceCount;
+        const ritualBtn = sp.ritual
+            ? `<button type="button" class="btn-act btn-act-pre" data-rpg-turn-slot="none" onclick="castYvaineCompendiumSpell('${sp.id}', true)">🔄 Ritual (Free)</button>`
+            : '';
+
+        return `
+            <div class="action-card" data-turn-kind="${turnKind}">
+                <div class="action-header">
+                    <div>
+                        <div onclick="openSpellDetailsModal('${sp.id}')" style="cursor:pointer; color:var(--text-light);" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-light)'">
+                            ${sp.icon} ${sp.name} <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
+                        </div>
+                        <div style="font-size:0.66rem; font-weight:600; color:var(--text-dim);">${subBits.join(' • ')}</div>
+                    </div>
+                    <span class="pill-badge ${sp.ritual ? 'pill-emerald' : (isDmg ? 'pill-crimson' : 'pill-blue')}">${sp.badge || 'PREPARED'}</span>
+                </div>
+                <div class="action-desc">${sp.shortDesc}</div>
+                <div class="action-btn-row">
+                    <button type="button" class="btn-roll-action ${isDmg ? 'btn-roll-dmg' : ''}" data-rpg-turn-slot="${turnKind}" onclick="castYvaineCompendiumSpell('${sp.id}', false)">${sp.icon} Cast ${sp.name}</button>
+                    ${ritualBtn}
+                </div>
+            </div>
+        `;
+    }
+
+    function renderYvaineSpellbook() {
+        const mount = document.getElementById('yvaine-dyn-spells');
+        if (!mount) return;
+        const ordered = [];
+        const addUnique = (id) => { if (id && !ordered.includes(id)) ordered.push(id); };
+        // Keep Hunter's Mark near top, then prepared spells, then Protection from Evil & Good
+        if (preparedSpellIds.includes('hail_of_thorns')) addUnique('hail_of_thorns');
+        addUnique('hunters_mark');
+        preparedSpellIds.forEach(addUnique);
+        YVAINE_ALWAYS_PREPARED_SPELLS.forEach(addUnique);
+
+        mount.innerHTML = ordered.map(buildYvaineSpellCardHtml).join('');
+        updateTracerUI();
+        if (window.COS_RPG && typeof COS_RPG.syncCombatActionLocks === 'function') {
+            COS_RPG.syncCombatActionLocks();
+        }
     }
 
     function castPhosphorGrenade() {
@@ -4628,7 +4815,13 @@
         const invSummary = deltaParts.length > 0 ? deltaParts.join(' | ') : '📦 Inventory: (No session changes)';
 
         const eqSummary = window.COS_RPG ? ` | ${COS_RPG.getExportEquippedSummary()}` : '';
-        const dataStr = `⚔️ YVAINE DATA EXPORT (Lvl ${characterLevel} Monster Slayer Ranger) | HP: ${curHP}/${maxHP}${tempHP > 0 ? ` (+${tempHP} Temp)` : ''} | AC: ${document.getElementById('ac-disp')?.innerText || (isArmorActive ? 16 : 14)} | Init: +6 | Feat: Skulker (19 DEX • Blindsight 10ft) | Stance: ${activeStance === 'lament' ? 'Lament Heavy Rifle' : 'Mercy & Less Revolvers'} | Speed: ${isLongstriderActive ? '40 ft' : '30 ft'} | Help: ${helpTokens}/${maxHelpTokens} | Lament: ${lamentChamber}/10 (Clips: ${lamentReloadReserves}/2) | Revolvers: Mercy ${mercyChamber}/6, Less ${lessChamber}/6 (Speedloaders: ${revolverReloadReserves}/2) | Spell Slots: ${curSpellSlots}/3 (1st) | Prepared: Phosphor Grenade, Longstrider, Smokescreen, Jump, Cure Wounds (+Hunter's Mark, Protection from Evil & Good) | Favored Enemy: ${favoredEnemyCasts}/2 Free | Hunter's Sense: ${huntersSenseUses}/2 | Whispering Grave Amulet: ${speakWithDeadReady ? '1/1 READY' : '0/1 USED'} | Heroic Inspiration: ${heroicInspirationReady ? 'READY' : 'USED'} | Wealth: ${curGP} GP, ${curSilver} SP | Active: Slayer (${slayersPreyActive ? 'ON' : 'OFF'}), Hunter's Mark (${isTracerActive ? 'ON' : 'OFF'})${eqSummary} • ${invSummary}`;
+        const prepNames = preparedSpellIds.map(id => {
+            const ov = YVAINE_SPELL_OVERRIDES[id];
+            if (ov && ov.name) return ov.name;
+            const c = window.COS_SPELLS_55E && COS_SPELLS_55E.getSpell(id);
+            return c ? c.name : id;
+        }).join(', ');
+        const dataStr = `⚔️ YVAINE DATA EXPORT (Lvl ${characterLevel} Monster Slayer Ranger) | HP: ${curHP}/${maxHP}${tempHP > 0 ? ` (+${tempHP} Temp)` : ''} | AC: ${document.getElementById('ac-disp')?.innerText || (isArmorActive ? 16 : 14)} | Init: +6 | Feat: Skulker (19 DEX • Blindsight 10ft) | Stance: ${activeStance === 'lament' ? 'Lament Heavy Rifle' : 'Mercy & Less Revolvers'} | Speed: ${isLongstriderActive ? '40 ft' : '30 ft'} | Help: ${helpTokens}/${maxHelpTokens} | Lament: ${lamentChamber}/10 (Clips: ${lamentReloadReserves}/2) | Revolvers: Mercy ${mercyChamber}/6, Less ${lessChamber}/6 (Speedloaders: ${revolverReloadReserves}/2) | Spell Slots: ${curSpellSlots}/3 (1st) | Prepared: ${prepNames} (+Hunter's Mark, Protection from Evil & Good) | Favored Enemy: ${favoredEnemyCasts}/2 Free | Hunter's Sense: ${huntersSenseUses}/2 | Whispering Grave Amulet: ${speakWithDeadReady ? '1/1 READY' : '0/1 USED'} | Heroic Inspiration: ${heroicInspirationReady ? 'READY' : 'USED'} | Wealth: ${curGP} GP, ${curSilver} SP | Active: Slayer (${slayersPreyActive ? 'ON' : 'OFF'}), Hunter's Mark (${isTracerActive ? 'ON' : 'OFF'})${eqSummary} • ${invSummary}`;
 
         navigator.clipboard.writeText(dataStr).then(() => {
             logRoll(`📋 <strong>Export Data Copied to Clipboard!</strong><br><span style="font-size:0.75rem; color:#cbd5e1; font-family:'JetBrains Mono',monospace;">${dataStr}</span>`);
@@ -4904,7 +5097,7 @@
         }
     };
 
-    function openSpellDetailsModal(spellId) {
+    function openSpellDetailsModal(spellId, opts = {}) {
         const modal = document.getElementById('spell-modal');
         const titleEl = document.getElementById('spell-modal-title');
         const bodyEl = document.getElementById('spell-modal-body');
@@ -5022,7 +5215,31 @@
             return;
         }
 
-        const sp = spellActionDatabase[spellId];
+        const mappedKey = YVAINE_CANONICAL_TO_DB_KEY[spellId] || spellId;
+        let sp = spellActionDatabase[mappedKey];
+        if (!sp && window.COS_SPELLS_55E && typeof window.COS_SPELLS_55E.getSpell === 'function') {
+            const c = window.COS_SPELLS_55E.getSpell(spellId);
+            if (c) {
+                sp = {
+                    name: `${c.icon} ${c.name}`,
+                    school: `1st-Level ${c.school} (2024 / 5.5e Ranger)`,
+                    castingTime: c.castingTime,
+                    range: c.range,
+                    components: c.components,
+                    duration: c.duration,
+                    attackMod: c.saveAbility ? `DC 12 ${c.saveAbility} Saving Throw` : (c.badge || 'Automatic'),
+                    damage: c.badge || '',
+                    upcastNotes: c.upcastNotes || '',
+                    fullRules: c.fullRules,
+                    flavor: c.flavor || '',
+                    wikiUrl: c.wikiUrl,
+                    modalButtons: [
+                        { label: `${c.icon} Cast ${c.name}`, class: 'btn-roll-action', onClick: () => { closeSpellDetailsModal(); castYvaineCompendiumSpell(c.id, false); } },
+                        ...(c.ritual ? [{ label: '🔄 Cast Ritual (Free)', class: 'btn-act btn-act-pre', onClick: () => { closeSpellDetailsModal(); castYvaineCompendiumSpell(c.id, true); } }] : [])
+                    ]
+                };
+            }
+        }
         if (!sp) return;
 
         titleEl.innerHTML = `${sp.name}`;
@@ -5084,7 +5301,7 @@
                 wrap.innerHTML = COS_RPG.buildWeaponModalActionButtonsHtml(wpnMap[spellId]);
                 actContainer.appendChild(wrap);
             }
-            if (sp.modalButtons) {
+            if (sp.modalButtons && !opts.previewOnly) {
                 sp.modalButtons.forEach(btn => {
                     const b = document.createElement('button');
                     b.className = btn.class;
@@ -5129,6 +5346,7 @@
         updateLamentAmmoUI();
         updateRevolversAmmoUI();
         updateSpellSlotsUI();
+        renderYvaineSpellbook();
         updateSpeakWithDeadUI();
         updateGoldUI();
         renderInventory();
@@ -5146,9 +5364,30 @@
                 heroId: 'yvaine',
                 heroName: 'Yvaine',
                 heroEmoji: '🔫',
-                baselineTimestamp: 1796571000000,
-                baselineLabel: 'Level 4 Upgrade Baseline (Post-Session 3)',
+                baselineTimestamp: 1796574600000,
+                baselineLabel: 'Level 4 + Long Rest Spell Prep Baseline',
                 defaultNotes: defaultPlayerNotes,
+                spellPrep: {
+                    className: 'ranger',
+                    classLabel: 'Ranger',
+                    mode: 'swap_one',
+                    maxPrepared: 5,
+                    maxSpellLevel: 1,
+                    alwaysPrepared: YVAINE_ALWAYS_PREPARED_SPELLS,
+                    alwaysPreparedNotes: {
+                        hunters_mark: 'Favored Enemy',
+                        protection_from_evil_and_good: 'Monster Slayer'
+                    },
+                    defaultPrepared: YVAINE_DEFAULT_PREPARED_SPELLS,
+                    spellOverrides: YVAINE_SPELL_OVERRIDES,
+                    getPreparedIds: () => [...preparedSpellIds],
+                    setPreparedIds: (nextIds) => {
+                        preparedSpellIds = Array.isArray(nextIds) ? nextIds.filter(id => !YVAINE_ALWAYS_PREPARED_SPELLS.includes(id)) : [...YVAINE_DEFAULT_PREPARED_SPELLS];
+                        saveYvainePreparedSpellIds(preparedSpellIds);
+                        renderYvaineSpellbook();
+                    },
+                    openSpellInfo: (id) => openSpellDetailsModal(id, { previewOnly: !isYvaineSpellActive(id) })
+                },
                 equipStorageVersion: 'v2',
                 extraSlots: [
                     { id: 'legSheath', label: 'Leg Sheath', icon: '🗡️', group: 'hand' }
@@ -5210,7 +5449,7 @@
                         phases: ['damage'],
                         requiresActionSlot: 'bonus',
                         spendActionSlot: 'bonus',
-                        isAvailable: () => curSpellSlots > 0,
+                        isAvailable: () => curSpellSlots > 0 && preparedSpellIds.includes('hail_of_thorns'),
                         spend: () => {
                             if (curSpellSlots <= 0) return false;
                             curSpellSlots--;
@@ -5227,6 +5466,34 @@
                             dice: '1d10',
                             dmgType: 'Piercing & Fire',
                             note: () => `Hits target & each creature within 5-ft cube (${curSpellSlots}/${maxSpellSlots} 1st-lvl slots left).`
+                        }
+                    },
+                    {
+                        id: 'ensnaring_strike',
+                        label: () => `+ Ensnaring Strike (BA • -1 Slot • ${curSpellSlots}/${maxSpellSlots} • DC 12 STR)`,
+                        cls: 'btn-hit',
+                        attackKinds: ['ranged', 'melee'],
+                        phases: ['damage'],
+                        requiresActionSlot: 'bonus',
+                        spendActionSlot: 'bonus',
+                        isAvailable: () => curSpellSlots > 0 && preparedSpellIds.includes('ensnaring_strike'),
+                        spend: () => {
+                            if (curSpellSlots <= 0) return false;
+                            curSpellSlots--;
+                            updateSpellSlotsUI();
+                            if (window.COS_RPG) COS_RPG.setConcentration('Ensnaring Strike');
+                            return true;
+                        },
+                        effect: {
+                            kind: 'separate',
+                            name: 'Ensnaring Strike',
+                            badge: 'Conc • Restrain',
+                            saveText: 'DC 12 STR Save (Large+ Adv)',
+                            halfOnSave: false,
+                            critMultiplies: false,
+                            dice: '1d6',
+                            dmgType: 'Piercing (start of target turn)',
+                            note: () => `Target Restrained & takes 1d6 Piercing at start of each turn (${curSpellSlots}/${maxSpellSlots} 1st-lvl slots left).`
                         }
                     }
                 ],
@@ -5248,6 +5515,7 @@
                     huntersSenseUses,
                     slayersPreyActive,
                     curSpellSlots,
+                    preparedSpellIds: [...preparedSpellIds],
                     favoredEnemyCasts,
                     isTracerActive,
                     speakWithDeadReady,
@@ -5296,6 +5564,11 @@
                         }
                     }
                     if (typeof st.curSpellSlots === 'number') curSpellSlots = Math.max(0, Math.min(maxSpellSlots, st.curSpellSlots));
+                    if (Array.isArray(st.preparedSpellIds) && st.preparedSpellIds.length > 0) {
+                        preparedSpellIds = st.preparedSpellIds.filter(id => !YVAINE_ALWAYS_PREPARED_SPELLS.includes(id));
+                        saveYvainePreparedSpellIds(preparedSpellIds);
+                        renderYvaineSpellbook();
+                    }
                     if (typeof st.favoredEnemyCasts === 'number') {
                         favoredEnemyCasts = Math.max(0, Math.min(maxFavoredEnemyCasts, st.favoredEnemyCasts));
                         const feEl = document.getElementById('favored-enemy-pips');

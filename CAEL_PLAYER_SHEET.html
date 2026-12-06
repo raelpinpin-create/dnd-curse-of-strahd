@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="cos_rpg_engine.css?v=20261125v6">
+    <link rel="stylesheet" href="cos_rpg_engine.css?v=20261207v1">
     <link rel="stylesheet" href="cos_sheet_theme.css?v=20261125v3">
     <style>
         @layer legacy {
@@ -1293,7 +1293,8 @@
                 <div class="panel">
                     <div class="panel-title">
                         <span>Prepared Druid Spells &amp; Spell Slots</span>
-                        <div style="display:flex; align-items:center; gap:8px;">
+                        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="btn-act btn-act-pre" data-rpg-spell-prep-btn onclick="COS_RPG.openSpellPrepModal()" style="font-size:0.68rem; color:var(--accent-blue); border-color:rgba(56,189,248,0.45);">📖 Prepare (<span data-rpg-spell-prep-count>7/7</span>)</button>
                             <button type="button" class="btn-act btn-act-pre" onclick="refillAllSlots()" style="font-size:0.68rem; color:var(--accent-gold); border-color:var(--border-gold);">⛺ Refill Slots</button>
                         </div>
                     </div>
@@ -1474,7 +1475,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="cos_firebase_config.js"></script>
-<script src="cos_rpg_engine.js?v=20261206v1"></script>
+<script src="cos_spell_compendium.js?v=20261207v1"></script>
+<script src="cos_rpg_engine.js?v=20261207v1"></script>
 <script>
     // ==========================================
     // 🌟 CAELUM JUDE ("CAEL") MASTER STATE VARIABLES (LEVEL 4 — POST-SESSION 3)
@@ -2175,7 +2177,34 @@
         logRoll(`🌙 <strong>Moonbeam (Lvl ${slotLvl} • 120ft • 5-ft Radius Cylinder • Conc 1m):</strong> Pale silver moonlight lances down! Targets entering or starting turn inside make a <strong>DC ${getSpellSaveDC()} CON Save</strong> (Shapechangers at <strong>Disadvantage</strong> &amp; revert!) or take <span style="color:#fde68a; font-weight:800; font-size:1.05rem;">${sum}</span> [${rolls.join('+')}] Radiant damage (half on save).`);
     }
 
-    const fullSpellbook = [
+    const CAEL_ALWAYS_PREPARED_SPELLS = ['guiding_bolt'];
+    const CAEL_DEFAULT_PREPARED_SPELLS = ['cure_wounds', 'healing_word', 'goodberry', 'entangle', 'moonbeam', 'pass_without_trace', 'lesser_restoration'];
+    const CAEL_PREPARED_STORAGE_KEY = 'cos_cael_prepared_spells_v1';
+
+    function loadCaelPreparedSpellIds() {
+        try {
+            const raw = localStorage.getItem(CAEL_PREPARED_STORAGE_KEY);
+            if (raw) {
+                const arr = JSON.parse(raw);
+                if (Array.isArray(arr) && arr.length > 0) {
+                    return arr.filter(id => !CAEL_ALWAYS_PREPARED_SPELLS.includes(id));
+                }
+            }
+        } catch (e) {}
+        return [...CAEL_DEFAULT_PREPARED_SPELLS];
+    }
+
+    function saveCaelPreparedSpellIds(ids) {
+        try { localStorage.setItem(CAEL_PREPARED_STORAGE_KEY, JSON.stringify(ids)); } catch (e) {}
+    }
+
+    let preparedSpellIds = loadCaelPreparedSpellIds();
+
+    function isCaelSpellActive(id) {
+        return CAEL_ALWAYS_PREPARED_SPELLS.includes(id) || preparedSpellIds.includes(id);
+    }
+
+    const CAEL_SIGNATURE_SPELLS = [
         {
             id: "cure_wounds",
             name: "💚 Cure Wounds",
@@ -2363,6 +2392,182 @@
             ]
         }
     ];
+
+    const CAEL_SIGNATURE_MAP = {};
+    CAEL_SIGNATURE_SPELLS.forEach(sp => { CAEL_SIGNATURE_MAP[sp.id] = sp; });
+
+    function castCaelCompendiumSpell(sp, slotLvl, isRitual = false) {
+        const dc = getSpellSaveDC();
+        const atk = getSpellAttackMod();
+        const effLvl = isRitual ? sp.level : (slotLvl || sp.level || 1);
+        const slotTag = isRitual ? 'Ritual • Free Cast' : `Lvl ${effLvl} Slot`;
+
+        if (isRitual && sp.conc && window.COS_RPG) {
+            COS_RPG.setConcentration(sp.name);
+        }
+
+        if (sp.rollKind === 'heal' && sp.diceCount && sp.diceSides) {
+            rollHealingSpell(sp.name, sp.diceCount, sp.diceSides, effLvl, true);
+            return;
+        }
+
+        if (sp.rollKind === 'attack') {
+            const extraLvls = Math.max(0, effLvl - (sp.level || 1));
+            const baseCount = (sp.diceCount || 1) + ((sp.upcast && sp.upcast.mode === 'dice') ? extraLvls * (sp.upcast.perLvl || 1) : 0);
+            const flatMod = sp.addAbilityMod ? 4 : 0;
+            const dmgType = sp.dmgType || 'Magical';
+            const sec = sp.secondarySave || null;
+            const secCount = sec ? (sec.diceCount + extraLvls * (sec.upcastPerLvl || 0)) : 0;
+            if (window.COS_RPG) {
+                COS_RPG.setRollFollowup({
+                    label: `Roll ${sp.name} (${baseCount}d${sp.diceSides}${flatMod ? '+' + flatMod : ''} ${dmgType})`,
+                    critLabel: `Brutal Crit (${baseCount * sp.diceSides} + ${baseCount}d${sp.diceSides}${flatMod ? '+' + flatMod : ''})`,
+                    attackKind: 'spell',
+                    onDamage: () => {
+                        rollFormulaDamage(`${sp.name} (Lvl ${effLvl})`, sp.diceSides, flatMod, dmgType, baseCount);
+                        if (sec) {
+                            logRoll(`❄️ <strong>${sp.name} Splash (${sec.radius}):</strong> Hit or miss, targets within 5 ft make a <strong>DC ${dc} ${sec.ability} Save</strong> or take <strong>${secCount}d${sec.diceSides} ${sec.dmgType}</strong>! <button type="button" class="btn-roll-action btn-roll-dmg" style="margin-left:6px;" onclick="rollFormulaDamage('${sp.name} Splash', ${sec.diceSides}, 0, '${sec.dmgType}', ${secCount})">Roll ${secCount}d${sec.diceSides} ${sec.dmgType}</button>`);
+                        }
+                    },
+                    onCrit: () => COS_RPG.rollBrutalCrit({ label: sp.name, diceCount: baseCount, sides: sp.diceSides, flatMod, dmgType, attackKind: 'spell' })
+                });
+            }
+            pendingActionForArcher = true;
+            rollD20(`${sp.icon} ${sp.name} (${slotTag})`, atk);
+            return;
+        }
+
+        if (sp.rollKind === 'save' && sp.diceCount && sp.diceSides) {
+            const extraLvls = Math.max(0, effLvl - (sp.level || 1));
+            const diceCount = sp.diceCount + ((sp.upcast && sp.upcast.mode === 'dice') ? extraLvls * (sp.upcast.perLvl || 1) : 0);
+            const dmgType = sp.dmgType || 'Magical';
+            const saveNote = sp.saveAbility === 'PERCEPTION'
+                ? `Hidden vs DC ${dc} Perception • ${diceCount}d${sp.diceSides} ${dmgType} per 5 ft moved`
+                : `DC ${dc} ${sp.saveAbility} Save${sp.halfOnSave ? ' (half on save)' : ''}`;
+            if (window.COS_RPG && COS_RPG.isManualDiceMode && COS_RPG.isManualDiceMode()) {
+                COS_RPG.logManualSpell({
+                    icon: sp.icon || '✨',
+                    title: `${sp.name} (${slotTag})`,
+                    saveText: `Tell DM: ${saveNote}`,
+                    rangeText: sp.range || '',
+                    conc: Boolean(sp.conc),
+                    diceParts: [{ expr: `${diceCount}d${sp.diceSides}`, type: dmgType }],
+                    dmgType,
+                    notes: sp.shortDesc || '',
+                    onDigitalRoll: () => COS_RPG.runManualDigitalFallback(() => castCaelCompendiumSpell(sp, effLvl, isRitual))
+                });
+                return;
+            }
+            let sum = 0;
+            const rolls = [];
+            for (let i = 0; i < diceCount; i++) {
+                const r = Math.floor(Math.random() * sp.diceSides) + 1;
+                rolls.push(r);
+                sum += r;
+            }
+            logRoll(`${sp.icon} <strong>${sp.name} (${slotTag}${sp.conc ? ' • Conc' : ''}):</strong> <strong>${saveNote}</strong> ➔ [${rolls.join('+')}] = <span style="color:#fde68a; font-weight:800; font-size:1.05rem;">${sum} ${dmgType}</span>! <small style="color:var(--text-dim);">${sp.shortDesc}</small>`);
+            return;
+        }
+
+        if (sp.rollKind === 'save') {
+            logRoll(`${sp.icon} <strong>${sp.name} (${slotTag}${sp.conc ? ' • Conc' : ''}):</strong> Targets make a <strong>DC ${dc} ${sp.saveAbility} Save</strong>! ${sp.shortDesc}`);
+            return;
+        }
+
+        if (sp.id === 'aid') {
+            const hpBonus = 5 + Math.max(0, effLvl - 2) * 5;
+            logRoll(`❤️‍🩹 <strong>Aid (${slotTag} • 8 Hours • No Conc):</strong> Up to <strong>3 creatures</strong> within 30 ft gain <strong>+${hpBonus} Max HP and +${hpBonus} Current HP</strong>!`);
+            return;
+        }
+
+        logRoll(`${sp.icon} <strong>${sp.name} (${slotTag}${sp.conc ? ' • Conc' : ''}):</strong> ${sp.shortDesc}`);
+    }
+
+    function buildCaelSpellbookEntry(spellId) {
+        if (CAEL_SIGNATURE_MAP[spellId]) return CAEL_SIGNATURE_MAP[spellId];
+        const sp = window.COS_SPELLS_55E && typeof window.COS_SPELLS_55E.getSpell === 'function'
+            ? window.COS_SPELLS_55E.getSpell(spellId)
+            : null;
+        if (!sp) return null;
+
+        const lvlOrd = sp.level === 1 ? '1st' : (sp.level === 2 ? '2nd' : `${sp.level}th`);
+        const ctShort = /bonus/i.test(sp.castingTime) ? 'Bonus Action' : (/minute/i.test(sp.castingTime) ? sp.castingTime : '1 Action');
+        const tagBits = [`${lvlOrd} Lvl`, ctShort, sp.range];
+        if (sp.conc) tagBits.push('Conc');
+        if (sp.ritual) tagBits.push('Ritual');
+
+        const levelOptions = {};
+        for (let l = sp.level; l <= 3; l++) {
+            const extra = l - sp.level;
+            if (sp.upcast && sp.upcast.mode === 'dice' && sp.diceCount && sp.diceSides) {
+                const cnt = sp.diceCount + extra * (sp.upcast.perLvl || 1);
+                levelOptions[l] = `Lvl ${l} (${cnt}d${sp.diceSides}${sp.addAbilityMod ? '+4' : ''})`;
+            } else if (sp.upcast && sp.upcast.mode === 'secondary_dice' && sp.secondarySave) {
+                const sCnt = sp.secondarySave.diceCount + extra * (sp.upcast.perLvl || 1);
+                levelOptions[l] = `Lvl ${l} (1d10+${sCnt}d${sp.secondarySave.diceSides})`;
+            } else if (sp.upcast && sp.upcast.mode === 'flat5') {
+                levelOptions[l] = `Lvl ${l} (+${5 + extra * 5} HP)`;
+            } else {
+                levelOptions[l] = `Lvl ${l}`;
+            }
+        }
+
+        const isHealBtn = (sp.tags || []).includes('heal');
+        const isDmgBtn = sp.rollKind === 'attack' || (sp.rollKind === 'save' && sp.diceCount);
+        const primaryCls = isHealBtn ? 'btn-roll-action btn-roll-heal' : (isDmgBtn ? 'btn-roll-action btn-roll-wild' : 'btn-roll-action');
+        const buttons = [
+            { label: `${sp.icon} Cast ${sp.name}`, class: primaryCls, costSlot: true, onClick: (lvl) => castCaelCompendiumSpell(sp, lvl, false) }
+        ];
+
+        if (sp.ritual) {
+            buttons.push({ label: '🔄 Ritual (Free)', class: 'btn-act btn-act-pre', costSlot: false, turnSlot: 'none', onClick: () => castCaelCompendiumSpell(sp, sp.level, true) });
+        }
+        if (sp.id === 'heat_metal') {
+            buttons.push({ label: '🔥 BA Repeat (2d8+)', class: 'btn-roll-action btn-roll-dmg', costSlot: false, turnSlot: 'bonus', onClick: (lvl) => rollFormulaDamage(`Heat Metal BA (Lvl ${lvl})`, 8, 0, 'Fire', 2 + Math.max(0, lvl - 2)) });
+        } else if (sp.id === 'flaming_sphere') {
+            buttons.push({ label: '☄️ BA Ram (2d6+)', class: 'btn-roll-action btn-roll-dmg', costSlot: false, turnSlot: 'bonus', onClick: (lvl) => rollFormulaDamage(`Flaming Sphere Ram (Lvl ${lvl})`, 6, 0, 'Fire', 2 + Math.max(0, lvl - 2)) });
+        } else if (sp.id === 'flame_blade') {
+            buttons.push({ label: '🔥 Blade Attack (+6)', class: 'btn-roll-action btn-roll-dmg', costSlot: false, turnSlot: 'action', onClick: (lvl) => castCaelCompendiumSpell(sp, lvl, false) });
+        } else if (sp.id === 'spike_growth') {
+            buttons.push({ label: '🌵 2d4 / 5ft Move', class: 'btn-roll-action btn-roll-dmg', costSlot: false, turnSlot: 'none', onClick: () => rollFormulaDamage('Spike Growth (per 5 ft)', 4, 0, 'Piercing', 2) });
+        } else if (sp.id === 'ice_knife') {
+            buttons.push({ label: '❄️ Cold Splash', class: 'btn-roll-action btn-roll-dmg', costSlot: false, turnSlot: 'none', onClick: (lvl) => rollFormulaDamage(`Ice Knife Cold (Lvl ${lvl})`, 6, 0, 'Cold', 2 + Math.max(0, lvl - 1)) });
+        }
+
+        const dc = getSpellSaveDC();
+        const atk = getSpellAttackMod();
+        return {
+            id: sp.id,
+            name: `${sp.icon} ${sp.name}`,
+            tag: tagBits.join(' • '),
+            level: sp.level,
+            school: sp.school,
+            castingTime: sp.castingTime,
+            range: sp.range,
+            components: sp.components,
+            duration: sp.duration,
+            wikiUrl: sp.wikiUrl,
+            attackMod: sp.rollKind === 'attack' ? `+${atk} Spell Attack` : (sp.saveAbility ? `DC ${dc} ${sp.saveAbility} Save` : (sp.badge || '5.5e Druid Spell')),
+            damage: sp.badge || '',
+            desc: sp.shortDesc,
+            fullRules: sp.fullRules,
+            upcastNotes: sp.upcastNotes || '',
+            flavor: sp.flavor || '',
+            hasLevelSelect: true,
+            levelOptions,
+            buttons
+        };
+    }
+
+    let fullSpellbook = [];
+    function rebuildCaelSpellbook() {
+        const activeIds = [...new Set([...CAEL_ALWAYS_PREPARED_SPELLS, ...preparedSpellIds])];
+        fullSpellbook = activeIds
+            .map(id => buildCaelSpellbookEntry(id))
+            .filter(Boolean)
+            .sort((a, b) => (a.level - b.level) || a.name.localeCompare(b.name));
+    }
+    rebuildCaelSpellbook();
 
     const spellActionDatabase = {
         "starry_chalice": {
@@ -2937,7 +3142,7 @@
 
             if (sp.buttons) {
                 sp.buttons.forEach((btn, bIdx) => {
-                    const slotVal = ((sp.id === 'moonbeam' || sp.id === 'guiding_bolt') && bIdx === 1) ? 'none' : defaultSlot;
+                    const slotVal = btn.turnSlot || (((sp.id === 'moonbeam' || sp.id === 'guiding_bolt') && bIdx === 1) ? 'none' : defaultSlot);
                     controlsHtml += `<button type="button" class="${btn.class}" data-rpg-turn-slot="${slotVal}" onclick="execSpellButton('${sp.id}', ${bIdx})">${btn.label}</button>`;
                 });
             }
@@ -2945,6 +3150,7 @@
             const descHtml = (sp.id === 'guiding_bolt')
                 ? `120ft (<strong>+${getSpellAttackMod()} to Hit</strong>): <strong>4d6 Radiant</strong> (+1d6/lvl) &amp; target glows—the NEXT attack roll has Advantage!`
                 : sp.desc;
+            const isAlways = CAEL_ALWAYS_PREPARED_SPELLS.includes(sp.id);
 
             card.innerHTML = `
                 <div class="action-header">
@@ -2954,7 +3160,7 @@
                         </div>
                         <div style="font-size:0.67rem; font-weight:600; color:var(--text-dim); margin-top:1px;">${sp.tag}</div>
                     </div>
-                    <span class="pill-badge pill-emerald">PREPARED</span>
+                    <span class="pill-badge ${isAlways ? 'pill-blue' : 'pill-emerald'}">${isAlways ? 'STAR MAP' : 'PREPARED'}</span>
                 </div>
                 <div class="action-desc">${descHtml}</div>
                 <div class="action-btn-row">${controlsHtml}</div>
@@ -3008,8 +3214,8 @@
     // ==========================================
     // 🔮 SPELL & ACTION COMPENDIUM MODAL
     // ==========================================
-    function openSpellDetailsModal(spellId) {
-        const sp = spellActionDatabase[spellId] || fullSpellbook.find(s => s.id === spellId);
+    function openSpellDetailsModal(spellId, opts = {}) {
+        const sp = spellActionDatabase[spellId] || fullSpellbook.find(s => s.id === spellId) || buildCaelSpellbookEntry(spellId);
         if (!sp) return;
 
         document.getElementById('spell-modal-title').innerHTML = `${sp.name}`;
@@ -3165,7 +3371,7 @@
             actionsContainer.appendChild(wrap);
         }
 
-        if (sp.modalButtons) {
+        if (sp.modalButtons && !opts.previewOnly) {
             sp.modalButtons.forEach(btn => {
                 const b = document.createElement('button');
                 b.className = btn.class;
@@ -3173,7 +3379,7 @@
                 b.onclick = () => btn.onClick();
                 actionsContainer.appendChild(b);
             });
-        } else if (sp.buttons) {
+        } else if (sp.buttons && !opts.previewOnly && fullSpellbook.some(s => s.id === sp.id)) {
             sp.buttons.forEach((btn, bIdx) => {
                 const b = document.createElement('button');
                 b.className = btn.class;
@@ -4171,8 +4377,12 @@
         if (delta.removed.length > 0) deltaParts.push(`➖ Used/Removed: ${delta.removed.join(', ')}`);
         const invSummary = deltaParts.length > 0 ? deltaParts.join(' | ') : '📦 Inventory: (No changes)';
         const slotsStr = `L1(${spellSlots[1].current}/${spellSlots[1].max}) L2(${spellSlots[2].current}/${spellSlots[2].max})`;
+        const prepNames = preparedSpellIds.map(id => {
+            const c = window.COS_SPELLS_55E && COS_SPELLS_55E.getSpell(id);
+            return c ? c.name : id;
+        }).join(', ');
         const eqSummary = window.COS_RPG ? ` | ${COS_RPG.getExportEquippedSummary()}` : '';
-        return `🌟 CAELUM JUDE (Lvl ${characterLevel} Circle of Stars Druid) [HP: ${curHP}/${maxHP}${tempHP > 0 ? ' (+' + tempHP + ' Temp)' : ''} | AC: ${document.getElementById('ac-disp')?.innerText || 14} | Starry Form: ${activeStarryForm} (${starryFormUses}/${maxStarryFormUses}) | Wild Shape: ${wildShapeForm} | Star Map Bolts: ${freeGuidingBolts}/${getMaxFreeBolts()} | Vow: ${vowReady ? 'READY' : 'USED'} | Slots: ${slotsStr} | Help: ${helpTokens}/2 | Wealth: ${curGP} GP, ${curSilver} SP${eqSummary}] • ${invSummary}`;
+        return `🌟 CAELUM JUDE (Lvl ${characterLevel} Circle of Stars Druid) [HP: ${curHP}/${maxHP}${tempHP > 0 ? ' (+' + tempHP + ' Temp)' : ''} | AC: ${document.getElementById('ac-disp')?.innerText || 14} | Starry Form: ${activeStarryForm} (${starryFormUses}/${maxStarryFormUses}) | Wild Shape: ${wildShapeForm} | Star Map Bolts: ${freeGuidingBolts}/${getMaxFreeBolts()} | Vow: ${vowReady ? 'READY' : 'USED'} | Slots: ${slotsStr} | Prepared: ${prepNames} (+Guiding Bolt) | Help: ${helpTokens}/2 | Wealth: ${curGP} GP, ${curSilver} SP${eqSummary}] • ${invSummary}`;
     }
 
     if (!('closedBy' in HTMLDialogElement.prototype)) {
@@ -4211,9 +4421,27 @@
             heroId: 'cael',
             heroName: 'Cael',
             heroEmoji: '🌟',
-            baselineTimestamp: 1796571000000,
-            baselineLabel: 'Level 4 Upgrade Baseline (Post-Session 3)',
+            baselineTimestamp: 1796574600000,
+            baselineLabel: 'Level 4 + Long Rest Spell Prep Baseline',
             defaultNotes: defaultPlayerNotes,
+            spellPrep: {
+                className: 'druid',
+                classLabel: 'Druid',
+                mode: 'full',
+                maxPrepared: 7,
+                maxSpellLevel: 2,
+                alwaysPrepared: CAEL_ALWAYS_PREPARED_SPELLS,
+                alwaysPreparedNote: 'Star Map',
+                defaultPrepared: CAEL_DEFAULT_PREPARED_SPELLS,
+                getPreparedIds: () => [...preparedSpellIds],
+                setPreparedIds: (nextIds) => {
+                    preparedSpellIds = Array.isArray(nextIds) ? nextIds.filter(id => !CAEL_ALWAYS_PREPARED_SPELLS.includes(id)) : [...CAEL_DEFAULT_PREPARED_SPELLS];
+                    saveCaelPreparedSpellIds(preparedSpellIds);
+                    rebuildCaelSpellbook();
+                    renderSpellbook();
+                },
+                openSpellInfo: (id) => openSpellDetailsModal(id, { previewOnly: !isCaelSpellActive(id) })
+            },
             proficiencies: {
                 armor: ['light', 'medium', 'shield'],
                 weapons: ['simple'],
@@ -4293,6 +4521,7 @@
                 freeGuidingBolts,
                 isShillelaghActive,
                 vowReady,
+                preparedSpellIds: [...preparedSpellIds],
                 spellSlots: JSON.parse(JSON.stringify(spellSlots)),
                 notes: getStoredNotes()
             }),
@@ -4315,6 +4544,11 @@
                 if (typeof st.freeGuidingBolts === 'number') freeGuidingBolts = Math.max(0, Math.min(getMaxFreeBolts(), st.freeGuidingBolts));
                 if (typeof st.isShillelaghActive === 'boolean') isShillelaghActive = st.isShillelaghActive;
                 if (typeof st.vowReady === 'boolean') vowReady = st.vowReady;
+                if (Array.isArray(st.preparedSpellIds) && st.preparedSpellIds.length > 0) {
+                    preparedSpellIds = st.preparedSpellIds.filter(id => !CAEL_ALWAYS_PREPARED_SPELLS.includes(id));
+                    saveCaelPreparedSpellIds(preparedSpellIds);
+                    rebuildCaelSpellbook();
+                }
                 if (st.spellSlots && typeof st.spellSlots === 'object') {
                     Object.keys(spellSlots).forEach(k => {
                         if (st.spellSlots[k] && typeof st.spellSlots[k].current === 'number') {
