@@ -1122,9 +1122,9 @@
                             </div>
                             <span class="prof-skill-val" style="font-family:var(--font-mono); font-weight:800; color:var(--accent-gold);">+6</span>
                         </li>
-                        <li class="stat-row-item exp-item" onclick="rollSkill('Stealth (DEX) ★ (Expertise)', 8, true)">
+                        <li class="stat-row-item exp-item" onclick="rollSkill('Stealth (DEX) ★ (Expertise)', 8, true)" title="Skulker Feat: Advantage to Hide during combat; missing while Hidden doesn't reveal you; Blindsight 10 ft">
                             <div class="check-left-wrap">
-                                <button type="button" class="btn-info-tiny" onclick="openSkillModal('Stealth', event)" title="View Stealth rules &amp; examples">i</button>
+                                <button type="button" class="btn-info-tiny" onclick="openSkillModal('Stealth', event)" title="View Stealth &amp; Skulker rules">i</button>
                                 <span style="font-weight:700; color:var(--text-light);">Stealth <small style="color:var(--accent-blue);">★★ DEX</small></span>
                             </div>
                             <span class="prof-skill-val" style="font-family:var(--font-mono); font-weight:800; color:var(--accent-blue);">+8</span>
@@ -1443,25 +1443,6 @@
                             <div class="action-btn-row">
                                 <button id="btn-slayer-action" class="btn-roll-action btn-roll-accent" onclick="toggleSlayersPreyManual()">🎯 Designate Enemy (BA)</button>
                                 <button class="btn-roll-action btn-roll-dmg" onclick="rollSlayerDieOnly()">🎲 Roll +1d6</button>
-                            </div>
-                        </div>
-
-                        <!-- Skulker Feat Card (Level 4 — 5.5e) -->
-                        <div class="action-card" data-turn-kind="action" style="grid-column: 1 / -1;">
-                            <div class="action-header">
-                                <div>
-                                    <div onclick="openSpellDetailsModal('skulker_feat')" style="cursor:pointer; color:var(--text-light);" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-light)'">
-                                        🌫️ Skulker (5.5e General Feat) <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
-                                    </div>
-                                    <div style="font-size:0.66rem; font-weight:600; color:var(--accent-blue);">Lv4 Feat (+1 DEX ➔ 19) • Blindsight 10 ft · Combat Hide Adv · Silent Sniper</div>
-                                </div>
-                                <span class="pill-badge pill-blue">BLINDSIGHT 10 FT</span>
-                            </div>
-                            <div class="action-desc">
-                                <strong>Blindsight 10 ft</strong> (see straight through your own <em>Smokescreen</em> &amp; spot invisible foes!). <strong>Fog of War:</strong> Advantage on Stealth checks to <strong>Hide</strong> during combat. <strong>Sniper:</strong> Missing a ranged attack while Hidden does <strong>not</strong> reveal your position!
-                            </div>
-                            <div class="action-btn-row">
-                                <button type="button" class="btn-roll-action" data-rpg-turn-slot="action" onclick="rollSkulkerCombatHide()">🥷 Combat Hide (Stealth +8 Adv)</button>
                             </div>
                         </div>
                     </div>
@@ -3682,16 +3663,16 @@
             rules: "Called for delicate manual tricks, pickpocketing, planting items, and quick finger prestidigitation."
         },
         "Stealth": {
-            name: "Stealth (DEX +6 ★)",
-            attr: "Dexterity • Proficient (+4 DEX + 2 PB)",
+            name: "Stealth (DEX +8 ★★ Expertise)",
+            attr: "Dexterity • Expertise (+4 DEX + 4 PB) • Skulker Feat",
             desc: "Measures your ability to conceal yourself from enemies, slink unseen through shadows, and move without making a sound.",
             examples: [
                 "Sneak past watchful guards, dire wolves, or vampire spawn in the mist.",
                 "Slip from shadow to shadow along a wall without catching torchlight.",
                 "Stalk a quarry silently across gravel, dry leaves, or creaking wooden floorboards.",
-                "Conceal yourself in dense shrubbery or fog banks while lining up a sniper shot with Lament."
+                "Conceal yourself in dense shrubbery or your own Smokescreen while lining up a sniper shot with Lament."
             ],
-            rules: "Contested against enemy Passive Perception (or active Perception checks) to remain hidden."
+            rules: "Contested against enemy Passive Perception (or active Perception checks). <strong>Skulker Feat (5.5e):</strong> <strong>Advantage</strong> on Stealth checks to Hide during combat (<em>Fog of War</em>), missing a ranged attack while Hidden doesn't reveal you (<em>Sniper</em>), and <strong>Blindsight 10 ft</strong> lets you see straight through your own <em>Smokescreen</em>!"
         },
         "Survival": {
             name: "Survival (WIS +4 ★)",
@@ -3747,11 +3728,15 @@
                 "Deception": 0, "History": 0, "Insight": 4, "Intimidation": 0,
                 "Investigation": 2, "Medicine": 2, "Nature": 0, "Perception": 6,
                 "Performance": 0, "Persuasion": 0, "Religion": 0, "Sleight of Hand": 6,
-                "Stealth": 6, "Survival": 4
+                "Stealth": 8, "Survival": 4
             };
             const curMod = skillMods[skillName] || 0;
+            const skulkerBtn = skillName === 'Stealth'
+                ? `<button type="button" class="btn-roll-action" onclick="closeSpellDetailsModal(); rollSkulkerCombatHide();">🥷 Combat Hide (Adv)</button>`
+                : '';
             actContainer.innerHTML = `
                 <button class="btn-roll-action" onclick="closeSpellDetailsModal(); rollSkill('${info.name.split(' (')[0]}', ${curMod}, true);">🎲 Roll ${skillName}</button>
+                ${skulkerBtn}
                 <button class="btn-act btn-act-pre" onclick="closeSpellDetailsModal()" style="padding:4px 12px; font-size:0.76rem; font-weight:600;">Close</button>
             `;
         }
