@@ -877,12 +877,13 @@
                     ECLIPSA ROSALINE "YVAINE" <span>The Fallen Princess</span>
                 </h1>
                 <div class="hero-meta-strip">
-                    <span class="hero-meta-chip is-level">Level 3</span>
+                    <span class="hero-meta-chip is-level">Level 4</span>
                     <span class="hero-meta-chip is-class">Monster Slayer Ranger</span>
                     <span class="hero-meta-chip">Chaotic Neutral</span>
                     <span class="hero-meta-chip">30 ft</span>
                     <span class="hero-meta-chip">Pass. Perc 16</span>
                     <span class="hero-meta-chip">Alert</span>
+                    <span class="hero-meta-chip">Blindsight 10 ft</span>
                 </div>
             </div>
             <div class="pill-badge-group">
@@ -916,7 +917,7 @@
                     <div class="hp-ctrl-container">
                         <div class="hp-plate-head">
                             <div class="hp-plate-readout">
-                                <span class="hp-main-num" id="hp-disp">28/28</span>
+                                <span class="hp-main-num" id="hp-disp">36/36</span>
                                 <span class="hp-sub-lbl">HP</span>
                                 <span id="hp-status-header" style="font-size:0.7rem; font-weight:700; font-family:var(--font-mono); color:var(--accent-blue);"></span>
                                 <button type="button" id="btn-clear-temp" class="rpg-clear-temp-pill" onclick="clearTempHP()" style="display:none;" title="Clear Temporary Hit Points">✕ Temp</button>
@@ -1143,7 +1144,7 @@
                     <div class="rpg-gold-top">
                         <button type="button" class="rpg-gold-balance-btn" onclick="openGoldHistoryModal()" title="Click to open Coin Purse Ledger (10 SP = 1 GP)">
                             <span style="font-size:1rem;">🪙</span>
-                            <span id="gold-disp" class="rpg-gold-gp-val">17</span>
+                            <span id="gold-disp" class="rpg-gold-gp-val">22</span>
                             <span class="rpg-gold-gp-lbl">GP</span>
                             <span style="color:#475569;">•</span>
                             <span id="silver-disp" class="rpg-gold-sp-val">5</span>
@@ -1181,7 +1182,7 @@
                 <div class="panel notes-panel" id="player-notes-panel">
                     <div class="notes-panel-head" onclick="openPlayerNotesModal()" style="cursor:pointer;" title="Click to open Campaign Journal">
                         <span style="font-size:0.73rem; font-weight:600; color:var(--text-light); text-transform:uppercase; letter-spacing:0.08em; display:inline-flex; align-items:center; gap:7px;">
-                            📓 Player Notes <span id="player-notes-count-badge" class="notes-count-pill">6</span>
+                            📓 Player Notes <span id="player-notes-count-badge" class="notes-count-pill">8</span>
                         </span>
                     </div>
                     <div id="player-notes-mini-list" class="notes-mini-list"></div>
@@ -1415,7 +1416,7 @@
                                     </div>
                                     <div style="font-size:0.66rem; font-weight:600; color:var(--text-dim);">Bonus Action • 60 ft • 2 Uses / Long Rest</div>
                                 </div>
-                                <span id="badge-hunters-sense" class="pill-badge pill-gold">1/2 USES</span>
+                                <span id="badge-hunters-sense" class="pill-badge pill-gold">2/2 USES</span>
                             </div>
                             <div class="action-desc">
                                 Inspect a creature within 60 ft. Learn its <strong>damage immunities, resistances, and vulnerabilities</strong>!
@@ -1442,6 +1443,25 @@
                             <div class="action-btn-row">
                                 <button id="btn-slayer-action" class="btn-roll-action btn-roll-accent" onclick="toggleSlayersPreyManual()">🎯 Designate Enemy (BA)</button>
                                 <button class="btn-roll-action btn-roll-dmg" onclick="rollSlayerDieOnly()">🎲 Roll +1d6</button>
+                            </div>
+                        </div>
+
+                        <!-- Skulker Feat Card (Level 4 — 5.5e) -->
+                        <div class="action-card" data-turn-kind="action" style="grid-column: 1 / -1;">
+                            <div class="action-header">
+                                <div>
+                                    <div onclick="openSpellDetailsModal('skulker_feat')" style="cursor:pointer; color:var(--text-light);" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-light)'">
+                                        🌫️ Skulker (5.5e General Feat) <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
+                                    </div>
+                                    <div style="font-size:0.66rem; font-weight:600; color:var(--accent-blue);">Lv4 Feat (+1 DEX ➔ 19) • Blindsight 10 ft · Combat Hide Adv · Silent Sniper</div>
+                                </div>
+                                <span class="pill-badge pill-blue">BLINDSIGHT 10 FT</span>
+                            </div>
+                            <div class="action-desc">
+                                <strong>Blindsight 10 ft</strong> (see straight through your own <em>Smokescreen</em> &amp; spot invisible foes!). <strong>Fog of War:</strong> Advantage on Stealth checks to <strong>Hide</strong> during combat. <strong>Sniper:</strong> Missing a ranged attack while Hidden does <strong>not</strong> reveal your position!
+                            </div>
+                            <div class="action-btn-row">
+                                <button type="button" class="btn-roll-action" data-rpg-turn-slot="action" onclick="rollSkulkerCombatHide()">🥷 Combat Hide (Stealth +8 Adv)</button>
                             </div>
                         </div>
                     </div>
@@ -1566,10 +1586,48 @@
                                 <span class="pill-badge">20-FT SPHERE</span>
                             </div>
                             <div class="action-desc">
-                                Crack a pressurized sulfur canister from bandolier! Creates a 20-ft-radius sphere of heavy obscuration, cutting off enemy line of sight.
+                                Crack a pressurized sulfur canister from bandolier! Creates a 20-ft-radius sphere of heavy obscuration. <em>Skulker Combo:</em> Your <strong>10 ft Blindsight</strong> sees right through the smoke!
                             </div>
                             <div class="action-btn-row">
                                 <button class="btn-roll-action" onclick="castSmokescreen()">🌫️ Cast Smokescreen</button>
+                            </div>
+                        </div>
+
+                        <!-- Jump (5.5e Level 4 Spell) -->
+                        <div class="action-card" data-turn-kind="bonus">
+                            <div class="action-header">
+                                <div>
+                                    <div onclick="openSpellDetailsModal('spell_jump')" style="cursor:pointer; color:var(--text-light);" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-light)'">
+                                        🦘 Jump (5.5e) <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
+                                    </div>
+                                    <div style="font-size:0.66rem; font-weight:600; color:var(--text-dim);">1st Level • Bonus Action • Touch • 1 Min (No Conc)</div>
+                                </div>
+                                <span class="pill-badge pill-blue">30-FT LEAP</span>
+                            </div>
+                            <div class="action-desc">
+                                Once on each of your turns for 1 min, spend just <strong>10 ft of movement</strong> to leap up to <strong>30 ft</strong> in any direction! No Concentration required.
+                            </div>
+                            <div class="action-btn-row">
+                                <button type="button" class="btn-roll-action" data-rpg-turn-slot="bonus" onclick="castJumpSpell()">🦘 Cast Jump (BA)</button>
+                            </div>
+                        </div>
+
+                        <!-- Cure Wounds (5.5e Level 4 Spell) -->
+                        <div class="action-card" data-turn-kind="action">
+                            <div class="action-header">
+                                <div>
+                                    <div onclick="openSpellDetailsModal('spell_cure_wounds')" style="cursor:pointer; color:var(--text-light);" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-light)'">
+                                        💚 Cure Wounds (5.5e) <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
+                                    </div>
+                                    <div style="font-size:0.66rem; font-weight:600; color:var(--text-dim);">1st Level • 1 Action • Touch • Instantaneous</div>
+                                </div>
+                                <span class="pill-badge pill-gold">2d8+2 HEAL</span>
+                            </div>
+                            <div class="action-desc">
+                                Emergency field stitch &amp; occult mend! Touch a creature to restore <strong>2d8 + 2 Hit Points</strong> (5.5e buffed; +2d8 per upcast slot level).
+                            </div>
+                            <div class="action-btn-row">
+                                <button type="button" class="btn-roll-action btn-roll-heal" data-rpg-turn-slot="action" onclick="castCureWoundsYvaine()">💚 Cast Cure Wounds (2d8+2)</button>
                             </div>
                         </div>
 
@@ -1649,7 +1707,7 @@
                     <div>
                         <div style="font-size:0.68rem; font-weight:600; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.06em;">Current Available Balance</div>
                         <div style="font-size:1.25rem; font-weight:600; color:var(--text-muted); font-family:var(--font-num);">
-                            <span id="modal-gold-disp">17</span> GP · <span id="modal-silver-disp">5</span> SP
+                            <span id="modal-gold-disp">22</span> GP · <span id="modal-silver-disp">5</span> SP
                         </div>
                     </div>
                     <button class="btn-act btn-act-pre" onclick="resetGoldPurse()" style="color:var(--accent-gold-bright); border-color:var(--border-gold); padding:4px 9px; font-size:0.7rem;">🔄 Reset Balance</button>
@@ -1712,14 +1770,14 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="cos_firebase_config.js"></script>
-<script src="cos_rpg_engine.js?v=20261205v1"></script>
+<script src="cos_rpg_engine.js?v=20261206v1"></script>
 <script>
     // ==========================================
-    // 🧙‍♂️ CHARACTER BASELINE STATE (LEVEL 3 RANGER — POST-SESSION 3)
+    // 🧙‍♂️ CHARACTER BASELINE STATE (LEVEL 4 RANGER — POST-SESSION 3)
     // ==========================================
-    const characterLevel = 3;
-    const maxHP = 28;
-    let curHP = 28;
+    const characterLevel = 4;
+    const maxHP = 36;
+    let curHP = 36;
     let tempHP = 0;
 
     let isArmorActive = true;       // Studded Leather (AC 16)
@@ -2816,7 +2874,73 @@
         curSpellSlots--;
         updateSpellSlotsUI();
         if (window.COS_RPG) COS_RPG.setConcentration('Smokescreen');
-        logRoll(`🌫️ <strong>Smokescreen Cast (1st-Level Slot Spent):</strong> Sulfur canister cracked! Creates a 20-ft-radius sphere of heavy obscuration centered within 120 ft. Completely blocks line of sight. Conc 1 hr. <em>(${curSpellSlots}/3 slots remaining).</em>`);
+        logRoll(`🌫️ <strong>Smokescreen Cast (1st-Level Slot Spent):</strong> Sulfur canister cracked! Creates a 20-ft-radius sphere of heavy obscuration centered within 120 ft. <em>Skulker Combo:</em> Yvaine's <strong>10 ft Blindsight</strong> sees straight through the smoke! Conc 1 hr. <em>(${curSpellSlots}/3 slots remaining).</em>`);
+    }
+
+    function castJumpSpell() {
+        if (curSpellSlots <= 0) {
+            logRoll(`⚠️ <strong style="color:#f87171;">No 1st-Level Spell Slots Remaining!</strong> Cannot cast Jump.`);
+            return;
+        }
+        curSpellSlots--;
+        updateSpellSlotsUI();
+        logRoll(`🦘 <strong>Jump Cast (5.5e • Bonus Action • 1st-Level Slot Spent • 1 Min • No Conc):</strong> You touch a willing creature — once on each of its turns, it can jump up to <strong>30 feet</strong> by spending only <strong>10 feet of movement</strong>! <em>(${curSpellSlots}/3 slots remaining).</em>`);
+    }
+
+    function applyYvaineHealAmount(heal, sourceLabel = 'Cure Wounds') {
+        const before = curHP;
+        curHP = Math.min(maxHP, curHP + heal);
+        const actual = curHP - before;
+        updateHPUI();
+        logRoll(`💚 <strong>${sourceLabel}:</strong> Restored <span style="color:#4ade80; font-weight:800;">+${actual} HP</span>${actual < heal ? ` <small style="color:#94a3b8;">(capped at Max HP)</small>` : ''} (Current HP: <strong>${curHP}/${maxHP}</strong>${tempHP > 0 ? ' +' + tempHP + ' Temp' : ''})`);
+    }
+
+    function castCureWoundsYvaine() {
+        if (curSpellSlots <= 0) {
+            logRoll(`⚠️ <strong style="color:#f87171;">No 1st-Level Spell Slots Remaining!</strong> Cannot cast Cure Wounds.`);
+            return;
+        }
+        curSpellSlots--;
+        updateSpellSlotsUI();
+        if (window.COS_RPG && COS_RPG.isManualDiceMode && COS_RPG.isManualDiceMode()) {
+            COS_RPG.logManualHeal({
+                label: `💚 Cure Wounds (5.5e • 1st-Lvl Slot • ${curSpellSlots}/3 left)`,
+                diceParts: [{ expr: '2d8', type: 'Heal' }],
+                flatMod: 2,
+                healMode: false,
+                applyLabel: '💚 Apply to Yvaine',
+                notes: 'Touch a creature to heal 2d8 + 2 (WIS) HP! Type the total below to apply directly to Yvaine.',
+                onApplyCustom: (val) => applyYvaineHealAmount(val, 'Cure Wounds (Real Dice)'),
+                onDigitalRoll: () => {
+                    const r1 = Math.floor(Math.random() * 8) + 1;
+                    const r2 = Math.floor(Math.random() * 8) + 1;
+                    const tot = r1 + r2 + 2;
+                    logRoll(`💚 <strong>Cure Wounds (5.5e • 1st-Level Slot Spent):</strong> [2d8: ${r1}+${r2}] + 2 WIS = <span style="color:#4ade80; font-size:1.12rem; font-weight:800;">+${tot} HP</span> restored to touched creature! <button type="button" class="btn-act btn-act-heal" style="margin-left:6px;" onclick="applyYvaineHealAmount(${tot}, 'Cure Wounds')">💚 Apply to Yvaine</button> <em>(${curSpellSlots}/3 slots remaining).</em>`);
+                }
+            });
+            return;
+        }
+        const r1 = Math.floor(Math.random() * 8) + 1;
+        const r2 = Math.floor(Math.random() * 8) + 1;
+        const tot = r1 + r2 + 2;
+        logRoll(`💚 <strong>Cure Wounds (5.5e • 1st-Level Slot Spent):</strong> [2d8: ${r1}+${r2}] + 2 WIS = <span style="color:#4ade80; font-size:1.12rem; font-weight:800;">+${tot} HP</span> restored to touched creature! <button type="button" class="btn-act btn-act-heal" style="margin-left:6px;" onclick="applyYvaineHealAmount(${tot}, 'Cure Wounds')">💚 Apply to Yvaine</button> <em>(${curSpellSlots}/3 slots remaining).</em>`);
+    }
+
+    function rollSkulkerCombatHide() {
+        const prevMode = rollMode;
+        if (window.COS_RPG && COS_RPG.isManualDiceMode && COS_RPG.isManualDiceMode()) {
+            COS_RPG.logManualD20({
+                label: '🥷 Skulker — Combat Hide (Stealth +8 ★ • Adv)',
+                mod: 8,
+                mode: 'adv',
+                notes: 'Fog of War (Skulker): Advantage on Stealth checks to Hide during combat! Sniper: missing a ranged attack while Hidden does not reveal your position.',
+                onDigitalRoll: () => COS_RPG.runManualDigitalFallback(() => rollSkulkerCombatHide())
+            });
+            return;
+        }
+        rollMode = 'adv';
+        rollD20('🥷 Skulker — Combat Hide (Stealth +8 ★ • Fog of War Adv)', 8);
+        rollMode = prevMode;
     }
 
     function updateSpeakWithDeadUI() {
@@ -4504,7 +4628,7 @@
         const invSummary = deltaParts.length > 0 ? deltaParts.join(' | ') : '📦 Inventory: (No session changes)';
 
         const eqSummary = window.COS_RPG ? ` | ${COS_RPG.getExportEquippedSummary()}` : '';
-        const dataStr = `⚔️ YVAINE DATA EXPORT | HP: ${curHP}/${maxHP}${tempHP > 0 ? ` (+${tempHP} Temp)` : ''} | AC: ${document.getElementById('ac-disp')?.innerText || (isArmorActive ? 16 : 14)} | Init: +6 | Stance: ${activeStance === 'lament' ? 'Lament Heavy Rifle' : 'Mercy & Less Revolvers'} | Speed: ${isLongstriderActive ? '40 ft' : '30 ft'} | Help: ${helpTokens}/${maxHelpTokens} | Lament: ${lamentChamber}/10 (Clips: ${lamentReloadReserves}/2) | Revolvers: Mercy ${mercyChamber}/6, Less ${lessChamber}/6 (Speedloaders: ${revolverReloadReserves}/2) | Spell Slots: ${curSpellSlots}/3 (1st) | Favored Enemy: ${favoredEnemyCasts}/2 Free | Hunter's Sense: ${huntersSenseUses}/2 | Whispering Grave Amulet: ${speakWithDeadReady ? '1/1 READY' : '0/1 USED'} | Heroic Inspiration: ${heroicInspirationReady ? 'READY' : 'USED'} | Wealth: ${curGP} GP, ${curSilver} SP | Active: Slayer (${slayersPreyActive ? 'ON' : 'OFF'}), Hunter's Mark (${isTracerActive ? 'ON' : 'OFF'})${eqSummary} • ${invSummary}`;
+        const dataStr = `⚔️ YVAINE DATA EXPORT (Lvl ${characterLevel} Monster Slayer Ranger) | HP: ${curHP}/${maxHP}${tempHP > 0 ? ` (+${tempHP} Temp)` : ''} | AC: ${document.getElementById('ac-disp')?.innerText || (isArmorActive ? 16 : 14)} | Init: +6 | Feat: Skulker (19 DEX • Blindsight 10ft) | Stance: ${activeStance === 'lament' ? 'Lament Heavy Rifle' : 'Mercy & Less Revolvers'} | Speed: ${isLongstriderActive ? '40 ft' : '30 ft'} | Help: ${helpTokens}/${maxHelpTokens} | Lament: ${lamentChamber}/10 (Clips: ${lamentReloadReserves}/2) | Revolvers: Mercy ${mercyChamber}/6, Less ${lessChamber}/6 (Speedloaders: ${revolverReloadReserves}/2) | Spell Slots: ${curSpellSlots}/3 (1st) | Prepared: Phosphor Grenade, Longstrider, Smokescreen, Jump, Cure Wounds (+Hunter's Mark, Protection from Evil & Good) | Favored Enemy: ${favoredEnemyCasts}/2 Free | Hunter's Sense: ${huntersSenseUses}/2 | Whispering Grave Amulet: ${speakWithDeadReady ? '1/1 READY' : '0/1 USED'} | Heroic Inspiration: ${heroicInspirationReady ? 'READY' : 'USED'} | Wealth: ${curGP} GP, ${curSilver} SP | Active: Slayer (${slayersPreyActive ? 'ON' : 'OFF'}), Hunter's Mark (${isTracerActive ? 'ON' : 'OFF'})${eqSummary} • ${invSummary}`;
 
         navigator.clipboard.writeText(dataStr).then(() => {
             logRoll(`📋 <strong>Export Data Copied to Clipboard!</strong><br><span style="font-size:0.75rem; color:#cbd5e1; font-family:'JetBrains Mono',monospace;">${dataStr}</span>`);
@@ -4703,11 +4827,62 @@
             attackMod: "Area of Effect • Heavily Obscured",
             damage: "20-ft Radius Sphere of Thick Smoke",
             upcastNotes: "At Higher Levels (5.5e): When you cast this spell using a spell slot of 2nd level or higher, the radius of the sphere increases by 20 feet for each slot level above 1st (40-ft radius at 2nd level, 60-ft radius at 3rd level!).",
-            fullRules: "You create a 20-foot-radius sphere of fog centered on a point within range. The sphere spreads around corners, and its area is heavily obscured. It lasts for the duration or until a wind of moderate or greater speed (at least 10 miles per hour) disperses it. A heavily obscured area blocks vision entirely. A creature effectively suffers from the Blinded condition when trying to see something in that area, breaking enemy spells that require line of sight.",
+            fullRules: "You create a 20-foot-radius sphere of fog centered on a point within range. The sphere spreads around corners, and its area is heavily obscured. It lasts for the duration or until a wind of moderate or greater speed (at least 10 miles per hour) disperses it. A heavily obscured area blocks vision entirely. A creature effectively suffers from the Blinded condition when trying to see something in that area, breaking enemy spells that require line of sight.<br><br>🌫️ <strong>Skulker + Gunner Combo:</strong> With <strong>Blindsight 10 ft</strong> and point-blank firing clearance, Yvaine sees clearly inside her own smoke within 10 ft—shooting targets with <strong>Advantage</strong> while they attack her with <strong>Disadvantage</strong>!",
             flavor: "Yvaine twists the cap off a high-density black sulfur canister and lobs it into the mist, throwing a thick screen of obscuring ash between her party and the vampires.",
             wikiUrl: "https://5e.tools/spells.html#fog%20cloud_xphb",
             modalButtons: [
                 { label: "🌫️ Deploy Smokescreen", class: "btn-roll-action", onClick: () => { closeSpellDetailsModal(); castSmokescreen(); } }
+            ]
+        },
+        "skulker_feat": {
+            name: "🌫️ Skulker (2024 / 5.5e General Feat)",
+            school: "Level 4 General Feat (2024 PHB • Prerequisite: DEX 13+)",
+            castingTime: "Passive Senses & Combat Stealth",
+            range: "10 ft Blindsight • Weapon Range (Sniper)",
+            components: "+1 Dexterity (18 ➔ 19 DEX)",
+            duration: "Permanent Feat",
+            attackMod: "Blindsight 10 ft • Advantage on Combat Hide (Stealth +8 ★)",
+            damage: "Missing a Ranged Attack While Hidden Does NOT Reveal Your Location!",
+            upcastNotes: "+1 DEX brings Yvaine to 19 DEX — ready to cap at 20 DEX (+5) with any +1 DEX General Feat at Level 8 (such as Sharpshooter, Piercer, or Mage Slayer)!",
+            fullRules: "• <strong>Ability Score Increase:</strong> Increase your Dexterity score by 1, to a maximum of 20 (<strong>18 ➔ 19 DEX</strong>).<br>• <strong>Blindsight:</strong> You have <strong>Blindsight with a range of 10 feet</strong>—you can perceive your surroundings without relying on sight, letting you see straight through darkness, your own <em>Smokescreen (Fog Cloud)</em>, and perceive invisible creatures within 10 feet!<br>• <strong>Fog of War:</strong> You exploit the distractions of battle, gaining <strong>Advantage on any Dexterity (Stealth) check you make as part of the Hide action during combat</strong>.<br>• <strong>Sniper:</strong> If you make an attack roll while hidden and the roll misses, making the attack roll <strong>doesn't reveal your location</strong>.",
+            flavor: "Seven years surviving the back-alleys of the Solmere undercity taught Yvaine to read breath, boot-grit, and heartbeat in pitch darkness.",
+            wikiUrl: "https://5e.tools/feats.html#skulker_xphb",
+            modalButtons: [
+                { label: "🥷 Combat Hide (Stealth +8 Adv)", class: "btn-roll-action", onClick: () => { closeSpellDetailsModal(); rollSkulkerCombatHide(); } }
+            ]
+        },
+        "spell_jump": {
+            name: "🦘 Jump (2024 / 5.5e Buffed)",
+            school: "1st-Level Transmutation",
+            castingTime: "1 Bonus Action",
+            range: "Touch",
+            components: "Verbal, Somatic, Material (a grasshopper's hind leg)",
+            duration: "1 minute (NO Concentration!)",
+            attackMod: "Automatic Touch Buff (Self or Willing Ally)",
+            damage: "Leap up to 30 ft by spending just 10 ft of movement (1/turn)!",
+            upcastNotes: "At Higher Levels (5.5e): When cast using a spell slot of 2nd level or higher, you can target one additional creature for each slot level above 1st.",
+            fullRules: "You touch a willing creature. Once on each of its turns until the spell ends, that creature can <strong>jump up to 30 feet by spending 10 feet of movement</strong>.<br><br>⚡ <strong>Tactical Synergy:</strong> Requires <strong>no Concentration</strong> and casts as a <strong>Bonus Action</strong>, allowing Yvaine to vault onto rooftops, clear barricades, or leap out of melee while keeping <em>Hunter's Mark</em> or <em>Smokescreen</em> active!",
+            flavor: "Coiled like a hunting cat, Yvaine kicks off wet Barovian cobblestones and vaults straight onto the second-story eaves.",
+            wikiUrl: "https://5e.tools/spells.html#jump_xphb",
+            modalButtons: [
+                { label: "🦘 Cast Jump (BA • -1 Slot)", class: "btn-roll-action", onClick: () => { closeSpellDetailsModal(); castJumpSpell(); } }
+            ]
+        },
+        "spell_cure_wounds": {
+            name: "💚 Cure Wounds (2024 / 5.5e Buffed)",
+            school: "1st-Level Abjuration",
+            castingTime: "1 Action",
+            range: "Touch",
+            components: "Verbal, Somatic",
+            duration: "Instantaneous",
+            attackMod: "Automatic Touch Heal (No Concentration)",
+            damage: "Restores 2d8 + 2 Hit Points (WIS Mod +2)",
+            upcastNotes: "At Higher Levels (5.5e): Healing increases by <strong>+2d8</strong> for each spell slot level above 1st (4d8 + 2 with a 2nd-level slot at Level 5!).",
+            fullRules: "A creature you touch regains a number of Hit Points equal to <strong>2d8 plus your spellcasting ability modifier (2d8 + 2)</strong>.<br><br>🩹 <strong>5.5e Buff:</strong> Twice the healing dice of classic 5e, giving Yvaine a reliable emergency battlefield heal to keep herself or a fallen ally fighting!",
+            flavor: "Cold silver light knits torn flesh closed with surgical speed—no comfort, no mercy, just keeping her vanguard standing.",
+            wikiUrl: "https://5e.tools/spells.html#cure%20wounds_xphb",
+            modalButtons: [
+                { label: "💚 Cast Cure Wounds (2d8+2)", class: "btn-roll-action btn-roll-heal", onClick: () => { closeSpellDetailsModal(); castCureWoundsYvaine(); } }
             ]
         },
         "spell_speak_with_dead": {
@@ -4747,7 +4922,7 @@
                     <div style="background:rgba(15,23,42,0.92); border:1.5px solid var(--accent-gold); border-radius:8px; padding:10px 12px; box-shadow:0 0 16px rgba(245,158,11,0.15);">
                         <div style="font-size:0.75rem; font-weight:800; color:var(--accent-gold); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
                             <span>⚡ Core 5.5e Ability Scores &amp; Attributes</span>
-                            <span style="font-size:0.68rem; color:#cbd5e1; font-weight:600;">Standard Array / Human Lineage (Verified)</span>
+                            <span style="font-size:0.68rem; color:#cbd5e1; font-weight:600;">Level 4 (+1 DEX via Skulker)</span>
                         </div>
                         <div style="display:grid; grid-template-columns: repeat(6, 1fr); gap:6px; text-align:center;">
                             <div style="background:#090e1a; border:1px solid #1e293b; border-radius:6px; padding:6px 2px;">
@@ -4757,7 +4932,7 @@
                             </div>
                             <div style="background:rgba(245,158,11,0.1); border:1.5px solid var(--accent-gold); border-radius:6px; padding:6px 2px;">
                                 <div style="font-size:0.68rem; font-weight:800; color:var(--accent-gold);">DEX ★</div>
-                                <div style="font-size:1.15rem; font-weight:800; color:#fde68a; font-family:'JetBrains Mono',monospace;">18</div>
+                                <div style="font-size:1.15rem; font-weight:800; color:#fde68a; font-family:'JetBrains Mono',monospace;">19</div>
                                 <div style="font-size:0.72rem; font-weight:800; color:var(--accent-gold);">+4 Mod</div>
                             </div>
                             <div style="background:rgba(56,189,248,0.08); border:1px solid #38bdf8; border-radius:6px; padding:6px 2px;">
@@ -4786,13 +4961,17 @@
                     <!-- Identity Header Box -->
                     <div style="padding:8px 12px; background:linear-gradient(135deg, rgba(239,68,68,0.15) 0%, rgba(15,23,42,0.9) 100%); border:1px solid rgba(239,68,68,0.35); border-radius:6px;">
                         <div style="color:#fde68a; font-weight:800; font-size:0.88rem; letter-spacing:0.3px;">« Eldest Princess of Solmere • Apex Monster Slayer &amp; Detective »</div>
-                        <div style="color:#cbd5e1; font-size:0.75rem; margin-top:2px;">Level 3 Human Monster Slayer Ranger • Fallen Royal Background • 5'6" (Age 20) • Chaotic Neutral</div>
+                        <div style="color:#cbd5e1; font-size:0.75rem; margin-top:2px;">Level 4 Human Monster Slayer Ranger • Fallen Royal Background • 5'6" (Age 20) • Chaotic Neutral</div>
                     </div>
 
                     <!-- BOX 1: PASSIVE ABILITIES, ORIGIN FEATS & CORE RANGER TRAITS -->
                     <div style="background:rgba(15,23,42,0.85); border:1px solid #334155; border-left:3px solid #ef4444; border-radius:6px; padding:10px 12px;">
-                        <div style="font-size:0.74rem; font-weight:800; color:#fca5a5; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:7px;">🛡️ Passive Abilities, Gunner Feat, Alert Feat &amp; Core Ranger Features</div>
+                        <div style="font-size:0.74rem; font-weight:800; color:#fca5a5; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:7px;">🛡️ Passive Abilities, Skulker Feat, Gunner Feat, Alert Feat &amp; Core Ranger Features</div>
                         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:7px; font-size:0.75rem;">
+                            <div style="background:#090e1a; border:1px solid #1e293b; border-radius:5px; padding:7px 9px; grid-column: span 2;">
+                                <div style="font-weight:700; color:#38bdf8;">🌫️ Skulker (Level 4 General Feat • 5.5e)</div>
+                                <div style="color:#cbd5e1; font-size:0.71rem; margin-top:2px;"><strong>+1 DEX (19):</strong> Sets up 20 DEX at Level 8.<br><strong>Blindsight 10 ft:</strong> See in pitch darkness, spot invisible foes within 10 ft, and shoot clearly straight through your own <em>Smokescreen (Fog Cloud)</em>!<br><strong>Fog of War &amp; Sniper:</strong> <strong>Advantage</strong> on Stealth checks to Hide during combat; missing a ranged attack while Hidden does <strong>not</strong> reveal your location!</div>
+                            </div>
                             <div style="background:#090e1a; border:1px solid #1e293b; border-radius:5px; padding:7px 9px;">
                                 <div style="font-weight:700; color:#fde68a;">🔫 Gunner Feat (Level 1 / Background)</div>
                                 <div style="color:#cbd5e1; font-size:0.71rem; margin-top:2px;">Proficient with all firearms. Ignore the <strong>Loading</strong> property of firearms. Being within 5 ft of a hostile creature imposes <strong>NO disadvantage</strong> on ranged attack rolls (point-blank execution). +1 DEX (factored into 18 DEX).</div>
@@ -4967,8 +5146,8 @@
                 heroId: 'yvaine',
                 heroName: 'Yvaine',
                 heroEmoji: '🔫',
-                baselineTimestamp: 1796115600000,
-                baselineLabel: 'Post-Session 3 Baseline',
+                baselineTimestamp: 1796571000000,
+                baselineLabel: 'Level 4 Upgrade Baseline (Post-Session 3)',
                 defaultNotes: defaultPlayerNotes,
                 equipStorageVersion: 'v2',
                 extraSlots: [

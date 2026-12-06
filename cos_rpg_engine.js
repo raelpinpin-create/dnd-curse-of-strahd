@@ -7288,10 +7288,10 @@
 
     function getHeroAbilityMods() {
         const hid = adapter ? adapter.heroId : '';
-        if (hid === 'piper')   return { str: 0, dex: 2, con: 2, int: 1, wis: 0, cha: 4, spell: 4, pb: 2 };
-        if (hid === 'jacomir') return { str: 3, dex: 0, con: 2, int: 0, wis: 1, cha: 2, spell: 2, pb: 2 };
-        if (hid === 'yvaine')  return { str: 1, dex: 4, con: 2, int: 0, wis: 2, cha: 0, spell: 2, pb: 2 };
-        if (hid === 'cael')    return { str: 0, dex: 2, con: 2, int: 1, wis: 3, cha: 1, spell: 3, pb: 2 };
+        if (hid === 'piper')   return { str: 0, dex: 2, con: 1, int: 1, wis: 0, cha: 4, spell: 4, pb: 2 };
+        if (hid === 'jacomir') return { str: 4, dex: 0, con: 3, int: 0, wis: 1, cha: 1, spell: 1, pb: 2 };
+        if (hid === 'yvaine')  return { str: -1, dex: 4, con: 2, int: 0, wis: 2, cha: 0, spell: 2, pb: 2 };
+        if (hid === 'cael')    return { str: 0, dex: 2, con: 2, int: 1, wis: 4, cha: 1, spell: 4, pb: 2 };
         return { str: 2, dex: 2, con: 2, int: 2, wis: 2, cha: 2, spell: 2, pb: 2 };
     }
 
@@ -7369,8 +7369,8 @@
         let magic = 0;
         const mMatch = low.match(/\+(\d+)/);
         if (mMatch) magic = parseInt(mMatch[1]) || 0;
-        // Default ability mod by hero (Piper DEX +2, Jacomir STR +3, Yvaine DEX +4)
-        const heroAbil = adapter.heroId === 'yvaine' ? 4 : (adapter.heroId === 'jacomir' ? 3 : 2);
+        // Default ability mod by hero (Piper DEX +2, Jacomir STR +4, Yvaine DEX +4)
+        const heroAbil = (adapter.heroId === 'yvaine' || adapter.heroId === 'jacomir') ? 4 : 2;
         const pb = heroMods.pb || 2;
         let dice = '1d6', dmgType = low.includes('silver') ? 'Silvered Slashing' : 'Slashing';
         let extraDice = '', extraType = '';
@@ -12237,7 +12237,7 @@
             const handSlotOpts = activeSlots.filter(s => s.group === 'hand').map(s =>
                 `<option value="${s.id}" ${s.id === selectedSlot ? 'selected' : ''}>${s.icon} ${s.label}</option>`
             ).join('') + `<option value="both_1h">⚔️ Main or Off-Hand (1H)</option>`;
-            const defAbil = adapter.heroId === 'yvaine' ? 4 : (adapter.heroId === 'jacomir' ? 3 : 2);
+            const defAbil = (adapter.heroId === 'yvaine' || adapter.heroId === 'jacomir') ? 4 : 2;
             kindFieldsHtml = `
                 <div class="rpg-form-grid">
                     <label class="rpg-field-lbl">Weapon Type / Ammunition
@@ -13846,10 +13846,10 @@
         const host = document.getElementById('rpg-party-hud');
         if (!host || !adapter) return;
         const roster = [
-            { id: 'jacomir', name: 'Jacomir', defCur: 23, defMax: 31, defAc: '17' },
-            { id: 'piper',   name: 'Piper',   defCur: 17, defMax: 17, defAc: '13' },
-            { id: 'yvaine',  name: 'Yvaine',  defCur: 28, defMax: 28, defAc: '16' },
-            { id: 'cael',    name: 'Cael',    defCur: 24, defMax: 24, defAc: '14' }
+            { id: 'jacomir', name: 'Jacomir', defCur: 40, defMax: 40, defAc: '17' },
+            { id: 'piper',   name: 'Piper',   defCur: 17, defMax: 17, defAc: '16' },
+            { id: 'yvaine',  name: 'Yvaine',  defCur: 36, defMax: 36, defAc: '16' },
+            { id: 'cael',    name: 'Cael',    defCur: 31, defMax: 31, defAc: '14' }
         ].filter(r => r.id !== adapter.heroId);
         const chipsHtml = roster.map(r => {
             const remote = livePartyMap[r.id] || null;
@@ -13937,11 +13937,11 @@
             // Untoggling Slayer's Prey when an enemy dies is free; designating a target costs Bonus Action!
             return /Untoggle/i.test(btn.innerText || '') ? null : 'bonus';
         }
-        if (/useSecondWindHeal|reloadLament|reloadBothRevolvers|useHuntersSense|castTracerRoundFree|fireLessShot|rollStrappedDaggerAttack|castPhosphorGrenade|convertSlotToSP|convertSPToSlot/i.test(oc)) {
+        if (/useSecondWindHeal|execGwmHewAttack|reloadLament|reloadBothRevolvers|useHuntersSense|castTracerRoundFree|fireLessShot|rollStrappedDaggerAttack|castPhosphorGrenade|castJumpSpell|convertSlotToSP|convertSPToSlot/i.test(oc)) {
             return 'bonus';
         }
         // Standard 1-Action combat attacks & spells
-        if (/rollWeaponAttack|rollDynamicWeaponAttack|fireLamentShot|fireMercyShot|rollKnifeAttack|rollSpellAttack|castFriendsCantrip|castLongstriderStim|castProtectionEvilGood|castSmokescreen|castSpeakWithDeadAmulet|castFiernaFreeCharmPerson|castUtility/i.test(oc)) {
+        if (/rollWeaponAttack|rollDynamicWeaponAttack|fireLamentShot|fireMercyShot|rollKnifeAttack|rollSpellAttack|castFriendsCantrip|castLongstriderStim|castProtectionEvilGood|castSmokescreen|castCureWoundsYvaine|castDruidcraftCantrip|castSpeakWithDeadAmulet|castFiernaFreeCharmPerson|castUtility/i.test(oc)) {
             return 'action';
         }
         return null;
@@ -16391,7 +16391,7 @@
                     ? [
                         `Restore full <strong>${v.max}/${v.max} HP</strong> &amp; clear Temporary HP`,
                         `Restore all <strong>Spell Slots</strong>, <strong>Starry Form &amp; Wild Shape (2/2)</strong>`,
-                        `Refill <strong>Star Map Guiding Bolts (3/3)</strong> &amp; <strong>Vow of the Night Sky (1/1)</strong>`,
+                        `Refill <strong>Star Map Guiding Bolts (4/4)</strong> &amp; <strong>Vow of the Night Sky (1/1)</strong>`,
                         `Restore <strong>Help Tokens (2/2)</strong> &amp; Short Rests`
                     ]
                     : [

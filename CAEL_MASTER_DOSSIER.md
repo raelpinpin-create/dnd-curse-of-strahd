@@ -226,12 +226,12 @@ Because Cael genuinely dissociates into his Neutral Good **"Cael"** persona to s
 
 ## ⚔️ DM COMBAT STAT BLOCK & SURVIVAL ENGINE
 
-### Caelum Jude — Level 3 Circle of the Stars Druid (2024 5.5e Rules)
-* **Armor Class:** **14** (Studded leather vest + DEX mod) | **Hit Points:** **24** *(3d8 + CON — Fixed Average)*
+### Caelum Jude — Level 4 Circle of the Stars Druid (2024 5.5e Rules)
+* **Armor Class:** **14** (Studded leather vest + DEX mod) | **Hit Points:** **31** *(4d8 + CON — Fixed Average)*
 * **Speed:** 30 ft (Black Cat: 40 ft, Climb 30 ft | *Mist Raven Fly 50 ft unlocks at Level 8*)
-* **Proficiency Bonus:** `+2` | **Spell Save DC:** `13` | **Spell Attack:** `+5`
-* **Ability Scores:** STR 10 (+0) | DEX 14 (+2) | CON 14 (+2) | INT 12 (+1) | WIS 16 (+3) | CHA 13 (+1)
-* **Primal Order (Magician):** Adds `+3` (WIS mod) to Arcana (`+4`) and Nature (`+6 ★`), plus 1 extra Druid cantrip. Human Stealth is `+2` (untrained), making Black Cat (`+6`) his dedicated stealth form.
+* **Proficiency Bonus:** `+2` | **Spell Save DC:** `14` | **Spell Attack:** `+6`
+* **Ability Scores (Lv4 ASI: `+2 WIS` ➔ `18`):** STR 10 (+0) | DEX 14 (+2) | CON 14 (+2) | INT 12 (+1) | **WIS 18 (+4) ★** | CHA 13 (+1)
+* **Primal Order (Magician):** Adds `+4` (WIS mod) to Arcana (`+5`) and Nature (`+7 ★`), plus 1 extra Druid cantrip. Human Stealth is `+2` (untrained), making Black Cat (`+6`) his dedicated stealth form.
 
 ```
 ================================================================================
@@ -245,17 +245,17 @@ to his knees: "I... guess I got lucky." (The Dark Powers refuse to lose their ve
 
 ### Core Features & Actions:
 1. **Starry Form (2/Short Rest — Bonus Action):**
-   * 🏺 **Chalice (Master Healing Engine):** Whenever Cael casts a spell using a spell slot that restores HP (*Cure Wounds* `2d8+3`, *Healing Word* `2d4+3`), he or another creature within 30 ft automatically regains **`1d8 + WIS` (1d8+3)** HP. Single-turn double healing!
-   * 🏹 **Archer (Ranged Artillery):** Bonus action ranged spell attack within 60 ft dealing **`1d8 + WIS` (1d8+3) Radiant damage**.
+   * 🏺 **Chalice (Master Healing Engine):** Whenever Cael casts a spell using a spell slot that restores HP (*Cure Wounds* `2d8+4`, *Healing Word* `2d4+4`), he or another creature within 30 ft automatically regains **`1d8 + WIS` (1d8+4)** HP. Single-turn double healing!
+   * 🏹 **Archer (Ranged Artillery):** Bonus action ranged spell attack within 60 ft (`+6 hit`) dealing **`1d8 + WIS` (1d8+4) Radiant damage**.
    * 🐉 **Dragon (Focus Fortress):** Whenever making a Constitution saving throw to maintain concentration on a spell, any roll of 9 or lower on the d20 is treated as a **10**.
-2. **Star Map (*Guiding Bolt*):** Can cast *Guiding Bolt* (`4d6` Radiant + next attack has Advantage) without expending a spell slot a number of times equal to his **Wisdom modifier (`3/Long Rest`)**.
-3. **Prepared Spells (2024 Level 3 Cap: 4 Cantrips, 6 Prepared + Star Map):**
-   * *Cantrips:* Starry Wisp (5.5e Radiant), Produce Flame (BA summon, 60 ft), Shillelagh (Force/Bludgeoning), Guidance (Star Map).
-   * *1st Level:* Cure Wounds (`2d8+3`), Healing Word (`2d4+3`), Guiding Bolt (Star Map Free), Goodberry, Entangle.
-   * *2nd Level:* Pass Without Trace, Moonbeam.
-4. **Wild Shape (2024 5.5e • 2/Short Rest — Bonus Action):**
-   * Retains full **`24/24` HP** and gains **`+3 Temp HP`** (equal to Druid level).
-   * 🐈 **Black Cat (Active):** AC 12, Speed 40 ft, Climb 30 ft, Stealth `+6`, Darkvision 60 ft. *Purr Heal:* Can touch an ally for `1d4+1 Temp HP` or touch-cast *Cure Wounds*.
+2. **Star Map (*Guiding Bolt*):** Can cast *Guiding Bolt* (`+6 hit`, `4d6` Radiant + next attack has Advantage) without expending a spell slot a number of times equal to his **Wisdom modifier (`4/Long Rest`)**.
+3. **Prepared Spells (2024 Level 4 Cap: 5 Cantrips, 7 Prepared + Star Map | Slots: `L1: 4/4`, `L2: 3/3`):**
+   * *Cantrips:* Starry Wisp (5.5e Radiant), Produce Flame (BA summon, 60 ft), Shillelagh (`+6 hit`, `1d8+4` Force/Bludgeoning), Guidance (Star Map), **Druidcraft** *(Lv4 Pick!)*.
+   * *1st Level:* Cure Wounds (`2d8+4`), Healing Word (`2d4+4`), Guiding Bolt (Star Map Free `4/LR`), Goodberry, Entangle (`DC 14 STR`).
+   * *2nd Level:* Pass Without Trace, Moonbeam (`DC 14 CON`, `2d10` Radiant), **Lesser Restoration** *(Lv4 Pick — 5.5e Bonus Action cleanse of Blinded, Deafened, Paralyzed, or Poisoned!)*.
+4. **Wild Shape (2024 5.5e Level 4 • 2/Short Rest — Bonus Action • Max CR 1/2):**
+   * Retains full **`31/31` HP** and gains **`+4 Temp HP`** (equal to Druid level).
+   * 🐈 **Black Cat (Active):** AC 12, Speed 40 ft, Climb 30 ft, Stealth `+6`, Darkvision 60 ft. *Purr Heal:* Can touch an ally for `1d4+1 Temp HP` or touch-cast *Cure Wounds*. *(Also unlocked CR 1/2 forms like Wolf, Warhorse, Black Bear!)*
    * 🔒 **Mist Raven (Locked until Level 8):** Flying Wild Shape unlocks at Druid Level 8 (AC 12, Fly 50 ft, Keen Perception `+7`, Mimicry, *Aerial Goodberry Drop*).
 
 ---

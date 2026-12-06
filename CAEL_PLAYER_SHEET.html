@@ -737,11 +737,11 @@
                     CAELUM JUDE <span>"Cael" • The Starlit Shepherd</span>
                 </h1>
                 <div class="hero-meta-strip">
-                    <span class="hero-meta-chip is-level">Level 3</span>
+                    <span class="hero-meta-chip is-level">Level 4</span>
                     <span class="hero-meta-chip is-class">Circle of the Stars Druid</span>
                     <span class="hero-meta-chip">Neutral Good</span>
                     <span class="hero-meta-chip" id="speed-chip-disp">30 ft</span>
-                    <span class="hero-meta-chip">Pass. Perc 15</span>
+                    <span class="hero-meta-chip">Pass. Perc 16</span>
                     <span class="hero-meta-chip">Druidic • Celestial</span>
                 </div>
             </div>
@@ -767,16 +767,16 @@
                             <span class="vital-mini-lbl">Initiative</span>
                             <span class="vital-mini-val" id="init-disp" style="color:var(--accent-blue);">+2</span>
                         </div>
-                        <div class="vital-stat-tile" id="tile-spell-dc-hit" title="8 + PB (+2) + WIS (+3) = DC 13 | +5 Hit">
+                        <div class="vital-stat-tile" id="tile-spell-dc-hit" title="8 + PB (+2) + WIS (+4) = DC 14 | +6 Hit">
                             <span class="vital-mini-lbl">Spell DC · Hit</span>
-                            <span class="vital-mini-val" id="dc-hit-disp" style="font-size:0.86rem; color:var(--text-light);">DC 13 | +5</span>
+                            <span class="vital-mini-val" id="dc-hit-disp" style="font-size:0.86rem; color:var(--text-light);">DC 14 | +6</span>
                         </div>
                     </div>
 
                     <div class="hp-ctrl-container">
                         <div class="hp-plate-head">
                             <div class="hp-plate-readout">
-                                <span class="hp-main-num" id="hp-disp">24/24</span>
+                                <span class="hp-main-num" id="hp-disp">31/31</span>
                                 <span class="hp-sub-lbl">HP</span>
                                 <span id="hp-status-header" style="font-size:0.7rem; font-weight:700; font-family:var(--font-mono); color:var(--accent-blue);"></span>
                                 <button type="button" id="btn-clear-temp" class="rpg-clear-temp-pill" onclick="clearTempHP()" style="display:none;" title="Clear Temporary Hit Points">✕ Temp</button>
@@ -864,9 +864,9 @@
                             <span class="save-lbl">INT ★</span>
                             <span class="save-val" id="save-val-int" style="color:var(--accent-gold);">+3</span>
                         </div>
-                        <div class="save-box prof" onclick="rollSave('Wisdom Saving Throw ★', 3, true)" title="Wisdom Saving Throw (Proficient)">
+                        <div class="save-box prof" onclick="rollSave('Wisdom Saving Throw ★', 4, true)" title="Wisdom Saving Throw (Proficient)">
                             <span class="save-lbl">WIS ★</span>
-                            <span class="save-val" id="save-val-wis" style="color:var(--accent-gold);">+5</span>
+                            <span class="save-val" id="save-val-wis" style="color:var(--accent-gold);">+6</span>
                         </div>
                         <div class="save-box" onclick="rollSave('Charisma Saving Throw', 1, false)" title="Charisma Saving Throw">
                             <span class="save-lbl">CHA</span>
@@ -878,7 +878,7 @@
 
                     <div class="panel-title" style="border-bottom:none; padding-bottom:0;">
                         <span>Skills</span>
-                        <span id="prof-bonus-disp" style="font-size:0.66rem; color:var(--text-muted); font-weight:600;">PROF +2 · PERC 15</span>
+                        <span id="prof-bonus-disp" style="font-size:0.66rem; color:var(--text-muted); font-weight:600;">PROF +2 · PERC 16</span>
                     </div>
                     <ul class="stat-row-list">
                         <li class="stat-row-item" onclick="rollSkill('Acrobatics (DEX)', 2, false)">
@@ -888,19 +888,19 @@
                             </div>
                             <span style="font-family:var(--font-mono); font-weight:700; color:var(--text-muted);">+2</span>
                         </li>
-                        <li class="stat-row-item" onclick="rollSkill('Animal Handling (WIS)', 3, false)">
+                        <li class="stat-row-item" onclick="rollSkill('Animal Handling (WIS)', 4, false)">
                             <div class="check-left-wrap">
                                 <button type="button" class="btn-info-tiny" onclick="openSkillModal('Animal Handling', event)" title="View Animal Handling rules &amp; examples">i</button>
                                 <span>Animal Handling <small style="color:var(--text-muted);">WIS</small></span>
                             </div>
-                            <span style="font-family:var(--font-mono); font-weight:700; color:var(--text-muted);">+3</span>
+                            <span style="font-family:var(--font-mono); font-weight:700; color:var(--text-muted);">+4</span>
                         </li>
-                        <li class="stat-row-item" onclick="rollSkill('Arcana (INT + Magician)', 4, false)">
+                        <li class="stat-row-item" onclick="rollSkill('Arcana (INT + Magician)', 5, false)">
                             <div class="check-left-wrap">
                                 <button type="button" class="btn-info-tiny" onclick="openSkillModal('Arcana', event)" title="View Arcana rules &amp; examples">i</button>
-                                <span>Arcana <small style="color:var(--accent-green);">INT +3 Mag</small></span>
+                                <span>Arcana <small style="color:var(--accent-green);">INT +4 Mag</small></span>
                             </div>
-                            <span style="font-family:var(--font-mono); font-weight:700; color:#86efac;">+4</span>
+                            <span style="font-family:var(--font-mono); font-weight:700; color:#86efac;">+5</span>
                         </li>
                         <li class="stat-row-item" onclick="rollSkill('Athletics (STR)', 0, false)">
                             <div class="check-left-wrap">
@@ -923,12 +923,12 @@
                             </div>
                             <span style="font-family:var(--font-mono); font-weight:700; color:var(--text-muted);">+1</span>
                         </li>
-                        <li class="stat-row-item prof-item" onclick="rollSkill('Insight (WIS) ★', 3, true)">
+                        <li class="stat-row-item prof-item" onclick="rollSkill('Insight (WIS) ★', 4, true)">
                             <div class="check-left-wrap">
                                 <button type="button" class="btn-info-tiny" onclick="openSkillModal('Insight', event)" title="View Insight rules &amp; examples">i</button>
                                 <span style="font-weight:700; color:var(--text-light);">Insight <small style="color:var(--accent-gold);">★ WIS</small></span>
                             </div>
-                            <span class="prof-skill-val" style="font-family:var(--font-mono); font-weight:800; color:var(--accent-gold);">+5</span>
+                            <span class="prof-skill-val" style="font-family:var(--font-mono); font-weight:800; color:var(--accent-gold);">+6</span>
                         </li>
                         <li class="stat-row-item" onclick="rollSkill('Intimidation (CHA)', 1, false)">
                             <div class="check-left-wrap">
@@ -944,26 +944,26 @@
                             </div>
                             <span style="font-family:var(--font-mono); font-weight:700; color:var(--text-muted);">+1</span>
                         </li>
-                        <li class="stat-row-item prof-item" onclick="rollSkill('Medicine (WIS) ★', 3, true)">
+                        <li class="stat-row-item prof-item" onclick="rollSkill('Medicine (WIS) ★', 4, true)">
                             <div class="check-left-wrap">
                                 <button type="button" class="btn-info-tiny" onclick="openSkillModal('Medicine', event)" title="View Medicine rules &amp; examples">i</button>
                                 <span style="font-weight:700; color:var(--text-light);">Medicine <small style="color:var(--accent-gold);">★ WIS</small></span>
                             </div>
-                            <span class="prof-skill-val" style="font-family:var(--font-mono); font-weight:800; color:var(--accent-gold);">+5</span>
-                        </li>
-                        <li class="stat-row-item prof-item" onclick="rollSkill('Nature (INT + Magician) ★', 4, true)">
-                            <div class="check-left-wrap">
-                                <button type="button" class="btn-info-tiny" onclick="openSkillModal('Nature', event)" title="View Nature rules &amp; examples">i</button>
-                                <span style="font-weight:700; color:var(--text-light);">Nature <small style="color:var(--accent-gold);">★ INT +3 Mag</small></span>
-                            </div>
                             <span class="prof-skill-val" style="font-family:var(--font-mono); font-weight:800; color:var(--accent-gold);">+6</span>
                         </li>
-                        <li class="stat-row-item prof-item" onclick="rollSkill('Perception (WIS) ★', 3, true)">
+                        <li class="stat-row-item prof-item" onclick="rollSkill('Nature (INT + Magician) ★', 5, true)">
+                            <div class="check-left-wrap">
+                                <button type="button" class="btn-info-tiny" onclick="openSkillModal('Nature', event)" title="View Nature rules &amp; examples">i</button>
+                                <span style="font-weight:700; color:var(--text-light);">Nature <small style="color:var(--accent-gold);">★ INT +4 Mag</small></span>
+                            </div>
+                            <span class="prof-skill-val" style="font-family:var(--font-mono); font-weight:800; color:var(--accent-gold);">+7</span>
+                        </li>
+                        <li class="stat-row-item prof-item" onclick="rollSkill('Perception (WIS) ★', 4, true)">
                             <div class="check-left-wrap">
                                 <button type="button" class="btn-info-tiny" onclick="openSkillModal('Perception', event)" title="View Perception rules &amp; examples">i</button>
                                 <span style="font-weight:700; color:var(--text-light);">Perception <small style="color:var(--accent-gold);">★ WIS</small></span>
                             </div>
-                            <span class="prof-skill-val" style="font-family:var(--font-mono); font-weight:800; color:var(--accent-gold);">+5</span>
+                            <span class="prof-skill-val" style="font-family:var(--font-mono); font-weight:800; color:var(--accent-gold);">+6</span>
                         </li>
                         <li class="stat-row-item" onclick="rollSkill('Performance (CHA)', 1, false)">
                             <div class="check-left-wrap">
@@ -1000,12 +1000,12 @@
                             </div>
                             <span style="font-family:var(--font-mono); font-weight:700; color:var(--text-muted);">+2</span>
                         </li>
-                        <li class="stat-row-item" onclick="rollSkill('Survival (WIS)', 3, false)">
+                        <li class="stat-row-item" onclick="rollSkill('Survival (WIS)', 4, false)">
                             <div class="check-left-wrap">
                                 <button type="button" class="btn-info-tiny" onclick="openSkillModal('Survival', event)" title="View Survival rules &amp; examples">i</button>
                                 <span>Survival <small style="color:var(--text-muted);">WIS</small></span>
                             </div>
-                            <span style="font-family:var(--font-mono); font-weight:700; color:var(--text-muted);">+3</span>
+                            <span style="font-family:var(--font-mono); font-weight:700; color:var(--text-muted);">+4</span>
                         </li>
                     </ul>
                 </div>
@@ -1015,7 +1015,7 @@
                     <div class="rpg-gold-top">
                         <button type="button" class="rpg-gold-balance-btn" onclick="openGoldHistoryModal()" title="Click to open Coin Purse Ledger (10 SP = 1 GP)">
                             <span style="font-size:1rem;">🪙</span>
-                            <span id="gold-disp" class="rpg-gold-gp-val">0</span>
+                            <span id="gold-disp" class="rpg-gold-gp-val">13</span>
                             <span class="rpg-gold-gp-lbl">GP</span>
                             <span style="color:#475569;">•</span>
                             <span id="silver-disp" class="rpg-gold-sp-val">6</span>
@@ -1081,7 +1081,7 @@
                             <strong style="color:var(--text-light);">Bonus Action (10 mins):</strong> Choose a constellation to illuminate your form (Bright Light 10 ft, Dim +10 ft).
                         </div>
                         <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                            <button type="button" id="btn-banner-archer-shot" class="btn-roll-action btn-roll-wild" data-rpg-turn-slot="bonus" onclick="rollStarryArcherAttack()" style="display:none; font-size:0.71rem;">Fire Archer Arrow (BA • +5, 1d8+3 Rad)</button>
+                            <button type="button" id="btn-banner-archer-shot" class="btn-roll-action btn-roll-wild" data-rpg-turn-slot="bonus" onclick="rollStarryArcherAttack()" style="display:none; font-size:0.71rem;">Fire Archer Arrow (BA • +6, 1d8+4 Rad)</button>
                             <button type="button" id="btn-end-starry" class="btn-act btn-act-pre" onclick="deactivateStarryForm()" style="display:none; font-size:0.68rem; color:#fca5a5;">✕ End Starry Form</button>
                         </div>
                     </div>
@@ -1098,7 +1098,7 @@
                                 </div>
                                 <span class="pill-badge pill-emerald" id="badge-starry-chalice">OFF</span>
                             </div>
-                            <div class="action-desc">Slotted healing spells automatically add <strong>+1d8 + 3 HP</strong> Chalice healing (self or ally within 30 ft)!</div>
+                            <div class="action-desc">Slotted healing spells automatically add <strong>+1d8 + 4 HP</strong> Chalice healing (self or ally within 30 ft)!</div>
                             <div class="action-btn-row">
                                 <button type="button" class="btn-roll-action" id="btn-starry-chalice" data-rpg-turn-slot="bonus" onclick="activateStarryForm('chalice')">🏺 Activate (BA)</button>
                             </div>
@@ -1115,7 +1115,7 @@
                                 </div>
                                 <span class="pill-badge pill-blue" id="badge-starry-archer">OFF</span>
                             </div>
-                            <div class="action-desc" id="archer-desc-txt">Every Action unlocks a <strong>Bonus Action</strong> luminous arrow prompt (<strong>+5 hit</strong>, <strong>1d8 + 3 Radiant</strong>)!</div>
+                            <div class="action-desc" id="archer-desc-txt">Every Action unlocks a <strong>Bonus Action</strong> luminous arrow prompt (<strong>+6 hit</strong>, <strong>1d8 + 4 Radiant</strong>)!</div>
                             <div class="action-btn-row">
                                 <button type="button" class="btn-roll-action" id="btn-starry-archer" data-rpg-turn-slot="bonus" onclick="activateStarryForm('archer')">🏹 Activate (BA)</button>
                             </div>
@@ -1143,13 +1143,13 @@
                     <div class="rpg-slot-strip" style="flex-direction:row; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                             <span style="font-size:0.78rem; font-weight:800; color:var(--text-light); cursor:pointer;" onclick="openSpellDetailsModal('star_map')">🗺️ Star Map: Free Guiding Bolt ℹ️</span>
-                            <span id="starmap-pips-disp" style="font-size:0.74rem; cursor:pointer; display:inline-flex; align-items:center;" onclick="modStarMapBolts(-1)">3/3 LR</span>
+                            <span id="starmap-pips-disp" style="font-size:0.74rem; cursor:pointer; display:inline-flex; align-items:center;" onclick="modStarMapBolts(-1)">4/4 LR</span>
                             <div style="display:flex; gap:3px;">
                                 <button type="button" class="btn-act btn-act-pre" onclick="modStarMapBolts(-1)" style="min-block-size:20px; padding:0px 5px; font-size:0.66rem;">−</button>
                                 <button type="button" class="btn-act btn-act-pre" onclick="modStarMapBolts(1)" style="min-block-size:20px; padding:0px 5px; font-size:0.66rem;">+</button>
                             </div>
                         </div>
-                        <button type="button" id="btn-starmap-bolt" class="btn-roll-action btn-roll-wild" data-rpg-turn-slot="action" onclick="castFreeStarMapGuidingBolt()">Free Guiding Bolt (+5, 4d6 Rad)</button>
+                        <button type="button" id="btn-starmap-bolt" class="btn-roll-action btn-roll-wild" data-rpg-turn-slot="action" onclick="castFreeStarMapGuidingBolt()">Free Guiding Bolt (+6, 4d6 Rad)</button>
                     </div>
                 </div>
 
@@ -1172,7 +1172,7 @@
                                 </div>
                                 <span class="pill-badge pill-blue">EVOCATION</span>
                             </div>
-                            <div class="action-desc"><strong id="wisp-hit-txt">+5 to Hit</strong>, <strong id="wisp-dmg-txt">1d8</strong> Radiant. Target emits dim light &amp; cannot benefit from Invisible!</div>
+                            <div class="action-desc"><strong id="wisp-hit-txt">+6 to Hit</strong>, <strong id="wisp-dmg-txt">1d8</strong> Radiant. Target emits dim light &amp; cannot benefit from Invisible!</div>
                             <div class="action-btn-row">
                                 <button type="button" class="btn-roll-action" data-rpg-turn-slot="action" onclick="rollStarryWispAttack()" id="btn-wisp-atk">Attack</button>
                                 <button type="button" class="btn-roll-action btn-roll-dmg rpg-manual-hide" data-rpg-turn-slot="none" onclick="rollStarryWispDamage()" id="btn-wisp-dmg">Damage</button>
@@ -1190,7 +1190,7 @@
                                 </div>
                                 <span class="pill-badge pill-gold">CONJURATION</span>
                             </div>
-                            <div class="action-desc">Bonus Action torchlight (10m) or hurl 60 ft (<strong id="flame-hit-txt">+5 to Hit</strong>, <strong id="flame-dmg-txt">1d8</strong> Fire damage).</div>
+                            <div class="action-desc">Bonus Action torchlight (10m) or hurl 60 ft (<strong id="flame-hit-txt">+6 to Hit</strong>, <strong id="flame-dmg-txt">1d8</strong> Fire damage).</div>
                             <div class="action-btn-row">
                                 <button type="button" class="btn-roll-action" data-rpg-turn-slot="action" onclick="rollProduceFlameAttack()" id="btn-flame-atk">Attack</button>
                                 <button type="button" class="btn-roll-action btn-roll-dmg rpg-manual-hide" data-rpg-turn-slot="none" onclick="rollProduceFlameDamage()" id="btn-flame-dmg">Damage</button>
@@ -1225,9 +1225,26 @@
                                 </div>
                                 <span class="pill-badge pill-emerald" id="badge-shillelagh">OFF</span>
                             </div>
-                            <div class="action-desc">Imbues Yew Staff to use WIS: <strong>+5 to Hit, 1d8 + 3 Force or Bludgeoning</strong>!</div>
+                            <div class="action-desc">Imbues Yew Staff to use WIS: <strong>+6 to Hit, 1d8 + 4 Force or Bludgeoning</strong>!</div>
                             <div class="action-btn-row">
                                 <button type="button" class="btn-roll-action" data-rpg-turn-slot="bonus" onclick="toggleShillelagh()" id="btn-shillelagh-toggle">🪄 Imbue Staff (BA)</button>
+                            </div>
+                        </div>
+
+                        <!-- Druidcraft (5.5e Level 4 Cantrip) -->
+                        <div class="action-card" data-turn-kind="action">
+                            <div class="action-header">
+                                <div>
+                                    <div onclick="openSpellDetailsModal('druidcraft')" style="cursor:pointer; color:var(--text-light);" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-light)'">
+                                        🌸 Druidcraft (5.5e) <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
+                                    </div>
+                                    <div style="font-size:0.67rem; font-weight:600; color:var(--accent-green);">Cantrip • 1 Action • 30 ft • Utility &amp; Stealth</div>
+                                </div>
+                                <span class="pill-badge pill-emerald">TRANSMUTATION</span>
+                            </div>
+                            <div class="action-desc">Predict 24h weather, bloom a blossom, conjure harmless sensory nature cues, or light/snuff candles &amp; campfires!</div>
+                            <div class="action-btn-row">
+                                <button type="button" class="btn-roll-action" data-rpg-turn-slot="action" onclick="castDruidcraftCantrip()">🌸 Cast Druidcraft</button>
                             </div>
                         </div>
 
@@ -1242,7 +1259,7 @@
                                 </div>
                                 <span class="pill-badge pill-emerald" id="staff-pill-badge">FOCUS</span>
                             </div>
-                            <div class="action-desc" id="staff-desc-txt"><strong>+2 to Hit</strong>, <strong>1d8 Bludgeoning (2H)</strong>. Toggle <em>Shillelagh</em> for <strong>+5 Hit, 1d8+3 Force/Bludge</strong>!</div>
+                            <div class="action-desc" id="staff-desc-txt"><strong>+2 to Hit</strong>, <strong>1d8 Bludgeoning (2H)</strong>. Toggle <em>Shillelagh</em> for <strong>+6 Hit, 1d8+4 Force/Bludge</strong>!</div>
                             <div id="cael-mods-staff"></div>
                             <div class="action-btn-row">
                                 <button id="btn-atk-staff" type="button" class="btn-roll-action" data-rpg-turn-slot="action" onclick="rollCaelStaffAttack()">Attack</button>
@@ -1284,7 +1301,7 @@
                     <div class="rpg-slot-strip">
                         <div style="font-size:0.68rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em; display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px;">
                             <span>Spell Slots by Level (Auto-Deducts on Cast)</span>
-                            <span style="font-size:0.64rem; color:var(--hero-accent); font-weight:600; text-transform:none;">Chalice Active + Slotted Heal ➔ +1d8+3 Bonus Heal</span>
+                            <span style="font-size:0.64rem; color:var(--hero-accent); font-weight:600; text-transform:none;">Chalice Active + Slotted Heal ➔ +1d8+4 Bonus Heal</span>
                         </div>
                         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:6px;">
                             <div style="background:var(--panel-sub); border:1px solid var(--card-border); border-radius:6px; padding:5px 8px; display:flex; justify-content:space-between; align-items:center;">
@@ -1300,7 +1317,7 @@
                             <div style="background:var(--panel-sub); border:1px solid var(--card-border); border-radius:6px; padding:5px 8px; display:flex; justify-content:space-between; align-items:center;">
                                 <div style="display:flex; align-items:center; gap:5px;">
                                     <span style="font-size:0.68rem; font-weight:700; color:var(--accent-purple);">2nd</span>
-                                    <span id="slot-pips-2" style="font-size:0.74rem; cursor:pointer; display:inline-flex; align-items:center;" onclick="toggleSlotTier(2)">2/2</span>
+                                    <span id="slot-pips-2" style="font-size:0.74rem; cursor:pointer; display:inline-flex; align-items:center;" onclick="toggleSlotTier(2)">3/3</span>
                                 </div>
                                 <div style="display:flex; gap:3px;">
                                     <button type="button" class="btn-act btn-act-pre" onclick="modSlotTier(2, -1)" style="min-block-size:22px; padding:0px 6px; font-size:0.68rem;">−</button>
@@ -1358,7 +1375,7 @@
                     <div>
                         <div style="font-size:0.68rem; font-weight:600; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.06em;">Current Available Balance</div>
                         <div style="font-size:1.25rem; font-weight:600; color:var(--text-muted); font-family:var(--font-num);">
-                            <span id="modal-gold-disp">0</span> GP · <span id="modal-silver-disp">6</span> SP
+                            <span id="modal-gold-disp">13</span> GP · <span id="modal-silver-disp">6</span> SP
                         </div>
                     </div>
                     <button class="btn-act btn-act-pre" onclick="resetGoldPurse()" style="color:var(--accent-gold-bright); border-color:var(--border-gold); padding:4px 9px; font-size:0.7rem;">🔄 Reset Balance</button>
@@ -1399,7 +1416,7 @@
             </div>
             <div class="modal-body">
                 <div style="background:rgba(94, 184, 138, 0.08); border:1px solid rgba(94, 184, 138, 0.28); border-radius:6px; padding:8px 11px; font-size:0.76rem; color:var(--text-light); line-height:1.45;">
-                    🌿 <strong>Druidic Herbalism &amp; Medicine (Medicine +5 ★ / Nature +3 ★):</strong> During a <strong>Short or Long Rest</strong>, Cael distills healing potions and salves from Barovian reagents. Ingredients deduct automatically!
+                    🌿 <strong>Druidic Herbalism &amp; Medicine (Medicine +6 ★ / Nature +7 ★):</strong> During a <strong>Short or Long Rest</strong>, Cael distills healing potions and salves from Barovian reagents. Ingredients deduct automatically!
                 </div>
                 <div id="craft-status-banner" role="status" aria-live="polite" style="display:none; background:rgba(94, 184, 138, 0.14); border:1px solid var(--accent-green); border-radius:6px; padding:7px 10px; font-size:0.76rem; color:var(--text-light); font-weight:600;"></div>
                 <div id="craft-recipes-list" style="display:flex; flex-direction:column; gap:8px; max-height:54vh; overflow-y:auto;"></div>
@@ -1457,14 +1474,14 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="cos_firebase_config.js"></script>
-<script src="cos_rpg_engine.js?v=20261205v1"></script>
+<script src="cos_rpg_engine.js?v=20261206v1"></script>
 <script>
     // ==========================================
-    // 🌟 CAELUM JUDE ("CAEL") MASTER STATE VARIABLES (POST-SESSION 3)
+    // 🌟 CAELUM JUDE ("CAEL") MASTER STATE VARIABLES (LEVEL 4 — POST-SESSION 3)
     // ==========================================
-    let characterLevel = 3;
-    let curHP = 24;
-    let maxHP = 24;
+    let characterLevel = 4;
+    let curHP = 31;
+    let maxHP = 31;
     let tempHP = 0;
     let helpTokens = 2;
     const maxHelpTokens = 2;
@@ -1479,15 +1496,15 @@
     let starryFormUses = 2;
     const maxStarryFormUses = 2;
     let activeStarryForm = 'none'; // 'none' | 'chalice' | 'archer' | 'dragon'
-    let freeGuidingBolts = 3; // 2024 Star Map: WIS mod (+3) / Long Rest
+    let freeGuidingBolts = 4; // 2024 Star Map: WIS mod (+4) / Long Rest
     let isShillelaghActive = false;
     let vowReady = true; // Vow of the Night Sky (1/Long Rest)
     let pendingActionForArcher = false;
 
-    // Multi-Tier Spell Slots (Level 3 Druid: 4 L1, 2 L2)
+    // Multi-Tier Spell Slots (Level 4 Druid: 4 L1, 3 L2)
     let spellSlots = {
         1: { current: 4, max: 4, reqLevel: 1 },
-        2: { current: 2, max: 2, reqLevel: 3 },
+        2: { current: 3, max: 3, reqLevel: 3 },
         3: { current: 0, max: 0, reqLevel: 5 }
     };
 
@@ -1495,15 +1512,15 @@
         return characterLevel >= 9 ? 4 : (characterLevel >= 5 ? 3 : 2);
     }
     function getMaxFreeBolts() {
-        return 3; // 2024 5.5e Star Map scales off WIS modifier (+3)
+        return 4; // 2024 5.5e Star Map scales off WIS modifier (+4)
     }
     function getSpellSaveDC() {
         const gearDc = (window.__caelGearCache && typeof window.__caelGearCache.spellDcBonus === 'number') ? window.__caelGearCache.spellDcBonus : 0;
-        return 8 + getProfBonus() + 3 + gearDc; // 8 + PB (+2) + WIS (+3) = 13
+        return 8 + getProfBonus() + 4 + gearDc; // 8 + PB (+2) + WIS (+4) = 14
     }
     function getSpellAttackMod() {
         const gearAtk = (window.__caelGearCache && typeof window.__caelGearCache.spellAtkBonus === 'number') ? window.__caelGearCache.spellAtkBonus : 0;
-        return getProfBonus() + 3 + gearAtk; // PB (+2) + WIS (+3) = +5
+        return getProfBonus() + 4 + gearAtk; // PB (+2) + WIS (+4) = +6
     }
 
     function restoreTurnSlotSoon(slot) {
@@ -1547,7 +1564,7 @@
 
         const archerDesc = document.getElementById('archer-desc-txt');
         if (archerDesc) {
-            archerDesc.innerHTML = `Every Action unlocks a <strong>Bonus Action</strong> luminous arrow prompt (<strong>+${getSpellAttackMod()} hit</strong>, <strong>1d8 + 3 Radiant</strong>)!`;
+            archerDesc.innerHTML = `Every Action unlocks a <strong>Bonus Action</strong> luminous arrow prompt (<strong>+${getSpellAttackMod()} hit</strong>, <strong>1d8 + 4 Radiant</strong>)!`;
         }
 
         const banner = document.getElementById('starry-status-banner');
@@ -1556,9 +1573,9 @@
         if (banner) {
             const textEl = banner.querySelector('div');
             if (activeStarryForm === 'chalice') {
-                if (textEl) textEl.innerHTML = `<strong style="color:#4ade80;">🏺 Starry Chalice Active:</strong> <em>Cure Wounds</em> &amp; <em>Healing Word</em> automatically calculate and include <strong>+1d8 + 3 HP</strong> Chalice healing!`;
+                if (textEl) textEl.innerHTML = `<strong style="color:#4ade80;">🏺 Starry Chalice Active:</strong> <em>Cure Wounds</em> &amp; <em>Healing Word</em> automatically calculate and include <strong>+1d8 + 4 HP</strong> Chalice healing!`;
             } else if (activeStarryForm === 'archer') {
-                if (textEl) textEl.innerHTML = `<strong style="color:#38bdf8;">🏹 Starry Archer Active:</strong> Fire your <strong>Bonus Action</strong> luminous arrow (+${getSpellAttackMod()} hit, <strong>1d8 + 3 Radiant</strong>) here or directly from any Damage roll!`;
+                if (textEl) textEl.innerHTML = `<strong style="color:#38bdf8;">🏹 Starry Archer Active:</strong> Fire your <strong>Bonus Action</strong> luminous arrow (+${getSpellAttackMod()} hit, <strong>1d8 + 4 Radiant</strong>) here or directly from any Damage roll!`;
             } else if (activeStarryForm === 'dragon') {
                 if (textEl) textEl.innerHTML = `<strong style="color:#c084fc;">🐉 Starry Dragon Active:</strong> Any d20 roll of <strong>9 or lower</strong> on INT/WIS checks or CON saves/checks automatically counts as a <strong>10</strong>!`;
             } else {
@@ -1567,7 +1584,7 @@
         }
         if (archerBannerBtn) {
             archerBannerBtn.style.display = activeStarryForm === 'archer' ? 'inline-flex' : 'none';
-            archerBannerBtn.innerText = `Fire Archer Arrow (BA • +${getSpellAttackMod()}, 1d8+3 Rad)`;
+            archerBannerBtn.innerText = `Fire Archer Arrow (BA • +${getSpellAttackMod()}, 1d8+4 Rad)`;
         }
         if (endBtn) endBtn.style.display = activeStarryForm !== 'none' ? 'inline-flex' : 'none';
         if (window.COS_RPG && typeof COS_RPG.syncCombatActionLocks === 'function') COS_RPG.syncCombatActionLocks();
@@ -1590,13 +1607,13 @@
         updateWildShapeUI();
 
         const labels = {
-            chalice: `🏺 <strong>Starry Form — Chalice Activated!</strong> Slotted healing spells now automatically roll and include <strong>+1d8 + 3 HP</strong> Chalice bonus healing! (${starryFormUses}/${maxStarryFormUses} uses left)`,
+            chalice: `🏺 <strong>Starry Form — Chalice Activated!</strong> Slotted healing spells now automatically roll and include <strong>+1d8 + 4 HP</strong> Chalice bonus healing! (${starryFormUses}/${maxStarryFormUses} uses left)`,
             archer: `🏹 <strong>Starry Form — Archer Activated!</strong> Luminous constellation bow ready! Fire your initial arrow now, or use the Bonus Action button on the Archer banner &amp; Damage results (${starryFormUses}/${maxStarryFormUses} uses left).`,
             dragon: `🐉 <strong>Starry Form — Dragon Activated!</strong> All INT/WIS checks and CON saves/checks automatically treat d20 rolls of <strong>9 or lower as 10</strong>! (${starryFormUses}/${maxStarryFormUses} uses left)`
         };
         if (form === 'archer' && window.COS_RPG) {
             COS_RPG.setRollFollowup({
-                label: `Fire Initial Archer Arrow (+${getSpellAttackMod()}, 1d8+3 Rad)`,
+                label: `Fire Initial Archer Arrow (+${getSpellAttackMod()}, 1d8+4 Rad)`,
                 onDamage: () => rollStarryArcherAttack()
             });
         }
@@ -1647,37 +1664,37 @@
             COS_RPG.logManualHeal({
                 label: '🏺 Starry Form — Chalice Bonus Heal (30 ft)',
                 diceParts: [{ expr: '1d8', type: 'Heal' }],
-                flatMod: 3,
+                flatMod: 4,
                 healMode: false,
                 applyLabel: '💚 Apply to Cael',
-                notes: 'Roll 1d8 + 3 (WIS) for Cael or an injured ally within 30 ft!',
+                notes: 'Roll 1d8 + 4 (WIS) for Cael or an injured ally within 30 ft!',
                 onApplyCustom: (val) => applyHealAmount(val, 'Starry Chalice Heal (Real Dice)'),
                 onDigitalRoll: () => COS_RPG.runManualDigitalFallback(() => rollChaliceBonusHeal())
             });
             return;
         }
         const d8 = Math.floor(Math.random() * 8) + 1;
-        const total = d8 + 3;
-        logRoll(`🏺 <strong>Starry Form — Chalice Bonus Heal (30 ft):</strong> [1d8(${d8}) + 3] = <span style="color:#4ade80; font-size:1.08rem; font-weight:800;">+${total} HP</span> restored to Cael or an injured ally within 30 ft! <button class="btn-act btn-act-heal" style="margin-left:6px; font-size:0.7rem;" onclick="applyHealAmount(${total}, 'Starry Chalice Heal')">💚 Apply to Cael</button>`);
+        const total = d8 + 4;
+        logRoll(`🏺 <strong>Starry Form — Chalice Bonus Heal (30 ft):</strong> [1d8(${d8}) + 4] = <span style="color:#4ade80; font-size:1.08rem; font-weight:800;">+${total} HP</span> restored to Cael or an injured ally within 30 ft! <button class="btn-act btn-act-heal" style="margin-left:6px; font-size:0.7rem;" onclick="applyHealAmount(${total}, 'Starry Chalice Heal')">💚 Apply to Cael</button>`);
     }
 
     function rollStarryArcherAttack() {
         const atkMod = getSpellAttackMod();
         if (window.COS_RPG) {
             COS_RPG.setRollFollowup({
-                label: 'Roll Archer Damage (1d8+3 Radiant)',
-                critLabel: 'Brutal Crit (8 + 1d8+3 Radiant)',
+                label: 'Roll Archer Damage (1d8+4 Radiant)',
+                critLabel: 'Brutal Crit (8 + 1d8+4 Radiant)',
                 attackKind: 'spell',
                 suppressOnHitAddons: true,
                 onDamage: () => rollStarryArcherDamage(),
-                onCrit: () => COS_RPG.rollBrutalCrit({ label: 'Starry Archer Arrow', diceCount: 1, sides: 8, flatMod: 3, dmgType: 'Radiant', allowOnHitAddons: false })
+                onCrit: () => COS_RPG.rollBrutalCrit({ label: 'Starry Archer Arrow', diceCount: 1, sides: 8, flatMod: 4, dmgType: 'Radiant', allowOnHitAddons: false })
             });
         }
         rollD20('Starry Form — Archer Arrow (60 ft)', atkMod);
     }
 
     function rollStarryArcherDamage() {
-        rollFormulaDamage('Starry Form — Archer Arrow (60 ft)', 8, 3, 'Radiant', 1, null, false);
+        rollFormulaDamage('Starry Form — Archer Arrow (60 ft)', 8, 4, 'Radiant', 1, null, false);
     }
 
     function updateStarMapUI() {
@@ -1884,8 +1901,8 @@
                 btn.dataset.rpgTurnSlot = 'none';
             }
             if (staffTag) staffTag.innerText = 'Shillelagh Active (WIS) • Force or Bludgeoning';
-            if (staffPill) { staffPill.innerText = `WIS +${3 + pb + (sMods.atkBonus || 0)}`; staffPill.className = 'pill-badge pill-emerald'; }
-            if (staffDesc) staffDesc.innerHTML = `<strong style="color:#4ade80;">+${3 + pb + (sMods.atkBonus || 0)} to Hit</strong>, <strong>1d8+${3 + (sMods.dmgBonus || 0)}${sEx} Force or Bludgeoning</strong> (uses WIS)!`;
+            if (staffPill) { staffPill.innerText = `WIS +${4 + pb + (sMods.atkBonus || 0)}`; staffPill.className = 'pill-badge pill-emerald'; }
+            if (staffDesc) staffDesc.innerHTML = `<strong style="color:#4ade80;">+${4 + pb + (sMods.atkBonus || 0)} to Hit</strong>, <strong>1d8+${4 + (sMods.dmgBonus || 0)}${sEx} Force or Bludgeoning</strong> (uses WIS)!`;
             if (btnAtk) btnAtk.innerText = 'Attack';
             if (btn2h) btn2h.innerText = 'Damage';
             if (btn1h) btn1h.innerText = 'Damage';
@@ -1901,7 +1918,7 @@
             const flat = sMods.dmgBonus ? `+${sMods.dmgBonus}` : '';
             if (staffTag) staffTag.innerText = 'Versatile (1H/2H) • Druidic Focus';
             if (staffPill) { staffPill.innerText = 'FOCUS'; staffPill.className = 'pill-badge pill-emerald'; }
-            if (staffDesc) staffDesc.innerHTML = `<strong>+${pb + (sMods.atkBonus || 0)} to Hit</strong>, <strong>${is2H ? `1d8${flat}${sEx} Bludgeoning (2H)` : `1d6${flat}${sEx} Bludgeoning (1H)`}</strong>. Toggle <em>Shillelagh</em> for <strong>+${3 + pb} Hit, 1d8+3 Force/Bludge</strong>!`;
+            if (staffDesc) staffDesc.innerHTML = `<strong>+${pb + (sMods.atkBonus || 0)} to Hit</strong>, <strong>${is2H ? `1d8${flat}${sEx} Bludgeoning (2H)` : `1d6${flat}${sEx} Bludgeoning (1H)`}</strong>. Toggle <em>Shillelagh</em> for <strong>+${4 + pb} Hit, 1d8+4 Force/Bludge</strong>!`;
             if (btnAtk) btnAtk.innerText = 'Attack';
             if (btn2h) btn2h.innerText = 'Damage';
             if (btn1h) btn1h.innerText = 'Damage';
@@ -1916,7 +1933,7 @@
         const dcEl = document.getElementById('dc-hit-disp');
         if (dcEl) dcEl.innerText = `DC ${dc} | +${atk}`;
         const tileDc = document.getElementById('tile-spell-dc-hit');
-        if (tileDc) tileDc.title = `8 + PB (+${getProfBonus()}) + WIS (+3) = DC ${dc} | +${atk} Hit`;
+        if (tileDc) tileDc.title = `8 + PB (+${getProfBonus()}) + WIS (+4) = DC ${dc} | +${atk} Hit`;
 
         const wispHit = document.getElementById('wisp-hit-txt');
         const wispBtn = document.getElementById('btn-wisp-atk');
@@ -1947,8 +1964,13 @@
         isShillelaghActive = !isShillelaghActive;
         updateShillelaghUI();
         logRoll(isShillelaghActive
-            ? `🪄 <strong>Shillelagh (Bonus Action • 1 Min):</strong> Starlit silver sap courses through Cael's yew staff! Uses WIS for attacks (<strong>+${3 + getProfBonus()} to hit</strong>, <strong>1d8 + 3 Force or Bludgeoning</strong>).`
+            ? `🪄 <strong>Shillelagh (Bonus Action • 1 Min):</strong> Starlit silver sap courses through Cael's yew staff! Uses WIS for attacks (<strong>+${4 + getProfBonus()} to hit</strong>, <strong>1d8 + 4 Force or Bludgeoning</strong>).`
             : `🪄 <strong>Shillelagh Ended:</strong> Yew Star-Wand returns to normal quarterstaff stats.`);
+    }
+
+    function castDruidcraftCantrip() {
+        pendingActionForArcher = true;
+        logRoll(`🌸 <strong>Druidcraft (5.5e Cantrip • 30 ft):</strong> Cael weaves quiet primal magic — choose one: <strong>Weather Sensor</strong> (next 24h forecast), <strong>Bloom</strong> a flower/seed pod, create a 5-ft <strong>Sensory Effect</strong> (breeze, falling leaves, animal sound, scent), or <strong>Light / Snuff</strong> a candle, torch, or campfire!`);
     }
 
     function rollStarryWispAttack() {
@@ -2022,7 +2044,7 @@
         const hit = window.__caelGearCache?.equippedWeaponTags?.find(w => w.tag === 'staff');
         const is2H = Boolean(!hit || hit.grip === '2h');
         const sides = isShillelaghActive ? 8 : (is2H ? 8 : 6);
-        const statMod = isShillelaghActive ? 3 : 0;
+        const statMod = isShillelaghActive ? 4 : 0;
         const flatMod = statMod + (wMods.dmgBonus || 0);
         const dType = isShillelaghActive ? 'Force / Bludgeoning' : (wMods.isMagical ? 'Magical Bludgeoning' : 'Bludgeoning');
         if (window.COS_RPG) {
@@ -2040,7 +2062,7 @@
 
     function rollCaelStaffDamage(grip) {
         const sides = isShillelaghActive ? 8 : (grip === '2h' ? 8 : 6);
-        const flat = isShillelaghActive ? 3 : 0;
+        const flat = isShillelaghActive ? 4 : 0;
         const dType = isShillelaghActive ? 'Force or Bludgeoning' : 'Bludgeoning';
         rollFormulaDamage(isShillelaghActive ? 'Shillelagh Yew Staff' : `Yew Quarterstaff (${grip.toUpperCase()})`, sides, flat, dType, 1, 'staff');
     }
@@ -2068,14 +2090,14 @@
         const diceCount = dicePerLvl * slotLvl;
         if (window.COS_RPG && COS_RPG.isManualDiceMode && COS_RPG.isManualDiceMode()) {
             const parts = [{ expr: `${diceCount}d${sides}`, type: name }];
-            let flat = 3;
-            let notes = `Spell Slot Lvl ${slotLvl} spent! Roll ${diceCount}d${sides} + 3 (WIS) for your target.`;
+            let flat = 4;
+            let notes = `Spell Slot Lvl ${slotLvl} spent! Roll ${diceCount}d${sides} + 4 (WIS) for your target.`;
             if (activeStarryForm === 'chalice') {
                 parts.push({ expr: '1d8', type: '🏺 Chalice Bonus' });
-                flat += 3;
-                notes = `🏺 Starry Chalice active! Base spell is ${diceCount}d${sides}+3, plus Chalice bonus 1d8+3 (same target or split to another ally within 30 ft)!`;
+                flat += 4;
+                notes = `🏺 Starry Chalice active! Base spell is ${diceCount}d${sides}+4, plus Chalice bonus 1d8+4 (same target or split to another ally within 30 ft)!`;
             } else if (triggerChaliceNote) {
-                notes += ' (Activate 🏺 Chalice to auto-add +1d8+3!)';
+                notes += ' (Activate 🏺 Chalice to auto-add +1d8+4!)';
             }
             COS_RPG.logManualHeal({
                 label: `💚 ${name} (Lvl ${slotLvl}${activeStarryForm === 'chalice' ? ' + 🏺 Chalice' : ''})`,
@@ -2096,16 +2118,16 @@
             rolls.push(r);
             sum += r;
         }
-        const total = sum + 3; // WIS +3
+        const total = sum + 4; // WIS +4
         if (activeStarryForm === 'chalice') {
             const chD8 = Math.floor(Math.random() * 8) + 1;
-            const chaliceTotal = chD8 + 3;
+            const chaliceTotal = chD8 + 4;
             const combinedTotal = total + chaliceTotal;
-            logRoll(`💚 <strong>${name} (Lvl ${slotLvl}) + 🏺 Starry Chalice:</strong> [${rolls.join('+')}] + 3 = <span style="color:#4ade80; font-size:1.05rem; font-weight:800;">+${total} HP</span> <span style="color:#cbd5e1;">+</span> 🏺 Chalice [1d8(${chD8}) + 3] = <span style="color:#67e8f9; font-size:1.05rem; font-weight:800;">+${chaliceTotal} HP</span> ➔ <strong style="color:#fde68a; font-size:1.08rem;">Combined +${combinedTotal} HP</strong> <small style="color:var(--text-dim);">(same target or split w/ ally in 30 ft)</small> <button class="btn-act btn-act-heal" style="margin-left:4px; font-size:0.7rem;" onclick="applyHealAmount(${total}, '${name}')">Apply +${total} Cael</button> <button class="btn-act btn-act-temp" style="margin-left:3px; font-size:0.7rem;" onclick="applyHealAmount(${combinedTotal}, '${name} + Chalice')">Apply Both (+${combinedTotal})</button>`);
+            logRoll(`💚 <strong>${name} (Lvl ${slotLvl}) + 🏺 Starry Chalice:</strong> [${rolls.join('+')}] + 4 = <span style="color:#4ade80; font-size:1.05rem; font-weight:800;">+${total} HP</span> <span style="color:#cbd5e1;">+</span> 🏺 Chalice [1d8(${chD8}) + 4] = <span style="color:#67e8f9; font-size:1.05rem; font-weight:800;">+${chaliceTotal} HP</span> ➔ <strong style="color:#fde68a; font-size:1.08rem;">Combined +${combinedTotal} HP</strong> <small style="color:var(--text-dim);">(same target or split w/ ally in 30 ft)</small> <button class="btn-act btn-act-heal" style="margin-left:4px; font-size:0.7rem;" onclick="applyHealAmount(${total}, '${name}')">Apply +${total} Cael</button> <button class="btn-act btn-act-temp" style="margin-left:3px; font-size:0.7rem;" onclick="applyHealAmount(${combinedTotal}, '${name} + Chalice')">Apply Both (+${combinedTotal})</button>`);
             return;
         }
-        const chaliceHint = triggerChaliceNote ? ` <small style="color:var(--text-dim);">(Activate 🏺 Chalice to auto-add +1d8+3)</small>` : '';
-        logRoll(`💚 <strong>${name} (Lvl ${slotLvl} Slot):</strong> [${rolls.join('+')}] + 3 (WIS) = <span style="color:#4ade80; font-size:1.08rem; font-weight:800;">+${total} HP</span> restored!${chaliceHint} <button class="btn-act btn-act-heal" style="margin-left:4px; font-size:0.7rem;" onclick="applyHealAmount(${total}, '${name}')">Apply to Cael</button>`);
+        const chaliceHint = triggerChaliceNote ? ` <small style="color:var(--text-dim);">(Activate 🏺 Chalice to auto-add +1d8+4)</small>` : '';
+        logRoll(`💚 <strong>${name} (Lvl ${slotLvl} Slot):</strong> [${rolls.join('+')}] + 4 (WIS) = <span style="color:#4ade80; font-size:1.08rem; font-weight:800;">+${total} HP</span> restored!${chaliceHint} <button class="btn-act btn-act-heal" style="margin-left:4px; font-size:0.7rem;" onclick="applyHealAmount(${total}, '${name}')">Apply to Cael</button>`);
     }
 
     function rollGuidingBoltDamage(slotLvl = 1) {
@@ -2165,14 +2187,14 @@
             components: "V, S",
             duration: "Instantaneous",
             wikiUrl: "https://5e.tools/spells.html#cure%20wounds_xphb",
-            attackMod: "Restores 2d8 + 3 HP (Upcast +2d8/lvl)",
-            damage: "Triggers Starry Form: Chalice (+1d8 + 3 bonus HP within 30 ft!)",
-            desc: "Touch ally to restore 2d8+3 HP (+2d8/lvl). Triggers 🏺 Starry Chalice for +1d8+3 bonus heal!",
-            fullRules: "A creature you touch regains Hit Points equal to <strong>2d8 + your Wisdom modifier (+3)</strong>.<br><br>🏺 <strong>Starry Form — Chalice Synergy:</strong> Whenever you cast this spell using a spell slot while in Chalice Form, you or another creature within 30 feet immediately regains an extra <strong>1d8 + 3 Hit Points</strong>!",
-            upcastNotes: "When cast using a spell slot of 2nd level or higher, the healing increases by <strong>2d8</strong> for each slot level above 1st (4d8+3 at 2nd lvl).",
+            attackMod: "Restores 2d8 + 4 HP (Upcast +2d8/lvl)",
+            damage: "Triggers Starry Form: Chalice (+1d8 + 4 bonus HP within 30 ft!)",
+            desc: "Touch ally to restore 2d8+4 HP (+2d8/lvl). Triggers 🏺 Starry Chalice for +1d8+4 bonus heal!",
+            fullRules: "A creature you touch regains Hit Points equal to <strong>2d8 + your Wisdom modifier (+4)</strong>.<br><br>🏺 <strong>Starry Form — Chalice Synergy:</strong> Whenever you cast this spell using a spell slot while in Chalice Form, you or another creature within 30 feet immediately regains an extra <strong>1d8 + 4 Hit Points</strong>!",
+            upcastNotes: "When cast using a spell slot of 2nd level or higher, the healing increases by <strong>2d8</strong> for each slot level above 1st (4d8+4 at 2nd lvl).",
             flavor: "Cael slams both glowing starlit hands over a bleeding chest wound, knitting torn flesh back together in warm moonlight.",
             hasLevelSelect: true,
-            levelOptions: { 1: "Lvl 1 (2d8+3)", 2: "Lvl 2 (4d8+3)", 3: "Lvl 3 (6d8+3)" },
+            levelOptions: { 1: "Lvl 1 (2d8+4)", 2: "Lvl 2 (4d8+4)", 3: "Lvl 3 (6d8+4)" },
             buttons: [
                 { label: "💚 Cast Cure Wounds", class: "btn-roll-action btn-roll-heal", costSlot: true, onClick: (lvl) => rollHealingSpell('Cure Wounds', 2, 8, lvl, true) }
             ]
@@ -2189,13 +2211,13 @@
             duration: "Instantaneous",
             wikiUrl: "https://5e.tools/spells.html#healing%20word_xphb",
             attackMod: "Bonus Action Ranged Emergency Rescue (60 ft)",
-            damage: "Restores 2d4 + 3 HP + Triggers Starry Chalice (+1d8 + 3 HP)!",
-            desc: "Bonus Action (60ft): Heal 2d4+3 HP to stand up a downed ally & trigger 🏺 Starry Chalice!",
-            fullRules: "A creature of your choice that you can see within 60 feet regains Hit Points equal to <strong>2d4 + your Wisdom modifier (+3)</strong>.<br><br>🏺 <strong>Starry Chalice Rescue Combo:</strong> Because this uses only a <strong>Bonus Action</strong> and a spell slot, you can pick up a downed ally at 0 HP from 60 feet away AND trigger <strong>Chalice (+1d8 + 3 HP)</strong>—while still having your full Action free for a Cantrip or Dodge!",
-            upcastNotes: "Healing increases by <strong>2d4</strong> for each slot level above 1st (4d4+3 at 2nd lvl).",
+            damage: "Restores 2d4 + 4 HP + Triggers Starry Chalice (+1d8 + 4 HP)!",
+            desc: "Bonus Action (60ft): Heal 2d4+4 HP to stand up a downed ally & trigger 🏺 Starry Chalice!",
+            fullRules: "A creature of your choice that you can see within 60 feet regains Hit Points equal to <strong>2d4 + your Wisdom modifier (+4)</strong>.<br><br>🏺 <strong>Starry Chalice Rescue Combo:</strong> Because this uses only a <strong>Bonus Action</strong> and a spell slot, you can pick up a downed ally at 0 HP from 60 feet away AND trigger <strong>Chalice (+1d8 + 4 HP)</strong>—while still having your full Action free for a Cantrip or Dodge!",
+            upcastNotes: "Healing increases by <strong>2d4</strong> for each slot level above 1st (4d4+4 at 2nd lvl).",
             flavor: "'Not on my watch—get back up!'",
             hasLevelSelect: true,
-            levelOptions: { 1: "Lvl 1 (2d4+3)", 2: "Lvl 2 (4d4+3)", 3: "Lvl 3 (6d4+3)" },
+            levelOptions: { 1: "Lvl 1 (2d4+4)", 2: "Lvl 2 (4d4+4)", 3: "Lvl 3 (6d4+4)" },
             buttons: [
                 { label: "💬 Cast Healing Word", class: "btn-roll-action btn-roll-heal", costSlot: true, onClick: (lvl) => rollHealingSpell('Healing Word', 2, 4, lvl, true) }
             ]
@@ -2211,10 +2233,10 @@
             components: "V, S",
             duration: "1 round",
             wikiUrl: "https://5e.tools/spells.html#guiding%20bolt_xphb",
-            attackMod: "+5 Ranged Spell Attack",
+            attackMod: "+6 Ranged Spell Attack",
             damage: "4d6 Radiant + Next Attack Against Target Has Advantage!",
-            desc: "120ft (+5 Hit): 4d6 Radiant & target glows—the NEXT attack roll has Advantage!",
-            fullRules: "A flash of light streaks toward a creature of your choice within 120 feet. Make a ranged spell attack (<strong>+5 to hit</strong>). On a hit, the target takes <strong>4d6 Radiant damage</strong>, and the next attack roll made against this target before the end of your next turn has <strong>Advantage</strong> thanks to the mystical dim light glittering on it!<br><br>🗺️ <strong>2024 Star Map Free Casts:</strong> You can cast this at 1st level without a spell slot a number of times equal to your <strong>Wisdom modifier (3/Long Rest)</strong> using the Star Map bar above.",
+            desc: "120ft (+6 Hit): 4d6 Radiant & target glows—the NEXT attack roll has Advantage!",
+            fullRules: "A flash of light streaks toward a creature of your choice within 120 feet. Make a ranged spell attack (<strong>+6 to hit</strong>). On a hit, the target takes <strong>4d6 Radiant damage</strong>, and the next attack roll made against this target before the end of your next turn has <strong>Advantage</strong> thanks to the mystical dim light glittering on it!<br><br>🗺️ <strong>2024 Star Map Free Casts:</strong> You can cast this at 1st level without a spell slot a number of times equal to your <strong>Wisdom modifier (4/Long Rest)</strong> using the Star Map bar above.",
             upcastNotes: "Damage increases by +1d6 for each slot level above 1st (5d6 at 2nd lvl).",
             flavor: "'Star's on him! Hit him while he's marked!'",
             hasLevelSelect: true,
@@ -2258,10 +2280,10 @@
             components: "V, S",
             duration: "Concentration, up to 1 minute",
             wikiUrl: "https://5e.tools/spells.html#entangle_xphb",
-            attackMod: "DC 13 Strength Saving Throw",
+            attackMod: "DC 14 Strength Saving Throw",
             damage: "20-ft Difficult Terrain + Restrained Condition",
-            desc: "90ft • 20ft square. DC 13 STR save or Restrained (Attacks vs them have Advantage!).",
-            fullRules: "Grasping weeds and dark Barovian briars sprout from the ground in a <strong>20-foot square</strong> starting from a point within range. For the duration, these plants turn the ground in the area into difficult terrain.<br><br>A creature in the area when you cast the spell must succeed on a <strong>DC 13 Strength saving throw</strong> or be <strong>Restrained</strong> by the entangling plants until the spell ends. A restrained creature can use its action to make a <strong>DC 13 Strength (Athletics) check</strong> to break free.",
+            desc: "90ft • 20ft square. DC 14 STR save or Restrained (Attacks vs them have Advantage!).",
+            fullRules: "Grasping weeds and dark Barovian briars sprout from the ground in a <strong>20-foot square</strong> starting from a point within range. For the duration, these plants turn the ground in the area into difficult terrain.<br><br>A creature in the area when you cast the spell must succeed on a <strong>DC 14 Strength saving throw</strong> or be <strong>Restrained</strong> by the entangling plants until the spell ends. A restrained creature can use its action to make a <strong>DC 14 Strength (Athletics) check</strong> to break free.",
             upcastNotes: "No extra benefit at higher levels.",
             flavor: "Silver-veined roots erupt from the muddy Svalich soil, snaring claws and boots alike.",
             hasLevelSelect: true,
@@ -2281,10 +2303,10 @@
             components: "V, S, M (moonseed seeds & opalescent feldspar)",
             duration: "Concentration, up to 1 minute",
             wikiUrl: "https://5e.tools/spells.html#moonbeam_xphb",
-            attackMod: "DC 13 Constitution Saving Throw (Shapechangers Disadvantage!)",
+            attackMod: "DC 14 Constitution Saving Throw (Shapechangers Disadvantage!)",
             damage: "2d10 Radiant (Half on Save) • Forces Shapechangers to Revert!",
-            desc: "120ft • 5ft cylinder. DC 13 CON or 2d10 Radiant; Shapechangers save at Disadv & revert!",
-            fullRules: "A silvery beam of pale light shines down in a <strong>5-foot-radius, 40-foot-high cylinder</strong> centered on a point within range. When the cylinder appears—and when a creature enters it or ends its turn there (2024 5.5e)—it must make a <strong>DC 13 Constitution saving throw</strong>, taking <strong>2d10 Radiant damage</strong> on a failed save, or half as much on a success.<br><br>🐺 <strong>Shapechanger Bane:</strong> A shapechanger makes its saving throw with <strong>Disadvantage</strong>. If it fails, it also instantly reverts to its original form and can't assume a different form until it leaves the spell's light. Use a Magic action on later turns to move the beam up to 60 feet.",
+            desc: "120ft • 5ft cylinder. DC 14 CON or 2d10 Radiant; Shapechangers save at Disadv & revert!",
+            fullRules: "A silvery beam of pale light shines down in a <strong>5-foot-radius, 40-foot-high cylinder</strong> centered on a point within range. When the cylinder appears—and when a creature enters it or ends its turn there (2024 5.5e)—it must make a <strong>DC 14 Constitution saving throw</strong>, taking <strong>2d10 Radiant damage</strong> on a failed save, or half as much on a success.<br><br>🐺 <strong>Shapechanger Bane:</strong> A shapechanger makes its saving throw with <strong>Disadvantage</strong>. If it fails, it also instantly reverts to its original form and can't assume a different form until it leaves the spell's light. Use a Magic action on later turns to move the beam up to 60 feet.",
             upcastNotes: "Damage increases by 1d10 for each slot level above 2nd (3d10 at 3rd lvl).",
             flavor: "A pillar of impossible, cold silver moonlight pierces Barovia's choked storm-clouds.",
             hasLevelSelect: true,
@@ -2316,6 +2338,29 @@
             buttons: [
                 { label: "🌫️ Cast Pass w/o Trace", class: "btn-roll-action", costSlot: true, onClick: (lvl) => logRoll(`🌫️ <strong>Pass without Trace (Lvl ${lvl} • 30ft Aura • Conc 1h):</strong> All chosen allies within 30 ft gain <strong>+10 Stealth</strong> and leave zero tracks!`) }
             ]
+        },
+        {
+            id: "lesser_restoration",
+            name: "✨ Lesser Restoration (5.5e)",
+            tag: "2nd Lvl • Bonus Action • Touch • Cleanse",
+            level: 2,
+            school: "Abjuration (2024 5.5e Buffed!)",
+            castingTime: "1 Bonus Action",
+            range: "Touch",
+            components: "V, S",
+            duration: "Instantaneous",
+            wikiUrl: "https://5e.tools/spells.html#lesser%20restoration_xphb",
+            attackMod: "Automatic Touch Cleanse (Bonus Action!)",
+            damage: "Ends 1 Condition: Blinded, Deafened, Paralyzed, or Poisoned",
+            desc: "Bonus Action (Touch): Instantly ends Blinded, Deafened, Paralyzed, or Poisoned on an ally!",
+            fullRules: "You touch a creature and end <strong>one condition</strong> on it: <strong>Blinded, Deafened, Paralyzed, or Poisoned</strong>.<br><br>⚡ <strong>2024 5.5e Buff:</strong> Now casts as a <strong>Bonus Action</strong> instead of an Action—letting Cael snap an ally free of <em>Hold Person</em> or hag venom and still attack or Dodge on the exact same turn!",
+            upcastNotes: "No extra benefit at higher levels.",
+            flavor: "Silver constellation light pulses down Cael's palm, shattering paralysis and burning away foul Barovian venom in a heartbeat.",
+            hasLevelSelect: true,
+            levelOptions: { 2: "Lvl 2 (Cleanse)", 3: "Lvl 3 (Cleanse)" },
+            buttons: [
+                { label: "✨ Cast Lesser Restoration (BA)", class: "btn-roll-action btn-roll-heal", costSlot: true, onClick: (lvl) => logRoll(`✨ <strong>Lesser Restoration (5.5e • Bonus Action • Lvl ${lvl} Slot):</strong> Silver starlight washes over the touched ally — instantly ending <strong>Blinded, Deafened, Paralyzed, or Poisoned</strong>!`) }
+            ]
         }
     ];
 
@@ -2330,12 +2375,12 @@
             duration: "10 minutes (No Concentration • Free to Dismiss)",
             wikiUrl: "https://5e.tools/classes.html#druid_xphb,state:sub_stars_xphb=b1",
             attackMod: "Triggers on Any Leveled Healing Spell",
-            damage: "Restores an extra 1d8 + 3 HP to self or another creature within 30 ft",
-            fullRules: "A constellation of a life-giving goblet appears on you. Whenever you cast a spell using a spell slot that restores Hit Points to a creature (such as <em>Cure Wounds</em> or <em>Healing Word</em>), you or another creature within 30 feet of you can regain Hit Points equal to <strong>1d8 + your Wisdom modifier (+3)</strong>.<br><br>🏺 <strong>Single-Turn Double Heal:</strong> Heal the dying tank with <em>Healing Word (2d4+3)</em> AND patch up a second ally (+1d8+3) at the exact same moment!",
+            damage: "Restores an extra 1d8 + 4 HP to self or another creature within 30 ft",
+            fullRules: "A constellation of a life-giving goblet appears on you. Whenever you cast a spell using a spell slot that restores Hit Points to a creature (such as <em>Cure Wounds</em> or <em>Healing Word</em>), you or another creature within 30 feet of you can regain Hit Points equal to <strong>1d8 + your Wisdom modifier (+4)</strong>.<br><br>🏺 <strong>Single-Turn Double Heal:</strong> Heal the dying tank with <em>Healing Word (2d4+4)</em> AND patch up a second ally (+1d8+4) at the exact same moment!",
             flavor: "'Hold the line! Focus the big one—I've got the wounded!'",
             modalButtons: [
                 { label: "🏺 Activate Chalice (BA)", class: "btn-roll-action", onClick: () => { closeSpellModal(); activateStarryForm('chalice'); } },
-                { label: "💚 Roll Chalice Heal (1d8+3)", class: "btn-roll-action btn-roll-heal", onClick: () => { closeSpellModal(); rollChaliceBonusHeal(); } }
+                { label: "💚 Roll Chalice Heal (1d8+4)", class: "btn-roll-action btn-roll-heal", onClick: () => { closeSpellModal(); rollChaliceBonusHeal(); } }
             ]
         },
         "starry_archer": {
@@ -2347,14 +2392,14 @@
             components: "Starlit Bone Star Chart",
             duration: "10 minutes (No Concentration • Free to Dismiss)",
             wikiUrl: "https://5e.tools/classes.html#druid_xphb,state:sub_stars_xphb=b1",
-            attackMod: "+5 Ranged Spell Attack (60 ft)",
-            damage: "1d8 + 3 Radiant Damage",
-            fullRules: "A constellation of an archer appears on you. When you activate this form, and as a <strong>Bonus Action</strong> on your subsequent turns while it lasts, you can make a ranged spell attack (<strong>+5 to hit</strong>), hurling a luminous arrow that targets one creature within 60 feet of you. On a hit, the attack deals <strong>1d8 + 3 Radiant damage</strong>.",
+            attackMod: "+6 Ranged Spell Attack (60 ft)",
+            damage: "1d8 + 4 Radiant Damage",
+            fullRules: "A constellation of an archer appears on you. When you activate this form, and as a <strong>Bonus Action</strong> on your subsequent turns while it lasts, you can make a ranged spell attack (<strong>+6 to hit</strong>), hurling a luminous arrow that targets one creature within 60 feet of you. On a hit, the attack deals <strong>1d8 + 4 Radiant damage</strong>.",
             flavor: "Constellation light snaps taut across Cael's shoulder, loosing bolts of cold silver starlight.",
             modalButtons: [
                 { label: "Activate Archer (BA)", class: "btn-roll-action", onClick: () => { closeSpellModal(); activateStarryForm('archer'); } },
-                { label: "Archer Attack (+5)", class: "btn-roll-action btn-roll-wild", onClick: () => { closeSpellModal(); rollStarryArcherAttack(); } },
-                { label: "Archer Dmg (1d8+3)", class: "btn-roll-action btn-roll-dmg", onClick: () => { closeSpellModal(); rollStarryArcherDamage(); } }
+                { label: "Archer Attack (+6)", class: "btn-roll-action btn-roll-wild", onClick: () => { closeSpellModal(); rollStarryArcherAttack(); } },
+                { label: "Archer Dmg (1d8+4)", class: "btn-roll-action btn-roll-dmg", onClick: () => { closeSpellModal(); rollStarryArcherDamage(); } }
             ]
         },
         "starry_dragon": {
@@ -2378,15 +2423,15 @@
         "star_map": {
             id: "star_map",
             name: "🗺️ Star Map (Arcane Focus & Free Guiding Bolts)",
-            school: "Circle of the Stars Feature (Level 3 • 2024 5.5e)",
+            school: "Circle of the Stars Feature (Level 4 • 2024 5.5e)",
             castingTime: "1 Action",
             range: "120 feet",
             components: "Carved Bone Star Chart",
-            duration: "WIS Modifier / Long Rest (3/LR)",
+            duration: "WIS Modifier / Long Rest (4/LR)",
             wikiUrl: "https://5e.tools/classes.html#druid_xphb,state:sub_stars_xphb=b1",
-            attackMod: "+5 Spell Attack • DC 13 Save",
-            damage: "3 Free Casts of Guiding Bolt (4d6 Radiant + Next Attack Advantage) per Long Rest",
-            fullRules: "You've created a star chart as part of your heavenly studies. It is a Tiny object and can serve as a spellcasting focus for your druid spells.<br><br>• You always have the <strong>Guidance</strong> cantrip and <strong>Guiding Bolt</strong> prepared.<br>• Under 2024 5.5e rules, you can cast <em>Guiding Bolt</em> without expending a spell slot a number of times equal to your <strong>Wisdom modifier (3/Long Rest)</strong>.",
+            attackMod: "+6 Spell Attack • DC 14 Save",
+            damage: "4 Free Casts of Guiding Bolt (4d6 Radiant + Next Attack Advantage) per Long Rest",
+            fullRules: "You've created a star chart as part of your heavenly studies. It is a Tiny object and can serve as a spellcasting focus for your druid spells.<br><br>• You always have the <strong>Guidance</strong> cantrip and <strong>Guiding Bolt</strong> prepared.<br>• Under 2024 5.5e rules, you can cast <em>Guiding Bolt</em> without expending a spell slot a number of times equal to your <strong>Wisdom modifier (4/Long Rest)</strong>.",
             flavor: "'The fog stole the sky, but the stars didn't vanish—they're just waiting for someone who remembers where they were.'",
             modalButtons: [
                 { label: "⚡ Cast Free Guiding Bolt", class: "btn-roll-action btn-roll-wild", onClick: () => { closeSpellModal(); castFreeStarMapGuidingBolt(); } }
@@ -2394,16 +2439,16 @@
         },
         "wild_shape_compendium": {
             id: "wild_shape_compendium",
-            name: "🐾 Wild Shape (2024 5.5e • Black Cat Active)",
+            name: "🐾 Wild Shape (2024 5.5e Lv4 • Max CR 1/2 • Black Cat Active)",
             school: "Druid Class Feature (2/Short or Long Rest)",
             castingTime: "1 Bonus Action (2024 5.5e)",
             range: "Self",
             components: "Druidic Transformation",
-            duration: "1 Hour (Half Druid Level)",
+            duration: "2 Hours (Half Druid Level)",
             wikiUrl: "https://5e.tools/classes.html#druid_xphb",
-            attackMod: "Retains Full 24/24 HP + Gains 3 Temp HP (Druid Level)",
-            damage: "Shared 2/SR Pool with Starry Form",
-            fullRules: "• <strong>2024 Wild Shape Core:</strong> Activate as a <strong>Bonus Action</strong>. You keep your own Hit Points (<strong>24/24</strong>) and gain <strong>Temporary Hit Points equal to your Druid level (+3 Temp HP)</strong>, plus retain your proficiencies (using whichever skill/save bonus is higher).<br>• <strong>🐈 Black Cat (Unlocked):</strong> Tiny beast, AC 12, Speed 40 ft, Climb 30 ft, Darkvision 60 ft, <strong>Stealth +6</strong> (+4 higher than Human!). Can deliver discreet <em>Purr-Heal (1d4+1 Temp HP)</em>.<br>• <strong>🔒 Mist Raven (Unlocks at Level 8):</strong> Flying Wild Shapes require <strong>Druid Level 8</strong> under 2024 5.5e rules (AC 12, Fly 50 ft, Keen Perception +7, Mimicry).",
+            attackMod: "Retains Full 31/31 HP + Gains 4 Temp HP (Druid Level)",
+            damage: "Shared 2/SR Pool with Starry Form • Max Beast CR 1/2",
+            fullRules: "• <strong>2024 Wild Shape Core (Level 4):</strong> Activate as a <strong>Bonus Action</strong>. You keep your own Hit Points (<strong>31/31</strong>) and gain <strong>Temporary Hit Points equal to your Druid level (+4 Temp HP)</strong>, plus retain your proficiencies (using whichever skill/save bonus is higher). At Level 4, Max Beast CR increases to <strong>CR 1/2</strong> (unlocking forms like <em>Warhorse, Black Bear, Crocodile</em> alongside <em>Wolf</em> and <em>Black Cat</em>)!<br>• <strong>🐈 Black Cat (Signature Form):</strong> Tiny beast, AC 12, Speed 40 ft, Climb 30 ft, Darkvision 60 ft, <strong>Stealth +6</strong> (+4 higher than Human!). Can deliver discreet <em>Purr-Heal (1d4+1 Temp HP)</em>.<br>• <strong>🔒 Mist Raven (Unlocks at Level 8):</strong> Flying Wild Shapes require <strong>Druid Level 8</strong> under 2024 5.5e rules (AC 12, Fly 50 ft, Keen Perception +7, Mimicry).",
             flavor: "A sleek midnight-black cat watches silently from the tavern hearth, silver starlight glinting in its eyes.",
             modalButtons: [
                 { label: "🐈 Shift Black Cat (BA)", class: "btn-roll-action", onClick: () => { closeSpellModal(); setWildShapeForm('cat'); } },
@@ -2419,13 +2464,13 @@
             components: "V, S",
             duration: "Instantaneous (Light lasts 1 round)",
             wikiUrl: "https://5e.tools/spells.html#starry%20wisp_xphb",
-            attackMod: "+5 Ranged Spell Attack",
+            attackMod: "+6 Ranged Spell Attack",
             damage: "1d8 Radiant + Target Emits Dim Light & Cannot Benefit from Invisible!",
-            fullRules: "You launch a mote of light at one creature or object within 60 feet. Make a ranged spell attack (<strong>+5 to hit</strong>). On a hit, the target takes <strong>1d8 Radiant damage</strong>, and until the end of your next turn, it emits Dim Light in a 10-foot radius and <strong>can't benefit from the Invisible condition</strong>.",
+            fullRules: "You launch a mote of light at one creature or object within 60 feet. Make a ranged spell attack (<strong>+6 to hit</strong>). On a hit, the target takes <strong>1d8 Radiant damage</strong>, and until the end of your next turn, it emits Dim Light in a 10-foot radius and <strong>can't benefit from the Invisible condition</strong>.",
             upcastNotes: "Damage increases by 1d8 at Level 5 (2d8), Level 11 (3d8), and Level 17 (4d8).",
             flavor: "A silver firefly of starlight streaks out and pins invisible stalkers in pale radiance.",
             modalButtons: [
-                { label: "Attack (+5)", class: "btn-roll-action", onClick: () => { closeSpellModal(); rollStarryWispAttack(); } },
+                { label: "Attack (+6)", class: "btn-roll-action", onClick: () => { closeSpellModal(); rollStarryWispAttack(); } },
                 { label: "1d8 Radiant", class: "btn-roll-action btn-roll-dmg", onClick: () => { closeSpellModal(); rollStarryWispDamage(); } }
             ]
         },
@@ -2438,14 +2483,31 @@
             components: "V, S",
             duration: "10 minutes",
             wikiUrl: "https://5e.tools/spells.html#produce%20flame_xphb",
-            attackMod: "+5 Ranged Spell Attack (60 ft)",
+            attackMod: "+6 Ranged Spell Attack (60 ft)",
             damage: "1d8 Fire Damage + 20 ft Bright / +20 ft Dim Torchlight",
-            fullRules: "A flickering flame appears in your hand as a <strong>Bonus Action</strong> and remains for 10 minutes, shedding Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. Until the spell ends, you can take a <strong>Magic action</strong> to hurl fire at a creature or object within <strong>60 feet</strong> (+5 to hit, <strong>1d8 Fire damage</strong>).",
+            fullRules: "A flickering flame appears in your hand as a <strong>Bonus Action</strong> and remains for 10 minutes, shedding Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. Until the spell ends, you can take a <strong>Magic action</strong> to hurl fire at a creature or object within <strong>60 feet</strong> (+6 to hit, <strong>1d8 Fire damage</strong>).",
             upcastNotes: "Damage increases by 1d8 at Level 5 (2d8), Level 11 (3d8), and Level 17 (4d8).",
             flavor: "Warm amber fire dances across Cael's palm, pushing back the freezing Svalich fog.",
             modalButtons: [
-                { label: "Hurl Flame (+5)", class: "btn-roll-action", onClick: () => { closeSpellModal(); rollProduceFlameAttack(); } },
+                { label: "Hurl Flame (+6)", class: "btn-roll-action", onClick: () => { closeSpellModal(); rollProduceFlameAttack(); } },
                 { label: "1d8 Fire", class: "btn-roll-action btn-roll-dmg", onClick: () => { closeSpellModal(); rollProduceFlameDamage(); } }
+            ]
+        },
+        "druidcraft": {
+            id: "druidcraft",
+            name: "🌸 Druidcraft (2024 / 5.5e Druid Cantrip)",
+            school: "Transmutation Cantrip",
+            castingTime: "1 Action",
+            range: "30 feet",
+            components: "V, S",
+            duration: "Instantaneous",
+            wikiUrl: "https://5e.tools/spells.html#druidcraft_xphb",
+            attackMod: "At-Will Utility, Campfire & Stealth Flavor",
+            damage: "Weather Forecast • Bloom • Sensory Effect • Light/Snuff Flames",
+            fullRules: "Whispering to the spirits of nature, you create one of the following effects within 30 feet:<br>• <strong>Weather Sensor:</strong> Create a tiny, harmless sensory effect that predicts what the weather will be at your location for the next <strong>24 hours</strong> (persists for 1 round).<br>• <strong>Bloom:</strong> Instantly make a flower blossom, a seed pod open, or a leaf bud bloom.<br>• <strong>Sensory Effect:</strong> Create a harmless sensory effect (falling leaves, spectral dancing fairies, a gentle breeze, the sound of an animal, or the faint odor of skunk) fitting in a 5-foot cube.<br>• <strong>Fire Play:</strong> Light or snuff out a candle, a torch, or a campfire.",
+            flavor: "Even beneath Barovia's leaden fog, Cael coaxes a pale frost-blossom awake beside the campfire.",
+            modalButtons: [
+                { label: "🌸 Cast Druidcraft", class: "btn-roll-action", onClick: () => { closeSpellModal(); castDruidcraftCantrip(); } }
             ]
         },
         "guidance": {
@@ -2474,9 +2536,9 @@
             components: "V, S, M (mistletoe)",
             duration: "1 minute (No Concentration)",
             wikiUrl: "https://5e.tools/spells.html#shillelagh_xphb",
-            attackMod: "Uses Wisdom (+5 to Hit)",
-            damage: "1d8 + 3 Force or Bludgeoning Damage",
-            fullRules: "A Club or Quarterstaff you are holding is imbued with nature's power. For the duration, you use your <strong>Wisdom modifier (+3)</strong> instead of Strength for attack and damage rolls with it, its damage die becomes a <strong>d8</strong>, and attacks deal <strong>Force damage</strong> or the weapon's normal Bludgeoning damage (your choice).",
+            attackMod: "Uses Wisdom (+6 to Hit)",
+            damage: "1d8 + 4 Force or Bludgeoning Damage",
+            fullRules: "A Club or Quarterstaff you are holding is imbued with nature's power. For the duration, you use your <strong>Wisdom modifier (+4)</strong> instead of Strength for attack and damage rolls with it, its damage die becomes a <strong>d8</strong>, and attacks deal <strong>Force damage</strong> or the weapon's normal Bludgeoning damage (your choice).",
             upcastNotes: "Damage die scales to 1d10 at Level 5, 1d12 at Level 11, and 2d6 at Level 17.",
             flavor: "Starlit runes ignite down the grain of Cael's yew staff when monsters close into melee.",
             modalButtons: [
@@ -2489,12 +2551,12 @@
             school: "Simple Melee Weapon (Versatile • Topple Mastery • Focus)",
             castingTime: "1 Action",
             range: "5 ft Melee",
-            components: "STR +0 (+2 Hit) or WIS +3 w/ Shillelagh (+5 Hit)",
+            components: "STR +0 (+2 Hit) or WIS +4 w/ Shillelagh (+6 Hit)",
             duration: "Instantaneous",
             wikiUrl: "https://5e.tools/items.html#quarterstaff_xphb",
-            attackMod: "+2 to Hit (+5 with Shillelagh)",
-            damage: "1d6/1d8 Bludgeoning (1d8+3 Force/Bludge with Shillelagh)",
-            fullRules: "• <strong>Versatile:</strong> 1d6 Bludgeoning (1H) or 1d8 Bludgeoning (2H).<br>• <strong>2024 Shillelagh Synergy:</strong> Bonus Action turns it into a <strong>+5 to Hit, 1d8 + 3 Force or Bludgeoning</strong> melee weapon.<br>• <strong>Druidic Focus:</strong> Channels all Druid spells requiring non-costly material components.",
+            attackMod: "+2 to Hit (+6 with Shillelagh)",
+            damage: "1d6/1d8 Bludgeoning (1d8+4 Force/Bludge with Shillelagh)",
+            fullRules: "• <strong>Versatile:</strong> 1d6 Bludgeoning (1H) or 1d8 Bludgeoning (2H).<br>• <strong>2024 Shillelagh Synergy:</strong> Bonus Action turns it into a <strong>+6 to Hit, 1d8 + 4 Force or Bludgeoning</strong> melee weapon.<br>• <strong>Druidic Focus:</strong> Channels all Druid spells requiring non-costly material components.",
             flavor: "Carved pale yew notched with star-signs and wrapped in worn leather cord.",
             modalButtons: [
                 { label: "Staff Attack", class: "btn-roll-action", onClick: () => { closeSpellModal(); rollCaelStaffAttack(); } },
@@ -2522,13 +2584,13 @@
         "backstory_full": {
             id: "backstory_full",
             name: "🌟 Caelum Jude (\"Cael\") — Dossier & Core Stats",
-            school: "Level 3 Circle of the Stars Druid (2024 5.5e) • Neutral Good",
+            school: "Level 4 Circle of the Stars Druid (2024 5.5e) • Neutral Good",
             castingTime: "Age 19 • Athletic, Windswept Traveler",
             range: "30 ft (Black Cat: 40 ft, Climb 30 ft)",
             components: "Common, Druidic, Celestial",
             duration: "« The Starlit Shepherd — Main Party Healer »",
             wikiUrl: "https://5e.tools/classes.html#druid_xphb,state:sub_stars_xphb=b1",
-            attackMod: "AC 14 | HP 24/24 | Spell DC 13 (+5 Hit)",
+            attackMod: "AC 14 | HP 31/31 | Spell DC 14 (+6 Hit)",
             damage: "Vow of the Night Sky: Stabilizes at 1 HP if dropped to 0 HP (1/LR)",
             fullRules: "",
             flavor: "The fog stole the sky, but the stars didn't vanish—they're just waiting for someone who remembers where they were."
@@ -2540,23 +2602,23 @@
     // ==========================================
     const SKILL_INFO = {
         "Acrobatics": { name: "Acrobatics (DEX +2)", attr: "Dexterity (+2)", desc: "Stay on your feet on slick rooftops, icy paths, or swaying carriages; tumble or slip grapples.", examples: ["Keep balance on damp Barovian cobblestones.", "Slip out of a grapple using agility."], rules: "Standard DEX (Acrobatics) check." },
-        "Animal Handling": { name: "Animal Handling (WIS +3)", attr: "Wisdom (+3)", desc: "Calm spooked horses, soothe Barovian hounds, and read beast instincts.", examples: ["Calm panicked draft horses on the Svalich Road.", "Read whether a wolf pack is hunting or driven by Strahd."], rules: "Standard WIS (Animal Handling) check." },
-        "Arcana": { name: "Arcana (INT +4 • Magician)", attr: "Intelligence (+1 INT + 3 WIS Primal Order)", desc: "Identify occult runes, curses, planar anomalies, and magical sigils.", examples: ["Read Amber Temple constellation glyphs.", "Analyze magical wards or cursed relics."], rules: "2024 Primal Order (Magician) adds +3 WIS mod! Dragon Form treats d20 of 9- as 10." },
+        "Animal Handling": { name: "Animal Handling (WIS +4)", attr: "Wisdom (+4)", desc: "Calm spooked horses, soothe Barovian hounds, and read beast instincts.", examples: ["Calm panicked draft horses on the Svalich Road.", "Read whether a wolf pack is hunting or driven by Strahd."], rules: "Standard WIS (Animal Handling) check." },
+        "Arcana": { name: "Arcana (INT +5 • Magician)", attr: "Intelligence (+1 INT + 4 WIS Primal Order)", desc: "Identify occult runes, curses, planar anomalies, and magical sigils.", examples: ["Read Amber Temple constellation glyphs.", "Analyze magical wards or cursed relics."], rules: "2024 Primal Order (Magician) adds +4 WIS mod! Dragon Form treats d20 of 9- as 10." },
         "Athletics": { name: "Athletics (STR +0)", attr: "Strength (+0)", desc: "Climbing cliffs, swimming freezing currents, jumping, or grappling.", examples: ["Climb a knotted rope up Tser Falls.", "Brace a barricaded tavern door."], rules: "Standard STR (Athletics) check." },
         "Deception": { name: "Deception (CHA +1)", attr: "Charisma (+1)", desc: "Mask emotions, conceal your origin, or pass off half-truths under pressure.", examples: ["Downplay the glowing starlight scars on your forearms.", "Bluff past Vallaki gate guards."], rules: "Standard CHA (Deception) check." },
         "History": { name: "History (INT +1)", attr: "Intelligence (+1)", desc: "Recall legends, lineages, and forgotten events.", examples: ["Recall coastal constellation lore.", "Recognize Barovian crestwork."], rules: "Standard INT (History) check." },
-        "Insight": { name: "Insight (WIS +5 ★)", attr: "Wisdom • Proficient (+3 WIS + 2 PB)", desc: "Read people's hearts, spot fear, detect lies, and sense hidden pain.", examples: ["Sense when a party member is hiding exhaustion or despair.", "Spot Vistani or Vallakian deceit."], rules: "Dragon Starry Form treats d20 rolls of 9- as 10 on WIS checks!" },
+        "Insight": { name: "Insight (WIS +6 ★)", attr: "Wisdom • Proficient (+4 WIS + 2 PB)", desc: "Read people's hearts, spot fear, detect lies, and sense hidden pain.", examples: ["Sense when a party member is hiding exhaustion or despair.", "Spot Vistani or Vallakian deceit."], rules: "Dragon Starry Form treats d20 rolls of 9- as 10 on WIS checks!" },
         "Intimidation": { name: "Intimidation (CHA +1)", attr: "Charisma (+1)", desc: "Project fierce resolve or eerie celestial pressure to make foes back down.", examples: ["Flare constellation runes to warn off scavengers."], rules: "Standard CHA (Intimidation) check." },
         "Investigation": { name: "Investigation (INT +1)", attr: "Intelligence (+1)", desc: "Piece together physical clues, hidden compartments, and traps.", examples: ["Search ruined shrines or manor desks."], rules: "Dragon Starry Form treats d20 rolls of 9- as 10 on INT checks!" },
-        "Medicine": { name: "Medicine (WIS +5 ★)", attr: "Wisdom • Proficient (+3 WIS + 2 PB)", desc: "Stabilize dying allies, diagnose vampire bites/poisons, and brew herbal salves.", examples: ["Diagnose necrotic rot, lycanthropy, or hag curses.", "Stabilize wounded companions without spending spell slots."], rules: "Dragon Starry Form treats d20 rolls of 9- as 10 on WIS checks!" },
-        "Nature": { name: "Nature (INT +6 ★ • Magician)", attr: "Intelligence • Prof + Magician (+1 INT + 2 PB + 3 WIS)", desc: "Identify flora, fauna, Barovian weather shifts, and medicinal herbs.", examples: ["Forage safe herbs in Svalich Woods.", "Identify blight corruption or nocturnal predator tracks."], rules: "2024 Primal Order (Magician) adds +3 WIS! Dragon Form treats d20 of 9- as 10." },
-        "Perception": { name: "Perception (WIS +5 ★)", attr: "Wisdom • Proficient (+3 WIS + 2 PB)", desc: "Spot ambushes in the mist, hear footsteps on rooftops, and keep night watch.", examples: ["Spot wolves or ravens watching from fog banks (Passive Perception 15).", "Keep watch while the party rests."], rules: "Dragon Starry Form treats d20 rolls of 9- as 10 on WIS checks!" },
+        "Medicine": { name: "Medicine (WIS +6 ★)", attr: "Wisdom • Proficient (+4 WIS + 2 PB)", desc: "Stabilize dying allies, diagnose vampire bites/poisons, and brew herbal salves.", examples: ["Diagnose necrotic rot, lycanthropy, or hag curses.", "Stabilize wounded companions without spending spell slots."], rules: "Dragon Starry Form treats d20 rolls of 9- as 10 on WIS checks!" },
+        "Nature": { name: "Nature (INT +7 ★ • Magician)", attr: "Intelligence • Prof + Magician (+1 INT + 2 PB + 4 WIS)", desc: "Identify flora, fauna, Barovian weather shifts, and medicinal herbs.", examples: ["Forage safe herbs in Svalich Woods.", "Identify blight corruption or nocturnal predator tracks."], rules: "2024 Primal Order (Magician) adds +4 WIS! Dragon Form treats d20 of 9- as 10." },
+        "Perception": { name: "Perception (WIS +6 ★)", attr: "Wisdom • Proficient (+4 WIS + 2 PB)", desc: "Spot ambushes in the mist, hear footsteps on rooftops, and keep night watch.", examples: ["Spot wolves or ravens watching from fog banks (Passive Perception 16).", "Keep watch while the party rests."], rules: "Dragon Starry Form treats d20 rolls of 9- as 10 on WIS checks!" },
         "Performance": { name: "Performance (CHA +1)", attr: "Charisma (+1)", desc: "Tell stories by the campfire or play simple folk tunes.", examples: ["Lift party spirits around a dreary campfire."], rules: "Standard CHA (Performance) check." },
         "Persuasion": { name: "Persuasion (CHA +1)", attr: "Charisma (+1)", desc: "Warm, earnest diplomacy that disarms suspicion and wins trust.", examples: ["Convince frightened villagers to open their doors."], rules: "Standard CHA (Persuasion) check." },
         "Religion": { name: "Religion (INT +1)", attr: "Intelligence (+1)", desc: "Identify Morninglord rites, Mother Night symbols, and undead lore.", examples: ["Recognize consecrated ground vs. desecrated crypts."], rules: "Dragon Starry Form treats d20 rolls of 9- as 10 on INT checks!" },
         "Sleight of Hand": { name: "Sleight of Hand (DEX +2)", attr: "Dexterity (+2)", desc: "Palming small trinkets, tying bandages smoothly, or delicate tasks.", examples: ["Hide your bone star chart quickly."], rules: "Standard DEX (Sleight of Hand) check." },
         "Stealth": { name: "Stealth (DEX +2 Human / +6 Black Cat)", attr: "Dexterity (+2 Human • +6 in Black Cat Wild Shape)", desc: "Sneak quietly—Human Cael is untrained (+2), making Black Cat Wild Shape (+6, 40 ft, Tiny) his dedicated stealth/infiltration form.", examples: ["Shift into Black Cat (+6 Stealth) to shadow the party or scout Barovian alleys.", "Stack with Pass without Trace (+10) for +16 Cat Stealth!"], rules: "Contested against enemy Passive Perception." },
-        "Survival": { name: "Survival (WIS +3)", attr: "Wisdom (+3)", desc: "Track footprints in mud, find shelter, and navigate mist-choked trails.", examples: ["Track carriage ruts and wolf prints."], rules: "Dragon Starry Form treats d20 rolls of 9- as 10 on WIS checks!" }
+        "Survival": { name: "Survival (WIS +4)", attr: "Wisdom (+4)", desc: "Track footprints in mud, find shelter, and navigate mist-choked trails.", examples: ["Track carriage ruts and wolf prints."], rules: "Dragon Starry Form treats d20 rolls of 9- as 10 on WIS checks!" }
     };
 
     function openSkillModal(skillName, event) {
@@ -2756,7 +2818,7 @@
             dex: 2 + saveBonus,
             con: 2 + saveBonus,
             int: 1 + pb + saveBonus,
-            wis: 3 + pb + saveBonus,
+            wis: 4 + pb + saveBonus,
             cha: 1 + saveBonus
         };
         Object.entries(map).forEach(([k, v]) => {
@@ -2958,13 +3020,13 @@
                 <div style="display:flex; flex-direction:column; gap:10px;">
                     <div style="padding:8px 12px; background:linear-gradient(135deg, rgba(94,184,138,0.14) 0%, rgba(15,23,42,0.9) 100%); border:1px solid rgba(94,184,138,0.38); border-radius:6px;">
                         <div style="color:#bbf7d0; font-weight:800; font-size:0.86rem; letter-spacing:0.3px;">« The Starlit Shepherd • Primary Healer &amp; Circle of the Stars Druid »</div>
-                        <div style="color:#cbd5e1; font-size:0.75rem; margin-top:2px;">Level 3 Human (2024 5.5e) Circle of the Stars Druid • Primal Order: Magician • Age 19 • Neutral Good</div>
+                        <div style="color:#cbd5e1; font-size:0.75rem; margin-top:2px;">Level 4 Human (2024 5.5e) Circle of the Stars Druid • Primal Order: Magician • Lv4 ASI: +2 WIS (18) • Age 19 • Neutral Good</div>
                     </div>
 
                     <div style="background:rgba(15,23,42,0.92); border:1.5px solid var(--accent-gold); border-radius:8px; padding:10px 12px;">
                         <div style="font-size:0.75rem; font-weight:800; color:var(--accent-gold); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
                             <span>⚡ Core Ability Scores &amp; Attributes</span>
-                            <span style="font-size:0.68rem; color:#cbd5e1; font-weight:600;">Click Any Score to Roll Check</span>
+                            <span style="font-size:0.68rem; color:#cbd5e1; font-weight:600;">Level 4 (+2 WIS ASI) • Click to Roll Check</span>
                         </div>
                         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap:6px; text-align:center;">
                             <div style="background:#090e1a; border:1px solid #1e293b; border-radius:6px; padding:6px 2px; cursor:pointer;" onclick="closeSpellModal(); rollD20('Strength Check', 0)">
@@ -2987,10 +3049,10 @@
                                 <div style="font-size:1.15rem; font-weight:800; color:#fde68a; font-family:'JetBrains Mono',monospace;">12</div>
                                 <div style="font-size:0.72rem; font-weight:800; color:var(--accent-gold);">+1 Mod</div>
                             </div>
-                            <div style="background:rgba(94,184,138,0.14); border:1.5px solid #5eb88a; border-radius:6px; padding:6px 2px; cursor:pointer;" onclick="closeSpellModal(); rollD20('Wisdom Check ★', 3)">
+                            <div style="background:rgba(94,184,138,0.14); border:1.5px solid #5eb88a; border-radius:6px; padding:6px 2px; cursor:pointer;" onclick="closeSpellModal(); rollD20('Wisdom Check ★', 4)">
                                 <div style="font-size:0.68rem; font-weight:800; color:#6ee7b7;">WIS ★</div>
-                                <div style="font-size:1.15rem; font-weight:800; color:#ecfdf5; font-family:'JetBrains Mono',monospace;">16</div>
-                                <div style="font-size:0.72rem; font-weight:800; color:#6ee7b7;">+3 Mod</div>
+                                <div style="font-size:1.15rem; font-weight:800; color:#ecfdf5; font-family:'JetBrains Mono',monospace;">18</div>
+                                <div style="font-size:0.72rem; font-weight:800; color:#6ee7b7;">+4 Mod</div>
                             </div>
                             <div style="background:#090e1a; border:1px solid #1e293b; border-radius:6px; padding:6px 2px; cursor:pointer;" onclick="closeSpellModal(); rollD20('Charisma Check', 1)">
                                 <div style="font-size:0.68rem; font-weight:700; color:var(--text-dim);">CHA</div>
@@ -3005,7 +3067,7 @@
                         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:7px; font-size:0.75rem;">
                             <div style="background:#090e1a; border:1px solid #1e293b; border-radius:5px; padding:7px 9px;">
                                 <div style="font-weight:700; color:#38bdf8;">🗺️ Starlit Bone Star Chart</div>
-                                <div style="color:#cbd5e1; font-size:0.71rem; margin-top:2px;">2024 Druidic Focus &amp; Star Map (DC ${getSpellSaveDC()} | +${getSpellAttackMod()}) granting <strong>3/LR Free Guiding Bolts</strong>.</div>
+                                <div style="color:#cbd5e1; font-size:0.71rem; margin-top:2px;">2024 Druidic Focus &amp; Star Map (DC ${getSpellSaveDC()} | +${getSpellAttackMod()}) granting <strong>4/LR Free Guiding Bolts</strong>.</div>
                             </div>
                             <div style="background:#090e1a; border:1px solid #1e293b; border-radius:5px; padding:7px 9px;">
                                 <div style="font-weight:700; color:#c4b5fd;">🌑 Vow of the Night Sky</div>
@@ -3013,11 +3075,11 @@
                             </div>
                             <div style="background:#090e1a; border:1px solid #1e293b; border-radius:5px; padding:7px 9px;">
                                 <div style="font-weight:700; color:#4ade80;">🌿 Primal Order: Magician &amp; Herbalism</div>
-                                <div style="color:#cbd5e1; font-size:0.71rem; margin-top:2px;">Adds <strong>+3 (WIS)</strong> to Arcana &amp; Nature checks, grants +1 Cantrip, &amp; Herbalism Kit proficiency.</div>
+                                <div style="color:#cbd5e1; font-size:0.71rem; margin-top:2px;">Adds <strong>+4 (WIS)</strong> to Arcana (+5) &amp; Nature (+7 ★), grants +1 Cantrip (5 total), &amp; Herbalism Kit proficiency.</div>
                             </div>
                             <div style="background:#090e1a; border:1px solid #1e293b; border-radius:5px; padding:7px 9px;">
                                 <div style="font-weight:700; color:#fde68a;">🗣️ Languages &amp; Senses</div>
-                                <div style="color:#cbd5e1; font-size:0.71rem; margin-top:2px;"><strong>Languages:</strong> Common, Druidic, Celestial.<br><strong>Passive Perception:</strong> 15 (Darkvision 60 ft in Black Cat Form).</div>
+                                <div style="color:#cbd5e1; font-size:0.71rem; margin-top:2px;"><strong>Languages:</strong> Common, Druidic, Celestial.<br><strong>Passive Perception:</strong> 16 (Darkvision 60 ft in Black Cat Form; Max Wild Shape CR 1/2).</div>
                             </div>
                         </div>
                     </div>
@@ -3040,7 +3102,7 @@
                             <div>• <strong>Voice &amp; Day-to-Day Play (Sessions 3–14):</strong> Play him straight as their warm, awkward Percy-Jackson-vibe best friend—zero 4D-chess lying needed, because while inside his "Cael" headspace his love is 100% real! Drop 1 tiny "glitch" every 2–3 sessions (instinctively glancing toward Mt. Ghakis, spacing out at his bone Star Map).</div>
                             <div>• <strong>Handling Insight Checks:</strong> <strong>DC 10–19</strong> reads 100% pure sincerity, terror, and loyalty. <strong>DC 20+</strong> whispers: <em>"He means every word—yet looks like a boy trying just as desperately to convince <strong>himself</strong> of his own story."</em></div>
                             <div>• <strong>The "Zeke Yeager" Trigger (Derek):</strong> Never briefed on Derek's human name/face—so Derek freezing time yanked Cael's buried Scion core awake for 10 terrifying seconds in Session 2 before Cael frantically crammed it back down!</div>
-                            <div>• <strong>Combat Etiquette &amp; Red Line:</strong> Never steal PC kills! Prioritize <strong>Starry Chalice</strong> dual-heals (<code>Cure Wounds 2d8+3</code> + <code>Chalice 1d8+3</code>) and free <strong>Guiding Bolts</strong> (grants Advantage to Jacomir/Yvaine!). Stabilizes at 1 HP via <em>Vow of the Night Sky</em>.</div>
+                            <div>• <strong>Combat Etiquette &amp; Red Line:</strong> Never steal PC kills! Prioritize <strong>Starry Chalice</strong> dual-heals (<code>Cure Wounds 2d8+4</code> + <code>Chalice 1d8+4</code>), Bonus Action <strong>Lesser Restoration</strong> cleanses, and free <strong>Guiding Bolts</strong> (4/LR — grants Advantage to Jacomir/Yvaine!). Stabilizes at 1 HP via <em>Vow of the Night Sky</em>.</div>
                             <div>• <strong>Milestones &amp; Endgame:</strong> Only reveals <em>"Jude"</em> once they feel like true family (Sessions 5–8). Stepping into the <strong>Amber Temple (Sessions 15–16)</strong> shatters his dissociation wall—leaving him haunted until <strong>Session 20</strong>, when he breaks down weeping as he forces himself to turn the Root Anchor key!</div>
                         </div>
                     </details>
@@ -3568,14 +3630,14 @@
             category: "DRUIDIC STAR MAP FOCUS • Circle of the Stars (2024)",
             origin: "Carried by Caelum Jude",
             desc: "A worn ivory-and-bone scroll carved with silver constellation lines worn on a leather cord around Cael's neck.",
-            effect: "• <strong>Druidic Star Map Focus:</strong> Channels all Druid spells (DC 13 | +5).<br>• <strong>2024 Star Map:</strong> Keeps <em>Guidance</em> &amp; <em>Guiding Bolt</em> prepared and grants <strong>3/Long Rest free casts of Guiding Bolt</strong> (WIS mod)."
+            effect: "• <strong>Druidic Star Map Focus:</strong> Channels all Druid spells (DC 14 | +6).<br>• <strong>2024 Star Map:</strong> Keeps <em>Guidance</em> &amp; <em>Guiding Bolt</em> prepared and grants <strong>4/Long Rest free casts of Guiding Bolt</strong> (WIS mod)."
         },
         "yew star-wand": {
             name: "Yew Star-Wand Quarterstaff",
             category: "WEAPON & DRUIDIC FOCUS • Simple Melee (Versatile)",
             origin: "Cael's Shepherd Staff",
             desc: "A weathered pale yew walking staff etched with faint celestial constellations along the grip.",
-            effect: "• <strong>Melee Attack:</strong> +2 to Hit, 1d6 (1H) or 1d8 (2H) Bludgeoning.<br>• <strong>2024 Shillelagh Synergy:</strong> Bonus Action converts to <strong>+5 to Hit, 1d8 + 3 Force or Bludgeoning</strong> (uses WIS)."
+            effect: "• <strong>Melee Attack:</strong> +2 to Hit, 1d6 (1H) or 1d8 (2H) Bludgeoning.<br>• <strong>2024 Shillelagh Synergy:</strong> Bonus Action converts to <strong>+6 to Hit, 1d8 + 4 Force or Bludgeoning</strong> (uses WIS)."
         },
         "studded leather": {
             name: "Studded Leather Travel Vest",
@@ -4149,8 +4211,8 @@
             heroId: 'cael',
             heroName: 'Cael',
             heroEmoji: '🌟',
-            baselineTimestamp: 1796116200000,
-            baselineLabel: 'Post-Session 3 Baseline',
+            baselineTimestamp: 1796571000000,
+            baselineLabel: 'Level 4 Upgrade Baseline (Post-Session 3)',
             defaultNotes: defaultPlayerNotes,
             proficiencies: {
                 armor: ['light', 'medium', 'shield'],
@@ -4203,7 +4265,7 @@
             postAttackFollowups: [
                 {
                     id: 'starry_archer_ba',
-                    label: () => `+ Starry Archer Arrow (BA • +${getSpellAttackMod()}, 1d8+3 Rad)`,
+                    label: () => `+ Starry Archer Arrow (BA • +${getSpellAttackMod()}, 1d8+4 Rad)`,
                     cls: 'btn-help',
                     attackKinds: ['any'],
                     phases: ['damage'],

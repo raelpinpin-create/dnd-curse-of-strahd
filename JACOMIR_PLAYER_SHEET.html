@@ -764,11 +764,12 @@
                     JACOMIR YULLE <span>King of Oakenshire</span>
                 </h1>
                 <div class="hero-meta-strip">
-                    <span class="hero-meta-chip is-level">Level 3</span>
+                    <span class="hero-meta-chip is-level">Level 4</span>
                     <span class="hero-meta-chip is-class">Battle Master Fighter</span>
                     <span class="hero-meta-chip">Lawful Neutral</span>
                     <span class="hero-meta-chip">30 ft</span>
                     <span class="hero-meta-chip">Pass. Perc 13</span>
+                    <span class="hero-meta-chip">GWM (5.5e)</span>
                 </div>
             </div>
             <div class="pill-badge-group">
@@ -793,16 +794,16 @@
                             <span class="vital-mini-lbl">Initiative</span>
                             <span class="vital-mini-val" id="init-disp" style="color:var(--accent-blue);">+0</span>
                         </div>
-                        <div class="vital-stat-tile" title="Maneuver Save DC: 8 + PB (+2) + STR (+3) = 13 | Weapon Attack Bonus: +5">
+                        <div class="vital-stat-tile" title="Maneuver Save DC: 8 + PB (+2) + STR (+4) = 14 | Weapon Attack Bonus: +6">
                             <span class="vital-mini-lbl">Save DC · Hit</span>
-                            <span class="vital-mini-val" id="dc-hit-disp" style="font-size:0.86rem; color:var(--text-light);">DC 13 | +5</span>
+                            <span class="vital-mini-val" id="dc-hit-disp" style="font-size:0.86rem; color:var(--text-light);">DC 14 | +6</span>
                         </div>
                     </div>
 
                     <div class="hp-ctrl-container">
                         <div class="hp-plate-head">
                             <div class="hp-plate-readout">
-                                <span class="hp-main-num" id="hp-disp">23/31</span>
+                                <span class="hp-main-num" id="hp-disp">40/40</span>
                                 <span class="hp-sub-lbl">HP</span>
                                 <span id="hp-status-header" style="font-size:0.7rem; font-weight:700; font-family:var(--font-mono); color:var(--accent-blue);"></span>
                                 <button type="button" id="btn-clear-temp" class="rpg-clear-temp-pill" onclick="clearTempHP()" style="display:none;" title="Clear Temporary Hit Points">✕ Temp</button>
@@ -812,7 +813,7 @@
                             </div>
                         </div>
                         <div class="hp-health-bar-bg">
-                            <div class="hp-health-bar-fill" id="hp-bar" style="width: 74%;"></div>
+                            <div class="hp-health-bar-fill" id="hp-bar" style="width: 100%;"></div>
                             <div class="hp-health-bar-temp" id="hp-temp-bar" style="width: 0%;"></div>
                         </div>
                         <div class="hp-action-row">
@@ -854,9 +855,9 @@
                         <span id="saves-gear-tag" style="font-size:0.67rem; color:var(--text-muted); font-weight:600;">Prof +2</span>
                     </div>
                     <div class="saves-grid-2x3">
-                        <div class="save-box prof" onclick="rollSave('Strength Saving Throw ★', 3, true)" title="Strength Saving Throw (Proficient)">
+                        <div class="save-box prof" onclick="rollSave('Strength Saving Throw ★', 4, true)" title="Strength Saving Throw (Proficient)">
                             <span class="save-lbl">STR ★</span>
-                            <span class="save-val" id="save-val-str" style="color:var(--accent-gold);">+5</span>
+                            <span class="save-val" id="save-val-str" style="color:var(--accent-gold);">+6</span>
                         </div>
                         <div class="save-box" onclick="rollSave('Dexterity Saving Throw', 0, false)" title="Dexterity Saving Throw">
                             <span class="save-lbl">DEX</span>
@@ -908,12 +909,12 @@
                             </div>
                             <span class="prof-skill-val" style="font-family:var(--font-mono); font-weight:700; color:var(--text-muted);">+0</span>
                         </li>
-                        <li class="stat-row-item prof-item" onclick="rollSkill('Athletics (STR) ★', 3, true)">
+                        <li class="stat-row-item prof-item" onclick="rollSkill('Athletics (STR) ★', 4, true)">
                             <div class="check-left-wrap">
                                 <button type="button" class="btn-info-tiny" onclick="openSkillModal('Athletics', event)" title="View Athletics rules &amp; examples">i</button>
                                 <span style="font-weight:700; color:var(--text-light);">Athletics <small style="color:var(--accent-gold);">★ STR</small></span>
                             </div>
-                            <span class="prof-skill-val" style="font-family:var(--font-mono); font-weight:800; color:var(--accent-gold);">+5</span>
+                            <span class="prof-skill-val" style="font-family:var(--font-mono); font-weight:800; color:var(--accent-gold);">+6</span>
                         </li>
                         <li class="stat-row-item" onclick="rollSkill('Deception (CHA)', 1, false)">
                             <div class="check-left-wrap">
@@ -1021,7 +1022,7 @@
                     <div class="rpg-gold-top">
                         <button type="button" class="rpg-gold-balance-btn" onclick="openGoldHistoryModal()" title="Click to open Royal Coin Purse Ledger (10 SP = 1 GP)">
                             <span style="font-size:1rem;">🪙</span>
-                            <span id="gold-disp" class="rpg-gold-gp-val">0</span>
+                            <span id="gold-disp" class="rpg-gold-gp-val">5</span>
                             <span class="rpg-gold-gp-lbl">GP</span>
                             <span style="color:#475569;">•</span>
                             <span id="silver-disp" class="rpg-gold-sp-val">0</span>
@@ -1059,7 +1060,7 @@
                 <div class="panel notes-panel" id="player-notes-panel">
                     <div class="notes-panel-head" onclick="openPlayerNotesModal()" style="cursor:pointer;" title="Click to open Campaign Journal">
                         <span style="font-size:0.73rem; font-weight:600; color:var(--text-light); text-transform:uppercase; letter-spacing:0.08em; display:inline-flex; align-items:center; gap:7px;">
-                            📓 Player Notes <span id="player-notes-count-badge" class="notes-count-pill">7</span>
+                            📓 Player Notes <span id="player-notes-count-badge" class="notes-count-pill">8</span>
                         </span>
                     </div>
                     <div id="player-notes-mini-list" class="notes-mini-list"></div>
@@ -1089,12 +1090,12 @@
                                 </div>
                                 <span class="pill-badge pill-gold">GRAZE</span>
                             </div>
-                            <div class="action-desc" id="desc-wpn-gs"><strong>+5 to Hit</strong>, <strong>2d6 + 3 Slashing</strong>. <em>Savage Attacker:</em> rolls 2d6 twice &amp; takes higher! <em>Graze:</em> deals <strong>3 Slashing</strong> on a miss!</div>
+                            <div class="action-desc" id="desc-wpn-gs"><strong>+6 to Hit</strong>, <strong>2d6 + 6 Slashing</strong> (incl. <strong>+2 GWM</strong> on Attack Action). <em>Savage Attacker</em> · <em>Graze:</em> <strong>4 Slashing</strong> on miss!</div>
                             <div id="jacomir-mods-greatsword"></div>
                             <div class="action-btn-row">
-                                <button id="btn-atk-gs" type="button" class="btn-roll-action" onclick="rollWeaponAttack('Ancestral Greatsword (Graze: 3 Dmg on Miss)', 5, 'greatsword')">Attack</button>
-                                <button id="btn-dmg-gs" type="button" class="btn-roll-action btn-roll-dmg rpg-manual-hide" onclick="rollSavageGreatswordDamage()">Damage</button>
-                                <button id="btn-graze-gs" type="button" class="btn-act btn-act-pre rpg-manual-hide" style="font-size:0.69rem; color:var(--accent-gold); border-color:var(--border-gold);" onclick="applyGrazeDamage()" title="Weapon Mastery — Graze: On a missed attack roll, deal 3 Slashing damage (STR mod)">Graze</button>
+                                <button id="btn-atk-gs" type="button" class="btn-roll-action" onclick="rollWeaponAttack('Ancestral Greatsword (GWM +2 • Graze on Miss)', 6, 'greatsword')">Attack</button>
+                                <button id="btn-dmg-gs" type="button" class="btn-roll-action btn-roll-dmg rpg-manual-hide" onclick="rollSavageGreatswordDamage(true)">Damage</button>
+                                <button id="btn-graze-gs" type="button" class="btn-act btn-act-pre rpg-manual-hide" style="font-size:0.69rem; color:var(--accent-gold); border-color:var(--border-gold);" onclick="applyGrazeDamage()" title="Weapon Mastery — Graze: On a missed attack roll, deal STR mod + weapon bonus damage">Graze</button>
                             </div>
                         </div>
 
@@ -1109,10 +1110,10 @@
                                 </div>
                                 <span class="pill-badge">SAP · SILVER</span>
                             </div>
-                            <div class="action-desc" id="desc-wpn-sls"><strong>+5 to Hit</strong>, <strong>1d8+3 (1H)</strong> or <strong>1d10+3 (2H) Silvered Slashing</strong>. Bypasses silver-vulnerable resistances. <em>Sap:</em> target has <strong>Disadvantage</strong> on next attack.</div>
+                            <div class="action-desc" id="desc-wpn-sls"><strong>+6 to Hit</strong>, <strong>1d8+4 (1H)</strong> or <strong>1d10+4 (2H) Silvered Slashing</strong>. Bypasses silver-vulnerable resistances. <em>Sap:</em> target has <strong>Disadvantage</strong> on next attack.</div>
                             <div id="jacomir-mods-silvered_longsword"></div>
                             <div class="action-btn-row">
-                                <button id="btn-atk-sls" type="button" class="btn-roll-action" onclick="rollWeaponAttack('Ismark\'s Silvered Longsword (Sap • Bypasses Undead Resist)', 5, 'silvered_longsword')">Attack</button>
+                                <button id="btn-atk-sls" type="button" class="btn-roll-action" onclick="rollWeaponAttack('Ismark\'s Silvered Longsword (Sap • Bypasses Undead Resist)', 6, 'silvered_longsword')">Attack</button>
                                 <button id="btn-dmg-sls-2h" type="button" class="btn-roll-action btn-roll-dmg rpg-manual-hide" onclick="rollSavageLongswordDamage(true)">Damage</button>
                                 <button id="btn-dmg-sls-1h" type="button" class="btn-roll-action btn-roll-dmg rpg-manual-hide" style="display:none;" onclick="rollSavageLongswordDamage(false)">Damage</button>
                                 <button type="button" class="btn-act btn-act-pre rpg-manual-hide" style="font-size:0.69rem;" onclick="applySapDebuff()" title="5.5e Weapon Mastery — Sap: Target has Disadvantage on its next attack roll!">Sap</button>
@@ -1130,10 +1131,10 @@
                                 </div>
                                 <span class="pill-badge pill-blue">VEX</span>
                             </div>
-                            <div class="action-desc" id="desc-wpn-axe"><strong>+5 to Hit</strong>, <strong>1d6 + 3 Slashing</strong>. <em>Vex Mastery:</em> hitting grants <strong>Advantage</strong> on your next attack vs target before end of next turn.</div>
+                            <div class="action-desc" id="desc-wpn-axe"><strong>+6 to Hit</strong>, <strong>1d6 + 4 Slashing</strong>. <em>Vex Mastery:</em> hitting grants <strong>Advantage</strong> on your next attack vs target before end of next turn.</div>
                             <div id="jacomir-mods-handaxe"></div>
                             <div class="action-btn-row">
-                                <button id="btn-atk-axe" type="button" class="btn-roll-action" onclick="rollWeaponAttack('Handaxe (Melee / Thrown 20/60ft • Vex)', 5, 'handaxe')">Attack</button>
+                                <button id="btn-atk-axe" type="button" class="btn-roll-action" onclick="rollWeaponAttack('Handaxe (Melee / Thrown 20/60ft • Vex)', 6, 'handaxe')">Attack</button>
                                 <button id="btn-dmg-axe" type="button" class="btn-roll-action btn-roll-dmg rpg-manual-hide" onclick="rollSavageHandaxeDamage()">Damage</button>
                                 <button type="button" class="btn-act btn-act-pre rpg-manual-hide" style="font-size:0.69rem; color:var(--accent-blue);" onclick="activateVexAdvantage()" title="Vex Mastery: Activate Advantage on your next attack roll!">Vex (+Adv)</button>
                             </div>
@@ -1146,14 +1147,14 @@
                                     <div onclick="openSpellDetailsModal('grapple_shove')" style="cursor:pointer; color:var(--text-light);" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-light)'">
                                         Royal Grapple, Shove &amp; Pommel <span style="font-size:0.68rem; color:var(--text-muted);">ⓘ</span>
                                     </div>
-                                    <div style="font-size:0.67rem; font-weight:600; color:var(--text-muted);">Unarmed Strike · 1 Action · DC 13 Save</div>
+                                    <div style="font-size:0.67rem; font-weight:600; color:var(--text-muted);">Unarmed Strike · 1 Action · DC 14 Save</div>
                                 </div>
-                                <span class="pill-badge">DC 13</span>
+                                <span class="pill-badge">DC 14</span>
                             </div>
-                            <div class="action-desc"><strong>Pommel:</strong> +5 Hit, <strong>4 Bludgeoning</strong>. <strong>Grapple / Shove:</strong> Target makes <strong>DC 13 STR/DEX Save</strong> or Grappled / Prone / Pushed 5 ft.</div>
+                            <div class="action-desc"><strong>Pommel:</strong> +6 Hit, <strong>5 Bludgeoning</strong>. <strong>Grapple / Shove:</strong> Target makes <strong>DC 14 STR/DEX Save</strong> or Grappled / Prone / Pushed 5 ft.</div>
                             <div class="action-btn-row">
-                                <button type="button" class="btn-roll-action" onclick="castUtility('✊ <strong>Grapple / Shove (5.5e Unarmed Strike):</strong> Target within 5 ft must succeed on a <strong>DC 13 STR or DEX Saving Throw</strong> or be <strong>Grappled</strong> (Speed 0), knocked <strong>Prone</strong>, or pushed <strong>5 ft</strong>!')">✊ Grapple / Shove</button>
-                                <button type="button" class="btn-roll-action btn-roll-dmg" onclick="castUtility('✊ <strong>Gauntlet Pommel Strike (+5 Hit):</strong> Deals <strong>4 Bludgeoning Damage</strong> (1 + 3 STR)!')">Damage</button>
+                                <button type="button" class="btn-roll-action" onclick="castUtility('✊ <strong>Grapple / Shove (5.5e Unarmed Strike):</strong> Target within 5 ft must succeed on a <strong>DC 14 STR or DEX Saving Throw</strong> or be <strong>Grappled</strong> (Speed 0), knocked <strong>Prone</strong>, or pushed <strong>5 ft</strong>!')">✊ Grapple / Shove</button>
+                                <button type="button" class="btn-roll-action btn-roll-dmg" onclick="castUtility('✊ <strong>Gauntlet Pommel Strike (+6 Hit):</strong> Deals <strong>5 Bludgeoning Damage</strong> (1 + 4 STR)!')">Damage</button>
                             </div>
                         </div>
                     </div>
@@ -1172,7 +1173,7 @@
                     <div class="rpg-slot-strip">
                         <div style="font-size:0.68rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em; display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px;">
                             <span>Superiority Dice Slots (Auto-Deducts on Maneuver Use)</span>
-                            <span style="font-size:0.64rem; color:var(--accent-gold); font-weight:600; text-transform:none;">Maneuver Save DC 13 · Recharges on Short / Long Rest</span>
+                            <span style="font-size:0.64rem; color:var(--accent-gold); font-weight:600; text-transform:none;">Maneuver Save DC 14 · Recharges on Short / Long Rest</span>
                         </div>
                         <div style="background:var(--panel-sub); border:1px solid var(--card-border); border-radius:6px; padding:5px 9px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
                             <div style="display:flex; align-items:center; gap:6px;">
@@ -1204,18 +1205,18 @@
                     </div>
 
                     <div class="action-grid-2col">
-                        <!-- Second Wind (Bonus Action Heal: 1d10 + 3) -->
+                        <!-- Second Wind (Bonus Action Heal: 1d10 + 4) -->
                         <div class="action-card" data-turn-kind="bonus">
                             <div class="action-header">
                                 <div>
                                     <div onclick="openSpellDetailsModal('second_wind')" style="cursor:pointer; color:#f8fafc;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='#f8fafc'">
-                                        💨 Second Wind (1d10 + 3 Heal) <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
+                                        💨 Second Wind (1d10 + 4 Heal) <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
                                     </div>
                                     <div style="font-size:0.66rem; font-weight:700; color:#4ade80;">Bonus Action • 3 Uses/LR (+1 on SR)</div>
                                 </div>
                                 <span class="pill-badge" style="background:rgba(34,197,94,0.16); color:#86efac; border:1px solid #22c55e; font-size:0.62rem; padding:1px 6px;">3/3 USES</span>
                             </div>
-                            <div class="action-desc">Expend 1 use as a <strong>Bonus Action</strong> to immediately heal <strong>1d10 + 3 HP</strong> (automatically adds to Jacomir's HP!).</div>
+                            <div class="action-desc">Expend 1 use as a <strong>Bonus Action</strong> to immediately heal <strong>1d10 + 4 HP</strong> (automatically adds to Jacomir's HP!).</div>
                             <div class="action-btn-row">
                                 <button class="btn-roll-action btn-roll-heal" onclick="useSecondWindHeal()">Second Wind</button>
                                 <button class="btn-act btn-act-pre" style="font-size:0.68rem;" onclick="modSecondWind(1)" title="Restore +1 Second Wind use">+1 Use</button>
@@ -1257,6 +1258,23 @@
                             </div>
                         </div>
 
+                        <!-- Great Weapon Master (5.5e Level 4 General Feat) -->
+                        <div class="action-card" data-turn-kind="bonus">
+                            <div class="action-header">
+                                <div>
+                                    <div onclick="openSpellDetailsModal('great_weapon_master')" style="cursor:pointer; color:#f8fafc;" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='#f8fafc'">
+                                        ⚔️ Great Weapon Master (5.5e) <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
+                                    </div>
+                                    <div style="font-size:0.66rem; font-weight:700; color:#fbbf24;">Lv4 Feat • +2 Heavy Dmg (Atk Action) · Hew BA</div>
+                                </div>
+                                <span class="pill-badge pill-gold" style="font-size:0.62rem; padding:1px 6px;">+PB · HEW</span>
+                            </div>
+                            <div class="action-desc"><strong>Heavy Mastery:</strong> Auto-adds <strong>+PB (+2)</strong> dmg on Heavy weapon Attack Action hits! <strong>Hew (BA):</strong> After a <strong>Crit</strong> or <strong>0 HP kill</strong>, make 1 Bonus Action melee attack!</div>
+                            <div class="action-btn-row">
+                                <button type="button" class="btn-roll-action btn-roll-martial" data-rpg-turn-slot="bonus" onclick="execGwmHewAttack()">⚔️ Hew Attack (BA)</button>
+                            </div>
+                        </div>
+
                         <!-- Savage Attacker Reference Card -->
                         <div class="action-card">
                             <div class="action-header">
@@ -1270,7 +1288,7 @@
                             </div>
                             <div class="action-desc">Once per turn when you hit a target with a weapon, you can roll the weapon's damage dice twice and use either total!</div>
                             <div class="action-btn-row">
-                                <button class="btn-roll-action btn-roll-dmg" onclick="rollSavageGreatswordDamage()">🗡️ Roll Savage 2d6+3</button>
+                                <button class="btn-roll-action btn-roll-dmg" onclick="rollSavageGreatswordDamage(true)">🗡️ Roll Savage Greatsword</button>
                             </div>
                         </div>
                     </div>
@@ -1386,14 +1404,14 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="cos_firebase_config.js"></script>
-<script src="cos_rpg_engine.js?v=20261205v1"></script>
+<script src="cos_rpg_engine.js?v=20261206v1"></script>
 <script>
     // ==========================================
-    // 👑 JACOMIR YULLE MASTER STATE VARIABLES (POST-SESSION 3 — OUTSIDE VALLAKI GATES)
+    // 👑 JACOMIR YULLE MASTER STATE VARIABLES (LEVEL 4 — POST-SESSION 3)
     // ==========================================
-    let characterLevel = 3;
-    let curHP = 31;
-    let maxHP = 31;
+    let characterLevel = 4;
+    let curHP = 40;
+    let maxHP = 40;
     let tempHP = 0;
     let isChainMailActive = true; // Chain Mail (16) + Defense Fighting Style (+1) = 17 AC
     let isCoverACActive = false;  // +2 AC (Half Cover or Shield)
@@ -1415,7 +1433,7 @@
         return characterLevel >= 9 ? 4 : (characterLevel >= 5 ? 3 : 2);
     }
     function getManeuverSaveDC() {
-        return 8 + getProfBonus() + 3; // 8 + 2 (PB) + 3 (STR) = 13
+        return 8 + getProfBonus() + 4; // 8 + 2 (PB) + 4 (STR) = 14
     }
 
     // ==========================================
@@ -1647,7 +1665,7 @@
         return { extraSum, extraText: parts.length ? ' ' + parts.join(' ') : '' };
     }
 
-    function rollWeaponAttack(weaponLabel, attackBonus, weaponId) {
+    function rollWeaponAttack(weaponLabel, attackBonus, weaponId, isAttackAction = true) {
         const wMods = weaponId ? getJacomirWpnMods(weaponId) : { atkBonus: 0, dmgBonus: 0, extras: [], mod: null, coating: null };
         const modTags = [];
         if (wMods.mod) modTags.push(wMods.mod.itemName);
@@ -1655,58 +1673,63 @@
         const tagStr = modTags.length ? ` • ${modTags.join(' + ')}` : '';
         const extraOpts = {};
         if (window.COS_RPG && weaponId) {
-            const flatMod = 3 + (wMods.dmgBonus || 0);
+            const baseFlatMod = 4 + (wMods.dmgBonus || 0);
+            const gwmBonus = (weaponId === 'greatsword' && isAttackAction) ? getProfBonus() : 0;
+            const flatMod = baseFlatMod + gwmBonus;
             const extras = wMods.extras || [];
             if (weaponId === 'greatsword') {
                 COS_RPG.setRollFollowup({
-                    label: `Roll Greatsword Damage (2d6+${flatMod} Savage)`,
-                    critLabel: `Roll Brutal Crit (12 + 2d6+${flatMod} Savage)`,
-                    onDamage: () => rollSavageGreatswordDamage(),
-                    onCrit: () => COS_RPG.rollBrutalCrit({ label: 'Ancestral Greatsword', diceCount: 2, sides: 6, flatMod, dmgType: wMods.isSilvered ? 'Silvered Slashing' : 'Slashing', extras, isSavage: true })
+                    label: `Roll Greatsword Damage (2d6+${flatMod} Savage${gwmBonus ? ' • GWM' : ''})`,
+                    critLabel: `Roll Brutal Crit (12 + 2d6+${flatMod} Savage${gwmBonus ? ' • GWM' : ''})`,
+                    onDamage: () => rollSavageGreatswordDamage(isAttackAction),
+                    onCrit: () => COS_RPG.rollBrutalCrit({ label: isAttackAction ? 'Ancestral Greatsword (GWM)' : 'Ancestral Greatsword (Hew BA)', diceCount: 2, sides: 6, flatMod, dmgType: wMods.isSilvered ? 'Silvered Slashing' : (wMods.isMagical ? 'Magical Slashing' : 'Slashing'), extras, isSavage: true })
                 });
                 extraOpts.onGraze = () => applyGrazeDamage();
-                extraOpts.grazeLabel = `Graze (+${flatMod})`;
+                extraOpts.grazeLabel = `Graze (+${baseFlatMod})`;
             } else if (weaponId === 'silvered_longsword') {
                 const hit = window.__jacomirGearCache?.equippedWeaponTags?.find(w => w.tag === 'silvered_longsword');
                 const is2H = Boolean(!hit || hit.grip === '2h');
                 const sides = is2H ? 10 : 8;
                 COS_RPG.setRollFollowup({
-                    label: `Roll Silvered Longsword (${is2H ? '2H 1d10' : '1H 1d8'}+${flatMod})`,
-                    critLabel: `Roll Brutal Crit (${sides} + 1d${sides}+${flatMod} Silver)`,
+                    label: `Roll Silvered Longsword (${is2H ? '2H 1d10' : '1H 1d8'}+${baseFlatMod})`,
+                    critLabel: `Roll Brutal Crit (${sides} + 1d${sides}+${baseFlatMod} Silver)`,
                     onDamage: () => rollSavageLongswordDamage(is2H),
-                    onCrit: () => COS_RPG.rollBrutalCrit({ label: `Ismark's Silvered Longsword (${is2H ? '2H' : '1H'})`, diceCount: 1, sides, flatMod, dmgType: 'Silvered Slashing', extras, isSavage: true })
+                    onCrit: () => COS_RPG.rollBrutalCrit({ label: `Ismark's Silvered Longsword (${is2H ? '2H' : '1H'})`, diceCount: 1, sides, flatMod: baseFlatMod, dmgType: 'Silvered Slashing', extras, isSavage: true })
                 });
             } else if (weaponId === 'handaxe') {
                 COS_RPG.setRollFollowup({
-                    label: `Roll Handaxe Damage (1d6+${flatMod})`,
-                    critLabel: `Roll Brutal Crit (6 + 1d6+${flatMod})`,
+                    label: `Roll Handaxe Damage (1d6+${baseFlatMod})`,
+                    critLabel: `Roll Brutal Crit (6 + 1d6+${baseFlatMod})`,
                     onDamage: () => rollSavageHandaxeDamage(),
-                    onCrit: () => COS_RPG.rollBrutalCrit({ label: 'Handaxe (Vex)', diceCount: 1, sides: 6, flatMod, dmgType: wMods.isSilvered ? 'Silvered Slashing' : 'Slashing', extras, isSavage: true })
+                    onCrit: () => COS_RPG.rollBrutalCrit({ label: 'Handaxe (Vex)', diceCount: 1, sides: 6, flatMod: baseFlatMod, dmgType: wMods.isSilvered ? 'Silvered Slashing' : 'Slashing', extras, isSavage: true })
                 });
             }
         }
         rollD20(`${weaponLabel}${tagStr}`, attackBonus + (wMods.atkBonus || 0), extraOpts);
     }
 
-    function rollSavageGreatswordDamage() {
+    function rollSavageGreatswordDamage(isAttackAction = true) {
         const wMods = getJacomirWpnMods('greatsword');
-        const flatMod = 3 + (wMods.dmgBonus || 0);
-        const dmgType = wMods.isSilvered ? 'Silvered Slashing' : 'Slashing';
+        const gwmBonus = isAttackAction ? getProfBonus() : 0;
+        const baseFlat = 4 + (wMods.dmgBonus || 0);
+        const flatMod = baseFlat + gwmBonus;
+        const dmgType = wMods.isSilvered ? 'Silvered Slashing' : (wMods.isMagical ? 'Magical Slashing' : 'Slashing');
+        const gwmNote = gwmBonus ? `Heavy Weapon Mastery: +${gwmBonus} PB included (Attack Action)` : 'Hew Bonus Action (no GWM +PB on BA)';
         if (window.COS_RPG && COS_RPG.isManualDiceMode && COS_RPG.isManualDiceMode()) {
             const parts = [{ expr: '2d6', type: dmgType }];
             (wMods.extras || []).forEach(ex => { if (ex.dice) parts.push({ expr: ex.dice, type: ex.type || 'Mod' }); });
             COS_RPG.logManualDamage({
-                label: 'Ancestral Greatsword',
+                label: isAttackAction ? 'Ancestral Greatsword (GWM)' : 'Ancestral Greatsword (Hew BA)',
                 diceParts: parts,
                 flatMod,
                 dmgType,
                 isSavage: true,
-                notes: (wMods.saveNotes && wMods.saveNotes.length) ? wMods.saveNotes.join(' • ') : 'Graze Mastery: Still deals +' + flatMod + ' on a miss.',
-                onDigitalRoll: () => COS_RPG.runManualDigitalFallback(() => rollSavageGreatswordDamage())
+                notes: `${gwmNote} • Graze Mastery: Still deals +${baseFlat} on a miss.` + ((wMods.saveNotes && wMods.saveNotes.length) ? ' • ' + wMods.saveNotes.join(' • ') : ''),
+                onDigitalRoll: () => COS_RPG.runManualDigitalFallback(() => rollSavageGreatswordDamage(isAttackAction))
             });
             return;
         }
-        // Savage Attacker: Roll 2d6 twice and take the higher total + 3 STR!
+        // Savage Attacker: Roll 2d6 twice and take the higher total + 4 STR (+2 GWM on Attack Action + mod)!
         const r1a = Math.floor(Math.random() * 6) + 1;
         const r1b = Math.floor(Math.random() * 6) + 1;
         const sum1 = r1a + r1b;
@@ -1719,20 +1742,45 @@
         const ex = rollJacomirExtraDice(wMods);
         const total = chosenSum + flatMod + ex.extraSum;
         const notes = wMods.saveNotes && wMods.saveNotes.length ? ` <small style="color:#fde68a;">(${wMods.saveNotes.join(' • ')})</small>` : '';
-        if (window.COS_RPG && COS_RPG.setLastDamageContext) COS_RPG.setLastDamageContext({ total, isCrit: false, label: 'Ancestral Greatsword', allowOnHitAddons: true });
-        logRoll(`🗡️ <strong>Ancestral Greatsword Damage (Savage Attacker):</strong> Roll 1 [${r1a}+${r1b}=${sum1}] vs Roll 2 [${r2a}+${r2b}=${sum2}] ➔ Kept <strong>${chosenSum}</strong> + ${flatMod}${ex.extraText} = <span style="font-size:1.08rem; color:#f87171; font-weight:800;">${total} ${dmgType} Damage</span>!${notes}`);
+        const gwmTag = gwmBonus ? ` <small style="color:#fbbf24;">(incl. +${gwmBonus} GWM)</small>` : '';
+        if (window.COS_RPG && COS_RPG.setLastDamageContext) COS_RPG.setLastDamageContext({ total, isCrit: false, label: isAttackAction ? 'Ancestral Greatsword (GWM)' : 'Ancestral Greatsword (Hew BA)', allowOnHitAddons: true });
+        logRoll(`🗡️ <strong>Ancestral Greatsword Damage (Savage Attacker${gwmBonus ? ' • GWM' : ''}):</strong> Roll 1 [${r1a}+${r1b}=${sum1}] vs Roll 2 [${r2a}+${r2b}=${sum2}] ➔ Kept <strong>${chosenSum}</strong> + ${flatMod}${ex.extraText} = <span style="font-size:1.08rem; color:#f87171; font-weight:800;">${total} ${dmgType} Damage</span>!${gwmTag}${notes}`);
     }
 
     function applyGrazeDamage() {
         const wMods = getJacomirWpnMods('greatsword');
-        const grazeTotal = 3 + (wMods.dmgBonus || 0);
-        logRoll(`⚡ <strong>Weapon Mastery — Graze (Ancestral Greatsword):</strong> Even on a missed attack roll, Jacomir's heavy blade scrapes through the enemy's guard for <strong><span style="color:#fbbf24; font-size:1.05rem;">${grazeTotal} ${wMods.isSilvered ? 'Silvered ' : ''}Slashing Damage</span></strong> (STR modifier${wMods.dmgBonus ? ` + ${wMods.dmgBonus} mod` : ''})!`);
+        const grazeTotal = 4 + (wMods.dmgBonus || 0);
+        const dType = wMods.isSilvered ? 'Silvered Slashing' : (wMods.isMagical ? 'Magical Slashing' : 'Slashing');
+        logRoll(`⚡ <strong>Weapon Mastery — Graze (Ancestral Greatsword):</strong> Even on a missed attack roll, Jacomir's heavy blade scrapes through the enemy's guard for <strong><span style="color:#fbbf24; font-size:1.05rem;">${grazeTotal} ${dType} Damage</span></strong> (STR +4${wMods.dmgBonus ? ` + ${wMods.dmgBonus} mod` : ''})!`);
+    }
+
+    function execGwmHewAttack() {
+        const equipped = getJacomirEquippedRiposteWeapons();
+        const wpn = equipped[0];
+        if (!wpn) {
+            rollWeaponAttack('Great Weapon Master — Hew Cleave (Bonus Action)', 6, 'greatsword', false);
+            return;
+        }
+        const shortNm = formatRiposteShortName(wpn);
+        if (wpn.weaponId === 'greatsword') {
+            rollWeaponAttack(`GWM Hew Cleave — ${shortNm} (Bonus Action • Crit/Kill)`, 6, 'greatsword', false);
+            return;
+        }
+        if (wpn.weaponId === 'silvered_longsword') {
+            rollWeaponAttack(`GWM Hew Cleave — ${shortNm} (Bonus Action • Crit/Kill)`, 6, 'silvered_longsword', false);
+            return;
+        }
+        if (wpn.weaponId === 'handaxe') {
+            rollWeaponAttack(`GWM Hew Cleave — ${shortNm} (Bonus Action • Crit/Kill)`, 6, 'handaxe', false);
+            return;
+        }
+        rollD20(`GWM Hew Cleave — ${shortNm} (Bonus Action • Crit/Kill)`, wpn.atkBonus);
     }
 
     function rollSavageLongswordDamage(twoHanded = true) {
         const wMods = getJacomirWpnMods('silvered_longsword');
         const sides = twoHanded ? 10 : 8;
-        const flatMod = 3 + (wMods.dmgBonus || 0);
+        const flatMod = 4 + (wMods.dmgBonus || 0);
         const grip = twoHanded ? `2H Versatile (1d10+${flatMod})` : `1H (1d8+${flatMod})`;
         if (window.COS_RPG && COS_RPG.isManualDiceMode && COS_RPG.isManualDiceMode()) {
             const parts = [{ expr: `1d${sides}`, type: 'Silvered Slashing' }];
@@ -1764,7 +1812,7 @@
 
     function rollSavageHandaxeDamage() {
         const wMods = getJacomirWpnMods('handaxe');
-        const flatMod = 3 + (wMods.dmgBonus || 0);
+        const flatMod = 4 + (wMods.dmgBonus || 0);
         const dmgType = wMods.isSilvered ? 'Silvered Slashing' : 'Slashing';
         if (window.COS_RPG && COS_RPG.isManualDiceMode && COS_RPG.isManualDiceMode()) {
             const parts = [{ expr: '1d6', type: dmgType }];
@@ -1811,10 +1859,10 @@
             components: "1 Superiority Die (d8)",
             duration: "Instantaneous Damage Reduction",
             wikiUrl: "https://5e.tools/optionalfeatures.html#parry_phb",
-            attackMod: "Reduces Incoming Melee Damage by 1d8 + 3 (STR Mod)",
-            damage: "Prevents 4 to 11 Damage on the Spot!",
-            desc: "Reaction when damaged by a melee attack: expend 1 Superiority Die to reduce the damage taken by 1d8 + 3 (STR)!",
-            fullRules: "When another creature damages you with a melee attack, you can use your <strong>Reaction</strong> and expend one Superiority Die to reduce the damage by the number you roll on your Superiority Die + your Strength modifier (<strong>1d8 + 3</strong>).",
+            attackMod: "Reduces Incoming Melee Damage by 1d8 + 4 (STR Mod)",
+            damage: "Prevents 5 to 12 Damage on the Spot!",
+            desc: "Reaction when damaged by a melee attack: expend 1 Superiority Die to reduce the damage taken by 1d8 + 4 (STR)!",
+            fullRules: "When another creature damages you with a melee attack, you can use your <strong>Reaction</strong> and expend one Superiority Die to reduce the damage by the number you roll on your Superiority Die + your Strength modifier (<strong>1d8 + 4</strong>).",
             flavor: "King Jacomir catches the beast's fangs on the crossguard of his ancestral greatsword and shoves it aside with iron force.",
             buttons: [
                 { label: "Parry", class: "btn-roll-action", costDie: true, onClick: () => execParryManeuver() }
@@ -1831,8 +1879,8 @@
             components: "1 Superiority Die (d8)",
             duration: "Instantaneous Counter-Attack",
             wikiUrl: "https://5e.tools/optionalfeatures.html#riposte_phb",
-            attackMod: "+5 Melee Weapon Attack as a Reaction",
-            damage: "Greatsword (2d6 + 1d8 + 3) or Handaxe (1d6 + 1d8 + 3) Slashing",
+            attackMod: "+6 Melee Weapon Attack as a Reaction",
+            damage: "Greatsword (2d6 + 1d8 + 4) or Silvered Longsword (1d10 + 1d8 + 4) Slashing",
             desc: "Reaction when a melee attack misses you: expend 1 Superiority Die to make an immediate melee attack (+1d8 dmg on hit)!",
             fullRules: "When a creature misses you with a melee attack, you can use your <strong>Reaction</strong> and expend one Superiority Die to make a melee weapon attack against the creature. If you hit, you add the Superiority Die (<strong>+1d8</strong>) to the attack's damage roll!",
             flavor: "As the enemy's claw whistles past his chain mail, Jacomir pivots on his heel and drives two feet of Oakenshire steel through their ribs.",
@@ -1844,7 +1892,7 @@
         {
             id: "maneuver_menacing",
             name: "Menacing Attack",
-            tag: "On Weapon Hit • -1 Superiority Die • DC 13 WIS Save",
+            tag: "On Weapon Hit • -1 Superiority Die • DC 14 WIS Save",
             tagColor: "#f87171",
             school: "Battle Master Maneuver (Offensive Control)",
             castingTime: "Part of hitting a creature with a weapon attack",
@@ -1852,10 +1900,10 @@
             components: "1 Superiority Die (d8)",
             duration: "Frightened until the end of your next turn",
             wikiUrl: "https://5e.tools/optionalfeatures.html#menacing%20attack_phb",
-            attackMod: "DC 13 Wisdom Saving Throw (8 + PB + STR)",
+            attackMod: "DC 14 Wisdom Saving Throw (8 + PB + STR)",
             damage: "+1d8 Weapon Damage + Target is Frightened of You!",
-            desc: "When you hit with a weapon: expend 1 Superiority Die to add +1d8 damage & force a DC 13 WIS save or Frightened!",
-            fullRules: "When you hit a creature with a weapon attack, you can expend one Superiority Die to attempt to frighten the target. You add the Superiority Die (<strong>+1d8</strong>) to the attack's damage roll, and the target must make a <strong>DC 13 Wisdom saving throw</strong>. On a failed save, it is <strong>Frightened</strong> of you until the end of your next turn (Disadvantage on all attack rolls and ability checks while you are in line of sight, and it cannot willingly move closer to you!).",
+            desc: "When you hit with a weapon: expend 1 Superiority Die to add +1d8 damage & force a DC 14 WIS save or Frightened!",
+            fullRules: "When you hit a creature with a weapon attack, you can expend one Superiority Die to attempt to frighten the target. You add the Superiority Die (<strong>+1d8</strong>) to the attack's damage roll, and the target must make a <strong>DC 14 Wisdom saving throw</strong>. On a failed save, it is <strong>Frightened</strong> of you until the end of your next turn (Disadvantage on all attack rolls and ability checks while you are in line of sight, and it cannot willingly move closer to you!).",
             flavor: "Jacomir's eyes lock onto his foe with the terrifying, unyielding authority of a king who has walked through the death of his own realm.",
             buttons: [
                 { label: "Menacing Attack", class: "btn-roll-action btn-roll-dmg", costDie: true, onClick: () => execMenacingAttack() }
@@ -1876,10 +1924,10 @@
             is2H: true,
             gripTag: '2H',
             versatile: false,
-            atkBonus: 5 + (gsMods.atkBonus || 0),
+            atkBonus: 6 + (gsMods.atkBonus || 0),
             dmgDice: '2d6',
-            flatMod: 3 + (gsMods.dmgBonus || 0),
-            abilityMod: 3,
+            flatMod: 4 + (gsMods.dmgBonus || 0),
+            abilityMod: 4,
             dmgType: gsMods.isSilvered ? 'Silvered Slashing' : 'Slashing',
             extras: gsMods.extras || [],
             isSilvered: Boolean(gsMods.isSilvered),
@@ -2000,18 +2048,18 @@
             COS_RPG.logManualHeal({
                 label: `🛡️ Maneuver — Parry (Reaction • ${curSupDice}/${maxSupDice} d8s left)`,
                 diceParts: [{ expr: '1d8', type: 'Superiority' }],
-                flatMod: 3,
+                flatMod: 4,
                 healMode: false,
                 applyLabel: '💚 Refund Prevented HP',
-                notes: 'Roll 1d8 + 3 STR to reduce incoming melee damage! If you already subtracted the hit, type the prevented total below to refund HP.',
+                notes: 'Roll 1d8 + 4 STR to reduce incoming melee damage! If you already subtracted the hit, type the prevented total below to refund HP.',
                 onApplyCustom: (val) => stepHPMulti(val, 'Parry Damage Reduction (Real Dice)'),
                 onDigitalRoll: () => COS_RPG.runManualDigitalFallback(() => execParryManeuver())
             });
             return;
         }
         const d8 = Math.floor(Math.random() * 8) + 1;
-        const red = d8 + 3; // 1d8 + STR (+3)
-        logRoll(`🛡️ <strong>Maneuver — Parry (Reaction • ${curSupDice}/${maxSupDice} d8s left):</strong> Rolled 1d8(${d8}) + 3 STR = Reduce incoming melee damage by <strong><span style="color:#38bdf8; font-size:1.08rem;">-${red} Damage</span></strong>! <button type="button" class="btn-act btn-act-heal" style="margin-left:6px;" onclick="stepHPMulti(${red}, 'Parry Damage Reduction')">💚 Refund ${red} HP</button>`);
+        const red = d8 + 4; // 1d8 + STR (+4)
+        logRoll(`🛡️ <strong>Maneuver — Parry (Reaction • ${curSupDice}/${maxSupDice} d8s left):</strong> Rolled 1d8(${d8}) + 4 STR = Reduce incoming melee damage by <strong><span style="color:#38bdf8; font-size:1.08rem;">-${red} Damage</span></strong>! <button type="button" class="btn-act btn-act-heal" style="margin-left:6px;" onclick="stepHPMulti(${red}, 'Parry Damage Reduction')">💚 Refund ${red} HP</button>`);
     }
 
     function buildRiposteDamageSpec(wpn, isCrit = false) {
@@ -2139,7 +2187,7 @@
             ctx.mergeManualAddon({
                 id: 'menacing_attack',
                 dicePart: { expr: '1d8', type: 'Menacing' },
-                cue: { text: `DC 13 WIS Save or Frightened until end of next turn (${curSupDice}/${maxSupDice} d8s left)`, cls: 'is-save' }
+                cue: { text: `DC 14 WIS Save or Frightened until end of next turn (${curSupDice}/${maxSupDice} d8s left)`, cls: 'is-save' }
             });
             return;
         }
@@ -2153,7 +2201,7 @@
                 name: isCrit ? `Crit Menacing Attack (${curSupDice}/${maxSupDice} d8s left)` : `Menacing Attack (${curSupDice}/${maxSupDice} d8s left)`,
                 formulaHtml,
                 bonusDmg: bonus,
-                noteHtml: 'Target must pass a <strong>DC 13 WIS Save</strong> or be <strong>Frightened of Jacomir</strong> until end of your next turn.'
+                noteHtml: 'Target must pass a <strong>DC 14 WIS Save</strong> or be <strong>Frightened of Jacomir</strong> until end of your next turn.'
             });
             return;
         }
@@ -2200,7 +2248,7 @@
             flatMod: 0,
             dmgType: 'Weapon',
             isCrit: Boolean(isCrit),
-            extraCues: [{ text: 'DC 13 WIS Save or Frightened until end of next turn', cls: 'is-save' }],
+            extraCues: [{ text: 'DC 14 WIS Save or Frightened until end of next turn', cls: 'is-save' }],
             notes: typeof baseDmgTotal === 'number'
                 ? `Add to your ${baseDmgTotal} hit damage.`
                 : 'Add to your weapon hit damage.',
@@ -2216,7 +2264,7 @@
         const combinedHtml = typeof baseDmgTotal === 'number'
             ? ` ➔ <strong style="color:#fde68a; font-size:1.12rem;">Combined Total: ${baseDmgTotal + bonus} Damage</strong>`
             : '';
-        logRoll(`<strong>${isCrit ? 'BRUTAL CRIT — ' : ''}Menacing Attack (${curSupDice}/${maxSupDice} d8s left):</strong> ${rollFormula} = <strong><span style="color:#f87171; font-size:1.08rem;">+${bonus} Damage</span></strong>${combinedHtml} — target must pass a <strong>DC 13 Wisdom Saving Throw</strong> or be <strong>Frightened of Jacomir</strong> until the end of your next turn.`);
+        logRoll(`<strong>${isCrit ? 'BRUTAL CRIT — ' : ''}Menacing Attack (${curSupDice}/${maxSupDice} d8s left):</strong> ${rollFormula} = <strong><span style="color:#f87171; font-size:1.08rem;">+${bonus} Damage</span></strong>${combinedHtml} — target must pass a <strong>DC 14 Wisdom Saving Throw</strong> or be <strong>Frightened of Jacomir</strong> until the end of your next turn.`);
     }
 
     // ==========================================
@@ -2225,21 +2273,21 @@
     const spellActionDatabase = {
         "greatsword_jacomir": {
             id: "greatsword_jacomir",
-            name: "🗡️ Ancestral Greatsword of Oakenshire (Graze + Savage Attacker)",
+            name: "🗡️ Ancestral Greatsword of Oakenshire (GWM + Graze + Savage Attacker)",
             school: "Martial Melee Weapon (Heavy, Two-Handed)",
             castingTime: "1 Action",
             range: "5 ft Melee Reach",
-            components: "STR +3, PB +2 (+5 to Hit)",
+            components: "STR +4, PB +2 (+6 to Hit)",
             duration: "Instantaneous",
             wikiUrl: "https://5e.tools/items.html#greatsword_xphb",
-            attackMod: "+5 to Hit (STR +3, PB +2)",
-            damage: "2d6 + 3 Slashing (Savage Attacker rolls 2d6 twice!) • Graze: 3 Slashing on Miss",
-            fullRules: "• <strong>Heavy Two-Handed Cleave:</strong> Deals <strong>2d6 + 3 Slashing damage</strong> on a hit.<br>• <strong>Origin Feat — Savage Attacker (1/Turn):</strong> Once per turn when you hit a target with a weapon, you can roll the weapon's damage dice twice and use either total! The <em>[💥 2d6+3 (Savage)]</em> button automatically rolls two sets of 2d6 and picks the higher total.<br>• <strong>5.5e Weapon Mastery — Graze:</strong> If your attack roll with this Greatsword misses a creature, you can deal damage to that creature equal to the ability modifier you used to make the attack roll (<strong>3 Slashing damage</strong>).",
+            attackMod: "+6 to Hit (STR +4, PB +2)",
+            damage: "2d6 + 6 Slashing on Attack Action (+4 STR +2 GWM, +1 w/ Edge-Guard = 2d6+7 Magical!) • Graze: 4 (+1) on Miss",
+            fullRules: "• <strong>Heavy Two-Handed Cleave:</strong> Deals <strong>2d6 + 4 Slashing</strong> base, plus <strong>+PB (+2) Heavy Weapon Mastery</strong> (Great Weapon Master) on Attack Action hits (<strong>2d6 + 6</strong>, or <strong>2d6 + 7 Magical</strong> with Honed Edge-Guard!).<br>• <strong>Origin Feat — Savage Attacker (1/Turn):</strong> Once per turn when you hit a target with a weapon, roll the weapon's damage dice twice and use either total!<br>• <strong>5.5e Weapon Mastery — Graze:</strong> If your attack roll with this Greatsword misses a creature, you still deal damage equal to your Strength modifier (+4, or <strong>5 Magical Slashing</strong> with Honed Edge-Guard!).",
             flavor: "Forged in the royal smithies of Oakenshire before the Mists swallowed the realm, its steel never leaves an enemy unscathed—even when they parry.",
             modalButtons: [
-                { label: "🗡️ Attack (+5)", class: "btn-roll-action", onClick: () => { closeSpellModal(); rollWeaponAttack('Ancestral Greatsword (+5)', 5); } },
-                { label: "💥 Roll Savage 2d6+3", class: "btn-roll-action btn-roll-dmg", onClick: () => { closeSpellModal(); rollSavageGreatswordDamage(); } },
-                { label: "⚡ Graze (3 Dmg on Miss)", class: "btn-act btn-act-pre", onClick: () => { closeSpellModal(); applyGrazeDamage(); } }
+                { label: "🗡️ Attack (+6)", class: "btn-roll-action", onClick: () => { closeSpellModal(); rollWeaponAttack('Ancestral Greatsword (GWM +2 • Graze)', 6, 'greatsword', true); } },
+                { label: "💥 Roll Savage 2d6+6", class: "btn-roll-action btn-roll-dmg", onClick: () => { closeSpellModal(); rollSavageGreatswordDamage(true); } },
+                { label: "⚡ Graze (Miss Dmg)", class: "btn-act btn-act-pre", onClick: () => { closeSpellModal(); applyGrazeDamage(); } }
             ]
         },
         "silvered_longsword_jacomir": {
@@ -2248,17 +2296,17 @@
             school: "Martial Melee Weapon (Versatile • Silvered)",
             castingTime: "1 Action",
             range: "5 ft Melee Reach",
-            components: "STR +3, PB +2 (+5 to Hit)",
+            components: "STR +4, PB +2 (+6 to Hit)",
             duration: "Instantaneous",
             wikiUrl: "https://5e.tools/items.html#longsword_xphb",
-            attackMod: "+5 to Hit (STR +3, PB +2)",
-            damage: "1d8 + 3 (1H) or 1d10 + 3 (2H) Silvered Slashing • Sap: Disadvantage on Enemy's Next Attack!",
-            fullRules: "• <strong>Silvered Blade (Bypasses Resistance):</strong> Deals <strong>Silvered Slashing damage</strong>, completely bypassing nonmagical bludgeoning, piercing, and slashing resistances and immunities of <strong>creatures vulnerable to silvered weapons</strong>.<br>• <strong>Versatile:</strong> Wield one-handed for <strong>1d8 + 3</strong> or two-handed for <strong>1d10 + 3</strong> (both auto-roll twice via <em>Savage Attacker</em>!).<br>• <strong>5.5e Weapon Mastery — Sap:</strong> If you hit a creature with this Longsword, that creature has <strong>Disadvantage on its next attack roll</strong> before the start of your next turn!",
+            attackMod: "+6 to Hit (STR +4, PB +2)",
+            damage: "1d8 + 4 (1H) or 1d10 + 4 (2H) Silvered Slashing • Sap: Disadvantage on Enemy's Next Attack!",
+            fullRules: "• <strong>Silvered Blade (Bypasses Resistance):</strong> Deals <strong>Silvered Slashing damage</strong>, completely bypassing nonmagical bludgeoning, piercing, and slashing resistances and immunities of <strong>creatures vulnerable to silvered weapons</strong>.<br>• <strong>Versatile:</strong> Wield one-handed for <strong>1d8 + 4</strong> or two-handed for <strong>1d10 + 4</strong> (both auto-roll twice via <em>Savage Attacker</em>!).<br>• <strong>5.5e Weapon Mastery — Sap:</strong> If you hit a creature with this Longsword, that creature has <strong>Disadvantage on its next attack roll</strong> before the start of your next turn!",
             flavor: "Spared from the Indirovich Manor armory by Ismark Kolyanovich—moon-bright Barovian silver bonded cleanly over tempered steel to cut through the immortal hide of Strahd's undead.",
             modalButtons: [
-                { label: "⚔️ Silver Attack (+5)", class: "btn-roll-action", onClick: () => { closeSpellModal(); rollWeaponAttack("Ismark's Silvered Longsword (+5 • Sap)", 5, 'silvered_longsword'); } },
-                { label: "💥 Savage 2H (1d10+3)", gripOnly: '2h', class: "btn-roll-action btn-roll-dmg", onClick: () => { closeSpellModal(); rollSavageLongswordDamage(true); } },
-                { label: "💥 Savage 1H (1d8+3)", gripOnly: '1h', class: "btn-roll-action btn-roll-dmg", onClick: () => { closeSpellModal(); rollSavageLongswordDamage(false); } },
+                { label: "⚔️ Silver Attack (+6)", class: "btn-roll-action", onClick: () => { closeSpellModal(); rollWeaponAttack("Ismark's Silvered Longsword (+6 • Sap)", 6, 'silvered_longsword'); } },
+                { label: "💥 Savage 2H (1d10+4)", gripOnly: '2h', class: "btn-roll-action btn-roll-dmg", onClick: () => { closeSpellModal(); rollSavageLongswordDamage(true); } },
+                { label: "💥 Savage 1H (1d8+4)", gripOnly: '1h', class: "btn-roll-action btn-roll-dmg", onClick: () => { closeSpellModal(); rollSavageLongswordDamage(false); } },
                 { label: "🛡️ Sap (Disadv)", class: "btn-act btn-act-pre", onClick: () => { closeSpellModal(); applySapDebuff(); } }
             ]
         },
@@ -2268,16 +2316,16 @@
             school: "Simple Melee / Thrown Weapon (Light, Thrown 20/60 ft)",
             castingTime: "1 Action",
             range: "5 ft Melee or Thrown 20/60 ft",
-            components: "STR +3, PB +2 (+5 to Hit)",
+            components: "STR +4, PB +2 (+6 to Hit)",
             duration: "Instantaneous",
             wikiUrl: "https://5e.tools/items.html#handaxe_xphb",
-            attackMod: "+5 to Hit (STR +3, PB +2)",
-            damage: "1d6 + 3 Slashing • Vex Mastery: Grants Advantage on Next Attack!",
-            fullRules: "• <strong>Melee or Ranged Throw (20/60 ft):</strong> Deals <strong>1d6 + 3 Slashing damage</strong>.<br>• <strong>5.5e Weapon Mastery — Vex:</strong> If you hit a creature with this Handaxe and deal damage to the creature, you have <strong>Advantage on your next attack roll</strong> against that creature before the end of your next turn!",
+            attackMod: "+6 to Hit (STR +4, PB +2)",
+            damage: "1d6 + 4 Slashing • Vex Mastery: Grants Advantage on Next Attack!",
+            fullRules: "• <strong>Melee or Ranged Throw (20/60 ft):</strong> Deals <strong>1d6 + 4 Slashing damage</strong>.<br>• <strong>5.5e Weapon Mastery — Vex:</strong> If you hit a creature with this Handaxe and deal damage to the creature, you have <strong>Advantage on your next attack roll</strong> against that creature before the end of your next turn!",
             flavor: "Weighted throwing axes strapped to Jacomir's belt for setting up devastating follow-up Greatsword cleaves.",
             modalButtons: [
-                { label: "🪓 Attack (+5)", class: "btn-roll-action", onClick: () => { closeSpellModal(); rollWeaponAttack('Handaxe (+5 • Vex)', 5); } },
-                { label: "💥 Roll Savage 1d6+3", class: "btn-roll-action btn-roll-dmg", onClick: () => { closeSpellModal(); rollSavageHandaxeDamage(); } }
+                { label: "🪓 Attack (+6)", class: "btn-roll-action", onClick: () => { closeSpellModal(); rollWeaponAttack('Handaxe (+6 • Vex)', 6, 'handaxe'); } },
+                { label: "💥 Roll Savage 1d6+4", class: "btn-roll-action btn-roll-dmg", onClick: () => { closeSpellModal(); rollSavageHandaxeDamage(); } }
             ]
         },
         "grapple_shove": {
@@ -2286,15 +2334,15 @@
             school: "Standard Martial Action",
             castingTime: "1 Action (or Opportunity Attack)",
             range: "5 ft Reach",
-            components: "Unarmed Strike DC 13 (8 + PB + STR)",
+            components: "Unarmed Strike DC 14 (8 + PB + STR)",
             duration: "Instantaneous / Until Grapple Ends",
             wikiUrl: "https://5e.tools/actions.html#unarmed%20strike_xphb",
-            attackMod: "Save DC 13 (STR or DEX Save) or +5 to Hit",
-            damage: "4 Bludgeoning Damage, Grappled (Speed 0), or Shoved (Prone / 5ft Push)",
-            fullRules: "Under the 2024 (5.5e) rules, whenever you make an Unarmed Strike, you can choose one of three options:<br>• <strong>Damage:</strong> Make an attack roll (<strong>+5 to hit</strong>) dealing <strong>4 Bludgeoning damage</strong> (1 + 3 STR).<br>• <strong>Grapple:</strong> The target must succeed on a <strong>DC 13 Strength or Dexterity saving throw</strong> (it chooses which) or have the <strong>Grappled</strong> condition (Speed 0, Disadvantage on attacks against anyone other than you!).<br>• <strong>Shove:</strong> The target must succeed on a <strong>DC 13 Strength or Dexterity saving throw</strong> or you either push it <strong>5 feet away</strong> (e.g., out a carriage window!) or knock it <strong>Prone</strong>!",
+            attackMod: "Save DC 14 (STR or DEX Save) or +6 to Hit",
+            damage: "5 Bludgeoning Damage, Grappled (Speed 0), or Shoved (Prone / 5ft Push)",
+            fullRules: "Under the 2024 (5.5e) rules, whenever you make an Unarmed Strike, you can choose one of three options:<br>• <strong>Damage:</strong> Make an attack roll (<strong>+6 to hit</strong>) dealing <strong>5 Bludgeoning damage</strong> (1 + 4 STR).<br>• <strong>Grapple:</strong> The target must succeed on a <strong>DC 14 Strength or Dexterity saving throw</strong> (it chooses which) or have the <strong>Grappled</strong> condition (Speed 0, Disadvantage on attacks against anyone other than you!).<br>• <strong>Shove:</strong> The target must succeed on a <strong>DC 14 Strength or Dexterity saving throw</strong> or you either push it <strong>5 feet away</strong> (e.g., out a carriage window!) or knock it <strong>Prone</strong>!",
             flavor: "Jacomir grabs a lunging wolf by the throat with an iron gauntlet and hurls it back into the storm.",
             modalButtons: [
-                { label: "✊ Declare Grapple/Shove (DC 13)", class: "btn-roll-action", onClick: () => { closeSpellModal(); castUtility('✊ <strong>Grapple / Shove (DC 13 STR/DEX Save):</strong> Target is Grappled, knocked Prone, or pushed 5 ft!'); } }
+                { label: "✊ Declare Grapple/Shove (DC 14)", class: "btn-roll-action", onClick: () => { closeSpellModal(); castUtility('✊ <strong>Grapple / Shove (DC 14 STR/DEX Save):</strong> Target is Grappled, knocked Prone, or pushed 5 ft!'); } }
             ]
         },
         "second_wind": {
@@ -2307,9 +2355,9 @@
             duration: "Instantaneous",
             wikiUrl: "https://5e.tools/classes.html#fighter_xphb",
             attackMod: "Automatic Self-Heal",
-            damage: "Restores 1d10 + 3 Hit Points",
-            fullRules: "You have a limited well of physical and mental stamina that you can draw on. As a <strong>Bonus Action</strong>, you can expend one use of this feature to regain Hit Points equal to <strong>1d10 + your Fighter level (1d10 + 3)</strong>.<br><br>• You have <strong>3 uses</strong> of Second Wind at Level 3, regaining <strong>1 expended use</strong> when you finish a Short Rest and all 3 uses when you finish a Long Rest.",
-            flavor: "Jacomir steadies his breathing,Tightening his grip on his hilt as a sovereign's resolve dulls the pain of his wounds.",
+            damage: "Restores 1d10 + 4 Hit Points",
+            fullRules: "You have a limited well of physical and mental stamina that you can draw on. As a <strong>Bonus Action</strong>, you can expend one use of this feature to regain Hit Points equal to <strong>1d10 + your Fighter level (1d10 + 4)</strong>.<br><br>• You have <strong>3 uses</strong> of Second Wind at Level 4, regaining <strong>1 expended use</strong> when you finish a Short Rest and all 3 uses when you finish a Long Rest.",
+            flavor: "Jacomir steadies his breathing, tightening his grip on his hilt as a sovereign's resolve dulls the pain of his wounds.",
             modalButtons: [
                 { label: "Second Wind", class: "btn-roll-action btn-roll-heal", onClick: () => { closeSpellModal(); useSecondWindHeal(); } }
             ]
@@ -2348,6 +2396,23 @@
                 { label: "Action Surge", class: "btn-roll-action btn-roll-martial", onClick: () => { closeSpellModal(); useActionSurge(); } }
             ]
         },
+        "great_weapon_master": {
+            id: "great_weapon_master",
+            name: "⚔️ General Feat: Great Weapon Master (2024 / 5.5e)",
+            school: "Level 4 General Feat (2024 PHB • Prerequisite: STR 13+)",
+            castingTime: "Passive (Attack Action) & 1 Bonus Action (Hew)",
+            range: "Melee Weapon Reach (5 ft)",
+            components: "Heavy Weapon (Heavy Weapon Mastery) • Any Melee Weapon (Hew)",
+            duration: "Permanent Feat",
+            wikiUrl: "https://5e.tools/feats.html#great%20weapon%20master_xphb",
+            attackMod: "+1 Strength (17 ➔ 18 STR, +4 Mod) • +6 to Hit • Maneuver DC 14",
+            damage: "+PB (+2 now, +3 at Lv5) Heavy Weapon Damage on Attack Action + Bonus Action Hew Cleave!",
+            fullRules: "• <strong>Ability Score Increase:</strong> Increase your Strength score by 1, to a maximum of 20 (already factored into <strong>STR 18 / +4</strong>).<br>• <strong>Heavy Weapon Mastery:</strong> When you hit a creature with a weapon that has the <strong>Heavy</strong> property (such as your <em>Ancestral Greatsword</em>) as part of the <strong>Attack action</strong> on your turn, you can cause the weapon to deal extra damage equal to your <strong>Proficiency Bonus (+2)</strong>.<br>• <strong>Hew:</strong> Immediately after you score a <strong>Critical Hit</strong> with a Melee weapon or reduce a creature to <strong>0 Hit Points</strong> with one, you can make <strong>one attack with the same weapon as a Bonus Action</strong>!",
+            flavor: "When the King of Oakenshire breaks a line, momentum alone carries his steel through the next monster standing beside it.",
+            modalButtons: [
+                { label: "⚔️ Hew Attack (BA)", class: "btn-roll-action btn-roll-martial", onClick: () => { closeSpellModal(); execGwmHewAttack(); } }
+            ]
+        },
         "savage_attacker": {
             id: "savage_attacker",
             name: "🩸 Origin Feat: Savage Attacker",
@@ -2359,10 +2424,10 @@
             wikiUrl: "https://5e.tools/feats.html#savage%20attacker_xphb",
             attackMod: "Once Per Turn When You Hit a Target With a Weapon",
             damage: "Roll the Weapon's Damage Dice Twice and Use Either Total!",
-            fullRules: "You've trained to deal particularly damaging strikes. Once per turn when you hit a target with a weapon, you can <strong>roll the weapon's damage dice twice and use either roll</strong> against the target.<br><br>💡 <strong>Automated on Sheet:</strong> Clicking <em>[💥 2d6+3 (Savage)]</em> on the Greatsword or <em>[💥 1d6+3 (Savage)]</em> on the Handaxe automatically rolls both sets of dice in the console and keeps the higher total!",
+            fullRules: "You've trained to deal particularly damaging strikes. Once per turn when you hit a target with a weapon, you can <strong>roll the weapon's damage dice twice and use either roll</strong> against the target.<br><br>💡 <strong>Automated on Sheet:</strong> Clicking Damage on the Greatsword or Silvered Longsword automatically rolls both sets of dice in the console and keeps the higher total!",
             flavor: "Every swing of Jacomir's greatsword carries the crushing weight of a monarch fighting for a stolen kingdom.",
             modalButtons: [
-                { label: "🗡️ Roll Savage 2d6+3", class: "btn-roll-action btn-roll-dmg", onClick: () => { closeSpellModal(); rollSavageGreatswordDamage(); } }
+                { label: "🗡️ Roll Savage Greatsword", class: "btn-roll-action btn-roll-dmg", onClick: () => { closeSpellModal(); rollSavageGreatswordDamage(true); } }
             ]
         },
         "human_resourceful": {
@@ -2385,7 +2450,7 @@
         "backstory_full": {
             id: "backstory_full",
             name: "👑 Jacomir Yulle (\"King of Oakenshire\") — Origin & Passive Abilities",
-            school: "Level 3 Human Battle Master Fighter",
+            school: "Level 4 Human Battle Master Fighter",
             castingTime: "Noble Background (Former King of Oakenshire) • Lawful Neutral",
             range: "5'11\" • Age 32",
             components: "Common, Draconic, Dwarvish • Dragonchess Set",
@@ -2426,20 +2491,20 @@
                     <!-- Identity Header Box -->
                     <div style="padding:8px 12px; background:linear-gradient(135deg, rgba(245,158,11,0.12) 0%, rgba(15,23,42,0.9) 100%); border:1px solid rgba(245,158,11,0.35); border-radius:6px;">
                         <div style="color:#fde68a; font-weight:800; font-size:0.86rem; letter-spacing:0.3px;">« The Wandering Sovereign • Former King of Oakenshire »</div>
-                        <div style="color:#cbd5e1; font-size:0.75rem; margin-top:2px;">Level 3 Human Battle Master Fighter • Noble Background • 5'11" (Age 32) • Lawful Neutral</div>
+                        <div style="color:#cbd5e1; font-size:0.75rem; margin-top:2px;">Level 4 Human Battle Master Fighter • Noble Background • 5'11" (Age 32) • Lawful Neutral</div>
                     </div>
 
                                         <!-- BOX 0: 5.5e ABILITY SCORES GRID (FIRST THING SEEN) -->
                     <div style="background:rgba(15,23,42,0.92); border:1.5px solid var(--accent-gold); border-radius:8px; padding:10px 12px; box-shadow:0 0 16px rgba(245,158,11,0.15);">
                         <div style="font-size:0.75rem; font-weight:800; color:var(--accent-gold); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
                             <span>⚡ Core 5.5e Ability Scores &amp; Attributes</span>
-                            <span style="font-size:0.68rem; color:#cbd5e1; font-weight:600;">Point Buy / Human Lineage (Verified)</span>
+                            <span style="font-size:0.68rem; color:#cbd5e1; font-weight:600;">Level 4 (+1 STR via Great Weapon Master)</span>
                         </div>
                         <div style="display:grid; grid-template-columns: repeat(6, 1fr); gap:6px; text-align:center;">
-                            <div style="background:rgba(245,158,11,0.1); border:1.5px solid var(--accent-gold); border-radius:6px; padding:6px 2px; cursor:pointer;" onclick="closeSpellModal(); rollD20('Strength Check ★', 3)" title="Click to roll Strength Check (+3)">
+                            <div style="background:rgba(245,158,11,0.1); border:1.5px solid var(--accent-gold); border-radius:6px; padding:6px 2px; cursor:pointer;" onclick="closeSpellModal(); rollD20('Strength Check ★', 4)" title="Click to roll Strength Check (+4)">
                                 <div style="font-size:0.68rem; font-weight:800; color:var(--accent-gold);">STR ★</div>
-                                <div style="font-size:1.15rem; font-weight:800; color:#fde68a; font-family:'JetBrains Mono',monospace;">17</div>
-                                <div style="font-size:0.72rem; font-weight:800; color:var(--accent-gold);">+3 Mod</div>
+                                <div style="font-size:1.15rem; font-weight:800; color:#fde68a; font-family:'JetBrains Mono',monospace;">18</div>
+                                <div style="font-size:0.72rem; font-weight:800; color:var(--accent-gold);">+4 Mod</div>
                             </div>
                             <div style="background:#090e1a; border:1px solid #1e293b; border-radius:6px; padding:6px 2px; cursor:pointer;" onclick="closeSpellModal(); rollD20('Dexterity Check', 0)" title="Click to roll Dexterity Check (+0)">
                                 <div style="font-size:0.68rem; font-weight:700; color:var(--text-dim);">DEX</div>
@@ -2473,6 +2538,10 @@
                     <div style="background:rgba(15,23,42,0.85); border:1px solid #334155; border-left:3px solid #f59e0b; border-radius:6px; padding:10px 12px;">
                         <div style="font-size:0.74rem; font-weight:800; color:#fde68a; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:7px;">🛡️ Passive Abilities, Origin Feats &amp; Traits</div>
                         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:7px; font-size:0.75rem;">
+                            <div style="background:#090e1a; border:1px solid #1e293b; border-radius:5px; padding:7px 9px; grid-column: span 2;">
+                                <div style="font-weight:700; color:#fbbf24;">⚔️ Great Weapon Master (Level 4 General Feat • 5.5e) &amp; 4 Weapon Masteries</div>
+                                <div style="color:#cbd5e1; font-size:0.71rem; margin-top:2px;"><strong>+1 STR (18):</strong> Raises Attack (+6), Damage (+4), STR Save (+6), Athletics (+6) &amp; Maneuver DC (14).<br><strong>Heavy Weapon Mastery:</strong> Adds <strong>+PB (+2)</strong> damage on Attack Action hits with Heavy weapons (Ancestral Greatsword).<br><strong>Hew:</strong> Bonus Action melee attack immediately after scoring a Critical Hit or reducing a creature to 0 HP.<br><strong>Fighter Lv4 Masteries (4 Slots):</strong> Greatsword (Graze), Longsword (Sap), Handaxe (Vex), +1 swappable on Long Rest.</div>
+                            </div>
                             <div style="background:#090e1a; border:1px solid #1e293b; border-radius:5px; padding:7px 9px;">
                                 <div style="font-weight:700; color:#f87171;">🩸 Savage Attacker (Origin Feat)</div>
                                 <div style="color:#cbd5e1; font-size:0.71rem; margin-top:2px;">Once per turn when you hit a target with a weapon, roll the weapon's damage dice twice and use either total.</div>
@@ -2634,8 +2703,8 @@
             rules: "Called when analyzing spells, magical artifacts, eldritch symbols, or planar phenomena."
         },
         "Athletics": {
-            name: "Athletics (STR +5 ★)",
-            attr: "Strength • Proficient (+3 STR + 2 PB)",
+            name: "Athletics (STR +6 ★)",
+            attr: "Strength • Proficient (+4 STR + 2 PB)",
             desc: "Measures physical power, conditioning, and brute body strength applied to difficult athletic activities.",
             examples: [
                 "Climb sheer, slippery cliff faces, castle ramparts, or knotted ropes.",
@@ -3021,7 +3090,7 @@
         const pb = getProfBonus();
         const sb = window.__jacomirGearCache?.saveBonus || 0;
         const fmt = n => n >= 0 ? `+${n}` : `${n}`;
-        const map = { str: 3 + pb + sb, dex: 0 + sb, con: 3 + pb + sb, int: 0 + sb, wis: 1 + sb, cha: 1 + sb };
+        const map = { str: 4 + pb + sb, dex: 0 + sb, con: 3 + pb + sb, int: 0 + sb, wis: 1 + sb, cha: 1 + sb };
         Object.entries(map).forEach(([k, v]) => {
             const el = document.getElementById(`save-val-${k}`);
             if (el) el.innerText = fmt(v);
@@ -3504,7 +3573,7 @@
             category: "SILVERED MARTIAL WEAPON • Versatile (1d8 / 1d10) • Sap Mastery",
             origin: "Indirovich Manor Armory",
             desc: "Ismark Kolyanovich's spare family blade from the Indirovich Manor armory—a finely balanced Barovian steel longsword plated cleanly in pure silver.",
-            effect: "• <strong>Silvered Edge:</strong> Cuts cleanly through nonmagical damage resistance and immunity of <strong>creatures vulnerable to silvered weapons</strong>.<br>• <strong>Attack &amp; Damage:</strong> <strong>+5 to Hit</strong>, <strong>1d8 + 3 (1H)</strong> or <strong>1d10 + 3 (2H)</strong> Silvered Slashing (rolls twice via <em>Savage Attacker</em>).<br>• <strong>5.5e Weapon Mastery — Sap:</strong> On hit, the target has <strong>Disadvantage on its next attack roll</strong> before the start of your next turn!",
+            effect: "• <strong>Silvered Edge:</strong> Cuts cleanly through nonmagical damage resistance and immunity of <strong>creatures vulnerable to silvered weapons</strong>.<br>• <strong>Attack &amp; Damage:</strong> <strong>+6 to Hit</strong>, <strong>1d8 + 4 (1H)</strong> or <strong>1d10 + 4 (2H)</strong> Silvered Slashing (rolls twice via <em>Savage Attacker</em>).<br>• <strong>5.5e Weapon Mastery — Sap:</strong> On hit, the target has <strong>Disadvantage on its next attack roll</strong> before the start of your next turn!",
             isSilverLongsword: true
         },
         "spring water": {
@@ -3752,8 +3821,8 @@
             btns.push(COS_RPG.buildWeaponModalActionButtonsHtml(modalWeaponId));
         }
         if (match && match.isSilverLongsword) {
-            btns.push(`<button type="button" class="btn-roll-action" style="background:#475569; border:1px solid #cbd5e1;" onclick="closeItemModal(); rollWeaponAttack('Ismark\\'s Silvered Longsword (+5 • Sap)', 5, 'silvered_longsword');">⚔️ Attack (+5)</button>`);
-            btns.push(`<button type="button" class="btn-roll-action btn-roll-dmg" onclick="closeItemModal(); rollSavageLongswordDamage(true);">💥 2H 1d10+3</button>`);
+            btns.push(`<button type="button" class="btn-roll-action" style="background:#475569; border:1px solid #cbd5e1;" onclick="closeItemModal(); rollWeaponAttack('Ismark\\'s Silvered Longsword (+6 • Sap)', 6, 'silvered_longsword');">⚔️ Attack (+6)</button>`);
+            btns.push(`<button type="button" class="btn-roll-action btn-roll-dmg" onclick="closeItemModal(); rollSavageLongswordDamage(true);">💥 2H 1d10+4</button>`);
         } else if (match && match.isHolyWater) {
             btns.push(`<button type="button" class="btn-act btn-act-heal" style="background:linear-gradient(135deg,#0369a1,#0284c7); color:#fff;" onclick="throwHolyWaterFlask(${index}); closeItemModal();">💧 Splash / Throw (2d6 Radiant)</button>`);
         } else if (match && match.isDreamPastry) {
@@ -4211,7 +4280,7 @@
         const invSummary = deltaParts.length > 0 ? deltaParts.join(' | ') : '📦 Inventory: (No session changes)';
 
         const eqSummary = window.COS_RPG ? ` | ${COS_RPG.getExportEquippedSummary()}` : '';
-        const stateStr = `👑 JACOMIR YULLE (Lvl ${characterLevel} Battle Master Fighter) [HP: ${curHP}/${maxHP}${tempHP > 0 ? ' (+' + tempHP + ' Temp)' : ''} | Superiority Dice: ${curSupDice}/${maxSupDice} (d8) | Second Wind: ${curSecondWind}/${maxSecondWind} | Action Surge: ${actionSurgeReady ? '1/1 Ready' : '0/1 Used'} | Heroic Inspiration: ${heroicInspirationReady ? '1/1 Ready' : '0/1 Used'} | Maneuvers: Parry, Riposte, Menacing Attack (DC 13) | Help: ${helpTokens}/2 | AC: ${document.getElementById('ac-disp').innerText} | Wealth: ${curGP} GP, ${curSilver} SP${eqSummary}] • ${invSummary}`;
+        const stateStr = `👑 JACOMIR YULLE (Lvl ${characterLevel} Battle Master Fighter) [HP: ${curHP}/${maxHP}${tempHP > 0 ? ' (+' + tempHP + ' Temp)' : ''} | Superiority Dice: ${curSupDice}/${maxSupDice} (d8) | Second Wind: ${curSecondWind}/${maxSecondWind} | Action Surge: ${actionSurgeReady ? '1/1 Ready' : '0/1 Used'} | Heroic Inspiration: ${heroicInspirationReady ? '1/1 Ready' : '0/1 Used'} | Feat: Great Weapon Master (5.5e • STR 18) | Maneuvers: Parry, Riposte, Menacing Attack (DC ${getManeuverSaveDC()}) | Help: ${helpTokens}/2 | AC: ${document.getElementById('ac-disp').innerText} | Wealth: ${curGP} GP, ${curSilver} SP${eqSummary}] • ${invSummary}`;
 
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(stateStr).then(() => {
@@ -4260,8 +4329,8 @@
             heroId: 'jacomir',
             heroName: 'Jacomir',
             heroEmoji: '👑',
-            baselineTimestamp: 1796115600000,
-            baselineLabel: 'Post-Session 3 Baseline',
+            baselineTimestamp: 1796571000000,
+            baselineLabel: 'Level 4 Upgrade Baseline (Post-Session 3)',
             defaultNotes: defaultPlayerNotes,
             getItems: getStoredItems,
             saveItems: saveStoredItems,
@@ -4424,11 +4493,13 @@
                 const fmtFlat = v => v > 0 ? `+${v}` : (v < 0 ? `${v}` : '');
                 const gsMods = getJacomirWpnMods('greatsword');
                 const gsEx = (gsMods.extras || []).map(e => `+${e.dice}`).join('');
-                const gsHit = fmtFlat(5 + (gsMods.atkBonus || 0)) || '+0';
-                const gsDmg = `2d6${fmtFlat(3 + (gsMods.dmgBonus || 0))}${gsEx}`;
-                const gsGraze = 3 + (gsMods.dmgBonus || 0);
+                const gsHit = fmtFlat(6 + (gsMods.atkBonus || 0)) || '+0';
+                const gsGwm = getProfBonus();
+                const gsDmg = `2d6${fmtFlat(4 + gsGwm + (gsMods.dmgBonus || 0))}${gsEx}`;
+                const gsGraze = 4 + (gsMods.dmgBonus || 0);
+                const gsType = gsMods.isSilvered ? 'Silvered Slashing' : (gsMods.isMagical ? 'Magical Slashing' : 'Slashing');
                 const descGs = document.getElementById('desc-wpn-gs');
-                if (descGs) descGs.innerHTML = `<strong>${gsHit} to Hit</strong>, <strong>${gsDmg} Slashing</strong>. <em>Savage Attacker:</em> rolls 2d6 twice &amp; takes higher! <em>Graze:</em> deals <strong>${gsGraze} Slashing</strong> on a miss!`;
+                if (descGs) descGs.innerHTML = `<strong>${gsHit} to Hit</strong>, <strong>${gsDmg} ${gsType}</strong> (incl. <strong>+${gsGwm} GWM</strong> on Atk Action). <em>Savage Attacker</em> · <em>Graze:</em> <strong>${gsGraze}</strong> on miss!`;
                 const btnAtkGs = document.getElementById('btn-atk-gs');
                 const btnDmgGs = document.getElementById('btn-dmg-gs');
                 const btnGrazeGs = document.getElementById('btn-graze-gs');
@@ -4440,8 +4511,8 @@
                 const slsIs2H = Boolean(slsHit && slsHit.grip === '2h');
                 const slsMods = getJacomirWpnMods('silvered_longsword');
                 const slsEx = (slsMods.extras || []).map(e => `+${e.dice}`).join('');
-                const slsFlat = fmtFlat(3 + (slsMods.dmgBonus || 0));
-                const slsAtkStr = fmtFlat(5 + (slsMods.atkBonus || 0)) || '+0';
+                const slsFlat = fmtFlat(4 + (slsMods.dmgBonus || 0));
+                const slsAtkStr = fmtFlat(6 + (slsMods.atkBonus || 0)) || '+0';
                 const descSls = document.getElementById('desc-wpn-sls');
                 if (descSls) descSls.innerHTML = `<strong>${slsAtkStr} to Hit</strong>, <strong>${slsIs2H ? `1d10${slsFlat}${slsEx} (2H)` : `1d8${slsFlat}${slsEx} (1H)`} Silvered Slashing</strong>. Bypasses silver-vulnerable resistances. <em>Sap:</em> target has <strong>Disadvantage</strong> on next attack.`;
                 const btnAtkSls = document.getElementById('btn-atk-sls');
@@ -4460,7 +4531,7 @@
                 const axeMods = getJacomirWpnMods('handaxe');
                 const axeEx = (axeMods.extras || []).map(e => `+${e.dice}`).join('');
                 const descAxe = document.getElementById('desc-wpn-axe');
-                if (descAxe) descAxe.innerHTML = `<strong>+${5 + (axeMods.atkBonus || 0)} to Hit</strong>, <strong>1d6+${3 + (axeMods.dmgBonus || 0)}${axeEx} Slashing</strong>. <em>Vex Mastery:</em> hitting grants <strong>Advantage</strong> on your next attack vs target before end of next turn.`;
+                if (descAxe) descAxe.innerHTML = `<strong>+${6 + (axeMods.atkBonus || 0)} to Hit</strong>, <strong>1d6+${4 + (axeMods.dmgBonus || 0)}${axeEx} Slashing</strong>. <em>Vex Mastery:</em> hitting grants <strong>Advantage</strong> on your next attack vs target before end of next turn.`;
                 const btnAtkAxe = document.getElementById('btn-atk-axe');
                 const btnDmgAxe = document.getElementById('btn-dmg-axe');
                 if (btnAtkAxe) btnAtkAxe.textContent = 'Attack';
@@ -4468,7 +4539,7 @@
 
                 renderManeuvers();
             },
-            followupPillLabel: '+ Maneuver',
+            followupPillLabel: '+ Maneuver / GWM',
             postAttackFollowups: [
                 {
                     id: 'menacing_attack',
@@ -4480,6 +4551,19 @@
                     phases: ['damage'],
                     isAvailable: () => curSupDice > 0,
                     onTrigger: (ctx) => applyMenacingAddon(ctx)
+                },
+                {
+                    id: 'gwm_hew_ba',
+                    label: ({ isCrit }) => isCrit
+                        ? '⚔️ GWM Hew Attack (BA — Crit!)'
+                        : '⚔️ GWM Hew Attack (BA — If 0 HP Kill)',
+                    cls: 'btn-help',
+                    attackKinds: ['weapon', 'melee'],
+                    phases: ['damage'],
+                    requiresActionSlot: 'bonus',
+                    spendActionSlot: 'bonus',
+                    isAvailable: () => true,
+                    onTrigger: () => execGwmHewAttack()
                 }
             ]
         });

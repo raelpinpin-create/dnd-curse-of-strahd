@@ -1,13 +1,13 @@
 # 🧙‍♂️ Master Party Character Sheets — Curse of Strahd
 
-> **Status:** Live Campaign Roster — **Post-Session 3 (Act I Complete — Outside Vallaki Gates!)** Firebase Checkpoints (`04:12:45 PM`) Synced for **ALL 3 HEROES** (**Piper**, **Jacomir**, & **Yvaine**)! **🎉 LEVEL 4 MILESTONE EARNED** *(awaiting players' Level 4 ASI/Feat & spell selections before upgrading stats from Level 3 ➔ Level 4!)*  
-> **Starting Level:** **Level 3** *(Level 4 Milestone Unlocked at End of Session 3!)*  
+> **Status:** Live Campaign Roster — **Post-Session 3 (Act I Complete — Outside Vallaki Gates!)** • **🎉 LEVEL 4 UPGRADED (5.5e Fixed Average HP):** **Jacomir** (*Great Weapon Master*, `STR 18`, `40 HP`), **Yvaine** (*Skulker*, `DEX 19`, *Jump* & *Cure Wounds*, `36 HP`), and **Cael** (`+2 WIS ➔ 18`, *Druidcraft* & *Lesser Restoration*, `31 HP`) are **LIVE at Level 4**! *(Awaiting **Piper's** Level 4 ASI/Feat + Cantrip + Spell picks!)*  
+> **Current Level:** **Level 4** *(Jacomir, Yvaine & Cael live; Piper Level 3 ➔ 4 pending!)*  
 > **Live GitHub Pages Portal:** `https://raelpinpin-create.github.io/dnd-curse-of-strahd/`  
 > **Trilogy Destiny Note:** By the end of *Curse of Strahd* (Sessions 15–20 at the Amber Temple & Castle Ravenloft), the survivors of this party will be tempted/bound by the **Dark Powers & Vecna's Monoliths**—ultimately becoming the formidable Level 10+ rival champions whom **Eflein** and **Sylvar Link** must confront in **Campaign 3**!
 
 ---
 
-## ⚔️ ACTIVE PARTY ROSTER (LEVEL 3 STRANGERS IN THE BLACK COACH)
+## ⚔️ ACTIVE PARTY ROSTER (LEVEL 4 — ACT II VALLAKI READY; PIPER LVL 4 PENDING)
 
 ### 1. 🎩 Piper ("Piper the Incomparable") — Travelling Stage Magician
 * **Race & Class:** **Level 3 Fierna Tiefling Wild Magic Sorcerer**
@@ -50,24 +50,25 @@
 ---
 
 ### 2. 👑 Jacomir Yulle ("King of Oakenshire") — Exiled Sovereign of Oakenshire
-* **Species & Class:** **Level 3 Human Battle Master Fighter (5.5e / 2024 Rules)**
+* **Species & Class:** **Level 4 Human Battle Master Fighter (5.5e / 2024 Rules)**
 * **Background & Alignment:** **Noble (Former King of Oakenshire)** • **Lawful Neutral** *(Height: 5'11" • Age: 32)*
 * **Interactive HTML Sheet:** [`JACOMIR_PLAYER_SHEET.html`](file:///D:/Dungeons%20and%20Dragons%20Campaigns/CURSE%20OF%20STRAHD/JACOMIR_PLAYER_SHEET.html)
-* **Vitals *(Post-Session 3 Firebase `04:12:45 PM` — Level 4 Ready!)*:** **HP:** `31 / 31` *(3d10 + CON — Fixed Average)* | **AC:** `17` *(Chain Mail 16 + Defense Fighting Style +1)* | **Init:** `+0` | **Speed:** `30 ft` | **PB:** `+2` | **Passive Perception:** `13`
-* **Ability Scores (Noble Background +2 STR / +1 CON):** `STR 17 (+3) ★ | DEX 10 (+0) | CON 16 (+3) ★ | INT 10 (+0) | WIS 12 (+1) | CHA 12 (+1)`
-* **Saving Throws:** **STR ★ `+5`**, **CON ★ `+5`**, WIS `+1`, CHA `+1`, DEX `+0`, INT `+0`
-* **Proficient Skills:** **Athletics (STR) ★ `+5`**, **Insight (WIS) ★ `+3`**, **Perception (WIS) ★ `+3`** *(Human: Skillful)*, **Survival (WIS) ★ `+3`** *(Skilled)*, **Persuasion (CHA) ★ `+3`** *(Noble)*, **Intimidation (CHA) ★ `+3`** *(Skilled)*, **History (INT) ★ `+2`** *(Noble)* • **Tool Proficiency:** *Dragonchess Set* *(Tied Count Strahd in a legendary 5-round stalemate `16 vs. 16` in Session 2!)*
-* **Weapons, Installed Attachments & 5.5e Weapon Masteries:**
-  - 🗡️ **Ancestral Greatsword *(✨ INSTALLED: `Honed Counterbalance Edge-Guard` — Bought S3 from Petru for 90 GP!)*:** `+5 to hit`, **`2d6 + 4` MAGICAL Slashing** *(+1 Dmg & Magical bypasses nonmagical resistance! Savage Attacker: rolls 2d6 twice 1/turn and uses higher total)* • **Graze Mastery:** Deals **4 Magical Slashing damage** (STR +1 mod) even on a missed attack roll!
-  - ⚔️ **Ismark's Silvered Longsword *(Spared by Ismark in S1)*:** `+5 to hit`, `1d8 + 3` (1H) or `1d10 + 3` (2H) **Silvered Slashing** *(bypasses nonmagical resistances/immunities of Undead, Vampire Spawn, Werewolves, & Night Hags!)* • **Sap Mastery:** Target hit has **Disadvantage on its next attack roll** before the start of your next turn!
+* **Vitals *(Level 4 Upgraded — 5.5e Fixed Avg HP)*:** **HP:** `40 / 40` *(4d10 + CON — Fixed Average)* | **AC:** `17` *(Chain Mail 16 + Defense Fighting Style +1)* | **Init:** `+0` | **Speed:** `30 ft` | **PB:** `+2` | **Passive Perception:** `13`
+* **Ability Scores *(Noble +2 STR / +1 CON • Lv4 Great Weapon Master +1 STR)*:** **`STR 18 (+4) ★`** | `DEX 10 (+0)` | `CON 16 (+3) ★` | `INT 10 (+0)` | `WIS 12 (+1)` | `CHA 12 (+1)`
+* **Saving Throws:** **STR ★ `+6`**, **CON ★ `+5`**, WIS `+1`, CHA `+1`, DEX `+0`, INT `+0`
+* **Proficient Skills:** **Athletics (STR) ★ `+6`**, **Insight (WIS) ★ `+3`**, **Perception (WIS) ★ `+3`** *(Human: Skillful)*, **Survival (WIS) ★ `+3`** *(Skilled)*, **Persuasion (CHA) ★ `+3`** *(Noble)*, **Intimidation (CHA) ★ `+3`** *(Skilled)*, **History (INT) ★ `+2`** *(Noble)* • **Tool Proficiency:** *Dragonchess Set* *(Tied Count Strahd in a legendary 5-round stalemate `16 vs. 16` in Session 2!)*
+* **Weapons, Installed Attachments & 5.5e Weapon Masteries *(4 Mastery Slots at Fighter Lv4)*:**
+  - 🗡️ **Ancestral Greatsword *(✨ INSTALLED: `Honed Counterbalance Edge-Guard` — Bought S3 from Petru for 90 GP!)*:** **`+6 to hit`**, **`2d6 + 7` MAGICAL Slashing on Attack Action** *(+4 STR + 1 Edge-Guard + 2 GWM Heavy Weapon Mastery; `2d6 + 5` on Reaction/BA Hew! Savage Attacker: rolls 2d6 twice 1/turn and uses higher total)* • **Graze Mastery:** Deals **`5` Magical Slashing damage** (`+4 STR + 1 Edge-Guard`) even on a missed attack roll!
+  - ⚔️ **Ismark's Silvered Longsword *(Spared by Ismark in S1)*:** **`+6 to hit`**, `1d8 + 4` (1H) or `1d10 + 4` (2H) **Silvered Slashing** *(bypasses nonmagical resistances/immunities of Undead, Vampire Spawn, Werewolves, & Night Hags!)* • **Sap Mastery:** Target hit has **Disadvantage on its next attack roll** before the start of your next turn!
   - *(Sold `2x Handaxes` to Petru in Session 3 for `50 GP` each = `100 GP` + exchanged `20` Oakenshire gold coins!)*
-* **Battle Master Combat Superiority (`Maneuver Save DC 13`):**
+* **Battle Master Combat Superiority (`Maneuver Save DC 14`):**
   - ⚔️ **Superiority Dice:** `4 / 4 (d8s)` *(Post-Session 3 Firebase)*
-  - 🛡️ **Parry (Reaction):** When damaged by a melee attack, expend 1 Superiority Die to reduce damage by `1d8 + 3` (STR).
-  - ⚔️ **Riposte (Reaction):** When a creature misses you with a melee attack, expend 1 Superiority Die to make an immediate melee weapon attack (`+5 hit`, adds `+1d8` to damage on hit).
-  - 👹 **Menacing Attack (On Hit):** Expend 1 Superiority Die on a weapon hit to add `+1d8` damage and force a **DC 13 WIS Save** or the target is **Frightened** of you until the end of your next turn.
-* **Core Fighter Features & 5.5e Human Origin Feats:**
-  - 💨 **Second Wind (`3 / 3` uses per Long Rest, `+1` on Short Rest):** Bonus Action to heal `1d10 + 3 HP`.
+  - 🛡️ **Parry (Reaction):** When damaged by a melee attack, expend 1 Superiority Die to reduce damage by **`1d8 + 4`** (STR).
+  - ⚔️ **Riposte (Reaction):** When a creature misses you with a melee attack, expend 1 Superiority Die to make an immediate melee weapon attack (`+6 hit`, adds `+1d8` to damage on hit).
+  - 👹 **Menacing Attack (On Hit):** Expend 1 Superiority Die on a weapon hit to add `+1d8` damage and force a **DC 14 WIS Save** or the target is **Frightened** of you until the end of your next turn.
+* **Core Fighter Features, Lv4 Feat & 5.5e Human Origin Feats:**
+  - ⚔️ **Great Weapon Master *(Level 4 General Feat — 5.5e)*:** **`+1 STR` (`17 ➔ 18`)** • **Heavy Weapon Mastery:** Adds **`+PB` (`+2` now, `+3` at Lv5)** damage on Attack Action hits with Heavy weapons (*Ancestral Greatsword*) • **Hew:** Bonus Action melee attack immediately after scoring a **Critical Hit** or reducing a creature to **0 HP**!
+  - 💨 **Second Wind (`3 / 3` uses per Long Rest, `+1` on Short Rest):** Bonus Action to heal **`1d10 + 4 HP`**.
   - 🧠 **Tactical Mind:** When you fail an ability check, expend 1 use of Second Wind to add `+1d10` to the check *(if it still fails, the use is NOT expended!)*.
   - ⚡ **Action Surge (`1 / 1` Ready per Short or Long Rest):** Take 1 additional Action on your turn.
   - 🌟 **Heroic Inspiration (`Human: Resourceful`):** `1 / 1 Ready` — Regained on every Long Rest; reroll any die immediately after rolling it.
@@ -90,11 +91,11 @@
 ---
 
 ### 3. 🔫 Eclipsa Rosaline Yvaine the First ("Yvaine" / "The First") — Fallen Princess & Monster Slayer
-* **Species & Class:** **Level 3 Human (Variant / 5.5e) Monster Slayer Ranger**
+* **Species & Class:** **Level 4 Human (5.5e) Monster Slayer Ranger**
 * **Background & Alignment:** **Fallen Royal (Solmere)** • **Chaotic Neutral** *(Height: 5'6" • Age: 20)*
 * **Interactive HTML Sheet:** [`YVAINE_PLAYER_SHEET.html`](file:///D:/Dungeons%20and%20Dragons%20Campaigns/CURSE%20OF%20STRAHD/YVAINE_PLAYER_SHEET.html)
-* **Vitals:** **HP:** `28 / 28` *(3d10 + CON)* | **AC:** `16` *(Studded Leather 12 + DEX 4)* | **Init:** `+6` *(Alert Feat: +4 DEX + 2 PB)* | **Speed:** `30 ft` *(40 ft with Longstrider)* | **Stance:** **Mercy & Less Revolvers** | **PB:** `+2` | **Passive Perception:** `16` *(Expertise)*
-* **Ability Scores:** `STR 8 (-1) | DEX 18 (+4) ★ | CON 14 (+2) | INT 10 (+0) | WIS 14 (+2) | CHA 10 (+0)`
+* **Vitals *(Level 4 Upgraded — 5.5e Fixed Avg HP)*:** **HP:** `36 / 36` *(4d10 + CON — Fixed Average)* | **AC:** `16` *(Studded Leather 12 + DEX 4)* | **Init:** `+6` *(Alert Feat: +4 DEX + 2 PB)* | **Speed:** `30 ft` *(40 ft with Longstrider)* | **Senses:** **Blindsight 10 ft** *(Skulker)* • **Passive Perception:** `16` *(Expertise)* | **Stance:** **Mercy & Less Revolvers** | **PB:** `+2`
+* **Ability Scores *(Lv4 Skulker +1 DEX)*:** `STR 8 (-1) |` **`DEX 19 (+4) ★`** `| CON 14 (+2) | INT 10 (+0) | WIS 14 (+2) | CHA 10 (+0)`
 * **Saving Throws:** **STR ★ `+1`**, **DEX ★ `+6`**, CON `+2`, INT `+0`, WIS `+2`, CHA `+0`
 * **Proficient Skills:** **Stealth (DEX) ★ (Expertise) `+8`**, **Perception (WIS) ★ (Expertise) `+6`**, **Acrobatics (DEX) ★ `+6`**, **Sleight of Hand (DEX) ★ `+6`**, **Survival (WIS) ★ `+4`**, **Insight (WIS) ★ `+4`**, **Arcana (INT) ★ `+2`**, **Investigation (INT) ★ `+2`** • **Tools:** **🗝️ Permanent Lockpicks (Thieves' Tools)** • **Languages:** Common, Abyssal, Infernal
 * **Monster Slayer Subclass Features (Level 3):**
@@ -108,13 +109,16 @@
   - 🌟 **Heroic Inspiration (Human Resourceful):** `READY` — Free reroll ready every Long Rest.
   - ⚡ **Alert Origin Feat:** `+2` PB to Initiative (`+6` total); can swap Initiative count with a willing ally at start of combat. Cannot be surprised.
   - 🔫 **Gunner Feat (Level 1 / Background):** Firearms proficiency, ignores Loading property, no disadvantage on ranged attacks within 5 ft (point-blank execution).
+  - 🌫️ **Skulker Feat *(Level 4 General Feat — 5.5e)*:** **`+1 DEX` (`18 ➔ 19`)** • **Blindsight 10 ft** *(sees through darkness, invisible foes within 10 ft, and her own Smokescreen!)* • **Fog of War:** **Advantage** on Stealth checks to Hide during combat • **Sniper:** Missing a ranged attack while Hidden doesn't reveal her location!
   - 🤝 **Help Tokens:** `2 / 2`
-* **Spell Arsenal & Relic Magic (Spell DC 12 | Spell Attack +4 | 1st-Level Slots: `3 / 3` Post-LR):**
+* **Spell Arsenal & Relic Magic *(Spell DC 12 | Spell Attack +4 | 1st-Level Slots: `3 / 3` • 5.5e Lv4: 5 Prepared + 2 Free Always-Prepared)*:**
   - 💣 **Phosphor Grenade:** *(Hail of Thorns)* Bonus Action immediately after hit with ranged attack; target and 5-ft cube take **`1d10` Piercing & Fire damage** on failed DC 12 DEX save (half on success, no concentration).
   - 🔴 **Runic Tracer:** *(Hunter's Mark)* Bonus Action, 90 ft, Conc 1 hr. Favored Enemy 2x free/LR or 1st-level slot. Target takes an extra **`+1d6` Piercing/Force damage** on EVERY weapon hit; Advantage on Perception & Survival to track.
   - ⚡ **Longstrider:** 1 Action, Touch, 1 hr (no conc). Speed increases by **`+10 ft` (40 ft total)**.
   - 🛡️ **Protection from Evil and Good:** Subclass Magic. 1 Action, Touch, Conc 10 mins. Disadvantage on monster attacks, immunity to charm/fright/possession.
-  - 🌫️ **Smokescreen:** *(Fog Cloud)* 1 Action, 120 ft, Conc 1 hr. 20-ft-radius sphere of heavy obscuration.
+  - 🌫️ **Smokescreen:** *(Fog Cloud)* 1 Action, 120 ft, Conc 1 hr. 20-ft-radius sphere of heavy obscuration *(synergizes with **Skulker Blindsight 10 ft**!)*.
+  - 🦘 **Jump *(5.5e Lv4 Pick!)*:** Bonus Action, Touch, 1 min (No Conc). Once per turn, spend just `10 ft` of movement to leap up to **`30 ft`**!
+  - 💚 **Cure Wounds *(5.5e Lv4 Pick!)*:** 1 Action, Touch. Restores **`2d8 + 2` HP** *(+2d8 per upcast slot)*.
   - 🩸 **Amulet of the Whispering Grave (`Speak with Dead` • `1 / 1` Ready Post-LR — Used on Doru in S2!):** Casts ***Speak with Dead*** (`3rd-level Necromancy`, 1 Action, 10 ft, 10 min, ask up to 5 questions of a corpse with a mouth) once per Long Rest without spending a spell slot!
 * **Weapons, Firearms Arsenal & Reload Engine *(Post-Session 3 Firebase `04:12:45 PM` — Level 4 Ready!)*:**
   - 🎯 **"Lament" (Heavy Long Rifle / Musket):** `+8 to hit`, `1d12 + 4` Piercing | Range 80/240 ft (5 ft point-blank w/ Gunner) | Two-Handed. Live Chamber: **`10 / 10` (`🪙 10x SILVERED ROUNDS LOADED!`)** • Reserve Clips: **`2 / 2`** (1 Bonus Action reload).
