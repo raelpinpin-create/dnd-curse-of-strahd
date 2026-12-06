@@ -418,27 +418,203 @@
         .btn-roll-wild:hover { filter: brightness(1.12); border-color: #7dd3fc; }
 
         .wild-shape-pills {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            display: flex;
+            flex-wrap: wrap;
             gap: 4px;
         }
         .ws-pill-btn {
+            flex: 1 1 78px;
             background: #090e1a;
             border: 1px solid #334155;
             color: var(--text-dim);
             border-radius: 5px;
-            padding: 5px 4px;
+            padding: 5px 6px;
             font-size: 0.68rem;
             font-weight: 700;
             cursor: pointer;
             font-family: 'Inter', sans-serif;
             transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            white-space: nowrap;
         }
         .ws-pill-btn:hover { border-color: var(--accent-gold); color: var(--text-light); }
         .ws-pill-btn[aria-pressed="true"] {
             background: rgba(94, 184, 138, 0.2);
             border-color: #5eb88a;
             color: #ecfdf5;
+        }
+        .ws-pill-more {
+            flex: 0 1 auto;
+            border-style: dashed;
+            border-color: rgba(56, 189, 248, 0.5);
+            color: #93c5fd;
+        }
+        .ws-pill-more:hover {
+            border-color: var(--accent-blue);
+            background: rgba(56, 189, 248, 0.14);
+            color: #e0f2fe;
+        }
+        .ws-modal-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            background: rgba(94, 184, 138, 0.08);
+            border: 1px solid rgba(94, 184, 138, 0.3);
+            border-radius: 7px;
+            padding: 7px 10px;
+            font-size: 0.72rem;
+            color: var(--text-light);
+            line-height: 1.4;
+        }
+        .ws-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .ws-filter-pill {
+            min-block-size: 28px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            border: 1px solid var(--card-border);
+            background: var(--panel-sub);
+            color: var(--text-dim);
+            font-family: inherit;
+            font-size: 0.7rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .ws-filter-pill[aria-pressed="true"] {
+            background: rgba(94, 184, 138, 0.22);
+            border-color: var(--accent-green);
+            color: #bbf7d0;
+        }
+        .ws-beast-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            max-height: min(52vh, 430px);
+            overflow-y: auto;
+            padding-inline-end: 2px;
+        }
+        @media (max-width: 640px) {
+            .ws-beast-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .ws-beast-card {
+            background: var(--panel-sub);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 9px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .ws-beast-card.is-active {
+            border-color: var(--accent-green);
+            box-shadow: inset 0 0 0 1px rgba(94, 184, 138, 0.35);
+            background: rgba(20, 83, 45, 0.16);
+        }
+        .ws-beast-card.is-locked {
+            opacity: 0.62;
+            border-style: dashed;
+        }
+        .ws-beast-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .ws-beast-name {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--text-light);
+        }
+        .ws-beast-sub {
+            font-size: 0.66rem;
+            font-weight: 600;
+            color: var(--text-dim);
+            margin-top: 1px;
+        }
+        .ws-star-btn {
+            min-inline-size: 26px;
+            min-block-size: 26px;
+            border-radius: 6px;
+            border: 1px solid var(--card-border);
+            background: rgba(15, 23, 42, 0.7);
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.78rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .ws-star-btn[aria-pressed="true"] {
+            border-color: rgba(245, 158, 11, 0.6);
+            background: rgba(245, 158, 11, 0.16);
+            color: #fde68a;
+        }
+        .ws-stat-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.64rem;
+            font-weight: 700;
+        }
+        .ws-stat-chip {
+            padding: 1px 6px;
+            border-radius: 4px;
+            background: rgba(15, 23, 42, 0.82);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            color: #cbd5e1;
+        }
+        .ws-beast-traits {
+            font-size: 0.71rem;
+            color: var(--text-dim);
+            line-height: 1.42;
+            flex: 1;
+        }
+        .ws-beast-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-top: 2px;
+        }
+        @media (pointer: coarse) {
+            .ws-filter-pill, .ws-star-btn {
+                min-block-size: 36px;
+            }
+        }
+        [data-theme="parchment"] .ws-stat-chip {
+            background: #e7e0d0;
+            border-color: #a8a29e;
+            color: #292524;
+        }
+        [data-theme="parchment"] .ws-star-btn {
+            background: #ede6d6;
+            color: #57534e;
+        }
+        [data-theme="parchment"] .ws-star-btn[aria-pressed="true"] {
+            background: #fef3c7;
+            border-color: #b45309;
+            color: #92400e;
+        }
+        [data-theme="parchment"] .ws-filter-pill[aria-pressed="true"] {
+            background: #dcfce7;
+            border-color: #15803d;
+            color: #14532d;
+        }
+        [data-theme="parchment"] .ws-beast-card.is-active {
+            background: #e6f4ea;
+            border-color: #15803d;
         }
 
         .inv-list-compact {
@@ -811,10 +987,11 @@
                                     <button type="button" class="btn-act btn-act-pre" onclick="modWildShape(1)" style="min-block-size:22px; padding:0px 6px; font-size:0.68rem;">+</button>
                                 </div>
                             </div>
-                            <div class="wild-shape-pills">
+                            <div class="wild-shape-pills" id="ws-pills-bar">
                                 <button type="button" class="ws-pill-btn" data-ws="human" aria-pressed="true" onclick="setWildShapeForm('human')">🧑 Human</button>
                                 <button type="button" class="ws-pill-btn" data-ws="cat" aria-pressed="false" data-rpg-turn-slot="bonus" onclick="setWildShapeForm('cat')">🐈 Black Cat</button>
-                                <button type="button" class="ws-pill-btn" id="btn-ws-raven" data-ws="raven" aria-pressed="false" onclick="setWildShapeForm('raven')" title="Flying Wild Shape unlocks at Druid Level 8 (2024 5.5e Rules)" style="opacity:0.55; border-style:dashed;">🔒 Raven (Lvl 8)</button>
+                                <button type="button" class="ws-pill-btn" id="btn-ws-active-other" data-ws="" aria-pressed="false" style="display:none;" onclick="openWildShapeModal()"></button>
+                                <button type="button" class="ws-pill-btn ws-pill-more" onclick="openWildShapeModal()" title="Browse all 5.5e CR 0–1/2 Wild Shape forms &amp; stats">🐾 Forms</button>
                             </div>
                             <div id="ws-form-banner" style="font-size:0.67rem; color:var(--text-dim); line-height:1.35;">
                                 Base Human Form: AC 14 • 30 ft • Stealth +2 • Full Druidic Spellcasting.
@@ -1429,6 +1606,24 @@
         </div>
     </dialog>
 
+    <!-- 🐾 WILD SHAPE BESTIARY & FORMS MODAL (2024 / 5.5e DRUID) -->
+    <dialog class="sheet-dialog wide-dialog" id="wildshape-modal" closedby="any" aria-labelledby="wildshape-modal-title">
+        <div class="modal-card is-accent-sage">
+            <div class="modal-header">
+                <h3 id="wildshape-modal-title" style="color:var(--accent-green);">🐾 Wild Shape Forms (5.5e Lv4 • Max CR 1/2)</h3>
+                <button type="button" class="modal-close-btn" onclick="closeWildShapeModal()" aria-label="Close Wild Shape Forms">✕</button>
+            </div>
+            <div class="modal-body" id="wildshape-modal-body" style="display:flex; flex-direction:column; gap:9px;"></div>
+            <div style="background:var(--panel-sub); border-top:1px solid var(--card-border); padding:8px 14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                <span id="wildshape-modal-foot-note" style="font-size:0.71rem; color:var(--text-dim);">2024 5.5e: Bonus Action • Keep 31/31 HP + 4 Temp HP • Can Speak in Beast Form</span>
+                <div style="display:flex; gap:6px; align-items:center;">
+                    <button type="button" id="ws-modal-revert-btn" class="btn-act btn-act-pre" style="display:none; font-size:0.74rem;" onclick="setWildShapeForm('human'); closeWildShapeModal();">🧑 Revert to Human</button>
+                    <button type="button" class="btn-act btn-act-pre" onclick="closeWildShapeModal()" style="padding:4px 12px; font-size:0.76rem; font-weight:600;">Close</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
     <!-- 🔮 SPELL & ACTION COMPENDIUM MODAL -->
     <dialog class="sheet-dialog" id="spell-modal" closedby="any" aria-labelledby="spell-modal-title">
         <div class="modal-card">
@@ -1740,70 +1935,537 @@
         rollD20(`Star Map Guiding Bolt (Free Cast • ${freeGuidingBolts}/${getMaxFreeBolts()} left • Next Atk Adv)`, getSpellAttackMod());
     }
 
+    // ==========================================
+    // 🐾 2024 / 5.5e WILD SHAPE BESTIARY ENGINE
+    // ==========================================
+    const CAEL_WS_KNOWN_STORAGE_KEY = 'cos_cael_ws_known_v1';
+    const CAEL_DEFAULT_KNOWN_FORMS = ['cat', 'spider', 'wolf', 'black_bear', 'warhorse', 'crocodile'];
+    const CAEL_MAX_KNOWN_FORMS = 6; // Official 2024 5.5e Level 4 Druid limit
+
+    const WILD_SHAPE_FORMS = {
+        cat: {
+            id: 'cat',
+            icon: '🐈',
+            name: 'Black Cat',
+            cr: '0',
+            crNum: 0,
+            size: 'Tiny',
+            ac: 12,
+            speed: '40 ft, Climb 30 ft',
+            speedChip: '40 ft • Climb 30',
+            senses: 'Darkvision 60 ft',
+            stats: 'STR -4 · DEX +2 · CON +0',
+            tags: ['scout'],
+            traits: '<strong>Signature Form:</strong> <em>Jumper</em> (uses DEX for jumps), <strong>Stealth +6</strong>, &amp; Cael\'s discreet <em>Purr-Heal (1d4+1 Temp HP)</em>.',
+            attacks: [
+                { id: 'cat_scratch', label: '🐾 Scratch (+0, 1)', hit: 0, diceCount: 0, sides: 0, flat: 1, dmgType: 'Slashing', note: 'Tiny claws' }
+            ],
+            quickSkill: { label: '🐈 Stealth (+6)', rollName: 'Black Cat Stealth ★', mod: 4, prof: true },
+            hasPurrHeal: true,
+            flavor: 'Cael shifts into a sleek midnight-black cat (+4 Temp HP, retains full HP, 40 ft, Climb 30 ft, Darkvision 60 ft, Stealth +6).'
+        },
+        spider: {
+            id: 'spider',
+            icon: '🕷️',
+            name: 'Spider',
+            cr: '0',
+            crNum: 0,
+            size: 'Tiny',
+            ac: 12,
+            speed: '20 ft, Climb 20 ft',
+            speedChip: '20 ft • Ceiling Climb',
+            senses: 'Darkvision 30 ft',
+            stats: 'STR -4 · DEX +2 · CON -1',
+            tags: ['scout'],
+            traits: '<strong>Spider Climb:</strong> Walk on ceilings &amp; sheer walls with zero checks! Slip through keyholes, cracks, and rafters. <em>Web Sense &amp; Web Walker</em>.',
+            attacks: [
+                { id: 'spider_bite', label: '🕷️ Bite (+4, 1+1d4 Poi)', hit: 4, diceCount: 1, sides: 4, flat: 1, dmgType: 'Piercing + Poison', note: '1 Piercing + 1d4 Poison' }
+            ],
+            quickSkill: { label: '🕷️ Stealth (+4)', rollName: 'Spider Stealth', mod: 4, prof: false },
+            flavor: 'Cael shrinks into a tiny slate-black spider (+4 Temp HP, Spider Climb on ceilings, Darkvision 30 ft, Stealth +4).'
+        },
+        wolf: {
+            id: 'wolf',
+            icon: '🐺',
+            name: 'Wolf',
+            cr: '1/4',
+            crNum: 0.25,
+            size: 'Medium',
+            ac: 12,
+            speed: '40 ft',
+            speedChip: '40 ft',
+            senses: 'Darkvision 60 ft',
+            stats: 'STR +2 · DEX +2 · CON +1',
+            tags: ['scout', 'combat'],
+            traits: '<strong>Pack Tactics:</strong> Advantage on attacks when an ally is within 5 ft of the target! <strong>Bite</strong> auto-knocks Medium or smaller foes <strong>Prone</strong> (2024).',
+            attacks: [
+                { id: 'wolf_bite', label: '🐺 Bite (+4, 1d6+2 + Prone)', hit: 4, diceCount: 1, sides: 6, flat: 2, dmgType: 'Piercing', note: 'Medium or smaller target falls Prone!' }
+            ],
+            quickSkill: { label: '🐺 Stealth (+4)', rollName: 'Wolf Stealth', mod: 4, prof: false },
+            flavor: 'Cael drops onto four paws as a silver-eyed Svalich wolf (+4 Temp HP, AC 12, 40 ft, Pack Tactics, Bite +4 for 1d6+2 + auto-Prone).'
+        },
+        black_bear: {
+            id: 'black_bear',
+            icon: '🐻',
+            name: 'Black Bear',
+            cr: '1/2',
+            crNum: 0.5,
+            size: 'Medium',
+            ac: 11,
+            speed: '30 ft, Climb 30 ft',
+            speedChip: '30 ft • Climb 30',
+            senses: 'Darkvision 60 ft',
+            stats: 'STR +2 · DEX +1 · CON +2',
+            tags: ['combat'],
+            traits: '<strong>Lv4 CR 1/2 Unlock • Multiattack:</strong> Makes <strong>2 Rend attacks</strong> per Action! Sturdy climber for brawling or scaling cliffs/trees.',
+            attacks: [
+                { id: 'bear_rend', label: '🐻 Rend x2 (+4, 1d6+2)', hit: 4, diceCount: 1, sides: 6, flat: 2, dmgType: 'Slashing', note: 'Multiattack: make 2 Rend attacks per Action!' }
+            ],
+            quickSkill: { label: '🐻 Athletics (+2)', rollName: 'Black Bear Athletics', mod: 2, prof: false },
+            flavor: 'Cael surges into a shaggy black bear (+4 Temp HP, AC 11, 30 ft / Climb 30 ft, Multiattack: 2x Rend +4 for 1d6+2 Slashing).'
+        },
+        warhorse: {
+            id: 'warhorse',
+            icon: '🐴',
+            name: 'Warhorse',
+            cr: '1/2',
+            crNum: 0.5,
+            size: 'Large',
+            ac: 11,
+            speed: '60 ft',
+            speedChip: '60 ft',
+            senses: 'Normal',
+            stats: 'STR +4 · DEX +1 · CON +1',
+            tags: ['combat', 'utility'],
+            traits: '<strong>Lv4 CR 1/2 Unlock • 60 ft Mount &amp; Trampling Charge:</strong> Move 20+ ft straight before Hooves hit for <strong>+2d4 Bludgeoning</strong> &amp; Large or smaller target falls <strong>Prone</strong>! Carry wounded allies out fast.',
+            attacks: [
+                { id: 'horse_hooves', label: '🐴 Hooves (+6, 2d6+4)', hit: 6, diceCount: 2, sides: 6, flat: 4, dmgType: 'Bludgeoning', note: 'Charge 20+ ft: +2d4 Bludgeoning & target falls Prone!' }
+            ],
+            quickSkill: { label: '🐴 Athletics (+4)', rollName: 'Warhorse Athletics', mod: 4, prof: false },
+            flavor: 'Cael transforms into a powerful midnight warhorse (+4 Temp HP, AC 11, 60 ft speed, Hooves +6 for 2d6+4 + Trampling Charge).'
+        },
+        crocodile: {
+            id: 'crocodile',
+            icon: '🐊',
+            name: 'Crocodile',
+            cr: '1/2',
+            crNum: 0.5,
+            size: 'Large',
+            ac: 12,
+            speed: '20 ft, Swim 30 ft',
+            speedChip: '20 ft • Swim 30',
+            senses: 'Normal',
+            stats: 'STR +2 · DEX +0 · CON +1',
+            tags: ['combat', 'utility'],
+            traits: '<strong>Lv4 CR 1/2 Unlock • Hold Breath (15 min) &amp; Death-Roll Lock:</strong> On a <strong>Bite</strong> hit, Medium or smaller target is auto-<strong>Grappled &amp; Restrained</strong> (Escape DC 12; allies get Advantage)!',
+            attacks: [
+                { id: 'croc_bite', label: '🐊 Bite (+4, 1d8+2 + Grapple)', hit: 4, diceCount: 1, sides: 8, flat: 2, dmgType: 'Piercing', note: 'Medium or smaller target is Grappled & Restrained (DC 12 Escape)!' }
+            ],
+            quickSkill: { label: '🐊 Stealth (+2)', rollName: 'Crocodile Stealth', mod: 2, prof: false },
+            flavor: 'Cael shifts into an armored river crocodile (+4 Temp HP, AC 12, Swim 30 ft, Hold Breath 15m, Bite +4 for 1d8+2 + auto-Grapple/Restrain).'
+        },
+        badger: {
+            id: 'badger',
+            icon: '🦡',
+            name: 'Badger',
+            cr: '0',
+            crNum: 0,
+            size: 'Tiny',
+            ac: 11,
+            speed: '20 ft, Burrow 5 ft',
+            speedChip: '20 ft • Burrow 5',
+            senses: 'Darkvision 30 ft',
+            stats: 'STR +0 · DEX +0 · CON +1',
+            tags: ['scout', 'utility'],
+            traits: '<strong>Burrow 5 ft:</strong> Tunnel right underneath locked doors, wooden floors, or stone foundations where spiders can\'t squeeze!',
+            attacks: [
+                { id: 'badger_bite', label: '🦡 Bite (+2, 1)', hit: 2, diceCount: 0, sides: 0, flat: 1, dmgType: 'Piercing', note: 'Tiny burrower' }
+            ],
+            quickSkill: { label: '🦡 Perception (+6)', rollName: 'Badger Perception ★', mod: 4, prof: true },
+            flavor: 'Cael shifts into a wiry burrowing badger (+4 Temp HP, AC 11, Burrow 5 ft, Darkvision 30 ft).'
+        },
+        giant_badger: {
+            id: 'giant_badger',
+            icon: '🦫',
+            name: 'Giant Badger',
+            cr: '1/4',
+            crNum: 0.25,
+            size: 'Medium',
+            ac: 13,
+            speed: '30 ft, Burrow 10 ft',
+            speedChip: '30 ft • Burrow 10',
+            senses: 'Darkvision 60 ft',
+            stats: 'STR +1 · DEX +0 · CON +2',
+            tags: ['combat', 'utility'],
+            traits: '<strong>Burrow 10 ft</strong> (can dig tunnels wide enough for allies!), <strong>Multiattack (2x Bite)</strong>, &amp; <strong>Resistance to Poison</strong>.',
+            attacks: [
+                { id: 'gbadger_bite', label: '🦫 Bite x2 (+3, 1d6+1)', hit: 3, diceCount: 1, sides: 6, flat: 1, dmgType: 'Piercing', note: 'Multiattack: make 2 Bite attacks per Action!' }
+            ],
+            quickSkill: { label: '🦫 Athletics (+1)', rollName: 'Giant Badger Athletics', mod: 1, prof: false },
+            flavor: 'Cael shifts into a bristling Giant Badger (+4 Temp HP, AC 13, Burrow 10 ft, Poison Resistance, Multiattack 2x Bite).'
+        },
+        riding_horse: {
+            id: 'riding_horse',
+            icon: '🐎',
+            name: 'Riding Horse',
+            cr: '1/4',
+            crNum: 0.25,
+            size: 'Large',
+            ac: 11,
+            speed: '60 ft',
+            speedChip: '60 ft',
+            senses: 'Normal',
+            stats: 'STR +3 · DEX +0 · CON +1',
+            tags: ['utility'],
+            traits: '<strong>60 ft Overland Mount:</strong> Effortless 2-hour sprint across Svalich roads carrying an ally.',
+            attacks: [
+                { id: 'rhorse_hooves', label: '🐎 Hooves (+5, 1d6+3)', hit: 5, diceCount: 1, sides: 6, flat: 3, dmgType: 'Bludgeoning', note: 'Fast mount kick' }
+            ],
+            quickSkill: { label: '🐎 Athletics (+3)', rollName: 'Riding Horse Athletics', mod: 3, prof: false },
+            flavor: 'Cael transforms into a swift riding horse (+4 Temp HP, AC 11, 60 ft speed).'
+        },
+        ape: {
+            id: 'ape',
+            icon: '🐒',
+            name: 'Ape',
+            cr: '1/2',
+            crNum: 0.5,
+            size: 'Medium',
+            ac: 12,
+            speed: '30 ft, Climb 30 ft',
+            speedChip: '30 ft • Climb 30',
+            senses: 'Normal',
+            stats: 'STR +3 · DEX +2 · CON +2',
+            tags: ['combat', 'utility'],
+            traits: '<strong>Lv4 CR 1/2 Unlock • Multiattack (2x Fist) &amp; Hands:</strong> Can open doors, pull levers, throw rocks (25/50 ft), and climb effortlessly (Athletics +5)!',
+            attacks: [
+                { id: 'ape_fist', label: '🐒 Fist x2 (+5, 1d4+3)', hit: 5, diceCount: 1, sides: 4, flat: 3, dmgType: 'Bludgeoning', note: 'Multiattack: make 2 Fist attacks per Action!' },
+                { id: 'ape_rock', label: '🪨 Rock (+5, 1d6+3)', hit: 5, diceCount: 1, sides: 6, flat: 3, dmgType: 'Bludgeoning', note: 'Ranged 25/50 ft' }
+            ],
+            quickSkill: { label: '🐒 Athletics (+5)', rollName: 'Ape Athletics ★', mod: 5, prof: false },
+            flavor: 'Cael shifts into a nimble mountain ape (+4 Temp HP, AC 12, Climb 30 ft, Multiattack 2x Fist +5 / Rock 25/50 ft).'
+        },
+        giant_goat: {
+            id: 'giant_goat',
+            icon: '🐐',
+            name: 'Giant Goat',
+            cr: '1/2',
+            crNum: 0.5,
+            size: 'Large',
+            ac: 11,
+            speed: '40 ft, Climb 30 ft',
+            speedChip: '40 ft • Climb 30',
+            senses: 'Darkvision 60 ft',
+            stats: 'STR +3 · DEX +1 · CON +2',
+            tags: ['combat', 'utility'],
+            traits: '<strong>Lv4 CR 1/2 Unlock • Cliff Climber &amp; Ram Charge:</strong> Move 20+ ft straight before Ram hits for <strong>+2d4 Bludgeoning</strong> &amp; Large or smaller target falls <strong>Prone</strong>!',
+            attacks: [
+                { id: 'goat_ram', label: '🐐 Ram (+5, 1d6+3 + Charge)', hit: 5, diceCount: 1, sides: 6, flat: 3, dmgType: 'Bludgeoning', note: 'Charge 20+ ft: +2d4 Bludgeoning & target falls Prone!' }
+            ],
+            quickSkill: { label: '🐐 Athletics (+3)', rollName: 'Giant Goat Athletics', mod: 3, prof: false },
+            flavor: 'Cael shifts into a massive horned mountain goat (+4 Temp HP, AC 11, 40 ft / Climb 30 ft, Ram +5 + Charge Prone).'
+        },
+        reef_shark: {
+            id: 'reef_shark',
+            icon: '🦈',
+            name: 'Reef Shark',
+            cr: '1/2',
+            crNum: 0.5,
+            size: 'Medium',
+            ac: 12,
+            speed: 'Swim 40 ft (Water Only)',
+            speedChip: 'Swim 40 ft',
+            senses: 'Blindsight 30 ft',
+            stats: 'STR +2 · DEX +2 · CON +1',
+            tags: ['combat', 'utility'],
+            traits: '<strong>Lv4 CR 1/2 Unlock • Water Breathing, Blindsight 30 ft &amp; Pack Tactics:</strong> Spots invisible aquatic threats &amp; gets Advantage when an ally is within 5 ft!',
+            attacks: [
+                { id: 'shark_bite', label: '🦈 Bite (+4, 1d8+2)', hit: 4, diceCount: 1, sides: 8, flat: 2, dmgType: 'Piercing', note: 'Pack Tactics: Adv if ally within 5 ft!' }
+            ],
+            quickSkill: { label: '🦈 Perception (+6)', rollName: 'Reef Shark Perception ★', mod: 4, prof: true },
+            flavor: 'Cael plunges beneath the surface as a silver-finned Reef Shark (+4 Temp HP, AC 12, Swim 40 ft, Blindsight 30 ft, Pack Tactics).'
+        },
+        raven: {
+            id: 'raven',
+            icon: '🦅',
+            name: 'Mist Raven',
+            cr: '0',
+            crNum: 0,
+            size: 'Tiny',
+            ac: 12,
+            speed: '10 ft, Fly 50 ft',
+            speedChip: 'Fly 50 ft',
+            senses: 'Normal',
+            stats: 'STR -4 · DEX +2 · CON -1',
+            tags: ['flying'],
+            reqLevel: 8,
+            traits: '<strong>🔒 Unlocks at Druid Level 8 (2024 Flying Rule):</strong> Fly 50 ft, Mimicry, Keen Sight Perception +7, &amp; Aerial Goodberry drops.',
+            attacks: [
+                { id: 'raven_beak', label: '🦅 Beak (+4, 1)', hit: 4, diceCount: 0, sides: 0, flat: 1, dmgType: 'Piercing', note: 'Aerial strike' }
+            ],
+            quickSkill: { label: '👁️ Aerial Scout (+7)', rollName: 'Mist Raven Perception ★', mod: 5, prof: true },
+            flavor: 'Cael erupts into dark feathers as a Mist Raven (+4 Temp HP, Fly 50 ft, Mimicry, Perception +7).'
+        }
+    };
+
+    function loadKnownWildShapeForms() {
+        try {
+            const raw = localStorage.getItem(CAEL_WS_KNOWN_STORAGE_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                    return parsed.filter(id => Boolean(WILD_SHAPE_FORMS[id]) && (!WILD_SHAPE_FORMS[id].reqLevel || characterLevel >= WILD_SHAPE_FORMS[id].reqLevel));
+                }
+            }
+        } catch (e) {}
+        return [...CAEL_DEFAULT_KNOWN_FORMS];
+    }
+
+    function saveKnownWildShapeForms(list) {
+        try { localStorage.setItem(CAEL_WS_KNOWN_STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    let knownWildShapeForms = loadKnownWildShapeForms();
+    let wsModalFilter = 'known';
+
+    function rollWildShapeAttack(formId, atkIdx) {
+        const f = WILD_SHAPE_FORMS[formId];
+        if (!f || !f.attacks || !f.attacks[atkIdx]) return;
+        const a = f.attacks[atkIdx];
+        const hasDice = a.diceCount > 0 && a.sides > 0;
+        const dmgFormula = hasDice
+            ? `${a.diceCount}d${a.sides}${a.flat ? '+' + a.flat : ''}`
+            : `${a.flat}`;
+        if (window.COS_RPG) {
+            COS_RPG.setRollFollowup({
+                label: `Roll ${f.name} ${a.label.split(' (')[0]} (${dmgFormula} ${a.dmgType})`,
+                critLabel: hasDice
+                    ? `Brutal Crit (${a.diceCount * a.sides} + ${dmgFormula} ${a.dmgType})`
+                    : `Crit (${a.flat * 2} ${a.dmgType})`,
+                attackKind: 'melee',
+                onDamage: () => rollWildShapeDamage(formId, atkIdx),
+                onCrit: () => {
+                    if (hasDice) {
+                        COS_RPG.rollBrutalCrit({ label: `${f.name} — ${a.label.split(' (')[0]}`, diceCount: a.diceCount, sides: a.sides, flatMod: a.flat, dmgType: a.dmgType, attackKind: 'melee' });
+                    } else {
+                        logRoll(`🔥 <strong>CRIT — ${f.name}:</strong> <span style="color:#f87171; font-weight:800;">${a.flat * 2} ${a.dmgType}</span>! <small style="color:var(--text-dim);">${a.note || ''}</small>`);
+                    }
+                }
+            });
+        }
+        pendingActionForArcher = true;
+        rollD20(`${f.icon} ${f.name} — ${a.label.split(' (')[0]}${a.note ? ' (' + a.note + ')' : ''}`, a.hit);
+    }
+
+    function rollWildShapeDamage(formId, atkIdx) {
+        const f = WILD_SHAPE_FORMS[formId];
+        if (!f || !f.attacks || !f.attacks[atkIdx]) return;
+        const a = f.attacks[atkIdx];
+        if (a.diceCount > 0 && a.sides > 0) {
+            rollFormulaDamage(`${f.icon} ${f.name} (${a.note || a.dmgType})`, a.sides, a.flat, a.dmgType, a.diceCount);
+        } else {
+            logRoll(`💥 <strong>${f.icon} ${f.name}:</strong> <span style="font-size:1.05rem; color:#f87171; font-weight:700;">${a.flat}</span> ${a.dmgType} Damage <small style="color:var(--text-dim);">(${a.note || ''})</small>`);
+        }
+    }
+
+    function openWildShapeModal() {
+        renderWildShapeModal();
+        const modal = document.getElementById('wildshape-modal');
+        if (modal && !modal.open) modal.showModal();
+    }
+
+    function closeWildShapeModal() {
+        const modal = document.getElementById('wildshape-modal');
+        if (modal && modal.open) modal.close();
+    }
+
+    function setWildShapeModalFilter(f) {
+        wsModalFilter = f;
+        renderWildShapeModal();
+    }
+
+    function toggleKnownWildShape(formId) {
+        const f = WILD_SHAPE_FORMS[formId];
+        if (!f || (f.reqLevel && characterLevel < f.reqLevel)) return;
+        const idx = knownWildShapeForms.indexOf(formId);
+        if (idx !== -1) {
+            if (formId === 'cat') {
+                logRoll(`🐈 <strong>Black Cat</strong> is Cael's signature Wild Shape form!`);
+                return;
+            }
+            knownWildShapeForms.splice(idx, 1);
+        } else {
+            if (knownWildShapeForms.length >= CAEL_MAX_KNOWN_FORMS) {
+                logRoll(`⚠️ <strong>Known Forms Full (${CAEL_MAX_KNOWN_FORMS}/${CAEL_MAX_KNOWN_FORMS}):</strong> Unstar one of Cael's 6 Known Forms first (or click <strong>Shift</strong> directly to use any CR 0–1/2 beast!).`);
+                return;
+            }
+            knownWildShapeForms.push(formId);
+        }
+        saveKnownWildShapeForms(knownWildShapeForms);
+        renderWildShapeModal();
+        if (window.COS_RPG && typeof COS_RPG.syncHeroStateToFirebase === 'function') {
+            COS_RPG.syncHeroStateToFirebase(false);
+        }
+    }
+
+    function renderWildShapeModal() {
+        const body = document.getElementById('wildshape-modal-body');
+        const revertBtn = document.getElementById('ws-modal-revert-btn');
+        if (!body) return;
+        if (revertBtn) revertBtn.style.display = wildShapeForm !== 'human' ? 'inline-flex' : 'none';
+
+        const filters = [
+            { id: 'known', label: `⭐ Known (${knownWildShapeForms.length}/${CAEL_MAX_KNOWN_FORMS})` },
+            { id: 'all', label: '🐾 All CR 0–1/2' },
+            { id: 'scout', label: '🥷 Scout & Stealth' },
+            { id: 'combat', label: '⚔️ Combat' },
+            { id: 'utility', label: '🌊 Swim / Burrow / Mount' },
+            { id: 'flying', label: '🔒 Flying (Lv8)' }
+        ];
+
+        const allForms = Object.values(WILD_SHAPE_FORMS);
+        const shown = allForms.filter(f => {
+            const isLocked = Boolean(f.reqLevel && characterLevel < f.reqLevel);
+            if (wsModalFilter === 'flying') return isLocked || (f.tags || []).includes('flying');
+            if (isLocked) return false;
+            if (wsModalFilter === 'known') return knownWildShapeForms.includes(f.id);
+            if (wsModalFilter === 'all') return true;
+            return (f.tags || []).includes(wsModalFilter);
+        });
+
+        const cardsHtml = shown.map(f => {
+            const isActive = wildShapeForm === f.id;
+            const isKnown = knownWildShapeForms.includes(f.id);
+            const isLocked = Boolean(f.reqLevel && characterLevel < f.reqLevel);
+            const atkPreview = (f.attacks || []).map(a => a.label).join(' · ');
+
+            let footBtnHtml = '';
+            if (isLocked) {
+                footBtnHtml = `<span class="pill-badge pill-neutral">🔒 Unlocks Lvl ${f.reqLevel}</span>`;
+            } else if (isActive) {
+                footBtnHtml = `
+                    <span class="pill-badge pill-emerald">✓ ACTIVE FORM</span>
+                    <button type="button" class="btn-act btn-act-pre" onclick="setWildShapeForm('human'); renderWildShapeModal();">🧑 Revert</button>
+                `;
+            } else {
+                footBtnHtml = `
+                    <span style="font-size:0.65rem; color:var(--text-muted);">${isKnown ? '⭐ Known Form' : 'Swappable Beast'}</span>
+                    <button type="button" class="btn-roll-action" data-rpg-turn-slot="bonus" onclick="setWildShapeForm('${f.id}'); closeWildShapeModal();">🐾 Shift (BA · −1)</button>
+                `;
+            }
+
+            return `
+                <div class="ws-beast-card ${isActive ? 'is-active' : ''} ${isLocked ? 'is-locked' : ''}">
+                    <div class="ws-beast-head">
+                        <div>
+                            <div class="ws-beast-name">${f.icon} ${f.name}</div>
+                            <div class="ws-beast-sub">CR ${f.cr} • ${f.size} Beast • ${f.senses}</div>
+                        </div>
+                        ${!isLocked ? `<button type="button" class="ws-star-btn" aria-pressed="${isKnown}" onclick="toggleKnownWildShape('${f.id}')" title="${isKnown ? 'Known Form (click to unstar)' : 'Star as one of Cael\'s 6 Known Forms'}">${isKnown ? '★' : '☆'}</button>` : ''}
+                    </div>
+                    <div class="ws-stat-strip">
+                        <span class="ws-stat-chip">AC ${f.ac}</span>
+                        <span class="ws-stat-chip">⚡ ${f.speed}</span>
+                        <span class="ws-stat-chip">${f.stats}</span>
+                    </div>
+                    <div class="ws-beast-traits">
+                        <div>${f.traits}</div>
+                        ${atkPreview ? `<div style="margin-top:4px; color:var(--accent-gold); font-weight:700; font-size:0.68rem;">⚔️ ${atkPreview}</div>` : ''}
+                    </div>
+                    <div class="ws-beast-foot">${footBtnHtml}</div>
+                </div>
+            `;
+        }).join('');
+
+        body.innerHTML = `
+            <div class="ws-modal-meta">
+                <span><strong>Uses:</strong> <span style="color:var(--accent-green); font-family:var(--font-mono);">${wildShapeUses}/${maxWildShapeUses} SR</span> (Shared w/ Starry Form) • <strong>Duration:</strong> ${Math.max(1, Math.floor(characterLevel / 2))} hrs • <strong>Temp HP:</strong> +${characterLevel}</span>
+                <span style="color:var(--text-dim);">⭐ Star up to ${CAEL_MAX_KNOWN_FORMS} Known Forms (swap 1/LR)</span>
+            </div>
+            <div class="ws-filter-bar" role="group" aria-label="Filter Wild Shape forms">
+                ${filters.map(ft => `<button type="button" class="ws-filter-pill" aria-pressed="${wsModalFilter === ft.id}" onclick="setWildShapeModalFilter('${ft.id}')">${ft.label}</button>`).join('')}
+            </div>
+            <div class="ws-beast-grid">${cardsHtml}</div>
+        `;
+    }
+
     function updateWildShapeUI() {
         const usesEl = document.getElementById('ws-uses-disp');
         if (usesEl) usesEl.innerText = `${wildShapeUses}/${maxWildShapeUses}`;
 
-        const ravenUnlocked = characterLevel >= 8;
-        const ravenBtn = document.getElementById('btn-ws-raven');
-        if (ravenBtn) {
-            if (ravenUnlocked) {
-                ravenBtn.innerText = '🦅 Mist Raven';
-                ravenBtn.style.opacity = '';
-                ravenBtn.style.borderStyle = '';
-                ravenBtn.dataset.rpgTurnSlot = 'bonus';
-                ravenBtn.title = 'Bonus Action: Shift into Mist Raven (Fly 50 ft, Perception +7)';
+        const f = WILD_SHAPE_FORMS[wildShapeForm] || null;
+        if (f && f.reqLevel && characterLevel < f.reqLevel) {
+            wildShapeForm = 'human';
+        }
+        const activeFormObj = WILD_SHAPE_FORMS[wildShapeForm] || null;
+        updateACDisplay();
+
+        const otherBtn = document.getElementById('btn-ws-active-other');
+        if (otherBtn) {
+            if (activeFormObj && wildShapeForm !== 'cat') {
+                otherBtn.style.display = 'inline-flex';
+                otherBtn.dataset.ws = wildShapeForm;
+                otherBtn.innerText = `${activeFormObj.icon} ${activeFormObj.name}`;
+                otherBtn.setAttribute('aria-pressed', 'true');
             } else {
-                ravenBtn.innerText = '🔒 Raven (Lvl 8)';
-                ravenBtn.style.opacity = '0.55';
-                ravenBtn.style.borderStyle = 'dashed';
-                ravenBtn.dataset.rpgTurnSlot = 'none';
-                ravenBtn.title = 'Flying Wild Shape unlocks at Druid Level 8 (2024 5.5e Rules)';
+                otherBtn.style.display = 'none';
+                otherBtn.dataset.ws = '';
+                otherBtn.setAttribute('aria-pressed', 'false');
             }
         }
 
-        document.querySelectorAll('.ws-pill-btn').forEach(btn => {
-            btn.setAttribute('aria-pressed', btn.getAttribute('data-ws') === wildShapeForm ? 'true' : 'false');
+        document.querySelectorAll('.ws-pill-btn[data-ws]').forEach(btn => {
+            const wsId = btn.getAttribute('data-ws');
+            if (!wsId) return;
+            btn.setAttribute('aria-pressed', wsId === wildShapeForm ? 'true' : 'false');
         });
 
         const banner = document.getElementById('ws-form-banner');
         const quick = document.getElementById('ws-quick-actions');
         const speedChip = document.getElementById('speed-chip-disp');
 
-        if (wildShapeForm === 'cat') {
-            if (banner) banner.innerHTML = `<strong style="color:#4ade80;">🐈 Black Cat Form (2024):</strong> AC 12 • Keeps <strong>${curHP}/${maxHP} HP +${characterLevel} Temp HP</strong> • Speed <strong>40 ft, Climb 30 ft</strong> • Darkvision 60 ft • <strong>Stealth +6</strong> (+4 vs Human).`;
-            if (speedChip) speedChip.innerText = '40 ft • Climb 30';
-            if (quick) {
-                quick.style.display = 'flex';
-                quick.innerHTML = `
-                    <button type="button" class="btn-roll-action btn-roll-heal" onclick="rollCatPurrHeal()">🐾 Purr-Heal (1d4+1 Temp)</button>
-                    <button type="button" class="btn-act btn-act-pre" onclick="rollSkill('Black Cat Stealth ★', 4, true)">🐈 Stealth (+6)</button>
-                `;
+        if (activeFormObj) {
+            if (banner) {
+                banner.innerHTML = `<strong style="color:#4ade80;">${activeFormObj.icon} ${activeFormObj.name} (CR ${activeFormObj.cr} • ${activeFormObj.size}):</strong> AC ${activeFormObj.ac} • Keeps <strong>${curHP}/${maxHP} HP +${characterLevel} Temp</strong> • <strong>${activeFormObj.speed}</strong> • ${activeFormObj.senses} • <span style="color:var(--text-muted);">${activeFormObj.stats}</span>`;
             }
-        } else if (wildShapeForm === 'raven' && ravenUnlocked) {
-            if (banner) banner.innerHTML = `<strong style="color:#38bdf8;">🦅 Mist Raven Form (2024):</strong> AC 12 • Keeps <strong>${curHP}/${maxHP} HP +${characterLevel} Temp HP</strong> • Speed <strong>10 ft, Fly 50 ft</strong> • Keen Perception <strong>+7</strong> • Mimicry.`;
-            if (speedChip) speedChip.innerText = 'Fly 50 ft';
+            if (speedChip) speedChip.innerText = activeFormObj.speedChip || activeFormObj.speed;
             if (quick) {
                 quick.style.display = 'flex';
-                quick.innerHTML = `
-                    <button type="button" class="btn-roll-action" onclick="rollSkill('Mist Raven Perception (Keen Sight) ★', 5, true)">👁️ Aerial Scout (+7)</button>
-                    <button type="button" class="btn-act btn-act-pre" onclick="castUtility('🫐 <strong>Aerial Goodberry Drop:</strong> Cael swoops silently over an injured ally as a raven and drops a 1 HP Goodberry!')">🫐 Drop Goodberry</button>
-                `;
+                const btns = [];
+                if (activeFormObj.hasPurrHeal) {
+                    btns.push(`<button type="button" class="btn-roll-action btn-roll-heal" onclick="rollCatPurrHeal()">🐾 Purr-Heal (1d4+1 Temp)</button>`);
+                }
+                if (activeFormObj.id !== 'cat' && Array.isArray(activeFormObj.attacks)) {
+                    activeFormObj.attacks.forEach((a, idx) => {
+                        btns.push(`<button type="button" class="btn-roll-action" data-rpg-turn-slot="action" onclick="rollWildShapeAttack('${activeFormObj.id}', ${idx})">${a.label}</button>`);
+                    });
+                }
+                if (activeFormObj.quickSkill) {
+                    const sk = activeFormObj.quickSkill;
+                    btns.push(`<button type="button" class="btn-act btn-act-pre" onclick="rollSkill('${sk.rollName}', ${sk.mod}, ${sk.prof ? 'true' : 'false'})">${sk.label}</button>`);
+                }
+                if (activeFormObj.id === 'raven') {
+                    btns.push(`<button type="button" class="btn-act btn-act-pre" onclick="castUtility('🫐 <strong>Aerial Goodberry Drop:</strong> Cael swoops silently over an injured ally as a raven and drops a 1 HP Goodberry!')">🫐 Drop Goodberry</button>`);
+                }
+                quick.innerHTML = btns.join('');
             }
         } else {
-            if (wildShapeForm === 'raven') wildShapeForm = 'human';
             if (banner) banner.innerHTML = `Base Human Form: AC ${document.getElementById('ac-disp')?.innerText || 14} • 30 ft • Stealth +2 • Full Druidic Spellcasting.`;
             if (speedChip) speedChip.innerText = '30 ft';
             if (quick) { quick.style.display = 'none'; quick.innerHTML = ''; }
         }
-        updateACDisplay();
+        if (window.COS_RPG && typeof COS_RPG.syncCombatActionLocks === 'function') {
+            COS_RPG.syncCombatActionLocks();
+        }
     }
 
     function setWildShapeForm(nextForm, silent = false) {
-        if (nextForm === 'raven' && characterLevel < 8) {
-            logRoll(`🔒 <strong>Mist Raven Form Locked until Level 8:</strong> Under 2024 5.5e Druid rules, Wild Shape forms with a Fly Speed unlock at <strong>Druid Level 8</strong>! Use <strong>🐈 Black Cat</strong> for stealth and infiltration.`);
+        const targetObj = WILD_SHAPE_FORMS[nextForm] || null;
+        if (targetObj && targetObj.reqLevel && characterLevel < targetObj.reqLevel) {
+            logRoll(`🔒 <strong>${targetObj.name} Form Locked until Level ${targetObj.reqLevel}:</strong> Under 2024 5.5e Druid rules, Wild Shape forms with a Fly Speed unlock at <strong>Druid Level 8</strong>!`);
             return;
         }
+        if (nextForm !== 'human' && !targetObj) return;
         if (nextForm === wildShapeForm && !silent) return;
         if (nextForm !== 'human' && !silent) {
             if (wildShapeUses <= 0) {
@@ -1820,12 +2482,11 @@
         updateWildShapeUI();
         updateStarryFormUI();
         if (!silent) {
-            const msgMap = {
-                human: `🧑 <strong>Reverted to Human Form:</strong> Silver starlight mists fade back into Cael's human silhouette (AC ${document.getElementById('ac-disp').innerText}, Stealth +2).`,
-                cat: `🐈 <strong>Wild Shape (Bonus Action) — Black Cat:</strong> Cael shifts into a sleek midnight-black cat (+${characterLevel} Temp HP, retains ${curHP}/${maxHP} HP, 40 ft, Climb 30 ft, Darkvision 60 ft, <strong>Stealth +6</strong>).`,
-                raven: `🦅 <strong>Wild Shape (Bonus Action) — Mist Raven:</strong> Cael erupts into dark feathers (+${characterLevel} Temp HP, Fly 50 ft, Mimicry, Perception +7).`
-            };
-            logRoll(msgMap[nextForm] || msgMap.human);
+            if (nextForm === 'human') {
+                logRoll(`🧑 <strong>Reverted to Human Form:</strong> Silver starlight mists fade back into Cael's human silhouette (AC ${document.getElementById('ac-disp').innerText}, Stealth +2).`);
+            } else {
+                logRoll(`${targetObj.icon} <strong>Wild Shape (Bonus Action) — ${targetObj.name} (CR ${targetObj.cr}):</strong> ${targetObj.flavor} <small style="color:var(--text-dim);">(${wildShapeUses}/${maxWildShapeUses} uses left · Keeps ${curHP}/${maxHP} HP +${tempHP} Temp)</small>`);
+            }
         }
     }
 
@@ -2656,6 +3317,7 @@
             fullRules: "• <strong>2024 Wild Shape Core (Level 4):</strong> Activate as a <strong>Bonus Action</strong>. You keep your own Hit Points (<strong>31/31</strong>) and gain <strong>Temporary Hit Points equal to your Druid level (+4 Temp HP)</strong>, plus retain your proficiencies (using whichever skill/save bonus is higher). At Level 4, Max Beast CR increases to <strong>CR 1/2</strong> (unlocking forms like <em>Warhorse, Black Bear, Crocodile</em> alongside <em>Wolf</em> and <em>Black Cat</em>)!<br>• <strong>🐈 Black Cat (Signature Form):</strong> Tiny beast, AC 12, Speed 40 ft, Climb 30 ft, Darkvision 60 ft, <strong>Stealth +6</strong> (+4 higher than Human!). Can deliver discreet <em>Purr-Heal (1d4+1 Temp HP)</em>.<br>• <strong>🔒 Mist Raven (Unlocks at Level 8):</strong> Flying Wild Shapes require <strong>Druid Level 8</strong> under 2024 5.5e rules (AC 12, Fly 50 ft, Keen Perception +7, Mimicry).",
             flavor: "A sleek midnight-black cat watches silently from the tavern hearth, silver starlight glinting in its eyes.",
             modalButtons: [
+                { label: "🐾 Browse All Wild Shape Forms", class: "btn-roll-action", onClick: () => { closeSpellModal(); openWildShapeModal(); } },
                 { label: "🐈 Shift Black Cat (BA)", class: "btn-roll-action", onClick: () => { closeSpellModal(); setWildShapeForm('cat'); } },
                 { label: "🧑 Human Form", class: "btn-act btn-act-pre", onClick: () => { closeSpellModal(); setWildShapeForm('human'); } }
             ]
@@ -3001,8 +3663,9 @@
     function updateACDisplay() {
         const acDisp = document.getElementById('ac-disp');
         if (!acDisp) return;
-        if (wildShapeForm === 'cat' || wildShapeForm === 'raven') {
-            acDisp.innerText = 12;
+        const wsForm = (typeof WILD_SHAPE_FORMS !== 'undefined' && WILD_SHAPE_FORMS[wildShapeForm]) ? WILD_SHAPE_FORMS[wildShapeForm] : null;
+        if (wsForm) {
+            acDisp.innerText = wsForm.ac;
             return;
         }
         const gc = window.__caelGearCache || null;
@@ -4397,6 +5060,10 @@
         }
     }
 
+    document.getElementById('wildshape-modal')?.addEventListener('close', (e) => {
+        e.currentTarget.returnValue = '';
+    });
+
     document.getElementById('hp-input')?.addEventListener('keydown', e => { if (e.key === 'Enter') applyDamage(); });
     document.getElementById('new-item-input')?.addEventListener('keydown', e => { if (e.key === 'Enter') addItem(); });
     document.getElementById('gold-input')?.addEventListener('keydown', e => { if (e.key === 'Enter') applyGoldAdd(); });
@@ -4421,8 +5088,8 @@
             heroId: 'cael',
             heroName: 'Cael',
             heroEmoji: '🌟',
-            baselineTimestamp: 1796574600000,
-            baselineLabel: 'Level 4 + Long Rest Spell Prep Baseline',
+            baselineTimestamp: 1796579400000,
+            baselineLabel: 'Level 4 + Spell Prep & Wild Shape Bestiary',
             defaultNotes: defaultPlayerNotes,
             spellPrep: {
                 className: 'druid',
@@ -4516,6 +5183,7 @@
                 shortRestsRemaining,
                 wildShapeUses,
                 wildShapeForm,
+                knownWildShapeForms: [...knownWildShapeForms],
                 starryFormUses,
                 activeStarryForm,
                 freeGuidingBolts,
@@ -4539,6 +5207,10 @@
                 if (typeof st.shortRestsRemaining === 'number') shortRestsRemaining = Math.max(0, Math.min(maxShortRests, st.shortRestsRemaining));
                 if (typeof st.wildShapeUses === 'number') wildShapeUses = Math.max(0, Math.min(maxWildShapeUses, st.wildShapeUses));
                 if (typeof st.wildShapeForm === 'string') wildShapeForm = st.wildShapeForm;
+                if (Array.isArray(st.knownWildShapeForms) && st.knownWildShapeForms.length > 0) {
+                    knownWildShapeForms = st.knownWildShapeForms.filter(id => Boolean(WILD_SHAPE_FORMS[id]));
+                    saveKnownWildShapeForms(knownWildShapeForms);
+                }
                 if (typeof st.starryFormUses === 'number') starryFormUses = Math.max(0, Math.min(maxStarryFormUses, st.starryFormUses));
                 if (typeof st.activeStarryForm === 'string') activeStarryForm = st.activeStarryForm;
                 if (typeof st.freeGuidingBolts === 'number') freeGuidingBolts = Math.max(0, Math.min(getMaxFreeBolts(), st.freeGuidingBolts));
