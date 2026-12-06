@@ -13,14 +13,14 @@
 | Phase | Runtime | Scene & Objective |
 | :--- | :--- | :--- |
 | **Pre-Session Housekeeping** | **0:00 – 0:15** *(15 mins)* | Lock in **Level 4** ASIs/Feats/Spells for Piper, Jacomir, Yvaine, and Cael; divide carried Old Bonegrinder Floor 2 & Floor 4 loot (*Warding Grip Wrap* staff, rope, *Elixir of Youth*, *Pale Tincture Vial*, *Herbalist Treatise*, and coin from Ireena's bag). |
-| **Act I: The Wolf-Piked Gates & Refugee Camp** | **0:15 – 1:05** *(50 mins)* | Resume at dusk outside Vallaki's palisade guided by **Muriel's** blue-winged raven. Hear **11-year-old Johnny's** brave confession of how his left arm was mangled defending **Hannah**, gather unspoiled gate rumors from the camped refugees (**Old Pavel**), and negotiate past the Baron's terrified watchmen (**"ALL WILL BE WELL!"**). |
-| **Act II: Twilight Streets & St. Andral's Church (Day Zero)** | **1:05 – 1:55** *(50 mins)* | Breathe in Vallaki's rain-soaked, festival-plastered dusk lanes and escort **Ireena, Johnny & Hannah** to **St. Andral's Church (Area N1)**. Meet **Father Lucian Petrovich**, trembling **Yeska**, and sullen **Milivoj**. Father Lucian splints Johnny's arm, shelters Hannah beside Ireena (*seeding **St. Andral's Orphanage** for Session 5!*), and Johnny pledges to scout Vallaki's alleys at dawn for King Jacomir. |
-| **Act III: The Blue Water Inn — Choreographed Living Taproom** | **1:55 – 3:30** *(95 mins)* | Step into Barovia's warmest sanctuary (**Area N2**). Present **Kolyan's Wizard Diary** to unlock **Urwin, Danika & rain-damp Muriel Vinshaw (Keepers of the Feather)** and pay off **Yvaine's Arik's Letter** (*Soulless Shells*). Share ONE seamlessly blended hearth-side dinner weaving together **Rictavio** (*rich theatrical entrance, spotting **Piper's Brass Pocket Watch** & clocking **Yvaine's** silvered guns*), noisy **Nikolai & Karl Wachter**, silent spy **Ernst Larnak**, and wolf hunters **Szoldar & Yevgeni** (*Lake Zarovich & Lake Baratok gossip*). Take a **Long Rest** & share a brief **Morgantha** dawn-dread whisper! |
-| **Act IV: Day 1 Morning — Johnny's Recon & The Stolen Bones Cliffhanger** | **3:30 – 4:15** *(45 mins)* | Tight, punchy 3-beat morning finale: gray sunrise activates **Morgantha's daytime window** while **Urwin** quietly mentions his last three barrels of wine (**Arc J** seed); **Johnny** slips back breathless from his dawn scouting with a real lead on both the **~15 Oakenshire refugees** and **surviving Oakenshire Royal Soldiers**; seconds later **Ireena & Yeska** burst through the doors about **St. Andral's stolen Bones** and **Bride Volenta's cracked porcelain mask**—while **Hannah is still back at the church!** |
+| **Act I: The Wolf-Piked Gates & Refugee Camp** | **0:15 – 0:55** *(40 mins)* | Resume at dusk outside Vallaki's palisade guided by **Muriel's** blue-winged raven. Hear **11-year-old Johnny's** brave confession of how his left arm was mangled defending **Hannah**, gather unspoiled gate rumors from the camped refugees (**Old Pavel**), and negotiate past the Baron's terrified watchmen (**"ALL WILL BE WELL!"**). |
+| **Act II: Breathing Vallaki (East-to-West Dusk Walk) & St. Andral's Church** | **0:55 – 2:20** *(85 mins)* | **35–50 mins of living urban sandbox!** Stroll from the Morning Gate across dusk-lit Vallaki: pass **Henrik's Coffin Shop (N6)** *(locked varnish tease)*, browse **Gadof Blinsky's Toyshop (N7)** with monkey **Piccolo**, see closing craftsmen & **Arasek Stockyard (N5)** *(plus **Rictavio's** rumbling wagon!)*, and encounter the **two donkey-headed prisoners in the Town Square stocks**—before escorting **Ireena, Johnny & Hannah** up to **St. Andral's Church (N1)** to meet **Father Lucian, Yeska & Milivoj** (*seeding **St. Andral's Orphanage** for Session 5!*). |
+| **Act III: The Blue Water Inn — Choreographed Living Taproom** | **2:20 – 3:45** *(85 mins)* | Retrace two blocks east into Barovia's warmest sanctuary (**Area N2**). Present **Kolyan's Wizard Diary** to unlock **Urwin, Danika & rain-damp Muriel Vinshaw (Keepers of the Feather)** and pay off **Yvaine's Arik's Letter** (*Soulless Shells*). Share ONE seamlessly blended hearth-side dinner weaving together **Rictavio** (*rich theatrical entrance, spotting **Piper's Brass Pocket Watch** & clocking **Yvaine's** silvered guns*), noisy **Nikolai & Karl Wachter**, silent spy **Ernst Larnak**, and wolf hunters **Szoldar & Yevgeni** (*Lake Zarovich & Lake Baratok gossip*). Take a **Long Rest** & share a brief **Morgantha** dawn-dread whisper! |
+| **Act IV: Day 1 Morning — Johnny's Recon & The Stolen Bones Cliffhanger** | **3:45 – 4:25** *(40 mins)* | Tight, punchy 3-beat morning finale: gray sunrise activates **Morgantha's daytime window** while **Urwin** quietly mentions his last three barrels of wine (**Arc J** seed); **Johnny** slips back breathless from his dawn scouting with a real lead on both the **~15 Oakenshire refugees** and **surviving Oakenshire Royal Soldiers**; seconds later **Ireena & Yeska** burst through the doors about **St. Andral's stolen Bones** and **Bride Volenta's cracked porcelain mask**—while **Hannah is still back at the church!** |
 
 ---
 
-## 🎙️ ACT I: THE WOLF-PIKED GATES & THE REFUGEE CAMP (0:15 – 1:05)
+## 🎙️ ACT I: THE WOLF-PIKED GATES & THE REFUGEE CAMP (0:15 – 0:55)
 
 ### Atmospheric Transition — Descending to the Walled Town at Dusk
 *(Music: Slow cold rain drumming on mud, a lone iron bell tolling once through fog, wet timber creaking in the wind. Physical Table Cue: Dim the table lights slightly as dusk seals off Old Bonegrinder's hill behind them.)*
@@ -80,23 +80,96 @@
 
 ---
 
-## ⛪ ACT II: TWILIGHT STREETS & ST. ANDRAL'S CHURCH — DAY ZERO (1:05 – 1:55)
+## ⛪ ACT II: BREATHING VALLAKI — THE EAST-TO-WEST TWILIGHT WALK & ST. ANDRAL'S CHURCH (0:55 – 2:20)
 
-### Atmospheric Transition — Stepping Inside the Walled Town of Vallaki
-*(Read aloud slowly as the iron-studded oak gate groans shut behind them. Let them soak in the eerie contrast between dead Barovia Village and paranoid, painted-smile Vallaki!)*
+### Atmospheric Transition — Stepping Inside the Walled Town at Dusk
+*(Music: Distant curfew bells tolling softly through drizzle, damp cobbles clacking, warm hearth-smoke curling off steep Tudor roofs, shutter latches snapping shut down side lanes. Read slowly so the party feels the jarring scale of Barovia's true living hub!)*
 
-> *The timber gate thuds shut behind your heels like a heavy coffin lid—and suddenly you are standing inside the largest living town in Barovia.*
+> *The heavy oak Morning Gate thuds shut behind your heels—and suddenly you are standing inside the largest living town in Barovia.*
 >
-> *Unlike the shuttered, rotting silence of Barovia Village, **Vallaki** breathes—though it breathes like a prisoner holding its chest still so the jailer won't look over. Narrow cobbled lanes wind between steep-roofed Tudor houses whose damp plaster walls are plastered ten layers thick with soggy, peeling festival posters—**The Wolf's Head Jamboree** pasted over **The Festival of the Burning Straw**, freshly covered by garish painted suns screaming:* **THE FESTIVAL OF THE BLAZING SUN — ATTENDANCE MANDATORY! ALL WILL BE WELL!**
+> *Unlike the boarded-up, rotting graveyard of Barovia Village, **Vallaki** is startlingly, stubbornly ALIVE—though it breathes like a prisoner holding its ribs still so the jailer won't glance over. Steep three-story Tudor houses with wet timber beams lean inward over glistening cobbled lanes. Every plaster wall is pasted ten layers thick with soggy, peeling festival broadsheets—**The Wolf's Head Jamboree** glued over **The Festival of the Burning Straw**, freshly covered by garish painted yellow suns screaming:* **THE FESTIVAL OF THE BLAZING SUN — ATTENDANCE MANDATORY! ALL WILL BE WELL!**
 >
-> *Iron street lanterns sway on rusted chains, throwing wet amber pools across shuttered windows and slick stone gutters. A lone shopkeeper hurrying home with a covered basket catches sight of your muddy cloaks, freezes mid-step, stretches his lips into a brittle, terrifyingly wide grin, chokes out "All will be well, friends," and nearly sprints down a side alley.*
+> *Thick dusk air carries a dizzying rush of real human smells after days in the pines: roasted garlic, sizzling chimney peat, sour dark rye bread, wet wool, quenched forge-iron, and rain-washed stable straw. Iron street lanterns hiss and sway on rusted chains along the wide east-to-west boulevard. Down side alleys, hurried shopkeepers pull heavy wooden shutters closed ahead of evening curfew, stray hound-mutts nose rain gutters, and a passing basket-weaver catching sight of your muddy cloaks freezes mid-step, stretches his lips into a brittle, terrified grin, chokes out "All will be well, friends," and ducks swiftly indoors.*
 >
-> *Above a sagging rain-gutter pointing straight west up the cobbled hill toward a weathered stone bell-tower sits your **blue-winged raven**—watching intently, waiting until **Ireena** reaches the church porch before banking east toward the warm golden spill of a busy tavern sign.*
+> *High atop a rain-gutter pointing straight west across town perches your **blue-winged raven**—watching intently, hopping patiently from chimney to chimney ahead of you toward the distant western church spire.*
 
-- **Ireena's Direction:** **Ireena** adjusts her damp cloak around trembling Hannah and looks back at the party: *"Ismark swore **St. Andral's Church** on the western rise is hallowed ground—the one roof in this valley where Strahd cannot step foot. Let's get Johnny's arm mended and Hannah someplace warm... then we head straight for **The Blue Water Inn** from Father's diary and finally sleep behind a real lock."*
-- *(Lead DM Pacing Note: Keep the twilight walk tense and eerie—**NO Izek Strazni ambush tonight!** Saving Izek's fiend-arm reveal for Sessions 5–7 keeps tonight's pure-roleplay flow sharp and faithful to Reloaded!)*
+- **Ireena's Lead:** **Ireena** pulls her damp cloak snugly around trembling Hannah and looks back down the lantern-lit boulevard: *"St. Andral's Church sits all the way across town on the western hill—which means we walk straight through Vallaki's heart to reach it. Catch your breath, look around while a few lanterns are still burning, and keep close together until we get Johnny's arm mended."*
+- *(Lead DM Pacing Note — **35 to 50 Minutes of Free Urban Sandbox!** Because they entered from the **East Gate**, walking west to St. Andral's naturally carries them past **Henrik's Coffin Shop**, **Gadof Blinsky's Toyshop**, **dusk craftsmen & Arasek Stockyard**, the **Town Square Stocks**, and the glowing windows of **The Blue Water Inn**. Let the players breathe, window-shop, chat with locals, and poke at whatever catches their eye—zero railroading, and **NO Izek Strazni ambush tonight!**)*
 
-### Scene 2A — St. Andral's Church at Dusk (Area N1 — Reloaded "Day Zero")
+---
+
+### Scene 2A — Breathing Vallaki: The East-to-West Twilight Walk (0:55 – 1:45)
+
+#### Stop 1 — Henrik van der Voort's Coffin Maker's Shop (Area N6 — Silent Tease Only!)
+> *Barely fifty paces inside the Morning Gate, tucked down a quiet, rain-darkened side lane where the street lanterns burn dimmest, leans a narrow two-story timber shop. Hanging crooked on squeaking iron rings swings a plain black signboard carved in the unmistakable shape of a wooden coffin. Heavy oak shutters are bolted tight behind a crooked **"CLOSED"** plank—yet high behind a ragged attic curtain on the second floor, a single tiny thread of pale candlelight trembles, then abruptly winks out. Drifting straight underneath the damp front doorstep curls the sharp, resinous smell of **fresh-planed pine shavings and pale yellow coffin-varnish**.*
+
+- *(DM Context: **PURE TEASE FOR SESSION 5!** Do NOT force them inside tonight—if anyone tries the brass latch, it is dead-bolted from within, and a **DC 13 Wisdom [Perception]** check hears rapid, nervous boots freezing mid-step on the floorboards upstairs before total silence falls. Remembering that sharp **pale yellow coffin-varnish** smell pays off hugely 30 minutes later when they spot a smudge of it on **Milivoj's** coat cuff inside St. Andral's Church!)*
+
+#### Stop 2 — Gadof Blinsky's Toyshop (Area N7 — Warm Lantern Window & Whimsical Horror!)
+> *Two turns farther west, just north of the main road, warm honey-gold light spills straight across the wet cobbles from a wide, steam-fogged display window—still wide open despite the curfew bell. Above the crooked door hangs a brightly painted shingle showing a grinning painted jester:* **"IS NO FUN, IS NO BLINSKY!"**
+>
+> *Pressing close to the rain-speckled glass reveals the strangest toyshop any of you have ever laid eyes on: a headless cloth doll with cheerful button-eyes stitched onto its belly, a miniature painted wooden vampire that springs grinning out of a hinged pine coffin, tin-winged bats swaying gently on string mobiles, and a row of stout little hand-carved wooden knights painted in chipped gold and crimson.*
+
+- **Visual Entrance — Gadof Blinsky & Piccolo:** Pushing open the narrow oak door rings a tinny cluster of jester bells. Out from behind a sawdust-buried workbench waddles a **portly, round-cheeked, warmly beaming man in a moth-eaten jester's cap with tarnished brass bells and a glue-stained leather apron** (**Gadof Blinsky**). Perched proudly on his broad shoulder sits a **tiny, sharp-eyed brown monkey wearing a neatly stitched crimson velvet vest** (**Piccolo** — *actually Rictavio's pet, left with Blinsky for safekeeping!*).
+
+#### 💬 Spoken Dialogue — Gadof Blinsky & Piccolo
+> **Gadof Blinsky:** *(Throwing both flour-and-sawdust arms wide in genuine, thick-accented joy as tiny bells jingle on his cap)* "Aha!! Living customers with bright eyes—and children too!! Come in, come in out of Vallaki's miserable drizzle! Mind the glue-pot, please—Piccolo likes dipping his tail when I blink! Look around, my friends, look around! Remember always: **Is no fun, is no Blinsky!**"
+
+##### Branch A — Browsing Toys & Buying a Gift for Hannah or Johnny
+- Blinsky eagerly shows off his earnest, accidentally macabre creations—from wind-up miniature gallows-men to a lopsided, floppy-eared stitched wool hare and a sturdy painted wooden foot-soldier holding a tiny oak shield.
+- **Tender Party Moment:** Buying the soft floppy-eared cloth hare (**2 SP**) for traumatized **Hannah** causes the quiet girl to pull it tightly against her chest—her trembling easing for the very first time since Old Bonegrinder! Handing the little wooden knight (**2 SP**) to **Johnny** makes the boy puff out his chest and tuck it straight into his belt like a royal badge of honor.
+
+##### Branch B — Keen Eyes Inside Blinsky's Shop (DC 14 Perception / Investigation)
+- **The Curtained Back Shelf (Piper Tease — Saved for Session 5!):** Behind Blinsky's workbench hangs a faded purple velvet curtain tagged **"SPECIAL COMMISSIONS — DO NOT TOUCH."** If asked, Blinsky chuckles warmly: *"Ah, private orders, my friends! Strange travelers from far beyond the fog sometimes pay silver for special little keepsakes—I keep them safe behind velvet until the rightful eyes come looking!"* *(Pure gold—when **Rictavio** later spots Piper's pocket watch at the Inn and tells her to peek back into Blinsky's old commissions tomorrow, Piper will lose her mind!)*
+- **The Locked Courier-Box (Subtle Izek Seed):** Resting near the side shelf sits a latched cedar box stenciled neatly **"FOR CAPTAIN I.S."** Asking about it makes Blinsky's wide grin wobble into hurried nervousness: *"Heh—strictly private order for the Captain of the Guard! Good craftsman never gossips about Captain Strazni's commissions, eh? All will be well!"*
+- **Piccolo's Carnival Trick (DC 12 Animal Handling or Piper Performance):** Offering **Piccolo** a crumb or flashing a quick stage flourish prompts the tiny velvet-vested monkey to sweep an invisible plumed hat off his head in an exaggerated carnival bow—the *exact* same flourish **Rictavio** will perform an hour later at the Blue Water Inn!
+
+#### Stop 3 — Closing Dusk Craftsmen & Arasek Stockyard (Area N5 — Everyday Living Town!)
+- **The Pulse of Everyday Vallaki:** Continuing west along the central market lane lets the party witness real Vallakians racing dusk curfew—grounding Vallaki as a breathing city rather than a flat quest map:
+- **Dragomir's Smithy:** Just off the east-central corner, orange hearth-embers hiss violently in a quench-barrel as a soot-streaked, broad-armed blacksmith hangs up his heavy iron tongs, wiping his brow and grunting evenly toward Jacomir's steel and Yvaine's long rifle: *"Forge cools for curfew, strangers—back hammering at dawn if you need blades honed, armor patched, or silver work quoted. All will be well."*
+- **Old Nika's Bakery & Herb-Stall:** Warm steam scented with dark caraway crust and dried rosemary drifts out of an upper timber shutter. Spotting rain-soaked **Hannah** and splinted **Johnny** trudging past, a gray-bunned baker's wife quietly reaches out before latching her shutters and presses two warm, crusty end-of-day heel loaves straight into the children's hands with a soft, unspoken nod—proof that quiet human decency still survives beneath the Baron's painted terror.
+- **Arasek Stockyard Supply Shed (Area N5):** South of the boulevard stretches a muddy walled supply yard lined with stacked lumber, stacked hay-wagons, and a weathered general-goods barn. **Gunther & Yelena Arasek**—a sturdy, practical husband-and-wife merchant pair—are swinging the heavy barn doors half-shut beneath a swaying brass oil lamp.
+> **Gunther Arasek:** *(Pausing with a heavy iron bar in hand, sizing up their mud-caked cloaks with calm, sensible merchant eyes)* "Five minutes before final curfew bell, travelers—step quick if you need standard road gear. Rope, lamp oil, rations, dry wool cloaks, fletched arrows, healer's bandages. Honest town coin here—we don't rob folk blind like old Bildrath back in Barovia Village."
+*(DM Context: Let players pick up any basic PHB gear/consumables cleanly—keep all raw item catalogs & prices on **DM_SCREEN.html**! Keep the shadowed hay-loft behind the stockyard silent and unseen in the evening drizzle so **Johnny's dawn recon** still genuinely earns discovering the 15 Oakenshire refugees!)*
+- **Rictavio's Padlocked Carnival Wagon (DC 12 Wisdom [Perception] Inside the Yard):** Parked twenty paces across the muddy yard stands a garishly painted red-and-gold covered wagon decorated with peeling silver stars: **"RICTAVIO'S CARNIVAL OF WONDERS."** Its rear oak door is chained shut with a massive iron padlock. Anyone walking within ten feet hears a sudden, low, **chest-vibrating feline growl** and a heavy wooden thud rattling the axles!
+> **Yelena Arasek:** *(Clicking her tongue in dry amusement as she bolts a shutter)* "Step back from the ringmaster's wagon, friends—unless you fancy losing fingers. Fellow stays over at the Blue Water Inn; swears he's got a tame traveling circus beast tucked inside and pays his yard rent in bright gold every week without fail."
+
+#### Stop 4 — The Town Square & The Two Donkey-Head Prisoners (Center Plaza — Interactive Investigation!)
+*(Slow the pacing down right here! This is the emotional gut-punch of their twilight walk—showing Baron Vargas's tyranny firsthand AND weaving directly into King Jacomir's & Johnny's personal stakes!)*
+
+> *The main lane opens suddenly into Vallaki's broad, rain-slicked **Town Square**.*
+>
+> *Dead center rises a twenty-foot-tall half-built **wicker sun effigy**, its wet yellow branches sagging miserably beneath soggy orange ribbons while iron braziers sit cold around its muddy base. Nailed to a wooden post beside it flutters Baron Vargas's soaked Festival Broadsheet (**Prop 1**).*
+>
+> *Along the northern curb—directly beneath a dripping oak signboard reading **"FOR MALICIOUS UNHAPPINESS"**—stand heavy timber stocks locking down the wrists and necks of **two drenched, violently shivering men**. Jammed over both prisoners' heads and tied tightly beneath their chins sit grotesque, oversized **painted plaster donkey-heads** streaked with running rain-paint. Ten paces away beneath a dry stone tavern overhang, two rain-slicked town watchmen lean lazily on halberds, watching every passing shadow with flat, hollow-eyed boredom.*
+
+- **Interactive Perception, Investigation & Medicine Clues (If Players Look Closer or Approach!):**
+- **DC 12 Wisdom (Perception) — Automatic for King Jacomir if Within 15 Feet:** Peeking out beneath the wet, coarse gray prison smocks clamped inside the wooden wrist-holes are **frayed cuffs of dark forest-green Oakenshire wool!** The instant **11-year-old Johnny** sees those green sleeves, his breath hitches sharply and his good hand grabs King Jacomir's cloak: *"Your Majesty... that's **Miller Rowan** and **Old Thomas** from home!"*
+- **DC 13 Wisdom (Insight or Medicine):** Both men are shivering hard from the cold drizzle with bruised, raw knuckles from struggling—yet through the dark eye-holes of the plaster donkey-heads, their eyes aren't pleading for a jailbreak. They are darting frantically toward the two watchmen under the awning, terrified that a fight in the square will get the outsiders killed or expose the rest of their people!
+- **DC 14 Dexterity (Stealth or Sleight of Hand):** Lets a hero discreetly slip warm bread, a dry cloak, healing magic, or a hushed whisper right past the watchmen's casual glance.
+
+#### 💬 Spoken Dialogue — The Two Donkey-Head Prisoners & Square Watchmen
+##### Branch A — Whispering to Miller Rowan & Old Thomas (Jacomir & Johnny Spotlight!)
+> **Miller Rowan (Muffled Inside the Wet Plaster Donkey-Head):** *(Eyes widening sharply through the painted sockets as he catches sight of King Jacomir's signet ring and little Johnny's soot-smudged face, dropping his voice to a fierce, trembling rasp)* "Sweet roots of Oak... Your Majesty?! And young Johnny's breathing?! *(He strains gently against the wet timber stock—not pulling free, just warning urgently.)* Don't touch the locks, my liege—watchmen are ten steps behind you, and **that red-armed Captain** prowls this square like a hound! They clapped Thomas and me in these donkey-heads yesterday just for weeping in the street over the guards that witch killed. Listen—**our folk made it inside these walls alive!** Keep walking! Get the boy's arm mended and find shelter before curfew—don't get yourselves chained right beside us!"
+>
+> **Old Thomas (Second Donkey-Head):** *(Teeth chattering fiercely beneath the peeling plaster)* "Bless the crown, sire... you found us. Hold your sword tonight... live to break these stocks when the Baron isn't watching!"
+*(DM Context: **UNFORGETTABLE ROLEPLAY!** Gives King Jacomir a razor-sharp personal reason to hate Baron Vargas and Izek Strazni immediately—WITHOUT spoiling where the other ~15 Oakenshire refugees are hiding behind Arasek Stockyard or the 4–5 missing Royal Soldiers, keeping **Johnny's dawn recon** 100% earned!)*
+
+##### Branch B — Questioning or Testing the Two Watchmen Under the Awning
+> **Square Watchman:** *(Stepping one boot into the drizzle and rapping his halberd butt loudly on wet stone)* "Move along, strangers—curfew bell's nearly finished ringing. These two weeping outsiders cursed the Baron's joy in broad daylight. Twelve hours wearing the ass's ears cures malicious unhappiness quick enough. Say *'All will be well'* and keep your boots walking—unless you fancy taking the empty stock beside 'em."
+
+##### Branch C — If the Party Considers Freeing Them Right Now
+- Both **Ireena** and **Miller Rowan** urgently whisper against drawing steel in the middle of the square while injured Johnny and traumatized Hannah are right beside them (*"Not here—not with alarm bells on every corner!"*).
+- **Rewarding Clever Non-Violent Compassion:** If Piper uses *Minor Illusion* or stage chatter to distract the watchmen's eyes for ten seconds while Jacomir, Yvaine, or Cael discreetly slips warm bakery bread, a dry cloak, or a quiet touch of healing magic (*Cure Wounds / Goodberry*) to Rowan and Thomas, award **Heroic Inspiration** and heartfelt whispered loyalty!
+
+#### Stop 5 — Passing the Blue Water Inn & Baron's Iron Fence (N2 & N3 Glimpse)
+> *Leaving the damp Town Square westward, two final landmarks anchor the shape of Vallaki in your minds. Right off the central crossroads glows a wide, warm timber tavern whose diamond-paned windows spill honey-gold light and the mouthwatering smell of sizzling spiced wolf-steak into the rain beneath a swaying painted blue-river signboard (**The Blue Water Inn**)—where your **blue-winged raven** briefly taps its beak once against the iron bracket before lifting off again toward the western hill. Just south across the lane rises a gloomier sight: a grand, shuttered mansion behind spiked wrought-iron gates (**The Burgomaster's Mansion**), from whose shadowy courtyard erupts the sudden, furious snarling of two massive chained mastiffs.*
+>
+> *Two blocks farther up the cobbled western rise, the noise of Vallaki fades into wet graveyard stillness—and the heavy iron-bound oak doors of **St. Andral's Church** stand directly ahead.*
+
+---
+
+### Scene 2B — St. Andral's Church at Dusk (Area N1 — Reloaded "Day Zero") (1:45 – 2:20)
 *(Atmospheric Transition + Full Visual Entrances for Father Lucian, Yeska & Milivoj)*
 
 > *At the western edge of town, a squat, weathered stone church with a crooked wooden bell-tower rises above a rain-softened graveyard of leaning headstones. Pushing open the heavy iron-bound oak doors washes you in the quiet, deeply human comfort of warm beeswax tallow, dried lavender, and cool old stone.*
@@ -126,14 +199,14 @@
 
 ---
 
-## 🦅 ACT III: THE BLUE WATER INN — CHOREOGRAPHED LIVING TAPROOM (1:55 – 3:30)
+## 🦅 ACT III: THE BLUE WATER INN — CHOREOGRAPHED LIVING TAPROOM (2:20 – 3:45)
 
-*(95 Minutes of Rich Pure Roleplay! Rather than running isolated booths, play the Inn as ONE flowing, interconnected evening: **1. Warm Arrival Panorama ➔ 2. Rain-Damp Kitchen Reveal ➔ 3. One Blended Hearth-Side Dinner!**)*
+*(85 Minutes of Rich Pure Roleplay! Rather than running isolated booths, play the Inn as ONE flowing, interconnected evening: **1. Warm Arrival Panorama ➔ 2. Rain-Damp Kitchen Reveal ➔ 3. One Blended Hearth-Side Dinner!**)*
 
 ### Beat 1 — Atmospheric Transition: Stepping Into Vallaki's Warm Heart (Area N2)
 *(Music: Warm roaring hearthfire, soft wood-table laughter, stoneware mugs clinking, heavy drizzle drumming outside leaded glass. Let the players exhale—this is the FIRST truly living sanctuary they've stepped into since entering Barovia!)*
 
-> *Two blocks east down the glistening cobblestones, warm honey-gold light spills across the wet flagstones from behind diamond-paned windows. Above the heavy timber door swings a weathered painted signboard showing a rushing blue river. Perched right on top of the iron bracket sits your **blue-winged raven**—cocking its head once as your hand touches the iron latch, giving a low satisfied croak, and fluttering smoothly upward through a half-open attic shutter beneath the eaves.*
+> *Retracing your steps two blocks east down the glistening cobblestones back toward that warm painted river signboard you passed earlier, honey-gold light spills across the wet flagstones from behind diamond-paned windows. Perched right on top of the iron bracket sits your **blue-winged raven**—cocking its head once as your hand touches the iron latch, giving a low satisfied croak, and fluttering smoothly upward through a half-open attic shutter beneath the eaves.*
 >
 > *Pushing open the oak door hits you like a warm coat after three days in a graveyard. **The Blue Water Inn** smells of sizzling spiced wolf-steak, roasted turnips, cedar smoke, damp wool, and tart Barovian grape wine. A massive river-stone hearth roars along the west wall, painting the timber rafters in flickering orange warmth.*
 >
@@ -184,7 +257,7 @@
 >
 > *(Mid-pour, firelight glints sharply off **Barnaby's tarnished Brass Pocket Watch** hanging at Piper's coat. For one razor-thin heartbeat—barely half a second—Rictavio's jovial smile stops completely. His gloved hand pauses two inches above the cup.)*
 >
-> **Rictavio:** *(Recovering smoothly, though his voice drops half an octave into quiet curiosity)* "Forgive an old traveler's impertinence, miss... is that a **Daggerford brass stage-watch**? Stopped cleanly at eleven forty-seven? How terribly curious. Years ago—long before the fog swallowed my carnival wagon—I shared a campfire outside Daggerford with a retired old magician carrying that *exact* twin timepiece... except his hands certainly didn't tick backward. *(He taps his silver-headed cane lightly against the floorboard.)* If you find yourself strolling past **Gadof Blinsky's Toyshop** near the market tomorrow, my dear, peek inside his window. That eccentric little toymaker holds onto the strangest traveler commissions for years."
+> **Rictavio:** *(Recovering smoothly, though his voice drops half an octave into quiet curiosity)* "Forgive an old traveler's impertinence, miss... is that a **Daggerford brass stage-watch**? Stopped cleanly at eleven forty-seven? How terribly curious. Years ago—long before the fog swallowed my carnival wagon—I shared a campfire outside Daggerford with a retired old magician carrying that *exact* twin timepiece... except his hands certainly didn't tick backward. *(He taps his silver-headed cane lightly against the floorboard.)* If you find yourself strolling back past **Gadof Blinsky's Toyshop** near the eastern market tomorrow, my dear, ask him to lift that velvet curtain over his old traveler commissions. That eccentric little toymaker holds onto the strangest pieces for years."
 *(DM Context: **PURE PIPER CHILLS!** Natural, unhurried, woven straight out of shared magician banter—dropping the first mystery tremor about **Old Barnaby** and putting **Blinsky's Toyshop (N7)** cleanly on Piper's map for Session 5!)*
 
 #### Step 2 — The Wachter Twins Crash In ➔ Silent Spy Ernst Larnak Takes Notes!
@@ -213,17 +286,17 @@
 
 ---
 
-## 🚨 ACT IV: DAY 1 MORNING — JOHNNY'S RECON & THE STOLEN BONES CLIFFHANGER (3:30 – 4:15)
+## 🚨 ACT IV: DAY 1 MORNING — JOHNNY'S RECON & THE STOLEN BONES CLIFFHANGER (3:45 – 4:25)
 
 *(Tight, crisp, and deeply emotional—just THREE clean beats driving straight into Session 5!)*
 
-### Beat 1 — Gray Sunrise & Urwin's Quiet Wine Confession (3:30 – 3:45)
+### Beat 1 — Gray Sunrise & Urwin's Quiet Wine Confession (3:45 – 3:55)
 > *Morning in Vallaki arrives not with true sunlight, but with the damp gray glare of thick storm-clouds pressing down over wet slate roofs. Down in the Blue Water Inn's taproom, **Danika** slides platters of hot griddle-bread, smoked trout, and steaming spiced cider across your table while distant iron bells clang loudly in the Town Square—announcing **Three Days Until the Festival of the Blazing Sun!** Outside the leaded windows, overcast Barovian daylight settles across the alleys... and a cold prickle climbs the back of your necks knowing **Morgantha** is no longer chained to her windmill.*
 
 - **Urwin's Gentle Act III Seed (Zero Rush!):** Tilting a wooden wine cask behind the bar and watching only a thin crimson trickle fill the last pitcher, **Urwin Martikov** lets out a quiet, heavy sigh as he sets fresh cider on their table:
 > **Urwin Martikov:** *(Rubbing flour off his knuckles, voice warm yet genuinely worried)* "Eat up while it's hot, friends—no rush today at all. Just... whenever Vallaki's storms let you catch your breath, remember we're down to our last three barrels of wine. My father's wagons from **The Wizard of Wines** are four days overdue, and Muriel's western scouts haven't flown back. In a valley this bleak, when the wine runs dry, people start breaking fast."
 
-### Beat 2 — Johnny's Earned Solo Squire Entrance: Oakenshire Refugees & Missing Soldiers! (3:45 – 4:02)
+### Beat 2 — Johnny's Earned Solo Squire Entrance: Oakenshire Refugees & Missing Soldiers! (3:55 – 4:12)
 *(Physical Table Cue: Light, rapid triple-knock from the back kitchen door! NO random unintroduced NPCs—this spotlight belongs 100% to **Johnny of Oakenshire**!)*
 
 > *The cedar kitchen door clicks softly open—and slipping past **Muriel** with mud splattered clear up to his knees, cheeks flushed red from running through the morning mist, is **11-year-old Johnny of Oakenshire**! His healing left arm sits strapped snug in Father Lucian's clean linen sling, and tucked proudly in his belt is a stub of white chalk. Catching sight of **King Jacomir**, the boy straightens his shoulders, snaps a crisp one-handed royal salute, and hurries straight to the table—whispering breathlessly like a seasoned scout.*
@@ -231,12 +304,12 @@
 #### 💬 Spoken Dialogue — Johnny's First Squire Recon Report
 > **Johnny of Oakenshire:** *(Eager, hushed, pressing a crumpled green wool scrap marked in white chalk right beside King Jacomir's hand)* "Your Majesty! Left **Hannah** sleeping warm by the church brazier with Lady Ireena before first light—and I did what I promised! Nobody even looked twice at a kid running through the back lanes!"
 >
-> **Johnny:** *(Lowering his voice fiercely, ticking points off on his right fingers)* "First—**I found our Oakenshire people!** There's about fifteen of 'em huddled quiet inside a damp old hay-loft behind **Arasek Stockyard** on the south side of town. They're scared stiff because that huge red-armed watchman—**Izek**—dragged two of our older men straight into the wooden stocks in the square yesterday just for crying over the men we lost to the hag! They told me to tell you *don't walk through the square at noon patrol*—come behind the Stockyard after dusk!"
+> **Johnny:** *(Lowering his voice fiercely, ticking points off on his right fingers)* "First—**I found our Oakenshire people!** There's about fifteen of 'em huddled quiet inside a damp old hay-loft behind **Arasek Stockyard** on the south side of town. They're scared stiff because that huge red-armed watchman—**Izek**—dragged **Miller Rowan and Old Thomas** straight into those donkey-head stocks in the square yesterday just for crying over the men we lost to the hag! They told me to tell you *don't walk through the square at noon patrol*—come behind the Stockyard after dusk!"
 >
 > **Johnny:** *(Leaning even closer, eyes burning bright with news)* "And second, Your Majesty—I listened by the Stockyard stables while the grooms watered horses. We already know **Morgantha killed two of your Royal Guards** on the east road... **but a stablehand swore four or five MORE green-cloaked Oakenshire soldiers made it into Vallaki alive—and marched straight back out the WEST gate two days ago hunting for you**, heading toward some **ruined stone fortress up in the pines**! Your soldiers are still out there, Your Majesty!"
 *(DM Context: **PURE PAYOFF!** Completely honors Johnny's bravery, makes his scouting genuinely matter, hands King Jacomir **Prop 2** organically, plants **Argynvostholt** subtly on the horizon for Act III, and anchors Johnny right inside the Inn for the gut-punch cliffhanger two minutes later!)*
 
-### 🎭 Beat 3 — Hard-Hitting Cliffhanger: The Stolen Bones & The Porcelain Mask! (4:02 – 4:15)
+### 🎭 Beat 3 — Hard-Hitting Cliffhanger: The Stolen Bones & The Porcelain Mask! (4:12 – 4:25)
 *(Music: Sudden knife-drop of warm tavern ambience into tense, scraping violin strings. Physical Table Cue: Slam your flat palm sharply ONCE against the table as the heavy oak inn doors burst open!)*
 
 > *Before King Jacomir can even unfold the chalk-marked Oak-Leaf scrap in his fingers, the heavy oak front doors of the Blue Water Inn bang violently open against the timber wall.*
@@ -332,6 +405,11 @@
 ### 🎭 Rictavio / Undercover Dr. Rudolph van Richten (Blue Water Inn — Area N2)
 - **Appearance & Voice:** Flamboyant half-elf ringmaster in patchwork violet velvet trimmed in frayed gold, wide plumed hat, brass spectacles, and silver-headed cane—hiding **old pale silver scars across his knuckles** and the predator-alert posture of an aging Van Helsing sitting with his back flat to the stone chimney. Booming theatrical cadence that drops to razor-sharp clinical stillness for one heartbeat when spotting **Piper's watch** or **Yvaine's silvered firearms**.
 - **Core Philosophy:** *Monsters do not lose to reckless heroes; monsters lose to preparation, silver, and ruthless patience.*
+
+### 🧸 Gadof Blinsky & Piccolo (Blinsky Toys — Area N7) & Arasek Merchants (Area N5)
+- **Gadof Blinsky & Piccolo:** Portly, sawdust-dusted toymaker in a moth-eaten jester cap with tarnished bells (*"Is No Fun, Is No Blinsky!"*), accompanied by Rictavio's tiny crimson-vested monkey **Piccolo**. Holds a curtained back shelf of traveler commissions *(teasing Piper's purple-horned marionette for Session 5!)* and a locked box marked **"FOR CAPTAIN I.S."**
+- **Gunther & Yelena Arasek (Area N5):** Practical, fair-dealing merchants running the Arasek Stockyard general goods barn (honest prices after Bildrath's gouging!) while renting muddy yard space to **Rictavio's** padlocked, growling carnival wagon.
+- **Miller Rowan & Old Thomas (Town Square Donkey-Head Prisoners):** Two shivering Oakenshire townsmen clamped in Vallaki's square stocks wearing peeling plaster donkey-heads *"for malicious unhappiness"*—recognizable by frayed dark-green Oakenshire wool cuffs peeking beneath wet prison smocks!
 
 ### 🍷 Nikolai & Karl Wachter, Ernst Larnak, & Wolf Hunters Szoldar & Yevgeni (Taproom Cast)
 - **Nikolai & Karl Wachter:** Wine-flushed, reckless young nobles mocking Baron Vargas's posters and bragging about their mother **Lady Fiona Wachter**—accidentally putting the party straight onto Ernst's radar!
