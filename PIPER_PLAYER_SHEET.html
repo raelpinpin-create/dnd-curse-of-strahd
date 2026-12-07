@@ -1052,7 +1052,7 @@
                     PIPER <span>"Piper the Incomparable"</span>
                 </h1>
                 <div class="hero-meta-strip">
-                    <span class="hero-meta-chip is-level">Level 3</span>
+                    <span class="hero-meta-chip is-level">Level 4</span>
                     <span class="hero-meta-chip is-class">Wild Magic Sorcerer</span>
                     <span class="hero-meta-chip">Chaotic Neutral</span>
                     <span class="hero-meta-chip">30 ft</span>
@@ -1091,7 +1091,7 @@
                     <div class="hp-ctrl-container">
                         <div class="hp-plate-head">
                             <div class="hp-plate-readout">
-                                <span class="hp-main-num" id="hp-disp">17/17</span>
+                                <span class="hp-main-num" id="hp-disp">22/22</span>
                                 <span class="hp-sub-lbl">HP</span>
                                 <span id="hp-status-header" style="font-size:0.7rem; font-weight:700; font-family:var(--font-mono); color:var(--accent-blue);"></span>
                                 <button type="button" id="btn-clear-temp" class="rpg-clear-temp-pill" onclick="clearTempHP()" style="display:none;" title="Clear Temporary Hit Points">✕ Temp</button>
@@ -1127,7 +1127,7 @@
                         </div>
                     </div>
                     <div class="help-inline-row">
-                        <span class="help-inline-label">Help Tokens <span id="help-tokens-disp" class="help-inline-count">1 / 2</span></span>
+                        <span class="help-inline-label">Help Tokens <span id="help-tokens-disp" class="help-inline-count">2 / 2</span></span>
                         <div style="display:flex; align-items:center; gap:4px;">
                             <button type="button" class="btn-act btn-act-pre" onclick="rollHelpToken()" style="min-block-size:25px; padding:2px 8px; color:var(--accent-gold); border-color:var(--border-gold);">+1d6 Ally</button>
                             <button type="button" class="btn-act btn-act-pre" onclick="modHelpToken(-1)" style="min-block-size:25px; padding:2px 7px;" aria-label="Decrease Help Tokens">−</button>
@@ -1438,6 +1438,33 @@
                             </div>
                         </div>
 
+                        <!-- Sorcerous Burst (5.5e Level 4 Cantrip) -->
+                        <div class="action-card" data-turn-kind="action">
+                            <div class="action-header">
+                                <div>
+                                    <div onclick="openSpellDetailsModal('sorcerous_burst')" style="cursor:pointer; color:var(--text-light);" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-light)'">
+                                        🫧 Sorcerous Burst (5.5e) <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
+                                    </div>
+                                    <div style="font-size:0.67rem; font-weight:600; color:var(--accent-purple);" id="sburst-tag-disp">Cantrip • 1 Action • 120ft (1d8 Exploding!)</div>
+                                </div>
+                                <span class="pill-badge pill-purple">EVOCATION</span>
+                            </div>
+                            <div class="action-desc">Ranged 120ft. <strong id="sburst-hit-txt">+6 to Hit</strong>, <strong id="sburst-dmg-txt">1d8</strong> chosen element<span id="sburst-robe-txt"></span>. Any natural <strong>8</strong> explodes for an extra <strong>+1d8</strong> (up to +4 dice)!</div>
+                            <div class="action-btn-row">
+                                <select id="sorcerous-burst-elem" class="lvl-dropdown" aria-label="Sorcerous Burst damage type">
+                                    <option value="Psychic">🧠 Psychic</option>
+                                    <option value="Fire">🔥 Fire</option>
+                                    <option value="Cold">❄️ Cold</option>
+                                    <option value="Lightning">⚡ Lightning</option>
+                                    <option value="Thunder">🌊 Thunder</option>
+                                    <option value="Acid">🧪 Acid</option>
+                                    <option value="Poison">☠️ Poison</option>
+                                </select>
+                                <button type="button" class="btn-roll-action" data-rpg-turn-slot="action" onclick="rollSorcerousBurstAttack()" id="btn-sburst-atk">Attack</button>
+                                <button type="button" class="btn-roll-action btn-roll-dmg rpg-manual-hide" data-rpg-turn-slot="none" onclick="rollSorcerousBurstDamage()" id="btn-sburst-dmg">Damage</button>
+                            </div>
+                        </div>
+
                         <!-- Friends (Fierna Lineage Cantrip) -->
                         <div class="action-card" data-turn-kind="action">
                             <div class="action-header">
@@ -1567,10 +1594,10 @@
                     </div>
                 </div>
 
-                <!-- 🔮 SORCERER SPELLS & FIERNA LINEAGE SPELLS -->
+                <!-- 🔮 SORCERER SPELLS, SHADOW-TOUCHED & FIERNA LINEAGE SPELLS -->
                 <div class="panel">
                     <div class="panel-title">
-                        <span>Known Spells &amp; Fierna Lineage Magic</span>
+                        <span>Prepared Spells, Shadow-Touched &amp; Fierna Magic</span>
                         <div style="display:flex; align-items:center; gap:8px;">
                             <button class="btn-act btn-act-pre" onclick="refillAllSlots()" style="font-size:0.68rem; color:var(--accent-gold); border-color:var(--border-gold);">⛺ Refill Slots</button>
                         </div>
@@ -1586,7 +1613,7 @@
                             <div style="background:var(--panel-sub); border:1px solid var(--card-border); border-radius:6px; padding:5px 8px; display:flex; justify-content:space-between; align-items:center;">
                                 <div style="display:flex; align-items:center; gap:5px;">
                                     <span style="font-size:0.68rem; font-weight:700; color:var(--accent-blue);">1st</span>
-                                    <span id="slot-pips-1" style="font-size:0.74rem; cursor:pointer; display:inline-flex; align-items:center;" onclick="toggleSlotTier(1)">3/4</span>
+                                    <span id="slot-pips-1" style="font-size:0.74rem; cursor:pointer; display:inline-flex; align-items:center;" onclick="toggleSlotTier(1)">4/4</span>
                                 </div>
                                 <div style="display:flex; gap:3px;">
                                     <button class="btn-act btn-act-pre" onclick="modSlotTier(1, -1)" style="min-block-size:22px; padding:0px 6px; font-size:0.68rem;">−</button>
@@ -1596,7 +1623,7 @@
                             <div style="background:var(--panel-sub); border:1px solid var(--card-border); border-radius:6px; padding:5px 8px; display:flex; justify-content:space-between; align-items:center;">
                                 <div style="display:flex; align-items:center; gap:5px;">
                                     <span style="font-size:0.68rem; font-weight:700; color:var(--accent-purple);">2nd</span>
-                                    <span id="slot-pips-2" style="font-size:0.74rem; cursor:pointer; display:inline-flex; align-items:center;" onclick="toggleSlotTier(2)">2/2</span>
+                                    <span id="slot-pips-2" style="font-size:0.74rem; cursor:pointer; display:inline-flex; align-items:center;" onclick="toggleSlotTier(2)">3/3</span>
                                 </div>
                                 <div style="display:flex; gap:3px;">
                                     <button class="btn-act btn-act-pre" onclick="modSlotTier(2, -1)" style="min-block-size:22px; padding:0px 6px; font-size:0.68rem;">−</button>
@@ -1626,7 +1653,7 @@
                     <div class="panel-title">
                         <span>Font of Magic (Sorcery Points) &amp; Metamagic</span>
                         <div style="display:flex; align-items:center; gap:6px;">
-                            <span id="sp-pips-disp" style="font-size:0.78rem; font-weight:700; color:var(--text-light); cursor:pointer; display:inline-flex; align-items:center;" onclick="modSorceryPoints(-1)" title="Click to spend 1 Sorcery Point">3/3 SP</span>
+                            <span id="sp-pips-disp" style="font-size:0.78rem; font-weight:700; color:var(--text-light); cursor:pointer; display:inline-flex; align-items:center;" onclick="modSorceryPoints(-1)" title="Click to spend 1 Sorcery Point">4/4 SP</span>
                             <button class="btn-act btn-act-pre" onclick="modSorceryPoints(-1)" style="min-block-size:24px; padding:1px 7px; font-size:0.68rem;">−1</button>
                             <button class="btn-act btn-act-pre" onclick="modSorceryPoints(1)" style="min-block-size:24px; padding:1px 7px; font-size:0.68rem;">+1</button>
                             <button class="btn-act btn-act-pre" onclick="refillSorceryPoints()" style="min-block-size:24px; font-size:0.66rem; color:var(--accent-gold); border-color:var(--border-gold);">Max</button>
@@ -1662,7 +1689,7 @@
                                 </div>
                                 <span class="pill-badge pill-purple">1–2 SP</span>
                             </div>
-                            <div class="action-desc">Duplicate a single-target spell (<em>Fire Bolt, Chaos Bolt, Charm Person</em>) onto a 2nd target in range!</div>
+                            <div class="action-desc">Duplicate a single-target spell (<em>Fire Bolt, Sorcerous Burst, Chromatic Orb, Charm Person, Suggestion</em>) onto a 2nd target in range!</div>
                             <div class="action-btn-row">
                                 <button class="btn-roll-action btn-roll-accent" onclick="useMetamagic('Twinned Spell (Cantrip / 1st-Lvl)', 1, '👯 Targets a 2nd creature within range with the same spell!')">👯 Twin C/L1 (1 SP)</button>
                                 <button class="btn-roll-action" onclick="useMetamagic('Twinned Spell (2nd-Lvl)', 2, '👯 Targets a 2nd creature with a 2nd-level single-target spell!')">👯 Twin L2 (2 SP)</button>
@@ -1869,36 +1896,38 @@
 <script src="cos_rpg_engine.js?v=20261207v1"></script>
 <script>
     // ==========================================
-    // 🎩 PIPER MASTER STATE VARIABLES (POST-SESSION 3 — OUTSIDE VALLAKI GATES)
+    // 🎩 PIPER MASTER STATE VARIABLES (LEVEL 4 UPGRADE — 5.5e SHADOW-TOUCHED)
     // ==========================================
-    let characterLevel = 3;
-    let curHP = 10;
-    let maxHP = 17;
+    let characterLevel = 4;
+    let curHP = 22;
+    let maxHP = 22;
     let tempHP = 0;
     let baseAC = 12;
     let isMageArmorActive = true;
     let isSurgeACActive = false;
     let activeRobe = localStorage.getItem('cos_robe_piper_v2') || 'black'; // 'black' (+1 AC & Saves) | 'red' (+1d4+1 Fire on spells) | 'green' (Adv on Arcana) | 'none'
-    let helpTokens = 1;
+    let helpTokens = 2;
     const maxHelpTokens = 2;
     let shortRestsRemaining = 2;
     const maxShortRests = 2;
     let rollMode = 'norm';
 
-    // Sorcerer & Fierna Lineage Resources (Post-Session 3)
-    let curSP = 1;
-    let maxSP = 3;
+    // Sorcerer, Shadow-Touched & Fierna Lineage Resources (Level 4 — 5.5e)
+    let curSP = 4;
+    let maxSP = 4;
     let tidesOfChaosReady = true;  // true = Ready to grant Adv; false = Primed for Auto-Surge on next leveled spell!
     let tidesAdvActive = false;    // true after clicking Use Tides (+Advantage) until consumed by an attack/roll
     let activeWildSpellContext = null; // Persistent Wild Magic / Tides companion tray inside #floating-roll-hud
     let preserveWildTrayDepth = 0; // Guard counter so Attack -> Hit -> Damage -> Crit keeps #piper-wild-hud-tray intact
-    let fiernaCharmReady = true;   // Legacy of Phlegethos: 1/1 Ready
+    let fiernaCharmReady = true;   // Legacy of Phlegethos: 1/1 Free 2nd-Lvl Charm Person
+    let shadowInvisReady = true;   // Shadow-Touched (Lv4): 1/1 Free Invisibility
+    let shadowDisguiseReady = true;// Shadow-Touched (Lv4): 1/1 Free Disguise Self
     let lastWildSurgeText = "d100=15 (Regenerative Encore)";
 
-    // Multi-Tier Spell Slots (Level 1 to 3 — Post-Session 3: 2/4 L1, 0/2 L2)
+    // Multi-Tier Spell Slots (Level 4 Sorcerer: 4/4 L1, 3/3 L2)
     let spellSlots = {
-        1: { current: 2, max: 4, reqLevel: 1 },
-        2: { current: 0, max: 2, reqLevel: 3 },
+        1: { current: 4, max: 4, reqLevel: 1 },
+        2: { current: 3, max: 3, reqLevel: 3 },
         3: { current: 0, max: 0, reqLevel: 5 }
     };
 
@@ -2758,38 +2787,103 @@
         logRoll(`💖 <strong>Legacy of Phlegethos — Charm Person (Free 2nd-Level Cast • 1/Long Rest):</strong> Piper flashes an irresistible theatrical wink! Up to <strong>2 humanoid targets</strong> within 30 ft must make a <strong>DC ${getSpellSaveDC()} Wisdom Save</strong> (with Advantage if fighting you) or be <strong>Charmed for 1 hour</strong>!`);
     }
 
+    function toggleShadowDisguiseManual() {
+        shadowDisguiseReady = !shadowDisguiseReady;
+        renderSpellbook();
+        logRoll(`🌑 <strong>Shadow-Touched — Disguise Self:</strong> Manually set to <strong>${shadowDisguiseReady ? '1/1 READY' : '0/1 USED'}</strong>.`);
+    }
+
+    function castShadowFreeDisguiseSelf() {
+        if (!shadowDisguiseReady) {
+            logRoll(`⚠️ <strong>Shadow-Touched Disguise Self (1/Long Rest)</strong> is already expended! Cast using a Spell Slot or <button class="btn-act btn-act-pre" style="margin-left:4px; color:#93c5fd;" onclick="toggleShadowDisguiseManual()">🔄 Reset 1/1</button>`);
+            return;
+        }
+        shadowDisguiseReady = false;
+        renderSpellbook();
+        logRoll(`🎭 <strong>Shadow-Touched — Disguise Self (Free 1/Long Rest • 1 Hour • No Conc):</strong> Shadows ripple across Piper's cloak, reshaping her clothing, height (±1 ft), horns, and face into a brand-new stage persona! <em>(DC ${getSpellSaveDC()} INT Investigation to discern illusion).</em>`);
+    }
+
+    function toggleShadowInvisManual() {
+        shadowInvisReady = !shadowInvisReady;
+        renderSpellbook();
+        logRoll(`🌑 <strong>Shadow-Touched — Invisibility:</strong> Manually set to <strong>${shadowInvisReady ? '1/1 READY' : '0/1 USED'}</strong>.`);
+    }
+
+    function castShadowFreeInvisibility() {
+        if (!shadowInvisReady) {
+            logRoll(`⚠️ <strong>Shadow-Touched Invisibility (1/Long Rest)</strong> is already expended! Cast using a Spell Slot or <button class="btn-act btn-act-pre" style="margin-left:4px; color:#93c5fd;" onclick="toggleShadowInvisManual()">🔄 Reset 1/1</button>`);
+            return;
+        }
+        shadowInvisReady = false;
+        if (window.COS_RPG && typeof COS_RPG.setConcentration === 'function') {
+            COS_RPG.setConcentration('Invisibility');
+        }
+        renderSpellbook();
+        logRoll(`👻 <strong>Shadow-Touched — Invisibility (Free 1/Long Rest • Touch • Conc 1 Hour):</strong> Piper pulls a velvet veil of shadow over herself or a touched ally—rendering them <strong>Invisible</strong> until they attack, deal damage, or cast a spell!`);
+    }
+
     // ==========================================
-    // 🔮 SORCERER KNOWN SPELLS & 5.5E COMPENDIUM DATABASE
+    // 🔮 SORCERER PREPARED SPELLS & 5.5e COMPENDIUM (LEVEL 4: 7 PREPARED + 2 SHADOW-TOUCHED)
     // ==========================================
     const fullSpellbook = [
         {
-            id: "chaos_bolt",
-            name: "🌈 Chaos Bolt",
-            tag: "1st Lvl • 1 Action • 120ft",
+            id: "chromatic_orb",
+            name: "🌈 Chromatic Orb (5.5e)",
+            tag: "1st Lvl • 1 Action • 90ft • Bounces on Doubles!",
             tagColor: "#f472b6",
             level: 1,
-            school: "Evocation (Sorcerer Exclusive)",
+            school: "Evocation (2024 5.5e Buffed!)",
             castingTime: "1 Action",
-            range: "120 feet",
-            components: "V, S",
+            range: "90 feet",
+            components: "V, S, M (diamond worth 50+ GP)",
             duration: "Instantaneous",
-            wikiUrl: "https://5e.tools/spells.html#chaos%20bolt_xge",
+            wikiUrl: "https://5e.tools/spells.html#chromatic%20orb_xphb",
             attackMod: "+6 Ranged Spell Attack (CHA +4, PB +2)",
-            damage: "2d8 + 1d6 Elemental Damage (Matching d8s = Leaps to 2nd Target!)",
-            desc: "+6 Hit (120ft): 2d8 + 1d6 random elemental dmg. Matching d8s leap to a 2nd target within 30ft!",
-            fullRules: "You hurl an undulating, warbling mass of chaotic energy at one creature in range. Make a ranged spell attack against the target (<strong>+6 to hit</strong>). On a hit, the target takes <strong>2d8 + 1d6</strong> damage. Choose one of the d8s. The number rolled on that die determines the attack's damage type:<br><br>• <strong>1:</strong> Acid • <strong>2:</strong> Cold • <strong>3:</strong> Fire • <strong>4:</strong> Force<br>• <strong>5:</strong> Lightning • <strong>6:</strong> Poison • <strong>7:</strong> Psychic • <strong>8:</strong> Thunder<br><br>⚡ <strong>Chaotic Leap (Doubles!):</strong> If you roll the <strong>same number on both d8s</strong>, the chaotic energy leaps from the target to a different creature of your choice within 30 feet of it! Make a new attack roll against the new target, and make a new damage roll, which could cause the chaotic energy to leap again!",
-            upcastNotes: "When you cast this spell using a spell slot of 2nd level or higher, each target takes 1d6 extra damage of the type rolled for each slot level above 1st (2d8+2d6 at 2nd lvl, 2d8+3d6 at 3rd lvl).",
-            flavor: "Piper flicks a 'trick coin' from her thumb that violently warps into a screaming, color-shifting bolt of primordial chaos!",
+            damage: "3d8 Chosen Element (+1d8/lvl) • Matching d8s Leap to a New Target!",
+            desc: "+6 Hit (90ft): 3d8 chosen element (Acid/Cold/Fire/Lightning/Poison/Thunder). ANY two matching d8s leap to another enemy within 30ft!",
+            fullRules: "You hurl an orb of energy at a target within 90 feet. Choose <strong>Acid, Cold, Fire, Lightning, Poison, or Thunder</strong> for the type of orb you create, and then make a ranged spell attack (<strong>+6 to hit</strong>). On a hit, the target takes <strong>3d8 damage</strong> of the chosen type.<br><br>⚡ <strong>2024 5.5e Bouncing Orb:</strong> If you roll the <strong>same number on two or more of the d8s</strong>, the orb leaps to a different target of your choice within <strong>30 feet</strong> of the target! Make a new attack roll against the new target and roll a new damage roll. The orb can leap a maximum number of times equal to the <strong>level of the spell slot expended</strong> (1 leap at 1st level, 2 leaps at 2nd level, 3 leaps at 3rd level)!",
+            upcastNotes: "Damage increases by <strong>+1d8</strong> AND maximum leaps increase by <strong>+1</strong> for each spell slot level above 1st (4d8 / up to 2 leaps at 2nd lvl; 5d8 / up to 3 leaps at 3rd lvl)!",
+            flavor: "Piper spins a faceted crystal sphere between her fingers and flicks it into the fray—ricocheting between enemies like a cursed pinball of elemental light!",
+            prepared: true,
+            hasElementSelect: true,
+            hasLevelSelect: true,
+            levelOptions: {
+                1: "Lvl 1 (3d8 • 1 Leap)",
+                2: "Lvl 2 (4d8 • 2 Leaps)",
+                3: "Lvl 3 (5d8 • 3 Leaps)"
+            },
+            buttons: [
+                { label: "Cast & Attack (-1 Slot)", class: "btn-roll-action btn-roll-wild", costSlot: true, onClick: (lvl) => castChromaticOrbSpell(lvl) },
+                { label: "Damage", class: "btn-roll-action btn-roll-dmg rpg-manual-hide", costSlot: false, turnSlot: 'none', onClick: (lvl) => withWildTrayPreserved(() => rollChromaticOrbDamage(lvl, false, true)) }
+            ]
+        },
+        {
+            id: "shield",
+            name: "🛡️ Shield",
+            tag: "1st Lvl • 1 Reaction • +5 AC (21 AC!)",
+            tagColor: "#38bdf8",
+            level: 1,
+            school: "Abjuration",
+            castingTime: "1 Reaction (when hit by attack or Magic Missile)",
+            range: "Self",
+            components: "V, S",
+            duration: "1 round (until start of your next turn)",
+            wikiUrl: "https://5e.tools/spells.html#shield_xphb",
+            attackMod: "+5 Bonus to AC (16 ➔ 21 AC w/ Mage Armor + Black Robe!)",
+            damage: "Blocks Triggering Hit + Complete Immunity to Magic Missile",
+            desc: "Reaction when hit: Gain +5 AC (up to 21 AC w/ Mage Armor + Black Robe!) until your next turn & take 0 damage from Magic Missile!",
+            fullRules: "An imperceptible barrier of magical force protects you. Until the start of your next turn, you have a <strong>+5 bonus to AC</strong>, including against the triggering attack, and you take <strong>no damage from <em>Magic Missile</em></strong>.",
+            upcastNotes: "Casting with a higher-level slot grants no additional mechanical benefit.",
+            flavor: "A fan of shimmering spectral playing cards snaps open in midair, deflecting fangs and steel with a sharp theatrical chime!",
             prepared: true,
             hasLevelSelect: true,
             levelOptions: {
-                1: "Lvl 1 (2d8+1d6)",
-                2: "Lvl 2 (2d8+2d6)",
-                3: "Lvl 3 (2d8+3d6)"
+                1: "Lvl 1 (+5 AC)",
+                2: "Lvl 2 (+5 AC)",
+                3: "Lvl 3 (+5 AC)"
             },
             buttons: [
-                { label: "Cast & Attack (-1 Slot)", class: "btn-roll-action btn-roll-wild", costSlot: true, onClick: (lvl) => castChaosBoltSpell(lvl) },
-                { label: "Damage", class: "btn-roll-action btn-roll-dmg rpg-manual-hide", costSlot: false, onClick: (lvl) => withWildTrayPreserved(() => rollChaosBoltScaled(lvl, false, true)) }
+                { label: "🛡️ Cast Shield (Reaction)", class: "btn-roll-action", costSlot: true, onClick: (lvl) => castShieldSpell(lvl) }
             ]
         },
         {
@@ -2803,19 +2897,19 @@
             range: "Touch",
             components: "V, S, M (a piece of cured leather)",
             duration: "8 hours (No Concentration)",
-            wikiUrl: "https://5e.tools/spells.html#mage%20armor_phb",
-            attackMod: "Sets Base AC to 13 + DEX (15 AC for Piper)",
-            damage: "8-Hour Protective Stage Ward",
-            desc: "Sets Piper's Base AC to 13 + DEX (15 AC) for 8 hours without armor.",
-            fullRules: "You touch a willing creature who isn't wearing armor, and a protective magical force surrounds it until the spell ends. The target's base AC becomes <strong>13 + its Dexterity modifier (15 AC for Piper)</strong>. The spell ends if the target dons armor or if you dismiss the spell as an action.",
+            wikiUrl: "https://5e.tools/spells.html#mage%20armor_xphb",
+            attackMod: "Sets Base AC to 13 + DEX (15 AC; 16 w/ Black Robe!)",
+            damage: "8-Hour Protective Stage Ward (Pairs w/ Shield for 21 AC!)",
+            desc: "Sets Piper's Base AC to 13 + DEX (15 AC, or 16 AC w/ Black Robe) for 8 hours without armor.",
+            fullRules: "You touch a willing creature who isn't wearing armor, and a protective magical force surrounds it until the spell ends. The target's base AC becomes <strong>13 + its Dexterity modifier (15 AC for Piper; 16 AC with Black Robe)</strong>. The spell ends if the target dons armor or if you dismiss the spell as an action.",
             upcastNotes: "Casting at higher levels provides no additional mechanical benefit.",
-            flavor: "Piper sweeps her green stage cape dramatically, encasing herself in an invisible ward of shimmering stage-lights that deflects claws and fangs.",
+            flavor: "Piper sweeps her stage cape dramatically, encasing herself in an invisible ward of shimmering stage-lights that deflects claws and fangs.",
             prepared: true,
             hasLevelSelect: true,
             levelOptions: {
-                1: "Lvl 1 (15 AC)",
-                2: "Lvl 2 (15 AC)",
-                3: "Lvl 3 (15 AC)"
+                1: "Lvl 1 (15 Base AC)",
+                2: "Lvl 2 (15 Base AC)",
+                3: "Lvl 3 (15 Base AC)"
             },
             buttons: [
                 { label: "🔮 Cast Mage Armor (-1 Slot)", class: "btn-roll-action", costSlot: true, onClick: (lvl) => activateMageArmorSpell(lvl) }
@@ -2832,7 +2926,7 @@
             range: "30 feet",
             components: "V, S",
             duration: "1 hour (No Concentration)",
-            wikiUrl: "https://5e.tools/spells.html#charm%20person_phb",
+            wikiUrl: "https://5e.tools/spells.html#charm%20person_xphb",
             attackMod: "DC 14 Wisdom Saving Throw",
             damage: "Charmed for 1 Hour (Friendly Acquaintance + Social Advantage)",
             desc: "DC 14 WIS save (30ft) or Charmed 1 hr. Free 2nd-Lvl cast 1/LR (2 targets) via Fierna Lineage!",
@@ -2847,37 +2941,39 @@
                 3: "Lvl 3 (3 Targets)"
             },
             buttons: [
-                { label: "💖 Free Fierna Cast (2nd-Lvl)", class: "btn-roll-action btn-roll-wild", costSlot: false, onClick: () => castFiernaFreeCharmPerson() },
+                { label: "💖 Free Fierna (2nd-Lvl)", class: "btn-roll-action btn-roll-wild", costSlot: false, onClick: () => castFiernaFreeCharmPerson() },
                 { label: "🔮 Cast w/ Slot (-1 Slot)", class: "btn-roll-action", costSlot: true, onClick: (lvl) => castCharmPersonSlot(lvl) }
             ]
         },
         {
-            id: "web",
-            name: "🕸️ Web",
-            tag: "2nd Lvl • 1 Action • Conc 1h",
-            tagColor: "#fbbf24",
-            level: 2,
-            school: "Conjuration",
+            id: "disguise_self",
+            name: "🎭 Disguise Self",
+            tag: "1st Lvl • Shadow-Touched (1/LR Free) • 1 Hour",
+            tagColor: "#38bdf8",
+            level: 1,
+            school: "Illusion (Shadow-Touched Always Prepared)",
             castingTime: "1 Action",
-            range: "60 feet (20-foot cube)",
-            components: "V, S, M (a bit of spiderweb)",
-            duration: "Concentration, up to 1 hour",
-            wikiUrl: "https://5e.tools/spells.html#web_phb",
-            attackMod: "DC 14 Dexterity Save (Restrained) / DC 14 Strength Check to Escape",
-            damage: "Restrained + Difficult Terrain (Flammable: 2d4 Fire Dmg)",
-            desc: "60ft • 20ft cube. DC 14 DEX save or Restrained! Flammable webs burn for 2d4 Fire.",
-            fullRules: "You conjure a mass of thick, sticky webbing at a point of your choice within range. The webs fill a <strong>20-foot cube</strong> from that point for the duration. The webs are difficult terrain and lightly obscure their area.<br><br>• <strong>Restraining Trap:</strong> Each creature that starts its turn in the webs or that enters them during its turn must make a <strong>DC 14 Dexterity saving throw</strong>. On a failed save, the creature is <strong>Restrained</strong> as long as it remains in the webs or until it breaks free (Attacks against Restrained creatures have Advantage; their attacks have Disadvantage!).<br>• <strong>Breaking Free:</strong> A creature Restrained by the webs can use its Action to make a <strong>DC 14 Strength check</strong>.<br>• <strong>Flammable Combo:</strong> The webs are flammable. Any 5-foot cube of webs exposed to fire (like Piper's <em>Fire Bolt</em>!) burns away in 1 round, dealing <strong>2d4 fire damage</strong> to any creature that starts its turn in the fire.",
-            upcastNotes: "Casting at higher levels provides no additional mechanical benefit.",
-            flavor: "Piper pulls a 'never-ending handkerchief streamer' from her sleeve that explodes into a 20-foot tangle of adhesive stage-ropes and silk!",
+            range: "Self",
+            components: "V, S",
+            duration: "1 hour (No Concentration)",
+            wikiUrl: "https://5e.tools/spells.html#disguise%20self_xphb",
+            attackMod: "DC 14 Intelligence (Investigation) to Discern Illusion",
+            damage: "Full Visual Costume, Face, Horns & Height (±1 ft) Transformation",
+            desc: "Reshape your appearance, clothes, horns & height (±1 ft) for 1 hr (No Conc). 1/LR FREE via Shadow-Touched!",
+            fullRules: "You make yourself—including your clothing, armor, weapons, and other belongings on your person—look different until the spell ends. You can seem <strong>1 foot shorter or taller</strong> and appear heavier or lighter, though you keep the same basic arrangement of limbs.<br><br>The changes fail to hold up to physical inspection. To discern that you are disguised, a creature must take the <strong>Study action</strong> to inspect your appearance and succeed on an <strong>Intelligence (Investigation) check against your Spell Save DC (DC 14)</strong>.<br><br>🌑 <strong>Shadow-Touched (Level 4 Feat):</strong> Always prepared! Cast once per Long Rest <strong>without a spell slot</strong>, or anytime using your Sorcerer slots.",
+            upcastNotes: "Casting at higher levels grants no additional benefit.",
+            flavor: "With a dramatic twirl of her cloak, Piper's horns vanish beneath a powdered Vallakian noble's wig—'Quick-change artistry, darling!'",
             prepared: true,
+            isShadowTouched: true,
             hasLevelSelect: true,
             levelOptions: {
-                2: "Lvl 2 (20ft Cube)",
-                3: "Lvl 3 (20ft Cube)"
+                1: "Lvl 1 (1 Hour)",
+                2: "Lvl 2 (1 Hour)",
+                3: "Lvl 3 (1 Hour)"
             },
             buttons: [
-                { label: "🕸️ Cast Web (-1 Slot)", class: "btn-roll-action", costSlot: true, onClick: (lvl) => castWebSpell(lvl) },
-                { label: "🔥 Burn Webs (2d4 Fire)", class: "btn-roll-action btn-roll-dmg", costSlot: false, onClick: () => rollFormulaDamage('Burning Webs Fire Damage', 4, 0, 'Fire', 2) }
+                { label: "🌑 Free Shadow (1/1)", class: "btn-roll-action btn-roll-wild", costSlot: false, onClick: () => castShadowFreeDisguiseSelf() },
+                { label: "🔮 Cast w/ Slot", class: "btn-roll-action", costSlot: true, onClick: (lvl) => castDisguiseSelfSlot(lvl) }
             ]
         },
         {
@@ -2891,11 +2987,11 @@
             range: "Self (30-foot teleport)",
             components: "V (Verbal only — can cast even while grappled/restrained!)",
             duration: "Instantaneous",
-            wikiUrl: "https://5e.tools/spells.html#misty%20step_phb",
+            wikiUrl: "https://5e.tools/spells.html#misty%20step_xphb",
             attackMod: "Instant 30-ft Bonus Action Teleport",
             damage: "Escapes Grapples, Webs & Opportunity Attacks",
             desc: "Bonus Action: Vanish in stage smoke and teleport up to 30ft to an unoccupied space.",
-            fullRules: "Briefly surrounded by silvery mist, you teleport up to <strong>30 feet</strong> to an unoccupied space that you can see.<br><br>⚡ <strong>Action Economy Combo:</strong> Because <em>Misty Step</em> uses only a <strong>Bonus Action</strong>, Piper can still cast a Cantrip (like <em>Fire Bolt</em>) or take the Dash/Disengage/Hide Action on the exact same turn!",
+            fullRules: "Briefly surrounded by silvery mist, you teleport up to <strong>30 feet</strong> to an unoccupied space that you can see.<br><br>⚡ <strong>Action Economy Combo:</strong> Because <em>Misty Step</em> uses only a <strong>Bonus Action</strong>, Piper can still cast a Cantrip (like <em>Fire Bolt</em> or <em>Sorcerous Burst</em>) or Dash/Disengage/Hide on the exact same turn!",
             upcastNotes: "Casting at higher levels provides no additional mechanical benefit.",
             flavor: "Piper yells 'LOOK OVER THERE!', vanishes in a theatrical pop of purple smoke, and reappears 30 feet away.",
             prepared: true,
@@ -2906,6 +3002,93 @@
             },
             buttons: [
                 { label: "💨 Cast Misty Step (-1 Slot)", class: "btn-roll-action", costSlot: true, onClick: (lvl) => castMistyStepSpell(lvl) }
+            ]
+        },
+        {
+            id: "web",
+            name: "🕸️ Web",
+            tag: "2nd Lvl • 1 Action • Conc 1h",
+            tagColor: "#fbbf24",
+            level: 2,
+            school: "Conjuration",
+            castingTime: "1 Action",
+            range: "60 feet (20-foot cube)",
+            components: "V, S, M (a bit of spiderweb)",
+            duration: "Concentration, up to 1 hour",
+            wikiUrl: "https://5e.tools/spells.html#web_xphb",
+            attackMod: "DC 14 Dexterity Save (Restrained) / DC 14 Strength Check to Escape",
+            damage: "Restrained + Difficult Terrain (Flammable: 2d4 Fire Dmg)",
+            desc: "60ft • 20ft cube. DC 14 DEX save or Restrained! Flammable webs burn for 2d4 Fire.",
+            fullRules: "You conjure a mass of thick, sticky webbing at a point of your choice within range. The webs fill a <strong>20-foot cube</strong> from that point for the duration. The webs are difficult terrain and lightly obscure their area.<br><br>• <strong>Restraining Trap:</strong> Each creature that starts its turn in the webs or that enters them during its turn must make a <strong>DC 14 Dexterity saving throw</strong>. On a failed save, the creature is <strong>Restrained</strong> as long as it remains in the webs or until it breaks free (Attacks against Restrained creatures have Advantage; their attacks have Disadvantage!).<br>• <strong>Breaking Free:</strong> A creature Restrained by the webs can use its Action to make a <strong>DC 14 Strength (Athletics) check</strong>.<br>• <strong>Flammable Combo:</strong> Any 5-foot cube of webs exposed to fire burns away in 1 round, dealing <strong>2d4 fire damage</strong> to any creature that starts its turn in the fire.",
+            upcastNotes: "Casting at higher levels provides no additional mechanical benefit.",
+            flavor: "Piper pulls a 'never-ending handkerchief streamer' from her sleeve that explodes into a 20-foot tangle of adhesive stage-ropes and silk!",
+            prepared: true,
+            hasLevelSelect: true,
+            levelOptions: {
+                2: "Lvl 2 (20ft Cube)",
+                3: "Lvl 3 (20ft Cube)"
+            },
+            buttons: [
+                { label: "🕸️ Cast Web (-1 Slot)", class: "btn-roll-action", costSlot: true, onClick: (lvl) => castWebSpell(lvl) },
+                { label: "🔥 Burn Webs (2d4 Fire)", class: "btn-roll-action btn-roll-dmg", costSlot: false, turnSlot: 'none', onClick: () => rollFormulaDamage('Burning Webs Fire Damage', 4, 0, 'Fire', 2) }
+            ]
+        },
+        {
+            id: "suggestion",
+            name: "🗣️ Suggestion (5.5e)",
+            tag: "2nd Lvl • 1 Action • 30ft • Conc 8h",
+            tagColor: "#c084fc",
+            level: 2,
+            school: "Enchantment (2024 5.5e Buffed!)",
+            castingTime: "1 Action",
+            range: "30 feet",
+            components: "V, M (a drop of honey)",
+            duration: "Concentration, up to 8 hours",
+            wikiUrl: "https://5e.tools/spells.html#suggestion_xphb",
+            attackMod: "DC 14 Wisdom Saving Throw",
+            damage: "Charmed Target Pursues Suggested Course of Action for up to 8 Hours!",
+            desc: "30ft • DC 14 WIS save: Target is Charmed & pursues an achievable suggestion (≤25 words, no obvious self-harm) for up to 8 hours!",
+            fullRules: "You suggest a course of activity—described in <strong>no more than 25 words</strong>—to one creature you can see within range that can hear and understand you. The suggestion must sound <strong>achievable</strong> and not involve anything that would obviously deal damage to the target or its allies (for example: <em>'Leave the keys on the desk and take an early night off'</em> or <em>'Hand your weapon to the guard and walk back to town'</em>).<br><br>The target must succeed on a <strong>DC 14 Wisdom saving throw</strong> or have the <strong>Charmed</strong> condition for the duration or until you or your allies damage it. The Charmed target pursues the suggestion to the best of its ability for up to <strong>8 hours</strong>!<br><br>🤫 <strong>Subtle Spell Combo:</strong> Spend 1 SP for <em>Subtle Spell</em> so guards and nobles don't even realize magic was cast!",
+            upcastNotes: "Casting at higher levels grants no additional mechanical benefit.",
+            flavor: "Piper leans casually over the tavern bar, tapping her brass watch in a gentle rhythm as her eyes glint violet: 'Actually, darling, I think you'd much rather unlock that door and take a long walk...'",
+            prepared: true,
+            hasLevelSelect: true,
+            levelOptions: {
+                2: "Lvl 2 (8 Hours)",
+                3: "Lvl 3 (8 Hours)"
+            },
+            buttons: [
+                { label: "🗣️ Cast Suggestion (-1 Slot)", class: "btn-roll-action", costSlot: true, onClick: (lvl) => castSuggestionSpell(lvl) }
+            ]
+        },
+        {
+            id: "invisibility",
+            name: "👻 Invisibility",
+            tag: "2nd Lvl • Shadow-Touched (1/LR Free) • Conc 1h",
+            tagColor: "#38bdf8",
+            level: 2,
+            school: "Illusion (Shadow-Touched Always Prepared)",
+            castingTime: "1 Action",
+            range: "Touch",
+            components: "V, S, M (eyelash encased in gum arabic)",
+            duration: "Concentration, up to 1 hour",
+            wikiUrl: "https://5e.tools/spells.html#invisibility_xphb",
+            attackMod: "Touch Self or Ally (Invisible Condition • 1 Hour)",
+            damage: "Attacks vs Target Have Disadv • Target's First Attack Has Adv!",
+            desc: "Touch a creature to turn them Invisible (Conc 1 hr; ends if they attack, deal damage, or cast a spell). 1/LR FREE via Shadow-Touched!",
+            fullRules: "A creature you touch has the <strong>Invisible</strong> condition until the spell ends (1 hour, Concentration). Anything the target is wearing or carrying is also concealed. The spell ends early immediately after the target makes an attack roll, deals damage, or casts a spell.<br><br>🌑 <strong>Shadow-Touched (Level 4 Feat):</strong> Always prepared! Cast once per Long Rest <strong>without a spell slot</strong>, or cast with a Sorcerer slot (upcasting to 3rd level at Lv5 turns 2 allies invisible at once!).",
+            upcastNotes: "When cast using a spell slot of 3rd level or higher, you can target <strong>one additional creature</strong> for each slot level above 2nd.",
+            flavor: "'Now you see me—now you don't!' Piper snaps her velvet cape across her shoulders and vanishes into Barovia's gloom.",
+            prepared: true,
+            isShadowTouched: true,
+            hasLevelSelect: true,
+            levelOptions: {
+                2: "Lvl 2 (1 Target)",
+                3: "Lvl 3 (2 Targets)"
+            },
+            buttons: [
+                { label: "🌑 Free Shadow (1/1)", class: "btn-roll-action btn-roll-wild", costSlot: false, onClick: () => castShadowFreeInvisibility() },
+                { label: "🔮 Cast w/ Slot", class: "btn-roll-action", costSlot: true, onClick: (lvl) => castInvisibilitySlot(lvl) }
             ]
         }
     ];
@@ -2920,14 +3103,33 @@
             range: "120 feet",
             components: "V, S",
             duration: "Instantaneous",
-            wikiUrl: "https://5e.tools/spells.html#fire%20bolt_phb",
+            wikiUrl: "https://5e.tools/spells.html#fire%20bolt_xphb",
             attackMod: "+6 Ranged Spell Attack (CHA +4, PB +2)",
             damage: "1d10 Fire Damage (Scales to 2d10 at Level 5)",
             fullRules: "You hurl a mote of fire at a creature or object within range. Make a ranged spell attack against the target (<strong>+6 to hit</strong>). On a hit, the target takes <strong>1d10 fire damage</strong> (2d10 at Level 5). A flammable object hit by this spell ignites if it isn't being worn or carried.",
             flavor: "Piper snaps her thumb-flint for a harmless magician's spark, and Barovia's dark magic turns it into a roaring bolt of spectral hellfire!",
             modalButtons: [
-                { label: "🔥 Attack (+6)", class: "btn-roll-action", onClick: () => rollSpellAttack('Fire Bolt Attack') },
-                { label: "💥 Roll Fire Damage", class: "btn-roll-action btn-roll-dmg", onClick: () => rollFireBoltDamage() }
+                { label: "🔥 Attack (+6)", class: "btn-roll-action", onClick: () => { closeSpellModal(); rollSpellAttack('Fire Bolt Attack'); } },
+                { label: "💥 Roll Fire Damage", class: "btn-roll-action btn-roll-dmg", onClick: () => { closeSpellModal(); rollFireBoltDamage(); } }
+            ]
+        },
+        "sorcerous_burst": {
+            id: "sorcerous_burst",
+            name: "🫧 Sorcerous Burst (2024 / 5.5e Sorcerer Cantrip)",
+            school: "Evocation Cantrip (Sorcerer Exclusive)",
+            castingTime: "1 Action",
+            range: "120 feet",
+            components: "V, S",
+            duration: "Instantaneous",
+            wikiUrl: "https://5e.tools/spells.html#sorcerous%20burst_xphb",
+            attackMod: "+6 Ranged Spell Attack (CHA +4, PB +2)",
+            damage: "1d8 Chosen Element (Acid/Cold/Fire/Lightning/Poison/Psychic/Thunder) — Explodes on 8s!",
+            upcastNotes: "Base damage increases by 1d8 at Level 5 (2d8), Level 11 (3d8), and Level 17 (4d8). Each rolled 8 still explodes up to your CHA modifier (+4 extra dice)!",
+            fullRules: "You cast sorcerous energy at one creature or object within 120 feet. Make a ranged spell attack (<strong>+6 to hit</strong>). On a hit, the target takes <strong>1d8 damage</strong> of a type you choose: <strong>Acid, Cold, Fire, Lightning, Poison, Psychic, or Thunder</strong>.<br><br>💥 <strong>Exploding Chaos Dice (2024):</strong> If you roll an <strong>8 on a d8</strong> for this spell, you can roll another <strong>d8</strong> and add it to the damage! When you cast this spell, the maximum number of these extra d8s you can add equals your <strong>Charisma modifier (+4 extra dice!)</strong> — pure Wild Magic jackpot energy!",
+            flavor: "Piper snaps a prism-flash card into the air—and whenever luck spikes on an 8, sparks cascade in a chain reaction of pure chaotic color!",
+            modalButtons: [
+                { label: "🫧 Attack (+6)", class: "btn-roll-action", onClick: () => { closeSpellModal(); rollSorcerousBurstAttack(); } },
+                { label: "💥 Roll Exploding 1d8", class: "btn-roll-action btn-roll-dmg", onClick: () => { closeSpellModal(); rollSorcerousBurstDamage(); } }
             ]
         },
         "friends": {
@@ -3116,7 +3318,7 @@
             duration: "Instantaneous",
             wikiUrl: "https://5e.tools/optionalfeatures.html#twinned%20spell_phb",
             attackMod: "Targets a 2nd Creature with a Single-Target Spell",
-            damage: "Double Fire Bolt, Double Chaos Bolt, or Double Charm Person!",
+            damage: "Double Fire Bolt, Sorcerous Burst, Chromatic Orb, Charm Person, or Suggestion!",
             fullRules: "When you cast a spell that targets only one creature and doesn't have a range of self, you can spend a number of Sorcery Points equal to the spell's level to target a second creature in range with the same spell (<strong>1 Sorcery Point</strong> if the spell is a cantrip or 1st-level spell).",
             flavor: "Piper splits one trick card into two mid-throw, striking two enemies simultaneously!",
             modalButtons: [
@@ -3159,15 +3361,15 @@
         "backstory_full": {
             id: "backstory_full",
             name: "🎩 Piper (\"Piper the Incomparable\") — Origin & Passive Abilities",
-            school: "Level 3 Fierna Tiefling Wild Magic Sorcerer",
+            school: "Level 4 Fierna Tiefling Wild Magic Sorcerer (5.5e)",
             castingTime: "Entertainer Background • Chaotic Neutral",
             range: "5'4\" • Age 24",
             components: "Common, Infernal, Elvish",
             duration: "« Travelling Stage Magician • Prophesied Child of the Pocket Watch »",
             wikiUrl: "https://5e.tools/races.html#tiefling%20(fierna)_mtf",
-            attackMod: "🔥 Hellish Resistance (Fire Resistance) • 👁️ Darkvision (60 ft)",
+            attackMod: "🔥 Hellish Resistance (Fire Resistance) • 👁️ Darkvision (60 ft) • 🌑 Shadow-Touched (+1 CHA)",
             damage: "🎩 By Popular Demand (Free Inn Lodging & Food via Performances)",
-            fullRules: "<div style='margin-bottom:8px; padding:7px 10px; background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.3); border-radius:6px;'><div style='color:#fde68a; font-weight:800; font-size:0.82rem;'>« Travelling Stage Magician • Prophesied Child of the Pocket Watch »</div><div style='color:#94a3b8; font-size:0.74rem; margin-top:2px;'>Level 3 Fierna Tiefling Wild Magic Sorcerer • Entertainer Background • 5'4\" (Age 24)</div></div><strong>🛡️ Passive Abilities &amp; Racial/Background Traits:</strong><br>• 🔥 <strong>Hellish Resistance (Fierna Tiefling):</strong> You have <strong>Resistance to Fire Damage</strong> (you take half damage from all fire sources, including self-centered Wild Magic Fireballs!).<br>• 👁️ <strong>Darkvision (60 ft):</strong> Accustomed to twilight and the dark mists, you see in dim light within 60 feet as if it were bright light, and in darkness as if it were dim light.<br>• 🎩 <strong>By Popular Demand (Entertainer):</strong> You can always find a place to perform in any tavern or inn (such as <em>Blood on the Vine</em>), receiving free modest or comfortable lodging and food each night.<br>• 🗣️ <strong>Languages:</strong> Common, Infernal, Elvish.<br><br><strong>🕰️ Origin Story &amp; The Missing Locket:</strong><br>Growing up in a cold, overcrowded elvish orphanage, Piper was shunned for her purple-tinted horns and Fierna blood. Her only comfort came from an old retired performer named <strong>Barnaby</strong>, who taught her sleight-of-hand card tricks and false-bottom props. Before he passed, Barnaby gave her a <strong>brass pocket watch</strong> containing a blurred portrait of a tiefling couple and whispered: <em>'Only you can find them, O prophesied one.'</em><br><br>Leaving at 18, she billed herself as <strong>'Piper the Incomparable'</strong>, hoping her parents would see her posters in taverns. Determined to prove she wasn't an infernal weapon of mass destruction, she swore one rule: <strong>never do real magic</strong>.<br><br><strong>🌫️ Awakening in the Svalich Woods &amp; The Prophesied Conduit:</strong><br>Haunted by a terrifyingly real dream of the Svalich Woods where a tiefling couple with purple-tinted horns fought off a shadowy horror, Piper followed the vision into Barovia. Dropping her parents' watch in the dark fog, she snapped her fingers for her fake thumb-fire trick—and her suppressed Wild Magic violently awakened into a blast of spectral hellfire. Piper currently thinks nothing of how or why her powers abruptly awakened, assuming it was pure fear and panic. In truth, she was <strong>handpicked as one of the prophesied chosen by the Dark Powers themselves</strong>, selected for her innate genius in wielding reality-bending chaotic magic to eventually serve as their living anchor. Now she refuses to admit she casts real magic: whenever a card trick erupts into lightning or fire, she flashes a sweat-drenched smile and insists it's a stage prop!<br><br><strong>🎭 Personality, Ideals, Bonds &amp; Flaws:</strong><br>• <strong>Ideals:</strong> <em>Wonder</em> (laughter in the dark), <em>Innocence</em> (harmless tricks over infernal blood), <em>Independence</em>, &amp; <em>Connection</em>.<br>• <strong>Flaws:</strong> <em>Pathological Denial</em> (never admits losing control of a spell), <em>Rejection Panic</em>, &amp; <em>Compulsive Misdirection</em> (nervously palms mugs/cards).",
+            fullRules: "",
             flavor: "\"Ladies, gentlemen, and creatures of the fog—please remain in your seats, that explosion was 100% scripted!\"",
             modalButtons: [
                 { label: "🔥 Log Fire Resistance (Half Dmg)", class: "btn-roll-action btn-roll-dmg", onClick: () => { closeSpellModal(); castUtility('🔥 <strong>Hellish Resistance (Fierna Tiefling Passive):</strong> Piper is <strong>Resistant to Fire Damage</strong> (takes half damage from all fire attacks &amp; Wild Surge Fireballs)!'); } },
@@ -3178,40 +3380,54 @@
     };
 
     // ==========================================
-    // 🎲 SPELL EXECUTION & CHAOS BOLT ENGINE
+    // 🎲 SPELL EXECUTION, CHROMATIC ORB (5.5e) & SORCEROUS BURST ENGINE
     // ==========================================
-    function castChaosBoltSpell(slotLevel) {
-        const lvl = slotLevel || 1;
-        if (window.COS_RPG && COS_RPG.isManualDiceMode && COS_RPG.isManualDiceMode()) {
-            rollChaosBoltScaled(lvl, false, false);
-            return;
-        }
-        // In Digital Mode, Cast Chaos Bolt rolls the Attack FIRST with 1-click Damage/Crit follow-up while Wild Magic runs smoothly in the companion tray!
-        rollChaosBoltAttack(lvl, { skipTidesTray: true });
+    function getSelectedChromaticElement() {
+        const el = document.getElementById('chromatic-orb-elem');
+        return el ? el.value : 'Fire';
     }
 
-    function rollChaosBoltAttack(slotLevel, opts = {}) {
+    function getSelectedSorcerousElement() {
+        const el = document.getElementById('sorcerous-burst-elem');
+        return el ? el.value : 'Psychic';
+    }
+
+    function castChromaticOrbSpell(slotLevel) {
         const lvl = slotLevel || 1;
+        if (window.COS_RPG && COS_RPG.isManualDiceMode && COS_RPG.isManualDiceMode()) {
+            rollChromaticOrbDamage(lvl, false, false);
+            return;
+        }
+        rollChromaticOrbAttack(lvl, { skipTidesTray: true });
+    }
+
+    function rollChromaticOrbAttack(slotLevel, opts = {}) {
+        const lvl = slotLevel || 1;
+        const elem = getSelectedChromaticElement();
+        const diceCount = 2 + lvl; // 3d8 at L1, 4d8 at L2, 5d8 at L3
         if (window.COS_RPG) {
             COS_RPG.setRollFollowup({
-                label: `💥 Roll Chaos Bolt (2d8+${lvl}d6)`,
-                critLabel: `🔥 Roll Brutal Crit Chaos Bolt`,
+                label: `💥 Roll Chromatic Orb (${diceCount}d8 ${elem})`,
+                critLabel: `🔥 Brutal Crit (${diceCount * 8} + ${diceCount}d8 ${elem})`,
                 attackKind: 'spell',
-                onDamage: () => withWildTrayPreserved(() => rollChaosBoltScaled(lvl, false, true)),
-                onCrit: () => withWildTrayPreserved(() => rollChaosBoltScaled(lvl, true, true))
+                onDamage: () => withWildTrayPreserved(() => rollChromaticOrbDamage(lvl, false, true)),
+                onCrit: () => withWildTrayPreserved(() => rollChromaticOrbDamage(lvl, true, true))
             });
         }
-        rollD20(`Chaos Bolt (Lvl ${lvl})`, getSpellAttackMod(), {
+        rollD20(`Chromatic Orb — ${elem} (Lvl ${lvl})`, getSpellAttackMod(), {
             skipTidesTray: Boolean(opts && opts.skipTidesTray),
             forceMode: opts && opts.forceMode ? opts.forceMode : undefined,
             forceTidesLabel: Boolean(opts && opts.forceTidesLabel)
         });
     }
 
-    function rollChaosBoltScaled(slotLevel, forceCrit = false, skipAttackPrompt = false) {
+    function rollChromaticOrbDamage(slotLevel, forceCrit = false, skipAttackPrompt = false) {
         const lvl = slotLevel || 1;
+        const elem = getSelectedChromaticElement();
+        const diceCount = 2 + lvl; // 3d8 at L1, 4d8 at L2, 5d8 at L3
+        const maxLeaps = lvl;
+
         if (window.COS_RPG && COS_RPG.isManualDiceMode && COS_RPG.isManualDiceMode()) {
-            // In Real Dice 1-button flow, Cast Chaos Bolt opens Attack Guide first with Hit/Nat 20 embedded!
             if (!skipAttackPrompt && !forceCrit) {
                 const usedTidesAdv = consumePiperTidesAdv();
                 const effMode = usedTidesAdv ? 'adv' : rollMode;
@@ -3220,68 +3436,60 @@
                     ? [{ cls: 'is-wild', text: '⚡ Tides of Chaos — Guaranteed Wild Magic Surge (1d100) Included Below!' }]
                     : [];
                 COS_RPG.logManualD20({
-                    label: `Chaos Bolt (Level ${lvl} Slot)`,
+                    label: `Chromatic Orb — ${elem} (Level ${lvl} Slot)`,
                     mod: getSpellAttackMod(),
                     mode: effMode,
                     advReasons,
                     extraCues,
                     attackKind: 'spell',
-                    notes: `Ranged Spell Attack (120 ft) • On Hit: 2d8 + ${lvl}d6 Elemental${activeRobe === 'red' ? ' + 1d4+1 Red Robe Fire' : ''}`,
+                    notes: `Ranged Spell Attack (90 ft) • On Hit: ${diceCount}d8 ${elem}${activeRobe === 'red' ? ' + 1d4+1 Red Robe Fire' : ''} • Doubles leap (max ${maxLeaps})!`,
                     suppressPendingFollowup: true,
-                    onHit: () => withWildTrayPreserved(() => rollChaosBoltScaled(lvl, false, true)),
-                    onCrit: () => withWildTrayPreserved(() => rollChaosBoltScaled(lvl, true, true)),
-                    onDigitalRoll: () => withWildTrayPreserved(() => COS_RPG.runManualDigitalFallback(() => rollChaosBoltAttack(lvl, { skipTidesTray: true, forceMode: effMode, forceTidesLabel: usedTidesAdv })))
+                    onHit: () => withWildTrayPreserved(() => rollChromaticOrbDamage(lvl, false, true)),
+                    onCrit: () => withWildTrayPreserved(() => rollChromaticOrbDamage(lvl, true, true)),
+                    onDigitalRoll: () => withWildTrayPreserved(() => COS_RPG.runManualDigitalFallback(() => rollChromaticOrbAttack(lvl, { skipTidesTray: true, forceMode: effMode, forceTidesLabel: usedTidesAdv })))
                 });
                 return;
             }
-            const parts = [
-                { expr: '2d8', type: 'Elemental Core' },
-                { expr: `${lvl}d6`, type: 'Chaos Bolt' }
-            ];
+            const parts = [{ expr: `${diceCount}d8`, type: elem }];
             if (activeRobe === 'red') parts.push({ expr: '1d4+1', type: 'Red Robe Fire' });
             COS_RPG.logManualDamage({
-                label: `Chaos Bolt (Level ${lvl} Slot)`,
+                label: `Chromatic Orb — ${elem} (Level ${lvl} Slot)`,
                 diceParts: parts,
-                dmgType: 'Elemental',
+                dmgType: elem,
                 attackKind: 'spell',
                 isCrit: Boolean(forceCrit),
                 allowOnHitAddons: false,
-                htmlNote: `<strong>d8 Element Chart:</strong> 1=Acid • 2=Cold • 3=Fire • 4=Force • 5=Lightning • 6=Poison • 7=Psychic • 8=Thunder.<br><span style="color:#fde68a;">If both d8s match, CHAOS LEAP triggers to a 2nd target within 30 ft.</span>`,
+                htmlNote: `<span style="color:#fde68a;">⚡ <strong>2024 Bouncing Orb:</strong> If ANY two d8s roll the same number, the orb leaps to a new target within 30 ft (max <strong>${maxLeaps} leap${maxLeaps > 1 ? 's' : ''}</strong> for Lvl ${lvl})!</span>`,
                 extraButtons: [
-                    { label: '⚡ Chaos Leap (2nd Target)', onClick: () => withWildTrayPreserved(() => rollChaosBoltScaled(lvl, false, false)) }
+                    { label: `⚡ Orb Leap Attack (Max ${maxLeaps})`, onClick: () => withWildTrayPreserved(() => rollChromaticOrbDamage(lvl, false, false)) }
                 ],
-                onDigitalRoll: () => withWildTrayPreserved(() => COS_RPG.runManualDigitalFallback(() => rollChaosBoltScaled(lvl, false, true))),
-                onDigitalCritRoll: () => withWildTrayPreserved(() => COS_RPG.runManualDigitalFallback(() => rollChaosBoltScaled(lvl, true, true)))
+                onDigitalRoll: () => withWildTrayPreserved(() => COS_RPG.runManualDigitalFallback(() => rollChromaticOrbDamage(lvl, false, true))),
+                onDigitalCritRoll: () => withWildTrayPreserved(() => COS_RPG.runManualDigitalFallback(() => rollChromaticOrbDamage(lvl, true, true)))
             });
             return;
         }
-        const d8_1 = Math.floor(Math.random() * 8) + 1;
-        const d8_2 = Math.floor(Math.random() * 8) + 1;
-        const extraD6Count = lvl;
-        let d6Rolls = [];
-        let d6Sum = 0;
-        for (let i = 0; i < extraD6Count; i++) {
-            const r = Math.floor(Math.random() * 6) + 1;
-            d6Rolls.push(r);
-            d6Sum += r;
-        }
-        const critBaseMax = forceCrit ? (16 + extraD6Count * 6) : 0;
-        const totalDmg = critBaseMax + d8_1 + d8_2 + d6Sum;
 
-        const dmgTypes = {
-            1: "🧪 Acid", 2: "❄️ Cold", 3: "🔥 Fire", 4: "✨ Force",
-            5: "⚡ Lightning", 6: "☠️ Poison", 7: "🧠 Psychic", 8: "🌊 Thunder"
-        };
-        const type1 = dmgTypes[d8_1];
-        const type2 = dmgTypes[d8_2];
-        const typeChoiceStr = (d8_1 === d8_2) ? `${type1}` : `${type1} or ${type2}`;
+        const rolls = [];
+        let sum = 0;
+        const counts = {};
+        let matchedVal = null;
+        for (let i = 0; i < diceCount; i++) {
+            const r = Math.floor(Math.random() * 8) + 1;
+            rolls.push(r);
+            sum += r;
+            counts[r] = (counts[r] || 0) + 1;
+            if (counts[r] >= 2) matchedVal = r;
+        }
+        const critBaseMax = forceCrit ? (diceCount * 8) : 0;
+        const baseTotal = critBaseMax + sum;
+
         let leapAlert = '';
-        if (d8_1 === d8_2) {
-            leapAlert = `<br>🎉 <span style="color:#facc15; font-weight:800; background:rgba(250,204,21,0.15); border:1px solid #facc15; padding:2px 7px; border-radius:4px;">⚡ CHAOS LEAP TRIGGERED! Both d8s rolled [${d8_1}]! The bolt leaps to a 2nd target within 30 ft!</span> <button type="button" class="btn-roll-action btn-roll-wild" style="margin-left:6px; padding:2px 8px; font-size:0.72rem;" onclick="event.stopPropagation(); withWildTrayPreserved(() => rollChaosBoltAttack(${lvl}, { skipTidesTray: true }))">⚡ Roll Chaos Leap Attack (Free)</button>`;
+        if (matchedVal !== null) {
+            leapAlert = `<br>🎉 <span style="color:#facc15; font-weight:800; background:rgba(250,204,21,0.15); border:1px solid #facc15; padding:2px 7px; border-radius:4px;">⚡ ORB LEAP TRIGGERED! Matching [${matchedVal}]s rolled! Leaps to another target within 30 ft (max ${maxLeaps} leap${maxLeaps > 1 ? 's' : ''})!</span> <button type="button" class="btn-roll-action btn-roll-wild" style="margin-left:6px; padding:2px 8px; font-size:0.72rem;" onclick="event.stopPropagation(); withWildTrayPreserved(() => rollChromaticOrbAttack(${lvl}, { skipTidesTray: true }))">⚡ Roll Leap Attack (Free)</button>`;
         }
 
         let redRobeStr = '';
-        let grandTotal = totalDmg;
+        let grandTotal = baseTotal;
         if (activeRobe === 'red') {
             const robeD4 = Math.floor(Math.random() * 4) + 1;
             const robeFire = (forceCrit ? 4 : 0) + robeD4 + 1;
@@ -3290,7 +3498,91 @@
         }
 
         const critHead = forceCrit ? `<strong style="color:#facc15;">🔥 BRUTAL CRIT — </strong>Max(${critBaseMax}) + ` : '';
-        logRoll(`🌈 ${critHead}<strong>Chaos Bolt (Level ${lvl} Slot):</strong> d8s [${d8_1}, ${d8_2}] + ${extraD6Count}d6 [${d6Rolls.join('+')}] = <span style="font-size:1.1rem; color:#f472b6; font-weight:800;">${totalDmg}</span> Damage (Type: <strong>${typeChoiceStr}</strong>)${redRobeStr}!${leapAlert}`);
+        logRoll(`🌈 ${critHead}<strong>Chromatic Orb — ${elem} (Lvl ${lvl}):</strong> ${diceCount}d8 [${rolls.join(', ')}] = <span style="font-size:1.1rem; color:#f472b6; font-weight:800;">${baseTotal}</span> ${elem} Damage${redRobeStr}!${leapAlert}`);
+    }
+
+    function rollSorcerousBurstAttack() {
+        const elem = getSelectedSorcerousElement();
+        const diceCount = characterLevel >= 5 ? 2 : 1;
+        if (window.COS_RPG) {
+            COS_RPG.setRollFollowup({
+                label: `Roll Sorcerous Burst (${diceCount}d8 ${elem} • Exploding 8s!)`,
+                critLabel: `Brutal Crit (${diceCount * 8} + ${diceCount}d8 ${elem} • Exploding!)`,
+                attackKind: 'spell',
+                onDamage: () => withWildTrayPreserved(() => rollSorcerousBurstDamage(false)),
+                onCrit: () => withWildTrayPreserved(() => rollSorcerousBurstDamage(true))
+            });
+        }
+        rollD20(`🫧 Sorcerous Burst (${elem} • 120 ft)`, getSpellAttackMod());
+    }
+
+    function rollSorcerousBurstDamage(forceCrit = false) {
+        const elem = getSelectedSorcerousElement();
+        const baseDice = characterLevel >= 5 ? 2 : 1;
+        const maxExplosions = 4; // CHA Mod (+4)
+        if (window.COS_RPG && COS_RPG.isManualDiceMode && COS_RPG.isManualDiceMode()) {
+            const parts = [{ expr: `${baseDice}d8`, type: elem }];
+            if (activeRobe === 'red') parts.push({ expr: '1d4+1', type: 'Red Robe Fire' });
+            COS_RPG.logManualDamage({
+                label: `🫧 Sorcerous Burst (${elem}${activeRobe === 'red' ? ' + 🟥 Red Robe' : ''})`,
+                diceParts: parts,
+                dmgType: elem,
+                attackKind: 'spell',
+                isCrit: Boolean(forceCrit),
+                htmlNote: `<span style="color:#fde68a;">💥 <strong>Exploding 8s (5.5e):</strong> Whenever you roll an <strong>8</strong> on a d8, roll another <strong>1d8</strong> and add it (up to <strong>${maxExplosions} extra dice</strong> = CHA mod)!</span>`,
+                onDigitalRoll: () => withWildTrayPreserved(() => COS_RPG.runManualDigitalFallback(() => rollSorcerousBurstDamage(false))),
+                onDigitalCritRoll: () => withWildTrayPreserved(() => COS_RPG.runManualDigitalFallback(() => rollSorcerousBurstDamage(true)))
+            });
+            return;
+        }
+        const rolls = [];
+        let explosions = 0;
+        let sum = 0;
+        const rollOne = () => {
+            const r = Math.floor(Math.random() * 8) + 1;
+            rolls.push(r);
+            sum += r;
+            if (r === 8 && explosions < maxExplosions) {
+                explosions++;
+                rollOne();
+            }
+        };
+        for (let i = 0; i < baseDice; i++) rollOne();
+        const critMax = forceCrit ? (baseDice * 8) : 0;
+        const baseTotal = critMax + sum;
+        const expTag = explosions > 0
+            ? ` <span style="color:#facc15; font-weight:800;">💥 EXPLODED ×${explosions}!</span>`
+            : '';
+        let redRobeStr = '';
+        if (activeRobe === 'red') {
+            const robeD4 = Math.floor(Math.random() * 4) + 1;
+            const robeFire = (forceCrit ? 4 : 0) + robeD4 + 1;
+            redRobeStr = ` + 🔥 Red Robe [${forceCrit ? '4 Max + ' : ''}1d4(${robeD4})+1 = <strong>+${robeFire} Fire</strong>] ➔ Total: <span style="font-size:1.12rem; color:#fb923c; font-weight:800;">${baseTotal + robeFire}</span>`;
+        }
+        const critHead = forceCrit ? `<strong style="color:#facc15;">🔥 BRUTAL CRIT — </strong>Max(${critMax}) + ` : '';
+        logRoll(`🫧 ${critHead}<strong>Sorcerous Burst (${elem}):</strong> [${rolls.join(' + ')}]${expTag} = <span style="font-size:1.08rem; color:#c084fc; font-weight:800;">${baseTotal}</span> ${elem} Damage${redRobeStr}!`);
+    }
+
+    function castShieldSpell(slotLevel) {
+        const lvl = slotLevel || 1;
+        const curAc = parseInt(document.getElementById('ac-disp')?.innerText) || 16;
+        logRoll(`🛡️ <strong>Shield Cast (Reaction • Lvl ${lvl} Slot):</strong> Spectral playing cards flare around Piper — <strong>+5 AC (${curAc} ➔ ${curAc + 5} AC!)</strong> until the start of her next turn &amp; complete immunity to <em>Magic Missile</em>!`);
+    }
+
+    function castDisguiseSelfSlot(slotLevel) {
+        const lvl = slotLevel || 1;
+        logRoll(`🎭 <strong>Disguise Self Cast (Lvl ${lvl} Slot • 1 Hour • No Conc):</strong> Piper shifts her outfit, face, horns, and height (±1 ft)! <em>(DC ${getSpellSaveDC()} INT Investigation to discern illusion).</em>`);
+    }
+
+    function castSuggestionSpell(slotLevel) {
+        const lvl = slotLevel || 2;
+        logRoll(`🗣️ <strong>Suggestion Cast (5.5e • Lvl ${lvl} Slot • 30 ft • Conc 8 Hours):</strong> Target must pass a <strong>DC ${getSpellSaveDC()} Wisdom Save</strong> or be <strong>Charmed</strong> and pursue Piper's achievable suggestion (≤25 words) for up to <strong>8 hours</strong>! <small style="color:var(--text-dim);">(Pair with 🤫 Subtle Spell to cast undetected!)</small>`);
+    }
+
+    function castInvisibilitySlot(slotLevel) {
+        const lvl = slotLevel || 2;
+        const targets = 1 + Math.max(0, lvl - 2);
+        logRoll(`👻 <strong>Invisibility Cast (Lvl ${lvl} Slot • Touch • Conc 1 Hour):</strong> Up to <strong>${targets} creature${targets > 1 ? 's' : ''}</strong> become <strong>Invisible</strong> until they attack, deal damage, or cast a spell!`);
     }
 
     function activateMageArmorSpell(slotLevel) {
@@ -3411,14 +3703,14 @@
     // ⬆️ LEVEL SCALER ENGINE (LEVELS 3 TO 10)
     // ==========================================
     const LEVEL_PROGRESSION = {
-        3:  { hp: 16, sp: 3, s1: 4, s2: 2, s3: 0 },
-        4:  { hp: 21, sp: 4, s1: 4, s2: 3, s3: 0 },
-        5:  { hp: 26, sp: 5, s1: 4, s2: 3, s3: 2 },
-        6:  { hp: 31, sp: 6, s1: 4, s2: 3, s3: 3 },
-        7:  { hp: 36, sp: 7, s1: 4, s2: 3, s3: 3 },
-        8:  { hp: 41, sp: 8, s1: 4, s2: 3, s3: 3 },
-        9:  { hp: 46, sp: 9, s1: 4, s2: 3, s3: 3 },
-        10: { hp: 51, sp: 10, s1: 4, s2: 3, s3: 3 }
+        3:  { hp: 17, sp: 3, s1: 4, s2: 2, s3: 0 },
+        4:  { hp: 22, sp: 4, s1: 4, s2: 3, s3: 0 },
+        5:  { hp: 27, sp: 5, s1: 4, s2: 3, s3: 2 },
+        6:  { hp: 32, sp: 6, s1: 4, s2: 3, s3: 3 },
+        7:  { hp: 37, sp: 7, s1: 4, s2: 3, s3: 3 },
+        8:  { hp: 42, sp: 8, s1: 4, s2: 3, s3: 3 },
+        9:  { hp: 47, sp: 9, s1: 4, s2: 3, s3: 3 },
+        10: { hp: 52, sp: 10, s1: 4, s2: 3, s3: 3 }
     };
 
     function changeCharacterLevel(newLvl) {
@@ -3846,6 +4138,8 @@
         curSP = maxSP;
         tidesOfChaosReady = true;
         fiernaCharmReady = true;
+        shadowInvisReady = true;
+        shadowDisguiseReady = true;
         isSurgeACActive = false;
         refillAllSlots();
         updateHPUI();
@@ -3855,7 +4149,7 @@
         updateTidesUI();
         updateFiernaCharmUI();
         renderSpellbook();
-        logRoll(`⛺ <strong>Full Long Rest Completed:</strong> HP restored to ${maxHP}/${maxHP}, Sorcery Points ${maxSP}/${maxSP}, all Spell Slots refilled, 🃏 Tides of Chaos READY, 💖 Fierna Charm Person (1/1) READY, and Help Tokens 2/2!`);
+        logRoll(`⛺ <strong>Full Long Rest Completed:</strong> HP restored to ${maxHP}/${maxHP}, Sorcery Points ${maxSP}/${maxSP}, all Spell Slots refilled, 🃏 Tides of Chaos READY, 🌑 Shadow-Touched Invisibility &amp; Disguise Self (1/1 each) READY, 💖 Fierna Charm (1/1) READY, and Help Tokens 2/2!`);
     }
 
     function updateACDisplay() {
@@ -3961,6 +4255,10 @@
         if (fbRobeTxt) {
             fbRobeTxt.innerHTML = (activeRobe === 'red') ? ` <strong style="color:#fb923c;">+ 1d4+1 Fire (Red Robe)</strong>` : '';
         }
+        const sbRobeTxt = document.getElementById('sburst-robe-txt');
+        if (sbRobeTxt) {
+            sbRobeTxt.innerHTML = (activeRobe === 'red') ? ` <strong style="color:#fb923c;">+ 1d4+1 Fire (Red Robe)</strong>` : '';
+        }
         if (fbDmgBtn) {
             fbDmgBtn.innerText = 'Damage';
         }
@@ -3980,7 +4278,7 @@
         }
         const labels = {
             black: '⬛ <strong>Kolyan\'s Black Robe of Warding Equipped:</strong> +1 AC (Total AC: ' + document.getElementById('ac-disp').innerText + ') and +1 to ALL Saving Throws!',
-            red: '🟥 <strong>Kolyan\'s Red Robe of Embers Equipped:</strong> +1d4 + 1 bonus Fire damage auto-added to Fire Bolt &amp; Chaos Bolt!',
+            red: '🟥 <strong>Kolyan\'s Red Robe of Embers Equipped:</strong> +1d4 + 1 bonus Fire damage auto-added to Fire Bolt, Sorcerous Burst &amp; Chromatic Orb!',
             green: '🟩 <strong>Kolyan\'s Green Robe of Arcana Equipped:</strong> Automatic <strong>Advantage</strong> on all Intelligence (Arcana) checks!',
             none: '🧥 <strong>Enchanted Robe Unequipped:</strong> Base AC (' + document.getElementById('ac-disp').innerText + ') and standard saves restored.'
         };
@@ -4083,6 +4381,8 @@
             spellSlots[lvl].current = spellSlots[lvl].max;
         }
         fiernaCharmReady = true;
+        shadowInvisReady = true;
+        shadowDisguiseReady = true;
         renderSpellSlots();
         renderSpellbook();
     }
@@ -4090,6 +4390,7 @@
     function renderSpellbook() {
         const container = document.getElementById('spellbook-grid');
         if (!container) return;
+        const prevOrbElem = document.getElementById('chromatic-orb-elem')?.value || 'Fire';
         container.innerHTML = '';
 
         fullSpellbook.forEach(sp => {
@@ -4100,10 +4401,18 @@
             card.dataset.turnKind = defaultSlot;
 
             let controlsHtml = '';
+            if (sp.hasElementSelect) {
+                const elems = [
+                    ['Fire', '🔥 Fire'], ['Cold', '❄️ Cold'], ['Lightning', '⚡ Lightning'],
+                    ['Thunder', '🌊 Thunder'], ['Acid', '🧪 Acid'], ['Poison', '☠️ Poison']
+                ];
+                controlsHtml += `<select id="chromatic-orb-elem" class="lvl-dropdown" aria-label="Chromatic Orb element">${elems.map(([v, l]) => `<option value="${v}"${v === prevOrbElem ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
+            }
             if (sp.hasLevelSelect) {
                 const minLvl = sp.level || 1;
                 let optionsHtml = '';
                 for (let lvlOpt = minLvl; lvlOpt <= 3; lvlOpt++) {
+                    if (lvlOpt === 3 && characterLevel < 5) continue;
                     const optText = (sp.levelOptions && sp.levelOptions[lvlOpt]) ? sp.levelOptions[lvlOpt] : `Lvl ${lvlOpt}`;
                     optionsHtml += `<option value="${lvlOpt}">${optText}</option>`;
                 }
@@ -4115,15 +4424,21 @@
                     let label = btn.label;
                     if (sp.id === 'charm_person' && bIdx === 0) {
                         label = fiernaCharmReady ? '💖 Free Fierna (2nd-Lvl)' : '💖 Fierna (0/1 Used)';
+                    } else if (sp.id === 'disguise_self' && bIdx === 0) {
+                        label = shadowDisguiseReady ? '🌑 Free Shadow (1/1)' : '🌑 Shadow (0/1 Used)';
+                    } else if (sp.id === 'invisibility' && bIdx === 0) {
+                        label = shadowInvisReady ? '🌑 Free Shadow (1/1)' : '🌑 Shadow (0/1 Used)';
                     }
-                    const slotVal = (sp.id === 'chaos_bolt' && bIdx === 1) ? 'none' : defaultSlot;
+                    const slotVal = btn.turnSlot || ((sp.id === 'chromatic_orb' && bIdx === 1) ? 'none' : defaultSlot);
                     controlsHtml += `<button type="button" class="${btn.class}" data-rpg-turn-slot="${slotVal}" onclick="execSpellButton('${sp.id}', ${bIdx})">${label}</button>`;
                 });
             }
 
-            const descHtml = (sp.id === 'chaos_bolt')
-                ? `<strong>+${getSpellAttackMod()} to Hit</strong> (120ft): <strong>2d8 + 1d6</strong> random elemental dmg${activeRobe === 'red' ? ' <strong style="color:#fb923c;">+ 1d4+1 Fire (Red Robe)</strong>' : ''}. Matching d8s leap to a 2nd target within 30ft!`
+            const descHtml = (sp.id === 'chromatic_orb')
+                ? `<strong>+${getSpellAttackMod()} to Hit</strong> (90ft): <strong>3d8</strong> chosen element${activeRobe === 'red' ? ' <strong style="color:#fb923c;">+ 1d4+1 Fire (Red Robe)</strong>' : ''}. ANY two matching d8s leap to a new target within 30ft!`
                 : sp.desc;
+            const pillCls = sp.isShadowTouched ? 'pill-blue' : 'pill-purple';
+            const pillTxt = sp.isShadowTouched ? 'SHADOW-TOUCHED' : 'PREPARED';
 
             card.innerHTML = `
                 <div class="action-header">
@@ -4133,7 +4448,7 @@
                         </div>
                         <div style="font-size:0.67rem; font-weight:600; color:var(--text-dim); margin-top:1px;">${sp.tag}</div>
                     </div>
-                    <span class="pill-badge pill-purple">KNOWN</span>
+                    <span class="pill-badge ${pillCls}">${pillTxt}</span>
                 </div>
                 <div class="action-desc">${descHtml}</div>
                 <div class="action-btn-row">${controlsHtml}</div>
@@ -4228,24 +4543,24 @@
                     <!-- Identity Header Box -->
                     <div style="padding:8px 12px; background:linear-gradient(135deg, rgba(245,158,11,0.12) 0%, rgba(15,23,42,0.9) 100%); border:1px solid rgba(245,158,11,0.35); border-radius:6px;">
                         <div style="color:#fde68a; font-weight:800; font-size:0.86rem; letter-spacing:0.3px;">« Travelling Stage Magician • Prophesied Child of the Pocket Watch »</div>
-                        <div style="color:#cbd5e1; font-size:0.75rem; margin-top:2px;">Level 3 Fierna Tiefling Wild Magic Sorcerer • Entertainer Background • 5'4" (Age 24) • Chaotic Neutral</div>
+                        <div style="color:#cbd5e1; font-size:0.75rem; margin-top:2px;">Level 4 Fierna Tiefling Wild Magic Sorcerer (5.5e) • Entertainer • Lv4 Feat: Shadow-Touched (+1 CHA ➔ 19) • Age 24</div>
                     </div>
 
                                         <!-- BOX 0: 5.5e ABILITY SCORES GRID (FIRST THING SEEN) -->
                     <div style="background:rgba(15,23,42,0.92); border:1.5px solid var(--accent-gold); border-radius:8px; padding:10px 12px; box-shadow:0 0 16px rgba(245,158,11,0.15);">
                         <div style="font-size:0.75rem; font-weight:800; color:var(--accent-gold); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
                             <span>⚡ Core 5.5e Ability Scores &amp; Attributes</span>
-                            <span style="font-size:0.68rem; color:#cbd5e1; font-weight:600;">Standard Array / Tiefling Lineage (Verified)</span>
+                            <span style="font-size:0.68rem; color:#cbd5e1; font-weight:600;">Level 4 (+1 CHA Shadow-Touched)</span>
                         </div>
                         <div style="display:grid; grid-template-columns: repeat(6, 1fr); gap:6px; text-align:center;">
                             <div style="background:#090e1a; border:1px solid #1e293b; border-radius:6px; padding:6px 2px; cursor:pointer;" onclick="closeSpellModal(); rollD20('Strength Check', 0)" title="Click to roll Strength Check (+0)">
                                 <div style="font-size:0.68rem; font-weight:700; color:var(--text-dim);">STR</div>
-                                <div style="font-size:1.15rem; font-weight:800; color:#f8fafc; font-family:'JetBrains Mono',monospace;">10</div>
+                                <div style="font-size:1.15rem; font-weight:800; color:#f8fafc; font-family:'JetBrains Mono',monospace;">11</div>
                                 <div style="font-size:0.72rem; font-weight:700; color:var(--text-dim);">+0 Mod</div>
                             </div>
                             <div style="background:#090e1a; border:1px solid #1e293b; border-radius:6px; padding:6px 2px; cursor:pointer;" onclick="closeSpellModal(); rollD20('Dexterity Check', 2)" title="Click to roll Dexterity Check (+2)">
                                 <div style="font-size:0.68rem; font-weight:700; color:var(--text-dim);">DEX</div>
-                                <div style="font-size:1.15rem; font-weight:800; color:#f8fafc; font-family:'JetBrains Mono',monospace;">14</div>
+                                <div style="font-size:1.15rem; font-weight:800; color:#f8fafc; font-family:'JetBrains Mono',monospace;">15</div>
                                 <div style="font-size:0.72rem; font-weight:700; color:var(--text-dim);">+2 Mod</div>
                             </div>
                             <div style="background:rgba(245,158,11,0.1); border:1.5px solid var(--accent-gold); border-radius:6px; padding:6px 2px; cursor:pointer;" onclick="closeSpellModal(); rollD20('Constitution Check ★', 1)" title="Click to roll Constitution Check (+1)">
@@ -4260,12 +4575,12 @@
                             </div>
                             <div style="background:#090e1a; border:1px solid #1e293b; border-radius:6px; padding:6px 2px; cursor:pointer;" onclick="closeSpellModal(); rollD20('Wisdom Check', 0)" title="Click to roll Wisdom Check (+0)">
                                 <div style="font-size:0.68rem; font-weight:700; color:var(--text-dim);">WIS</div>
-                                <div style="font-size:1.15rem; font-weight:800; color:#f8fafc; font-family:'JetBrains Mono',monospace;">10</div>
+                                <div style="font-size:1.15rem; font-weight:800; color:#f8fafc; font-family:'JetBrains Mono',monospace;">11</div>
                                 <div style="font-size:0.72rem; font-weight:700; color:var(--text-dim);">+0 Mod</div>
                             </div>
-                            <div style="background:rgba(245,158,11,0.1); border:1.5px solid var(--accent-gold); border-radius:6px; padding:6px 2px; cursor:pointer;" onclick="closeSpellModal(); rollD20('Charisma Check ★', 4)" title="Key Sorcerer Stat • Click to roll Charisma Check (+4)">
+                            <div style="background:rgba(245,158,11,0.1); border:1.5px solid var(--accent-gold); border-radius:6px; padding:6px 2px; cursor:pointer;" onclick="closeSpellModal(); rollD20('Charisma Check ★', 4)" title="Key Sorcerer Stat (18 + 1 Shadow-Touched) • Click to roll Charisma Check (+4)">
                                 <div style="font-size:0.68rem; font-weight:800; color:var(--accent-gold);">CHA ★</div>
-                                <div style="font-size:1.15rem; font-weight:800; color:#fde68a; font-family:'JetBrains Mono',monospace;">18</div>
+                                <div style="font-size:1.15rem; font-weight:800; color:#fde68a; font-family:'JetBrains Mono',monospace;">19</div>
                                 <div style="font-size:0.72rem; font-weight:800; color:var(--accent-gold);">+4 Mod</div>
                             </div>
                         </div>
@@ -4273,8 +4588,12 @@
 
                     <!-- SEPARATE BOX 1: PASSIVE ABILITIES & TRAITS -->
                     <div style="background:rgba(15,23,42,0.85); border:1px solid #334155; border-left:3px solid #ef4444; border-radius:6px; padding:10px 12px;">
-                        <div style="font-size:0.74rem; font-weight:800; color:#fca5a5; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:7px;">🛡️ Passive Abilities, Resistances &amp; Traits</div>
+                        <div style="font-size:0.74rem; font-weight:800; color:#fca5a5; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:7px;">🛡️ Passive Abilities, Shadow-Touched Feat, Resistances &amp; Traits</div>
                         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:7px; font-size:0.75rem;">
+                            <div style="background:#090e1a; border:1px solid #1e293b; border-left:3px solid #38bdf8; border-radius:5px; padding:7px 9px; grid-column: span 2;">
+                                <div style="font-weight:700; color:#93c5fd;">🌑 Shadow-Touched (Level 4 General Feat • 5.5e)</div>
+                                <div style="color:#cbd5e1; font-size:0.71rem; margin-top:2px;"><strong>+1 CHA (18 ➔ 19):</strong> Sets up 20 CHA (+5) at Level 8.<br><strong>Shadow Magic:</strong> You always have <strong><em>Invisibility</em></strong> and <strong><em>Disguise Self</em></strong> prepared! You can cast each spell <strong>once per Long Rest without expending a spell slot</strong>, and can also cast them using your normal Sorcerer slots.</div>
+                            </div>
                             <div style="background:#090e1a; border:1px solid #1e293b; border-radius:5px; padding:7px 9px;">
                                 <div style="font-weight:700; color:#f87171;">🔥 Hellish Resistance (Fierna)</div>
                                 <div style="color:#cbd5e1; font-size:0.71rem; margin-top:2px;">Resistant to <strong>Fire Damage</strong> (takes half damage from all fire sources, including self-centered Wild Surge Fireballs!).</div>
@@ -4952,7 +5271,7 @@
             category: "ENCHANTED ROBE • Session 1 Indirovich Manor",
             origin: "Burgomaster Kolyan Indirovich's Hidden Wizard Wardrobe",
             desc: "A crimson velvet wizard's mantle stitched with gold ember threads that crackle softly whenever arcane power passes through the wearer's palms.",
-            effect: "• <strong>Ember-Woven Casting:</strong> Adds <strong>+1d4 + 1 bonus Fire damage</strong> to any damaging spell you cast while wearing it (automatically rolled on Fire Bolt &amp; Chaos Bolt when equipped!).",
+            effect: "• <strong>Ember-Woven Casting:</strong> Adds <strong>+1d4 + 1 bonus Fire damage</strong> to any damaging spell you cast while wearing it (automatically rolled on Fire Bolt, Sorcerous Burst &amp; Chromatic Orb when equipped!).",
             robeKey: "red"
         },
         "green robe": {
@@ -5887,7 +6206,7 @@
         const knownStr = fullSpellbook.map(s => s.name).join(', ');
         const robeNameMap = { black: 'Black (+1 AC/Saves)', red: 'Red (+1d4+1 Fire)', green: 'Green (Arcana Adv)', none: 'None' };
         const eqSummary = window.COS_RPG ? ` | ${COS_RPG.getExportEquippedSummary()}` : '';
-        const stateStr = `🎩 PIPER (Lvl ${characterLevel} Wild Magic Sorcerer) [HP: ${curHP}/${maxHP}${tempHP > 0 ? ' (+' + tempHP + ' Temp)' : ''} | Robe: ${robeNameMap[activeRobe] || 'None'} | Sorcery Points: ${curSP}/${maxSP} | Tides of Chaos: ${tidesOfChaosReady ? 'READY' : 'SURGE PRIMED'} | Fierna Charm: ${fiernaCharmReady ? '1/1 Ready' : '0/1 Used'} | Slots: ${slotsStr} | Last Surge: ${lastWildSurgeText} | Help: ${helpTokens}/2 | AC: ${document.getElementById('ac-disp').innerText} | Wealth: ${curGP} GP, ${curSilver} SP${eqSummary} | Known: ${knownStr}] • ${invSummary}`;
+        const stateStr = `🎩 PIPER (Lvl ${characterLevel} Wild Magic Sorcerer • Shadow-Touched) [HP: ${curHP}/${maxHP}${tempHP > 0 ? ' (+' + tempHP + ' Temp)' : ''} | Robe: ${robeNameMap[activeRobe] || 'None'} | Sorcery Points: ${curSP}/${maxSP} | Tides of Chaos: ${tidesOfChaosReady ? 'READY' : 'SURGE PRIMED'} | Fierna Charm: ${fiernaCharmReady ? '1/1 Ready' : '0/1 Used'} | Shadow-Touched: Invis ${shadowInvisReady ? '1/1' : '0/1'}, Disguise ${shadowDisguiseReady ? '1/1' : '0/1'} | Slots: ${slotsStr} | Last Surge: ${lastWildSurgeText} | Help: ${helpTokens}/2 | AC: ${document.getElementById('ac-disp').innerText} | Wealth: ${curGP} GP, ${curSilver} SP${eqSummary} | Prepared: ${knownStr}] • ${invSummary}`;
 
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(stateStr).then(() => {
@@ -5957,8 +6276,8 @@
             heroId: 'piper',
             heroName: 'Piper',
             heroEmoji: '🎩',
-            baselineTimestamp: 1796115600000,
-            baselineLabel: 'Post-Session 3 Baseline',
+            baselineTimestamp: 1796643000000,
+            baselineLabel: 'Level 4 Upgrade Baseline (Shadow-Touched • 5.5e)',
             defaultNotes: defaultPlayerNotes,
             proficiencies: {
                 armor: ['robe'],
@@ -6017,6 +6336,8 @@
                 curSP,
                 tidesOfChaosReady,
                 fiernaCharmReady,
+                shadowInvisReady,
+                shadowDisguiseReady,
                 activeRobe,
                 isMageArmorActive,
                 isSurgeACActive,
@@ -6039,6 +6360,8 @@
                 if (typeof st.curSP === 'number') curSP = Math.max(0, Math.min(maxSP, st.curSP));
                 if (typeof st.tidesOfChaosReady === 'boolean') tidesOfChaosReady = st.tidesOfChaosReady;
                 if (typeof st.fiernaCharmReady === 'boolean') fiernaCharmReady = st.fiernaCharmReady;
+                if (typeof st.shadowInvisReady === 'boolean') shadowInvisReady = st.shadowInvisReady;
+                if (typeof st.shadowDisguiseReady === 'boolean') shadowDisguiseReady = st.shadowDisguiseReady;
                 if (typeof st.activeRobe === 'string') {
                     activeRobe = st.activeRobe;
                     localStorage.setItem('cos_robe_piper_v2', activeRobe);
@@ -6099,6 +6422,8 @@
                 if (fbAtk) fbAtk.innerText = 'Attack';
                 const fbTxt = document.getElementById('firebolt-hit-txt');
                 if (fbTxt) fbTxt.innerText = `+${getSpellAttackMod()} to Hit`;
+                const sbTxt = document.getElementById('sburst-hit-txt');
+                if (sbTxt) sbTxt.innerText = `+${getSpellAttackMod()} to Hit`;
 
                 // Show weapon cards ONLY when equipped!
                 const hasTag = tag => bonuses.equippedWeaponTags.some(w => w.tag === tag);

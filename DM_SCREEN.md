@@ -5,11 +5,11 @@
 
 ---
 
-## 🛡️ SECTION 0: PARTY CHARACTER SHEETS & ESCORT VITALS (LEVEL 4 UPGRADED — PIPER PENDING!)
+## 🛡️ SECTION 0: PARTY CHARACTER SHEETS & ESCORT VITALS (FULL PARTY LEVEL 4 LIVE!)
 
 | Slot | Hero / Companion | Class & Level | HP | AC | Init | Key Passive / Resource |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **PC 1** | 🎭 **Piper ("The Incomparable")** | Level 3 ➔ 4 Pending Wild Magic Sorcerer (Fierna Tiefling • Native) | `10/17` | `16 (13)` | `+2` | 🧥 **Black Robe (`+1 AC/Saves`)** + *Mage Armor* • ⛺ **Mist-Ward Camp Kit** • 🏹 **Donovich Crossbow + `10x Silver Bolts`** • `L1(2/4) L2(0/2)` • `1/3 SP` • 💖 `1/1` • 💛 `1/2` • Surge `#15` • `0 GP` • 🃏 **Blank Card (Stage 1)** |
+| **PC 1** | 🎭 **Piper ("The Incomparable")** | **Level 4** Wild Magic Sorcerer (5.5e • Fierna Tiefling • **Shadow-Touched**) | `22/22` | `16 (21 Shield)` | `+2` | **CHA 19 (+4) • Shadow-Touched (`Invisibility` & `Disguise Self` 1/LR Free!)** • `4/4 SP` • `L1(4/4) L2(3/3)` • 🫧 **Sorcerous Burst (exploding d8)** • 🌈 **Chromatic Orb (3d8 bounce)** • 🛡️ **Shield** • 🗣️ **Suggestion** • 💖 `1/1` • 🧥 **Black Robe (`+1 AC/Saves`)** • ⛺ **Mist-Ward Camp Kit** • 🏹 **Donovich Crossbow + `10x Silver Bolts`** • 🃏 **Blank Card (Stage 1)** • `0 GP` • 💛 `2/2` |
 | **PC 2** | 👑 **Jacomir Yulle ("King of Oakenshire")** | **Level 4** Battle Master Fighter (5.5e • Human • Noble • **GWM**) | `40/40` | `17` | `+0` | **STR 18 (+4) • GWM (+2 Heavy Dmg on Atk Action & Hew BA on Crit/Kill!)** • ⚔️ `4/4 d8` (**DC 14**) • ☕ `3/3 SW` (`1d10+4`) • ⚡ `Surge 1/1` • 🗡️ **Ancestral Greatsword w/ ✨ `Honed Edge-Guard` (`+6 Hit`, `2d6+7 Mag` on Atk Action, `5` Graze!)** • ⚔️ **Silver LS (`+6`, `1d8/1d10+4`, `Sap`)** • ✉️ **Strahd's Black Letter** • ⚗️ Catalyst • 📖 Diary • 🥧 Pie • `5 GP` • 💛 `2/2` |
 | **PC 3** | 🎯 **Eclipsa "Yvaine" the First** | **Level 4** Monster Slayer Ranger (5.5e • Human • Gunner • **Skulker**) | `36/36` | `16` | `+6` | **DEX 19 • Skulker (`Blindsight 10ft`, Combat Hide Adv, Silent Sniper)** • 🦘 **Jump** & 💚 **Cure Wounds (`2d8+2`)** • 💥 *Mercy `6/6` & Less `6/6`* • 🎯 *Lament `10/10` (`🪙 10x Silvered Loaded!`)* • 🔮 `3/3 Slots` • 👁️ *Sense `2/2`* • 🪙 `20x Silvered` + ☠️ `10x Poisoned Bullets` • 🧪 **Superior & Healing Potions** *(Arga debt!)* • 🩸 **Whispering Grave (`1/1`)** • `22 GP 5 SP` |
 | **Emissary** | ⏳ **Derek ("The Man Between Seconds")** | Avatar / Project Manager of the Dark Powers | `∞` | `--` | `--` | **S2 Milestone 1 Done!** Invisible to Strahd & dread-enigma to Madam Eva • 2 Future Milestones Left |

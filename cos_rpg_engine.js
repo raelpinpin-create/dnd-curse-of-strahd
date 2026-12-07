@@ -9384,7 +9384,7 @@
         if (!sheetExportStr) return '';
         const parts = sheetExportStr.split('|').map(s => s.trim());
         const keep = parts.filter(p =>
-            /^(Sorcery Points|Tides of Chaos|Fierna Charm|Slots|Last Surge|Help|Superiority Dice|Second Wind|Action Surge|Heroic Inspiration|Stance|Lament|Revolvers|Spell Slots|Favored Enemy|Hunter's Sense|Whispering Grave|Active|Prepared|Starry Form|Wild Shape|Star Map Bolts|Vow):/i.test(p)
+            /^(Sorcery Points|Tides of Chaos|Fierna Charm|Shadow-Touched|Slots|Last Surge|Help|Superiority Dice|Second Wind|Action Surge|Heroic Inspiration|Stance|Lament|Revolvers|Spell Slots|Favored Enemy|Hunter's Sense|Whispering Grave|Active|Prepared|Starry Form|Wild Shape|Star Map Bolts|Vow):/i.test(p)
         );
         return keep.join(' • ');
     }
@@ -13894,7 +13894,7 @@
         if (!host || !adapter) return;
         const roster = [
             { id: 'jacomir', name: 'Jacomir', defCur: 40, defMax: 40, defAc: '17' },
-            { id: 'piper',   name: 'Piper',   defCur: 17, defMax: 17, defAc: '16' },
+            { id: 'piper',   name: 'Piper',   defCur: 22, defMax: 22, defAc: '16' },
             { id: 'yvaine',  name: 'Yvaine',  defCur: 36, defMax: 36, defAc: '16' },
             { id: 'cael',    name: 'Cael',    defCur: 31, defMax: 31, defAc: '14' }
         ].filter(r => r.id !== adapter.heroId);
@@ -13988,7 +13988,7 @@
             return 'bonus';
         }
         // Standard 1-Action combat attacks & spells
-        if (/rollWeaponAttack|rollDynamicWeaponAttack|fireLamentShot|fireMercyShot|rollKnifeAttack|rollSpellAttack|castFriendsCantrip|castLongstriderStim|castProtectionEvilGood|castSmokescreen|castCureWoundsYvaine|castDruidcraftCantrip|castSpeakWithDeadAmulet|castFiernaFreeCharmPerson|castUtility/i.test(oc)) {
+        if (/rollWeaponAttack|rollDynamicWeaponAttack|fireLamentShot|fireMercyShot|rollKnifeAttack|rollSpellAttack|rollSorcerousBurstAttack|castFriendsCantrip|castLongstriderStim|castProtectionEvilGood|castSmokescreen|castCureWoundsYvaine|castDruidcraftCantrip|castSpeakWithDeadAmulet|castFiernaFreeCharmPerson|castShadowFreeDisguiseSelf|castShadowFreeInvisibility|castUtility/i.test(oc)) {
             return 'action';
         }
         return null;
@@ -16431,8 +16431,9 @@
             : (hid === 'piper'
                 ? [
                     `Restore full <strong>${v.max}/${v.max} HP</strong> &amp; clear Temporary HP`,
-                    `Restore all <strong>Spell Slots</strong>, <strong>Sorcery Points (3/3)</strong> &amp; <strong>Tides of Chaos</strong>`,
-                    `Restore <strong>Fierna Charm (1/1)</strong>, <strong>Help Tokens (2/2)</strong> &amp; Short Rests`
+                    `Restore all <strong>Spell Slots (L1 4/4, L2 3/3)</strong>, <strong>Sorcery Points (4/4)</strong> &amp; <strong>Tides of Chaos</strong>`,
+                    `Restore <strong>Shadow-Touched Invisibility &amp; Disguise Self (1/1 each)</strong> &amp; <strong>Fierna Charm (1/1)</strong>`,
+                    `Restore <strong>Help Tokens (2/2)</strong> &amp; Short Rests`
                 ]
                 : (hid === 'cael'
                     ? [

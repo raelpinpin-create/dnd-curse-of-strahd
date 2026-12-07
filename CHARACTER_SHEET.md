@@ -1,34 +1,35 @@
 # 🧙‍♂️ Master Party Character Sheets — Curse of Strahd
 
-> **Status:** Live Campaign Roster — **Post-Session 3 (Act I Complete — Outside Vallaki Gates!)** • **🎉 LEVEL 4 UPGRADED (5.5e Fixed Average HP):** **Jacomir** (*Great Weapon Master*, `STR 18`, `40 HP`), **Yvaine** (*Skulker*, `DEX 19`, *Jump* & *Cure Wounds*, `36 HP`), and **Cael** (`+2 WIS ➔ 18`, *Druidcraft* & *Lesser Restoration*, `31 HP`) are **LIVE at Level 4**! *(Awaiting **Piper's** Level 4 ASI/Feat + Cantrip + Spell picks!)*  
-> **Current Level:** **Level 4** *(Jacomir, Yvaine & Cael live; Piper Level 3 ➔ 4 pending!)*  
+> **Status:** Live Campaign Roster — **Post-Session 3 (Act I Complete — Outside Vallaki Gates!)** • **🎉 FULL PARTY LEVEL 4 UPGRADED (5.5e Fixed Average HP):** **Piper** (*Shadow-Touched*, `CHA 19`, *Sorcerous Burst*, *Chromatic Orb*, *Shield*, *Suggestion*, `22 HP`), **Jacomir** (*Great Weapon Master*, `STR 18`, `40 HP`), **Yvaine** (*Skulker*, `DEX 19`, *Jump* & *Cure Wounds*, `36 HP`), and **Cael** (`+2 WIS ➔ 18`, *Druidcraft* & *Lesser Restoration*, `31 HP`) are **ALL LIVE at Level 4**!  
+> **Current Level:** **Level 4** *(Full Party Upgraded — Act II Vallaki Ready!)*  
 > **Live GitHub Pages Portal:** `https://raelpinpin-create.github.io/dnd-curse-of-strahd/`  
 > **Trilogy Destiny Note:** By the end of *Curse of Strahd* (Sessions 15–20 at the Amber Temple & Castle Ravenloft), the survivors of this party will be tempted/bound by the **Dark Powers & Vecna's Monoliths**—ultimately becoming the formidable Level 10+ rival champions whom **Eflein** and **Sylvar Link** must confront in **Campaign 3**!
 
 ---
 
-## ⚔️ ACTIVE PARTY ROSTER (LEVEL 4 — ACT II VALLAKI READY; PIPER LVL 4 PENDING)
+## ⚔️ ACTIVE PARTY ROSTER (LEVEL 4 — ACT II VALLAKI READY!)
 
 ### 1. 🎩 Piper ("Piper the Incomparable") — Travelling Stage Magician
-* **Race & Class:** **Level 3 Fierna Tiefling Wild Magic Sorcerer**
+* **Race & Class:** **Level 4 Fierna Tiefling Wild Magic Sorcerer (5.5e / 2024 Rules)**
 * **Background & Alignment:** **Entertainer** • **Chaotic Neutral** *(Height: 5'4" • Age: 24)*
 * **Interactive HTML Sheet:** [`PIPER_PLAYER_SHEET.html`](file:///D:/Dungeons%20and%20Dragons%20Campaigns/CURSE%20OF%20STRAHD/PIPER_PLAYER_SHEET.html)
-* **Vitals *(Post-Session 3 Firebase `04:12:45 PM` — Level 4 Ready!)*:** **HP:** `10 / 17` *(3d6 + CON — Fixed Average)* | **AC:** `16` *(Mage Armor ON + Black Robe `+1`; `13` unbuffed)* | **Init:** `+2` | **Speed:** `30 ft` | **PB:** `+2`
+* **Vitals *(Level 4 Upgraded — 5.5e Fixed Avg HP)*:** **HP:** `22 / 22` *(4d6 + CON — Fixed Average)* | **AC:** `16` *(Mage Armor ON + Black Robe `+1`; `13` unbuffed; spikes to **`21 AC`** w/ Reaction **Shield**!)* | **Init:** `+2` | **Speed:** `30 ft` | **PB:** `+2`
 * **Spellcasting (Charisma):** **Spell Save DC:** `14` | **Spell Attack Bonus:** `+6`
-* **Ability Scores (5.5e Statgen):** `STR 11 (+0) | DEX 15 (+2) | CON 13 (+1) | INT 12 (+1) | WIS 11 (+0) | CHA 18 (+4) ★`
+* **Ability Scores *(5.5e Statgen • Lv4 Shadow-Touched +1 CHA)*:** `STR 11 (+0) | DEX 15 (+2) | CON 13 (+1) ★ | INT 12 (+1) | WIS 11 (+0) |` **`CHA 19 (+4) ★`**
 * **Saving Throws *(With Black Robe `+1` Equipped)*:** **CON ★ `+4`** *(base +3)*, **CHA ★ `+7`** *(base +6)*, DEX `+3` *(+2)*, INT `+2` *(+1)*, WIS `+1` *(+0)*, STR `+1` *(+0)*
 * **Proficient Skills:** **Performance (CHA) ★ `+6`**, **Acrobatics (DEX) ★ `+4`**, **Arcana (INT) ★ `+3`** *(Advantage while wearing Green Robe)*, **Nature (INT) ★ `+3`**, **Insight (WIS) ★ `+2`**, **Survival (WIS) ★ `+2`** *(Plus Deception/Intimidation/Persuasion `+4`)*
-* **Class & Lineage Resources:**
-  - ✨ **Sorcery Points (`Font of Magic`):** `1 / 3` *(Spent 2 SP on Bend Fate vs. Morgantha's Web save!)* — **Metamagic:** *Subtle Spell (1 SP)*, *Twinned Spell (1–2 SP)*, *Bend Fate ("Is That Your Card?!" — 2 SP for ±1d4 to a roll)*
+* **Class, Feat & Lineage Resources:**
+  - 🌑 **Shadow-Touched *(Level 4 General Feat — 5.5e)*:** **`+1 CHA` (`18 ➔ 19`)** • Always has ***Invisibility*** and ***Disguise Self*** prepared; can cast **each spell 1/Long Rest for FREE without a spell slot** (`1/1` each) + cast with Sorcerer slots!
+  - ✨ **Sorcery Points (`Font of Magic`):** `4 / 4` — **Metamagic:** *Subtle Spell (1 SP)*, *Twinned Spell (1–2 SP)*, *Bend Fate ("Is That Your Card?!" — 2 SP for ±1d4 to a roll)*
   - 🃏 **Tides of Chaos ("Pick-a-Card, Any Card!"):** `1 / 1 Ready` *(Gain Advantage on 1 Attack/Check/Save; once spent, her next 1st+ level spell automatically triggers a d100 Wild Magic Surge and recharges Tides of Chaos!)* • **Last Surge (S3):** `d100 = 15` (*Regenerative Encore*)
   - 💖 **Legacy of Phlegethos (Fierna Lineage):** Knows *Friends* cantrip + **1/Long Rest Free 2nd-Level *Charm Person*** (`1 / 1 Ready`)
   - 🔥 **Hellish Resistance & Darkvision:** **Resistance to Fire Damage** • **Darkvision 60 ft**
   - 🌲 **Barovian Lore & Wilderness Acumen (Native Boon):** Proficient in **Nature (+3 ★)** and **Survival (+2 ★)**. As the sole Barovian native in the party, Piper automatically identifies safe vs. dream-inducing/lethal berries & mushrooms, distinguishes normal wolf prints from dire wolf/werewolf tracks, and locates clean well-water untainted by cemetery runoff.
-  - 🤝 **Help Tokens:** `1 / 2` *(Used 1 Help Token to fuel the `30+` Shark Tank Persuasion check!)*
-* **Spell Slots & Known Spells *(Post-Session 3 — Before Vallaki Rest)*:**
-  - **1st-Level Slots (`2 / 4`):** *Chaos Bolt* (`+6 hit`, `2d8+1d6` elemental + Chaos Leap on matching d8s; `+1d4+1 Fire` if wearing Red Robe), *Mage Armor* (`16 AC` w/ Black Robe — **ACTIVE**), *Charm Person* (`DC 14 WIS`)
-  - **2nd-Level Slots (`0 / 2`):** *Web* (`DC 14 DEX` Restrained — **Restrained Morgantha via Bend Fate!**), *Misty Step* (`30ft Bonus Action teleport`), *Charm Person (Fierna 2nd-Lvl)*
-  - **Cantrips (At-Will):** *Fire Bolt* (`+6 hit`, `1d10` Fire; `+1d4+1 Fire` if wearing Red Robe), *Friends*, *Prestidigitation*, *Minor Illusion* (`DC 14`), *Mage Hand*
+  - 🤝 **Help Tokens:** `2 / 2`
+* **Spell Slots & Prepared Spells *(5.5e Level 4: 7 Sorcerer Prepared + 2 Shadow-Touched Always Prepared)*:**
+  - **1st-Level Slots (`4 / 4`):** **🌈 Chromatic Orb *(5.5e)*:** (`+6 hit`, 90 ft, **`3d8`** Acid/Cold/Fire/Lightning/Poison/Thunder; matching d8s leap to new target within 30 ft up to slot level; `+1d4+1 Fire` w/ Red Robe), **🛡️ Shield** (`Reaction +5 AC ➔ 21 AC!` + Magic Missile immunity), **🔮 Mage Armor** (`16 AC` w/ Black Robe — **ACTIVE**), **💖 Charm Person** (`DC 14 WIS` + Free Fierna 2nd-Lvl 1/LR), **🎭 Disguise Self *(Shadow-Touched — 1/LR Free!)*** (`1 hr, No Conc, DC 14 Investigation`).
+  - **2nd-Level Slots (`3 / 3`):** **💨 Misty Step** (`30 ft Bonus Action teleport`), **🕸️ Web** (`DC 14 DEX` Restrained, flammable 2d4 Fire), **🗣️ Suggestion *(5.5e)*:** (`DC 14 WIS`, Conc 8h, achievable ≤25 words — deadly with Subtle Spell!), **👻 Invisibility *(Shadow-Touched — 1/LR Free!)*** (`Touch, Conc 1h`).
+  - **Cantrips (5 Sorcerer + 1 Fierna = 6 At-Will):** **🔥 Fire Bolt** (`+6 hit`, `1d10` Fire; `+1d4+1 Fire` w/ Red Robe), **🫧 Sorcerous Burst *(5.5e Lv4 Pick!)*:** (`+6 hit`, 120 ft, **`1d8`** Acid/Cold/Fire/Lightning/Poison/Psychic/Thunder — **explodes on natural 8s** up to +4 extra d8s!; `+1d4+1 Fire` w/ Red Robe), **💋 Friends** *(Fierna)*, **🎩 Prestidigitation**, **🎭 Minor Illusion** (`DC 14`), **✨ Mage Hand**.
 * **Equipment & Inventory (`0 GP, 0 SP` — Synced Post-S3 Firebase `04:12:45 PM`):**
   - ⛺ ***Mist-Ward Traveler's Camp Kit (Bought S3 at Tser Pool Bazaar):*** Iron-and-wolfbane warded perimeter camp gear protecting the party during Barovian rests.
   - 🏹 ***Father Donovich's Crossbow (EQUIPPED Ranged — Claimed S2 at Barovia Church):*** 2H Light Crossbow (`80/320 ft`, `1d8` Piercing, Slow) + **`10x Silvered Crossbow Bolts`** *(bypasses Vampire Spawn/Werewolf/Hag resistance!)*.

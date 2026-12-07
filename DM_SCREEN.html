@@ -2991,13 +2991,13 @@
             <!-- PIPER -->
             <div class="dm-hero-strip-card" style="border-top-color:#a855f7;">
                 <div class="dm-hero-strip-top">
-                    <button type="button" class="dm-hero-strip-name" onclick="openAllyCharacterWindow('piper')" title="Open Piper's Live Character Sheet">🎭 Piper (Lvl 3 ➔ 4 Ready Wild Magic Sorcerer)</button>
-                    <span class="pill purple" id="dm-sec0-vitals-piper">HP 10/17 • AC 16 (13)</span>
+                    <button type="button" class="dm-hero-strip-name" onclick="openAllyCharacterWindow('piper')" title="Open Piper's Live Character Sheet">🎭 Piper (Lvl 4 Wild Magic Sorcerer · Shadow-Touched)</button>
+                    <span class="pill purple" id="dm-sec0-vitals-piper">HP 22/22 • AC 16 (21 Shield)</span>
                 </div>
                 <div id="dm-sec0-res-piper" style="font-family:'JetBrains Mono',monospace; font-size:0.73rem; color:var(--accent-purple-soft);">
-                    ✨ 1/3 SP • L1 2/4 L2 0/2 • 💖 Charm 1/1 • 💛 1/2 Help • Surge #15
+                    ✨ 4/4 SP • L1 4/4 L2 3/3 • 🌑 Invis/Disguise 1/1 • 💖 Charm 1/1 • 💛 2/2 Help
                 </div>
-                <div style="font-size:0.73rem; color:var(--text-muted);">⛺ Mist-Ward Camp Kit • 🏹 Donovich Crossbow + 10x Silver Bolts • ⬛ Black Robe • 🃏 Blank Card (Stage 1)</div>
+                <div style="font-size:0.73rem; color:var(--text-muted);">🫧 Sorcerous Burst · 🌈 Chromatic Orb · 🛡️ Shield · 🗣️ Suggestion • ⬛ Black Robe • 🃏 Blank Card (S1)</div>
                 <div id="dm-sec0-sync-piper" class="dm-hero-sync-meta"><span>📡 Connecting to Firebase live stream...</span><span>💰 0 GP</span></div>
                 <div class="dm-hero-strip-actions">
                     <div style="display:inline-flex; gap:3px;">
@@ -4796,7 +4796,7 @@ function resetMonsterState(key) {
 // =========================================================
 const ENCOUNTER_STORAGE_KEY = 'cos_dm_encounter_board_v1';
 const PARTY_INIT_PRESETS = [
-    { allyKey: 'piper', name: '🎭 Piper', initBonus: 2, defaultCurHp: 10, defaultMaxHp: 17, defaultAc: '16', sheetUrl: 'PIPER_PLAYER_SHEET.html', fullTitle: '🎭 Piper ("The Incomparable") — Level 3 ➔ 4 Pending Sorcerer' },
+    { allyKey: 'piper', name: '🎭 Piper', initBonus: 2, defaultCurHp: 22, defaultMaxHp: 22, defaultAc: '16', sheetUrl: 'PIPER_PLAYER_SHEET.html', fullTitle: '🎭 Piper ("The Incomparable") — Level 4 Wild Magic Sorcerer (Shadow-Touched)' },
     { allyKey: 'jacomir', name: '👑 Jacomir', initBonus: 0, defaultCurHp: 40, defaultMaxHp: 40, defaultAc: '17', sheetUrl: 'JACOMIR_PLAYER_SHEET.html', fullTitle: '👑 Jacomir Yulle ("King of Oakenshire") — Level 4 Battle Master Fighter (GWM)' },
     { allyKey: 'yvaine', name: '🎯 Yvaine', initBonus: 6, defaultCurHp: 36, defaultMaxHp: 36, defaultAc: '16', sheetUrl: 'YVAINE_PLAYER_SHEET.html', fullTitle: '🎯 Eclipsa "Yvaine" — Level 4 Monster Slayer Ranger (Skulker)' },
     { allyKey: 'cael', name: '🌟 Cael', initBonus: 2, defaultCurHp: 31, defaultMaxHp: 31, defaultAc: '14', sheetUrl: 'CAEL_PLAYER_SHEET.html', npcKey: 'cael', fullTitle: '🌟 Caelum Jude ("Cael") — Level 4 Circle of the Stars Druid (2024 • WIS 18)' }
