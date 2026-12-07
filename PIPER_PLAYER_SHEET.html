@@ -1678,21 +1678,20 @@
                             </div>
                         </div>
 
-                        <!-- Twinned Spell (1-2 SP) -->
+                        <!-- Quickened Spell (2 SP • 5.5e) -->
                         <div class="action-card">
                             <div class="action-header">
                                 <div>
-                                    <div onclick="openSpellDetailsModal('twinned_spell')" style="cursor:pointer; color:var(--text-light);" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-light)'">
-                                        👯 Twinned Spell <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
+                                    <div onclick="openSpellDetailsModal('quickened_spell')" style="cursor:pointer; color:var(--text-light);" onmouseover="this.style.color='var(--accent-gold)'" onmouseout="this.style.color='var(--text-light)'">
+                                        ⚡ Quickened Spell <span style="font-size:0.68rem; color:var(--text-muted);">ℹ️</span>
                                     </div>
-                                    <div style="font-size:0.66rem; font-weight:600; color:var(--text-dim);">Metamagic • 1 SP (Cantrip/L1) or 2 SP (L2)</div>
+                                    <div style="font-size:0.66rem; font-weight:600; color:var(--text-dim);">Metamagic • 2 Sorcery Points (5.5e)</div>
                                 </div>
-                                <span class="pill-badge pill-purple">1–2 SP</span>
+                                <span class="pill-badge pill-purple">2 SP</span>
                             </div>
-                            <div class="action-desc">Duplicate a single-target spell (<em>Fire Bolt, Sorcerous Burst, Chromatic Orb, Charm Person, Suggestion</em>) onto a 2nd target in range!</div>
+                            <div class="action-desc">Change a 1-Action spell's casting time to a <strong>Bonus Action</strong>! Pair with a Cantrip (<em>Sorcerous Burst / Fire Bolt</em>), Dodge, or Dash (max 1 leveled spell/turn).</div>
                             <div class="action-btn-row">
-                                <button class="btn-roll-action btn-roll-accent" onclick="useMetamagic('Twinned Spell (Cantrip / 1st-Lvl)', 1, '👯 Targets a 2nd creature within range with the same spell!')">👯 Twin C/L1 (1 SP)</button>
-                                <button class="btn-roll-action" onclick="useMetamagic('Twinned Spell (2nd-Lvl)', 2, '👯 Targets a 2nd creature with a 2nd-level single-target spell!')">👯 Twin L2 (2 SP)</button>
+                                <button type="button" class="btn-roll-action btn-roll-accent" data-rpg-turn-slot="none" onclick="useMetamagic('Quickened Spell', 2, '⚡ Casting time changed from 1 Action ➔ 1 Bonus Action! (5.5e rule: max one Level 1+ spell this turn — pair with a Cantrip, Dodge, Dash, or Disengage!)')">⚡ Spend 2 SP (Quickened)</button>
                             </div>
                         </div>
 
@@ -3308,21 +3307,21 @@
                 { label: "🤫 Spend 1 SP (Subtle Spell)", class: "btn-roll-action", onClick: () => { closeSpellModal(); useMetamagic('Subtle Spell', 1, 'Cast without Verbal or Somatic components!'); } }
             ]
         },
-        "twinned_spell": {
-            id: "twinned_spell",
-            name: "👯 Metamagic: Twinned Spell",
-            school: "Sorcerer Metamagic (1–2 Sorcery Points)",
-            castingTime: "Part of Casting a Single-Target Spell",
+        "quickened_spell": {
+            id: "quickened_spell",
+            name: "⚡ Metamagic: Quickened Spell (5.5e)",
+            school: "Sorcerer Metamagic (2 Sorcery Points)",
+            castingTime: "Part of Casting a 1-Action Spell",
             range: "Spell Range",
-            components: "1 SP (Cantrip / 1st-Lvl) or 2 SP (2nd-Lvl)",
+            components: "2 Sorcery Points",
             duration: "Instantaneous",
-            wikiUrl: "https://5e.tools/optionalfeatures.html#twinned%20spell_phb",
-            attackMod: "Targets a 2nd Creature with a Single-Target Spell",
-            damage: "Double Fire Bolt, Sorcerous Burst, Chromatic Orb, Charm Person, or Suggestion!",
-            fullRules: "When you cast a spell that targets only one creature and doesn't have a range of self, you can spend a number of Sorcery Points equal to the spell's level to target a second creature in range with the same spell (<strong>1 Sorcery Point</strong> if the spell is a cantrip or 1st-level spell).",
-            flavor: "Piper splits one trick card into two mid-throw, striking two enemies simultaneously!",
+            wikiUrl: "https://5e.tools/optionalfeatures.html#quickened%20spell_xphb",
+            attackMod: "Converts 1 Action Spell ➔ 1 Bonus Action",
+            damage: "Combo: BA Chromatic Orb / Web / Suggestion + Action Sorcerous Burst / Fire Bolt / Dodge!",
+            fullRules: "When you cast a spell that has a casting time of an <strong>Action</strong>, you can spend <strong>2 Sorcery Points</strong> to change the casting time to a <strong>Bonus Action</strong> for this casting.<br><br>⚖️ <strong>2024 / 5.5e Turn Limit:</strong> You can't modify a spell in this way if you have already cast a <strong>level 1+ spell</strong> on the current turn, nor can you cast a <strong>level 1+ spell</strong> on this turn after modifying a spell in this way.<br><br>🎩 <strong>Magician's Tempo Combos:</strong> Cast <em>Web</em>, <em>Chromatic Orb</em>, <em>Suggestion</em>, or <em>Invisibility</em> as a <strong>Bonus Action</strong>, then still use your <strong>Action</strong> to launch <em>Sorcerous Burst</em> / <em>Fire Bolt</em>, <strong>Dodge</strong>, <strong>Dash</strong>, or <strong>Disengage</strong> (or fire two Cantrips in one turn!).",
+            flavor: "With a dazzling flick of her sleeves, Piper unleashes an entire incantation in a heartbeat — leaving her hands free for an encore!",
             modalButtons: [
-                { label: "👯 Twin Cantrip/L1 (1 SP)", class: "btn-roll-action", onClick: () => { closeSpellModal(); useMetamagic('Twinned Spell (C/L1)', 1, 'Targets a 2nd creature with the spell!'); } }
+                { label: "⚡ Spend 2 SP (Quickened Spell)", class: "btn-roll-action btn-roll-accent", onClick: () => { closeSpellModal(); useMetamagic('Quickened Spell', 2, '⚡ Casting time changed from 1 Action ➔ 1 Bonus Action! (5.5e rule: max one Level 1+ spell this turn — pair with a Cantrip, Dodge, Dash, or Disengage!)'); } }
             ]
         },
         "bend_fate": {

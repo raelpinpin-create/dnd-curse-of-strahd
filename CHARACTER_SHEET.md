@@ -20,7 +20,7 @@
 * **Proficient Skills:** **Performance (CHA) ★ `+6`**, **Acrobatics (DEX) ★ `+4`**, **Arcana (INT) ★ `+3`** *(Advantage while wearing Green Robe)*, **Nature (INT) ★ `+3`**, **Insight (WIS) ★ `+2`**, **Survival (WIS) ★ `+2`** *(Plus Deception/Intimidation/Persuasion `+4`)*
 * **Class, Feat & Lineage Resources:**
   - 🌑 **Shadow-Touched *(Level 4 General Feat — 5.5e)*:** **`+1 CHA` (`18 ➔ 19`)** • Always has ***Invisibility*** and ***Disguise Self*** prepared; can cast **each spell 1/Long Rest for FREE without a spell slot** (`1/1` each) + cast with Sorcerer slots!
-  - ✨ **Sorcery Points (`Font of Magic`):** `4 / 4` — **Metamagic:** *Subtle Spell (1 SP)*, *Twinned Spell (1–2 SP)*, *Bend Fate ("Is That Your Card?!" — 2 SP for ±1d4 to a roll)*
+  - ✨ **Sorcery Points (`Font of Magic`):** `4 / 4` — **Metamagic:** *Subtle Spell (1 SP)*, *Quickened Spell (2 SP — Action ➔ Bonus Action; 5.5e)*, *Bend Fate ("Is That Your Card?!" — 2 SP for ±1d4 to a roll)*
   - 🃏 **Tides of Chaos ("Pick-a-Card, Any Card!"):** `1 / 1 Ready` *(Gain Advantage on 1 Attack/Check/Save; once spent, her next 1st+ level spell automatically triggers a d100 Wild Magic Surge and recharges Tides of Chaos!)* • **Last Surge (S3):** `d100 = 15` (*Regenerative Encore*)
   - 💖 **Legacy of Phlegethos (Fierna Lineage):** Knows *Friends* cantrip + **1/Long Rest Free 2nd-Level *Charm Person*** (`1 / 1 Ready`)
   - 🔥 **Hellish Resistance & Darkvision:** **Resistance to Fire Damage** • **Darkvision 60 ft**
