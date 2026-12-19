@@ -3326,8 +3326,8 @@
     // ==========================================
     // 💰 GOLD PURSE & CURRENCY LEDGER (10 SP = 1 GP)
     // ==========================================
-    const DEFAULT_START_GP = 5;
-    const DEFAULT_START_SP = 0;
+    const DEFAULT_START_GP = 4;
+    const DEFAULT_START_SP = 8;
 
     function getStoredGold(key, defaultVal) {
         const val = localStorage.getItem(key);
@@ -3525,11 +3525,8 @@
     const defaultItems = [
         "Strahd's Black Sealed Letter",
         "Alchemical Catalyst",
-        "Apple",
-        "Burgomaster Kolyan's Wizard Diary",
         "Ismark's Silvered Longsword",
         "Flask of Morninglord Spring Water",
-        "Dirty Dream Pastry",
         "Wooden Smoking Pipe",
         "Ancestral Greatsword",
         "Chain Mail Armor",
@@ -3924,6 +3921,11 @@
     // ==========================================
     const MAX_NOTE_CHARS = 1500;
     const defaultPlayerNotes = [
+        {
+            id: 'note_1796655072384',
+            title: "owen and danica martikov that father sent us",
+            text: "owen and danica martikov that father sent us"
+        },
         {
             id: 'note_1795441791091',
             title: "Strahd’s Invitation",
