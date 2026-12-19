@@ -98,7 +98,7 @@
 ## 🛡️ SECTION 2: THE VILLAGE OF BAROVIA & TSER POOL (ACT I ALLIES)
 
 ### 🌹 Ireena Kolyana (The Twice-Bitten Noblewoman & Tatyana Reborn)
-* **Status:** `🟢 TRAVELING WITH PARTY (Outside Vallaki Gates • S2 Nat 20 Med Saved Yvaine • S3 Lara Croft Windmill Climb, Solo Floor 4 Loot & Escorted Hannah & Johnny to Safety!)`
+* **Status:** `🟢 IN VALLAKI (S4: Handed Over at St. Andral's Church N1 ➔ Burst Into Blue Water Inn Day 1 Morning w/ Yeska Reporting Stolen Bones & Volenta!)`
 * **Role:** Key Escort Ally & Target of Strahd's Obsession (Arrived Outside Vallaki Gates — Act II Opener!)
 * **Stat Block Snapshot:** AC 15 (Breastplate) | HP 28 *(Upgraded for Party Survival!)* | Speed 30 ft | Silvered Rapier (`+5 hit`, `1d8+2` piercing) | *Parry Reaction (+2 AC)* | *Help Action*.
 * **Psychological Dossier:**
@@ -148,7 +148,7 @@
 * **Voice & Cue:** Sharp, fearless, pragmatic confidence. *"Silver for the wolves, running water for the spawn, and a stake through the ribs for the Count. Keep up."*
 
 ### 🎭 Rudolph van Richten / "Rictavio" (The Barovian Van Helsing • Aging Mortal Monster Scholar)
-* **Status:** `⚪ NOT MET`
+* **Status:** `🟢 MET IN SESSION 4 AS "RICTAVIO" (Blue Water Inn N2 — Dropped Crucial Hint Telling Piper to Revisit Blinsky's Toyshop w/ Her Watch!)`
 * **Role:** Undercover Half-Elf Bard at the Blue Water Inn (Vallaki) with an armored Saber-Toothed Tiger in his carnival wagon (`N5`) and a hidden sanctuary at Khazan's Antimagic Tower (`Lake Baratok V1–V7`).
 * **The Van Helsing Ethos (`Knowledge & Prep > Raw Power`):** Van Richten is **NOT** a superhero or demigod—he is an **old, scarred mortal physician** in failing twilight years. Yet every single time a vampire spawn corners or tries to stop him, **that spawn ends up dead** because Van Richten fights with encyclopedic anatomical lore, consecrated wards, *Magic Circle*, silvered steel, and ruthless ambush prep. He knows he is **no match for Count Strahd alone**—yet his very survival, and his proof that Strahd's *Heart of Sorrow* can be exposed, gives Barovia dangerous hope that the Devil *can* be killed. Because of that, **Strahd stalks him patiently and studies his moves**, genuinely wary of underestimating a mortal who refuses to play by vampire rules.
 * **The 734 BC Doru Uprising (`Reloaded`):** Entered Barovia from **Darkon** via a **Barovian Mist Talisman** (cannot leave until Strahd falls) and briefly sheltered under **Burgomaster Kolyan's** roof. When he unmasked himself saving village children from an undead wolf, starstruck **Doru** rallied the villagers to march on Ravenloft. Van Richten ripped the preface from Doru's copy of his *Guide* to warn them faith and ink wouldn't save them—yet followed them up the Pillarstone anyway, cut down Strahd's spawn, hit Strahd before the *Heart of Sorrow* absorbed the blow, and hurled himself down **Tser Falls** to escape alive. Haunted by their deaths, he now hides deep in Vallaki as **Rictavio**.
@@ -156,14 +156,14 @@
 * **Voice & Cue:** As Rictavio: flamboyant, eccentric ringmaster. As Van Richten: weary, clinical, ruthless old hunter. *"I am an old man with shaking knees and a stake—nothing more. Monsters do not lose to heroes, child. Monsters lose to preparation."*
 
 ### 🪶 Muriel Vinshaw (Keepers of the Feather Blue-Winged Raven Scout)
-* **Status:** `🟢 MET & ACTIVE IN SESSION 3 (Warned Party at Old Bonegrinder • Guides to Vallaki & Watches Baba Lysaga in Berez!)`
+* **Status:** `🟢 MET & UNLOCKED IN SESSION 4 (Blue Water Inn Kitchen — Revealed as Keepers of the Feather Ally; Her Western Scouts Are Currently Overdue!)`
 * **Role:** Independent Wereraven Field Scout & Guide (*Keepers of the Feather* • Book Ch. 10 & *Reloaded*)
 * **Stat Block Snapshot:** AC 12 | HP 31 | Speed 30 ft (`Fly 50 ft` Raven) | Non-Silvered Weapon Immunity | Silvered Shortsword & Hand Crossbow (`+4 hit`).
 * **Role & Inventory Bag:** Warned the party outside Old Bonegrinder in her signature blue-tipped raven form, shadows the Svalich Road to guide travelers toward Urwin & Danika at the Blue Water Inn, tracks Morgantha's daytime hunting patrols, and later watches Baba Lysaga's scarecrows and Creeping Hut in Berez! Carries `15 GP, 5 SP`, *Silvered Shortsword*, *Hand Crossbow* (`10x` *Silvered Bolts*), *Potion of Healing*, *Antitoxin*, *Blue-Tipped Raven Feather Token*, & *Keepers Svalich/Berez Scout Map*.
 * **Voice & Cue:** Crisp, quick-glancing scout's cadence. *"I flapped my wings half off trying to warn you away from that mill! Keep your cloaks low, follow the ridge, and stay off the mud-flats after dark."*
 
 ### 🪶 Urwin & Danika Martikov (Blue Water Inn • Vallaki Area N2)
-* **Status:** `🟡 UNMET / NAMED IN KOLYAN'S WIZARD DIARY (Session 1 Manor Loot — Estranged from Patriarch Davian)`
+* **Status:** `🟢 MET & UNLOCKED IN SESSION 4 (Blue Water Inn N2 — Welcomed Party via Kolyan's Diary; Down to Last 3 Barrels of Wine, Davian's Wagons 4 Days Late!)`
 * **Role:** Secret Wereraven Spymasters & Proprietors of the Blue Water Inn (`Vallaki N2`), guarding hidden loft sanctuary (`Bag of Tricks`, `2x Elixirs of Health`).
 * **Voice & Cue:** Warm, hospitable, quietly observant. *"A warm bowl of beet soup and a locked door are the rarest treasures in Vallaki, friends."*
 
@@ -207,7 +207,24 @@
   * **The Origin of His Broken Arm (Protecting Hannah):** Johnny didn't break his arm by accident—when he witnessed **Morgantha's** hags snatching **Hannah**, the 11-year-old threw himself straight between the hag and the terrified girl to fight them off, getting his **left arm brutally mangled** before both kids were thrown into Old Bonegrinder's Floor 3 cages! Because he couldn't stop the hags alone, Johnny carries a **fierce, unshakable sense of responsibility to protect Hannah** at all costs.
   * **Bond with King Jacomir & Session 4+ Role:** **King Jacomir** took a strong personal liking to Johnny's raw courage. Rather than sitting passively on the sidelines, Johnny actively helps Jacomir and the party in **Vallaki (Session 4+)**—slipping unnoticed through alleys as an 11-year-old street scout to help **locate the Oakenshire refugees**, **investigate Vallaki's rumors**, and **track down what happened to the remaining missing Oakenshire soldiers**—all while furiously keeping watch over **Hannah**!
 * **Hannah (Johnny's Protected Ward):**
-  * Broken, traumatized, tortured Barovian girl rescued alongside Johnny from Old Bonegrinder's Floor 3 cages (`O3`). Speaks in quiet whispers, flinches at sudden shadows, and feels safest only beside **Johnny** (her fierce 11-year-old shield) and **Ireena**. Sleeps safely at **St. Andral's Church** on Day Zero before moving next door to **St. Andral's Orphanage** (Headmistress Claudia Belasco) in Session 5!
+  * Broken, traumatized Barovian girl rescued alongside Johnny from Old Bonegrinder's Floor 3 cages (`O3`). **Session 4 Triumph:** **Piper** actually **made Hannah laugh for the first time** during her high-Charisma laugh-duel against Gadof Blinsky! Slept at **St. Andral's Church** on Day Zero—and is now endangered / unaccounted for after St. Andral's Bones vanished on Day 1 morning!
+
+### 🧸 Gadof Blinsky & Piccolo (Blinsky Toys — Vallaki Area N7)
+* **Status:** `🟢 MET IN SESSION 4 (Lost the Hannah Laugh-Duel to Piper & Traded Cracked Chaos-Quartz Core! Has NOT Seen Piper's Brass Pocket Watch Yet!)`
+* **Session 4 Canon:** Met right at his Vallaki toyshop! Piper challenged Blinsky to a hilarious trade wager—*whoever makes traumatized Hannah laugh wins the trade!*—putting Piper's Quarterstaff and King Jacomir's Signet Ring on the line against Blinsky's powerful shattered **`Cracked Chaos-Quartz Core`**. Piper won with her high Charisma and made Hannah laugh, claiming the Core while keeping both the staff and signet ring! **Crucial Session 5 Hook:** Blinsky **did NOT see Piper's Brass Pocket Watch yet**—and Rictavio later told Piper to go back to Blinsky's to learn more!
+
+### 💪 Szoldar Szoldarovich & Yevgeni Krushkin ("The Two Buff Gym Bros" — Hired Party Bodyguards & Guides!)
+* **Status:** `🟢 HIRED IN SESSION 4 (Party Bodyguards for Entire Vallaki Trip + Outside Guides • 5 GP Each = 10 GP/Day!)`
+* **Table Canon Appearance & Vibe:** Instead of weathered lean trappers, canonically portrayed as **two hilariously massive, super-buff "gym bro" muscle-brains**—**one huge white man and one huge black man**! Persuaded at the Blue Water Inn to join the party as full-time **bodyguards inside Vallaki AND wilderness guides outside Vallaki** (`5 GP` each = **`10 GP` total per day**).
+* **Stats (Each — Unchanged Standard Scout Stats):** `AC 13` | `HP 16` | `Speed 30 ft` | `Init +2` | `PP 15` *(Keen Hearing & Sight)* | Multiattack: `2x Longbow` (`+4 hit`, `1d8+2`) or `2x Shortsword` (`+4 hit`, `1d6+2`). *(Hilariously jacked appearance, modest Scout stats so they add comic muscle and eyes without overshadowing the PCs!)*
+
+### ✝️ Father Lucian Petrovich, Yeska & Milivoj (St. Andral's Church — Vallaki Area N1)
+* **Status:** `🟢 MET IN SESSION 4 (Quick Handoff of Ireena & Hannah • Day 1 Morning: St. Andral's Sacred Bones STOLEN & Bride Volenta Sighted!)`
+* **Session 4 Canon:** Brief Day Zero meeting—handed Ireena (and Hannah) safely over to **Father Lucian**, met altar boy **Yeska** and shovel-wielding gravedigger **Milivoj**, then returned to the Blue Water Inn. On Day 1 morning, **Ireena & Yeska** burst into the Inn announcing the sacred relic protecting the church is gone and **Bride Volenta** was spotted!
+
+### 🍷 Nikolai & Karl Wachter & 🕵️ Ernst Larnak (Blue Water Inn Taproom — Area N2)
+* **Status:** `🟢 MET / SPOTTED IN SESSION 4 (Drunken Twins Bashed Baron Vargas & Praised Lady Fiona; Silent Cloaked Ernst Larnak Logged as "Mysterious Figure"!)`
+* **Session 4 Canon:** Drunken noble brothers **Nikolai & Karl** talked to King Jacomir, mocking Baron Vargas's delusional festival and insisting their mother **Lady Fiona Wachter** should lead Vallaki. Meanwhile, both Piper and Yvaine spotted silent spy **Ernst Larnak** *(sharp/long nose & chin, brown eyes, clean-shaven, black hair, dark cloak)* taking note of their non-native details, tucking parchment into his sleeve, and vanishing into the rain!
 * **Campaign-Wide Oakenshire Survivors Map (Post-Session 3 Canon):**
   * **Vallaki Refugees (`Session 4 — Act II Opener`):** Roughly 15–20 **Oakenshire townsfolk** traveled west into **Vallaki**, discovered by **Johnny's** Day 1 dawn scouting hiding in a hay-loft behind **Arasek Stockyard** after Baron Vargas's watchmen threw two elders into the square stocks.
   * **Fallen & Missing Royal Soldiers:** **Two Oakenshire royal soldiers were KILLED by Morgantha and her Night Hag Coven** *(NOT captured by Strahd!)*. **Four or five surviving Oakenshire soldiers** marched out Vallaki's west gate hunting for King Jacomir—giving **King Jacomir and Johnny** an active investigation trail through Act II & Act III!

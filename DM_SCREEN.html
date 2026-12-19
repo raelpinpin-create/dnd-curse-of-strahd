@@ -2992,12 +2992,12 @@
             <div class="dm-hero-strip-card" style="border-top-color:#a855f7;">
                 <div class="dm-hero-strip-top">
                     <button type="button" class="dm-hero-strip-name" onclick="openAllyCharacterWindow('piper')" title="Open Piper's Live Character Sheet">🎭 Piper (Lvl 4 Wild Magic Sorcerer · Shadow-Touched)</button>
-                    <span class="pill purple" id="dm-sec0-vitals-piper">HP 22/22 • AC 16 (21 Shield)</span>
+                    <span class="pill purple" id="dm-sec0-vitals-piper">HP 22/22 • AC 15 (20 Shield)</span>
                 </div>
                 <div id="dm-sec0-res-piper" style="font-family:'JetBrains Mono',monospace; font-size:0.73rem; color:var(--accent-purple-soft);">
                     ✨ 4/4 SP • L1 4/4 L2 3/3 • 🌑 Invis/Disguise 1/1 • 💖 Charm 1/1 • 💛 2/2 Help
                 </div>
-                <div style="font-size:0.73rem; color:var(--text-muted);">🫧 Sorcerous Burst · 🌈 Chromatic Orb · 🛡️ Shield · 🗣️ Suggestion • ⬛ Black Robe • 🃏 Blank Card (S1)</div>
+                <div style="font-size:0.73rem; color:var(--text-muted);">✨ Chaos Core (+7 Spell Atk / +1d4 Force / -1 AC) · 🫧 Sorcerous Burst · 🌈 Chromatic Orb · ⬛ Black Robe · 🃏 Blank Card (S1)</div>
                 <div id="dm-sec0-sync-piper" class="dm-hero-sync-meta"><span>📡 Connecting to Firebase live stream...</span><span>💰 0 GP</span></div>
                 <div class="dm-hero-strip-actions">
                     <div style="display:inline-flex; gap:3px;">
@@ -3023,7 +3023,7 @@
                 <div id="dm-sec0-res-jacomir" style="font-family:'JetBrains Mono',monospace; font-size:0.73rem; color:var(--accent-gold-soft);">
                     ⚔️ 4/4 d8 (DC 14) • ☕ 3/3 SW • ⚡ Surge 1/1 • ⚔️ GWM (+2/Hew) • 💛 2/2 Help
                 </div>
-                <div style="font-size:0.73rem; color:var(--text-muted);">STR 18 (+6 Hit, 2d6+7 Mag • 5 Graze) • ✉️ Strahd's Black Letter • ⚔️ Silver LS • 📖 Diary</div>
+                <div style="font-size:0.73rem; color:var(--text-muted);">STR 18 (+6 Hit, 2d6+7 Mag • 5 Graze) • ✉️ Strahd's Black Letter • ⚔️ Silver LS • ⚗️ Catalyst</div>
                 <div id="dm-sec0-sync-jacomir" class="dm-hero-sync-meta"><span>📡 Connecting to Firebase live stream...</span><span>💰 4 GP, 8 SP</span></div>
                 <div class="dm-hero-strip-actions">
                     <div style="display:inline-flex; gap:3px;">
@@ -3049,7 +3049,7 @@
                 <div id="dm-sec0-res-yvaine" style="font-family:'JetBrains Mono',monospace; font-size:0.73rem; color:var(--accent-blue-soft);">
                     💥 Mercy 6/6 Less 6/6 • 🎯 Lament 10/10 (🪙 Silvered) • L1 3/3 (Jump/Cure) • 🌫️ Blindsight 10ft
                 </div>
-                <div style="font-size:0.73rem; color:var(--text-muted);">DEX 19 • Skulker (Combat Hide Adv / Silent Sniper) • 🪙 20x Silvered + ☠️ 10x Poisoned • 🩸 Whispering Grave</div>
+                <div style="font-size:0.73rem; color:var(--text-muted);">DEX 19 • Skulker (Blindsight 10ft) • 📖 Kolyan's Diary • 🪙 20x Silvered + ☠️ 10x Poisoned • 🩸 Whispering Grave</div>
                 <div id="dm-sec0-sync-yvaine" class="dm-hero-sync-meta"><span>📡 Connecting to Firebase live stream...</span><span>💰 22 GP, 5 SP</span></div>
                 <div class="dm-hero-strip-actions">
                     <div style="display:inline-flex; gap:3px;">
@@ -10489,9 +10489,9 @@ const NPC_DATA = {
         loreKey: "lore_tatyana",
         name: "🌹 Ireena Kolyana",
         region: "🌲 Village of Barovia & Tser Pool (Act I)",
-        role: "Escort Heroine • Tatyana Reborn • Outside Vallaki Gates (w/ Hannah & Johnny!)",
+        role: "Escort Heroine • Tatyana Reborn • Vallaki (Blue Water Inn / St. Andral's Crisis!)",
         alignment: "Lawful Good",
-        status: "🟢 Traveling w/ Party (S3 Lara Croft Mill Heist & Floor 4 Loot!)",
+        status: "🟢 Active in Vallaki (S4: Burst Into Inn w/ Yeska — Stolen Bones & Volenta!)",
         hpKey: "ireena", ac: 15, acWhenFlag: { flag: "parrying", val: "15 (17 Parry)" }, maxHp: 28, speed: "30 ft", init: "+3",
         statsStrip: "STR 12 (+1) | DEX 16 (+3) | CON 12 (+1) | INT 12 (+1) | WIS 13 (+1) | CHA 15 (+2)",
         senses: "Passive Perception 11 • Persuasion +4, Insight +3, History +3",
@@ -10975,7 +10975,7 @@ const NPC_DATA = {
         region: "⚔️ Old Bonegrinder & Town of Vallaki (Act II)",
         role: "Wereraven Field Guide & Spy • Keepers of the Feather (Book Ch. 10 & Reloaded)",
         alignment: "Lawful Good",
-        status: "🟢 Met & Active (Warned Party at Old Bonegrinder S3!)",
+        status: "🟢 Met & Active (S4 Revealed in Blue Water Inn Kitchen — Western Scouts Overdue!)",
         hpKey: "muriel", ac: 12, acWhenFlag: { flag: "ravenAura", val: "12 (Non-Silver Immune)" }, maxHp: 31, speed: "30 ft (Fly 50 ft Raven)", init: "+2",
         statsStrip: "STR 10 (+0) | DEX 15 (+2) | CON 11 (+0) | INT 13 (+1) | WIS 15 (+2) | CHA 14 (+2)",
         senses: "Passive Perception 16 • Insight +4, Perception +6, Stealth +6, Survival +4 • Immune: Non-Silvered, Non-Magical B/P/S",
@@ -11031,7 +11031,7 @@ const NPC_DATA = {
         region: "⚔️ Old Bonegrinder & Town of Vallaki (Act II)",
         role: "Wereraven Innkeepers • Blue Water Inn (Named in Kolyan's Wizard Diary!)",
         alignment: "Lawful Good",
-        status: "🟡 Unmet (Named in Kolyan Diary)",
+        status: "🟢 Met & Active (S4 Unlocked via Kolyan Diary — 3 Barrels Left!)",
         hpKey: "martikov", ac: 12, acWhenFlag: { flag: "ravenAura", val: "12 (Regen/Immune)" }, maxHp: 65, speed: "30 ft (Fly 50 ft Raven)", init: "+2",
         statsStrip: "STR 12 (+1) | DEX 15 (+2) | CON 13 (+1) | INT 13 (+1) | WIS 16 (+3) | CHA 14 (+2)",
         senses: "Darkvision 60 ft (when signaled) • Passive Perception 16 • Insight +5, Perception +6, Stealth +4",
@@ -11094,7 +11094,7 @@ const NPC_DATA = {
         region: "🍷 Vallaki / Keepers Lead • Wizard of Wines (Act II)",
         role: "Patriarch of Keepers of the Feather • Old Friend of Kolyan Indirovich (Book Ch. 12)",
         alignment: "Lawful Good",
-        status: "🟡 Unmet (Named in Kolyan Diary)",
+        status: "🟡 Unmet (Named in Kolyan Diary — Winery Wagons 4 Days Late!)",
         hpKey: "davian", ac: 12, acWhenFlag: { flag: "ravenAura", val: "12 (Non-Silver Immune)" }, maxHp: 31, speed: "30 ft (Fly 50 ft Raven)", init: "+2",
         statsStrip: "STR 10 (+0) | DEX 15 (+2) | CON 11 (+0) | INT 13 (+1) | WIS 15 (+2) | CHA 14 (+2)",
         senses: "Darkvision 60 ft (raven eyes in dim light) • Passive Perception 16 • Insight +4, Perception +6, Stealth +4",
@@ -11157,7 +11157,7 @@ const NPC_DATA = {
         region: "⚔️ Old Bonegrinder & Town of Vallaki (Act II)",
         role: "High Priest of St. Andral's Church • Brother of Baroness Lydia (Book Area N1)",
         alignment: "Lawful Good",
-        status: "🟡 Unmet (Vallaki Church N1)",
+        status: "🟢 Met in S4 (St. Andral's N1 — Sacred Bones Stolen Day 1!)",
         hpKey: "father_lucian", ac: 13, maxHp: 27, speed: "25 ft", init: "+0",
         statsStrip: "STR 10 (+0) | DEX 10 (+0) | CON 12 (+1) | INT 13 (+1) | WIS 16 (+3) | CHA 13 (+1)",
         senses: "Passive Perception 13 • Medicine +7, Persuasion +3, Religion +5",
@@ -11464,7 +11464,7 @@ const NPC_DATA = {
         region: "⚔️ Old Bonegrinder & Town of Vallaki (Act II)",
         role: "Eccentric Toymaker of Vallaki • (Book Area N7)",
         alignment: "Chaotic Good",
-        status: "🟡 Unmet (Toyshop N7)",
+        status: "🟢 Met in S4 (Lost Hannah Laugh-Duel! Has NOT Seen Piper's Watch Yet!)",
         hpKey: "blinsky", ac: 10, maxHp: 9, speed: "30 ft", init: "+0",
         statsStrip: "STR 10 (+0) | DEX 11 (+0) | CON 10 (+0) | INT 12 (+1) | WIS 11 (+0) | CHA 10 (+0)",
         senses: "Passive Perception 10 • Artisan's Tools +4, Sleight of Hand +2",
@@ -11476,7 +11476,7 @@ const NPC_DATA = {
         involves: "Izek Strazni (Ireena's secret brother!), Ireena Kolyana (she looks IDENTICAL to the doll in Blinsky's window!), Rictavio (who left Piccolo safely in Blinsky's care!), Pidlwick II lead!",
         approach: "Beams warmly at friendly shoppers; turns pale and trembles immediately if someone asks who ordered the Ireena doll.",
         morals: "Pure heart; refuses to hand customers bad goods and loves Piccolo like a son.",
-        secrets: "Not only is <strong>Piccolo</strong> actually <em>Rudolph van Richten's</em> pet monkey (a massive giveaway inside Vallaki!), Blinsky also recognizes a legend of <strong>Pidlwick II</strong>—the mechanical assassin jester hiding in Castle Ravenloft!",
+        secrets: "1) <strong>S4 Table Canon:</strong> Lost the <em>Hannah Laugh-Duel</em> to Piper (wagering Piper's staff &amp; Jacomir's signet ring!) and traded her the <strong>Cracked Chaos-Quartz Core</strong>—but <strong>still has NOT seen Piper's Brass Pocket Watch</strong> (Rictavio sent Piper back for S5!)<br>2) <strong>Piccolo</strong> is actually <em>Rudolph van Richten's</em> pet monkey!<br>3) Recognizes <strong>Pidlwick II</strong> inside Castle Ravenloft!",
         actions: ["🧸 Presents the Morbid Shelf: Wind-up Hangman, Van Richten Tiger Plush, & The Ireena Doll!"],
         attacks: [
             {
@@ -11667,7 +11667,7 @@ const NPC_DATA = {
         region: "⚔️ Old Bonegrinder & Town of Vallaki (Act II)",
         role: "Teenage Gravedigger & Orphan Protector • (Book Area N1 & Reloaded)",
         alignment: "Neutral Good (Desperate)",
-        status: "🟡 Unmet (St. Andral's N1)",
+        status: "🟢 Met in S4 (St. Andral's N1 — Prime Suspect for Stolen Bones!)",
         hpKey: "milivoj", ac: 10, maxHp: 4, speed: "30 ft", init: "+0",
         statsStrip: "STR 15 (+2) | DEX 11 (+0) | CON 12 (+1) | INT 10 (+0) | WIS 11 (+0) | CHA 10 (+0)",
         senses: "Passive Perception 10 • Athletics +4",
@@ -11705,7 +11705,7 @@ const NPC_DATA = {
         region: "⚔️ Old Bonegrinder & Town of Vallaki (Act II)",
         role: "Terrified 9-Year-Old Altar Boy & Key Witness • (Book Area N1)",
         alignment: "Lawful Good",
-        status: "🟡 Unmet (St. Andral's N1)",
+        status: "🟢 Met in S4 (Burst Into Blue Water Inn w/ Ireena — Saw Volenta!)",
         hpKey: "yeska", ac: 10, maxHp: 2, speed: "25 ft", init: "+0",
         statsStrip: "STR 6 (-2) | DEX 11 (+0) | CON 9 (-1) | INT 9 (-1) | WIS 10 (+0) | CHA 11 (+0)",
         senses: "Passive Perception 10",
@@ -11737,7 +11737,7 @@ const NPC_DATA = {
         region: "⚔️ Old Bonegrinder & Town of Vallaki (Act II)",
         role: "Mercenary Spy & Emissary for Lady Fiona Wachter • (Book Area N4)",
         alignment: "Lawful Evil (Mercenary)",
-        status: "🟡 Unmet (Vallaki Streets / N4)",
+        status: "🟢 Spotted in S4 (Logged as 'Mysterious Figure' Taking Notes at Inn!)",
         hpKey: "ernst_larnak", ac: 12, maxHp: 27, speed: "30 ft", init: "+2",
         statsStrip: "STR 10 (+0) | DEX 15 (+2) | CON 10 (+0) | INT 12 (+1) | WIS 14 (+2) | CHA 16 (+3)",
         senses: "Passive Perception 16 • Deception +5, Insight +4, Investigation +5, Perception +6, Persuasion +5, Sleight of Hand +4, Stealth +4",
@@ -11885,7 +11885,7 @@ const NPC_DATA = {
         region: "⚔️ Old Bonegrinder & Town of Vallaki (Act II)",
         role: "Carousing Noble Sons of Lady Fiona Wachter • (Book Areas N2 & N4)",
         alignment: "Neutral",
-        status: "🟡 Unmet (Blue Water Inn N2)",
+        status: "🟢 Met in S4 (Blue Water Inn — Mocked Baron Vargas & Praised Fiona!)",
         hpKey: "wachter_brothers", ac: 15, maxHp: 9, speed: "30 ft", init: "+1",
         statsStrip: "STR 11 (+0) | DEX 12 (+1) | CON 11 (+0) | INT 12 (+1) | WIS 14 (+2) | CHA 16 (+3)",
         senses: "Passive Perception 12 • Deception +5, Insight +4, Persuasion +5",
@@ -11918,25 +11918,25 @@ const NPC_DATA = {
     },
 
     szoldar_yevgeni: {
-        encounterMeta: "Act II • Sessions 4–7 (Blue Water Inn N2 — Hireable Wilderness Guides & Wolf Hunters!)",
+        encounterMeta: "Act II • Hired in S4 (Blue Water Inn N2) — Full-Time Vallaki Bodyguards & Outside Wilderness Guides (5 GP each = 10 GP/day!)",
         biomeKey: "blue_water_inn",
         loreKey: "lore_blue_water_inn",
-        name: "🐺 Szoldar & Yevgeni (Wolf Hunters)",
+        name: "💪 Szoldar & Yevgeni (Hired Gym-Bro Bodyguards)",
         region: "⚔️ Old Bonegrinder & Town of Vallaki (Act II)",
-        role: "Veteran Wolf Hunters & Wilderness Guides • (Blue Water Inn N2)",
+        role: "Hired Party Bodyguards (Entire Vallaki Trip) & Wilderness Guides • 10 GP/Day Total!",
         alignment: "Neutral",
-        status: "🟡 Unmet (Blue Water Inn N2)",
+        status: "🟢 Met & Active — Hired Bodyguards (S4 • 5 GP ea = 10 GP/day!)",
         hpKey: "szoldar_yevgeni", ac: 13, maxHp: 16, speed: "30 ft", init: "+2",
         statsStrip: "STR 11 (+0) | DEX 14 (+2) | CON 12 (+1) | INT 11 (+0) | WIS 13 (+1) | CHA 11 (+0)",
         senses: "Passive Perception 15 • Keen Hearing & Sight (Adv) • Nature +4, Perception +5, Stealth +6, Survival +5",
         saves: "None (+0/+2)",
-        voice: "Gravelly, pragmatic woodsmen cutting wolf-jerky with hunting knives. 'Five gold a day to guide you to Lake Zarovich or the Winery. Ten if we're walking past sunset—and we don't fight devils for anybody's coin.'",
-        look: "Two weathered, scarred trappers draped in grey wolf-skin cloaks nursing dark ales near the Blue Water Inn hearth, longbows leaning against their stools.",
-        philosophy: "<strong>Read the Tracks, Take the Coin, Live to Dawn.</strong> Keep Vallaki fed on wolf-steak and keep Baron Vargas's gate pikes lined with wolf heads—never meddling in noble politics.",
-        problem: "Wolves are growing bolder and weirder west of Vallaki (werewolf pack scouts from Kiril's Den!), and local drunk <strong>Bluto</strong> was seen rowing out into Lake Zarovich with a moving sack!",
-        involves: "Blue Water Inn (N2), Bluto & Arabelle (Lake Zarovich lead!), Wizard of Wines Road, Argynvostholt & Van Richten's Tower trails, Oakenshire refugee tracks!",
-        approach: "Blunt and mercenary at first—yet deeply respectful of skilled archers/marksmen like <strong>Yvaine</strong> and royal soldiers like <strong>Jacomir</strong>! Hireable for <strong>5 GP/day</strong> (guide only) or share trail intel over a bought round!",
-        morals: "Honest woodsmen who honor a paid contract; won't betray employers, though they bolt immediately if vampires or giant monsters show up.",
+        voice: "Booming gym-bro camaraderie mixed with street-smart Barovian caution. 'Ten gold a day total, boss—five each! We got your backs all through Vallaki and past the walls. Just remember: we're built for wolves and street thugs, not bench-pressing vampires!'",
+        look: "<strong>S4 Table Canon Re-Skin:</strong> Two hilariously massive, super-buff gym-bro muscle-brains—<strong>one huge white man and one huge black man</strong>—draped in stretched wolf-fur vests and flexing like tavern bouncers while carrying longbows &amp; shortswords (same standard Scout stats: AC 13, 16 HP each!).",
+        philosophy: "<strong>Get Paid, Protect the Crew, Don't Skip Leg Day, Live to Dawn.</strong> Honor their paid 10 GP/day bodyguard contract around Vallaki and outside the gates—hilariously yoked but smart enough not to suicide-charge ancient vampires.",
+        problem: "Now rolling deep as the party's official Vallaki entourage right as St. Andral's Feast erupts! Also know wolves are growing weirder west of Vallaki and drunk <strong>Bluto</strong> was spotted rowing out on Lake Zarovich with a moving sack!",
+        involves: "Hired Party Entourage (S4–S8 • 10 GP/day!), Blue Water Inn (N2), Bluto & Arabelle (Lake Zarovich lead!), Wizard of Wines Road, Argynvostholt & Van Richten's Tower trails!",
+        approach: "Enthusiastic, loyal, slightly muscle-brained gym-bro energy ('2 Muscle brains' in Yvaine's notes!)—great for intimidating petty Vallaki thugs, carrying gear, watching doors, and guiding outside the palisade, while keeping modest Scout stats so PCs stay the stars!",
+        morals: "Honest hired muscle who honor a 10 GP/day contract; won't betray employers, though they duck behind cover fast if real vampires or night hags drop in.",
         secrets: "Spotted <strong>Bluto Krogarov</strong> sneaking down to Lake Zarovich's south shore with a squirming burlap sack (Arabelle!) AND have spotted strange green-cloaked foreigners (Oakenshire survivors!) camping outside the gates!",
         traits: [
             { name: "Keen Hearing and Sight", text: "Advantage on Wisdom (Perception) checks that rely on hearing or sight." },
@@ -12137,7 +12137,7 @@ const NPC_DATA = {
         region: "🐉 Argynvostholt, Krezk, Berez & Mt. Baratok (Act III)",
         role: "The Barovian Van Helsing • Aging Mortal Monster Scholar (Appendix D, CR 5)",
         alignment: "Lawful Good",
-        status: "🟡 Unmet (Blue Water Inn)",
+        status: "🟢 Met in S4 as 'Rictavio' (Dropped Blinsky Watch Hint to Piper!)",
         hpKey: "van_richten", ac: 12, acWhenFlag: { flag: "halfPlate", val: "15 (Half-Plate)" }, maxHp: 77, speed: "30 ft", init: "+1",
         statsStrip: "STR 9 (-1) | DEX 12 (+1) | CON 13 (+1) | INT 16 (+3) | WIS 18 (+4) | CHA 16 (+3)",
         senses: "Passive Perception 17 • Arcana +9, Insight +7, Medicine +7, Perception +7, Religion +9, Sleight of Hand +4 • Saber-Toothed Tiger Companion",
