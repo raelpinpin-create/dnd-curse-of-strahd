@@ -42,7 +42,7 @@
   - 📖 ***Holy Barovian Book*** (`5 GP` trade/lore value) & 🏆 ***Barovian Holy Chalice*** (`5 GP` trade value) *(Claimed S2 at Barovia Church)*.
   - 🧪 ***1x Potion of Healing*** (`2d6 + 1 HP` — 1 consumed in S2), 🍎 ***2x Apples*** (`1d4 + 1 HP` each), & 🌿 ***7x Medicinal Herbs*** (`4x S1 + 3x S2 Barovian Medicinal Herbs` — Crafting Workbench).
   - 🃏 ***The Blank Tarokka Card (Stage 1 Charcoal Bleed — S2 Tser Pool!):*** Handed to Piper in S1; when **Madam Eva** touched it in S2, she recoiled in genuine dread (*power above her and perhaps even above Strahd!*). **Stage 1 charcoal ink** bled across the bottom third: ***Dead Pine Trees and Mortal Palms rising from the Blackwater***.
-  - 🕰️ *Barnaby's Brass Pocket Watch* (Stopped at 11:47 PM the night Barnaby passed away in Daggerford; warm to the touch and occasionally ticks backward inside Barovia; holds blurred portrait of her purple-horned tiefling parents)
+  - 🕰️ *Barnaby's Brass Pocket Watch* (Tarnished brass pocket watch with distinctive engraved filigree holding a blurred portrait of her purple-horned tiefling parents; looked vaguely familiar to Rictavio!)
   - 🪄 *Quarterstaff w/ ✨ `Cracked Chaos-Quartz Core` (EQUIPPED 2H — Magician's Cane & Arcane Focus • `+2 hit`, `1d6/1d8 + 1d4 Force`)*
   - 🎩 *False-Bottom Stage Props & Rigged Card Deck (EQUIPPED — Head)*
   - 🗡️ *2x Standard Daggers* (`+4 hit`, `1d4+2` piercing, thrown 20/60 ft)

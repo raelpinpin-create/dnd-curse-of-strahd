@@ -76,6 +76,7 @@ All files live directly in the repository root (`https://github.com/raelpinpin-c
   - Session 2: `1TsBu1Kxb-fGin_I1EuUjGY1WAlcHrfCIzhVox5RVZbY`
   - Session 3: `1ezz_AvtsudD7MA5luV4zpP1N4S-S0qKJEKOIFgKvu1A`
   - Session 4: `1y1_JbDLTCMuIew-Tby1d664eOmpTkf1QMULsXS3w3rw`
+  - Session 5: `16eDJXTBtWePt-7BNNdJMURfeo2QpylEEKM6bdppxG8w`
   - Cael Dossier: `17KfeBe_-j6yAFMzWV0tdr4Xw-YsAwCwSX8aRsdwr4Gc`
   - Player Docs: Piper (`10_TGq7iWceMqRgTxrUIHjvp8JAJj7owkLqU7f__1_DA`) • Yvaine (`15GIs5DteJBsmCxeJVYYRDVLCSBVzA0meVOgoaXF0pkc`)
 - **GitHub Pages Live Portal:** [https://raelpinpin-create.github.io/dnd-curse-of-strahd/](https://raelpinpin-create.github.io/dnd-curse-of-strahd/)
